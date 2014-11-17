@@ -69,6 +69,14 @@ namespace Remotion.Linq.LinqToSqlAdapter
       return CreateResolvedJoinInfo (joinInfo.OriginatingEntity, metaAssociation, resolvedTable);
     }
 
+    public ITableInfo ResolveJoinTableInfo (UnresolvedJoinTableInfo tableInfo, UniqueIdentifierGenerator generator)
+    {
+      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
+      ArgumentUtility.CheckNotNull (nameof(generator), generator);
+
+      return new UnresolvedTableInfo (tableInfo.ItemType);
+    }
+
     public SqlEntityDefinitionExpression ResolveSimpleTableInfo (IResolvedTableInfo tableInfo, UniqueIdentifierGenerator generator)
     {
       ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
