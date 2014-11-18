@@ -58,7 +58,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
       ArgumentUtility.CheckNotNull (nameof(context), context);
       ArgumentUtility.CheckNotNull (nameof(generator), generator);
 
-      var entity = (SqlEntityExpression) mappingResolver.ResolveSimpleTableInfo (this, generator);
+      var entity = (SqlEntityExpression) mappingResolver.ResolveSimpleTableInfo (this);
       context.AddSqlEntityMapping (entity, sqlTable);
       return entity;
     }
