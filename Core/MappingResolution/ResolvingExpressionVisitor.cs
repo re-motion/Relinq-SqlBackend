@@ -33,6 +33,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       IUnresolvedSqlExpressionVisitor,
       ISqlSubStatementVisitor,
       IJoinConditionExpressionVisitor,
+      IUnresolvedJoinConditionExpressionVisitor,
       INamedExpressionVisitor,
       ISqlNullCheckExpressionVisitor,
       ISqlInExpressionVisitor,
@@ -231,6 +232,15 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
       var resolvedLeftJoinInfo = expression.JoinedTable.JoinInfo.GetResolvedJoinInfo();
       return Visit(resolvedLeftJoinInfo.JoinCondition);
+    }
+
+    public Expression VisitUnresolvedJoinConditionExpression (UnresolvedJoinConditionExpression expression)
+    {
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+
+      var joinedTableInfo = expression.JoinedTable.GetResolvedTableInfo();
+      var resolvedJoinCondition = _resolver.ResolveJoinCondition(expression.OriginatingEntity, expression.MemberInfo, joinedTableInfo);
+      return VisitExpression(resolvedJoinCondition);
     }
 
     public Expression VisitNamed (NamedExpression expression)
