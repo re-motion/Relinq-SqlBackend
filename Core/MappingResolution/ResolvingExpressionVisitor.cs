@@ -32,7 +32,6 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       ExpressionVisitor,
       IUnresolvedSqlExpressionVisitor,
       ISqlSubStatementVisitor,
-      IJoinConditionExpressionVisitor,
       IUnresolvedJoinConditionExpressionVisitor,
       IUnresolvedCollectionJoinConditionExpressionVisitor,
       INamedExpressionVisitor,
@@ -225,14 +224,6 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
                                    : new SqlSubStatementExpression(resolvedSqlStatement);
 
       return _groupAggregateSimplifier.SimplifyIfPossible(resolvedExpression, expression.SqlStatement.SelectProjection);
-    }
-
-    public virtual Expression VisitJoinCondition (JoinConditionExpression expression)
-    {
-      ArgumentUtility.CheckNotNull(nameof(expression), expression);
-
-      var resolvedLeftJoinInfo = expression.JoinedTable.JoinInfo.GetResolvedJoinInfo();
-      return Visit(resolvedLeftJoinInfo.JoinCondition);
     }
 
     public Expression VisitUnresolvedJoinConditionExpression (UnresolvedJoinConditionExpression expression)
