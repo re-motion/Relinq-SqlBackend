@@ -163,11 +163,9 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       return ApplyContext (resolvedExpression, SqlExpressionContext.ValueRequired, context);
     }
 
-    // TODO RMLNQSQL-64: Remove JoinInfo parameter.
-    public virtual SqlEntityExpression ResolveEntityRefMemberExpression (SqlEntityRefMemberExpression expression, IJoinInfo joinInfo, IMappingResolutionContext context)
+    public virtual SqlEntityExpression ResolveEntityRefMemberExpression (SqlEntityRefMemberExpression expression, IMappingResolutionContext context)
     {
       ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(joinInfo), joinInfo);
       ArgumentUtility.CheckNotNull (nameof(context), context);
 
       var originatingSqlTable = context.GetSqlTableForEntityExpression (expression.OriginatingEntity);
