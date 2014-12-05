@@ -57,7 +57,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
       var value = rowWrapper.GetValue<string> (columnID);
 
       _readerMock.Verify();
-      Assert.That ("Peter", Is.EqualTo (value));
+      Assert.That (value, Is.EqualTo ("Peter"));
     }
 
     [Test]
@@ -71,10 +71,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
           .Setup (mock => mock.GetValue (2))
           .Returns (21)
           .Verifiable();
-      _reverseMappingResolverMock
-          .Setup (mock => mock.GetMetaDataMembers (typeof (PersonTestClass)))
-          .Returns (_metaModel.GetTable (typeof (PersonTestClass)).RowType.DataMembers.Where (dataMember => !dataMember.IsAssociation).ToArray())
-          .Verifiable();
+      PrepareReverseMapping (typeof (PersonTestClass));
 
       var columnIDs = new[]
                       {
@@ -87,7 +84,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
       var instance = rowWrapper.GetEntity<PersonTestClass> (columnIDs);
 
       _readerMock.Verify();
-      Assert.That (new PersonTestClass ("Peter", 21), Is.EqualTo (instance));
+      Assert.That (instance, Is.EqualTo (new PersonTestClass ("Peter", 21)));
     }
 
     [Test]
@@ -97,10 +94,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
           .Setup (mock => mock.GetValue (2))
           .Returns ("Customer")
           .Verifiable(); //return value of discriminator column
-      _reverseMappingResolverMock
-          .Setup (mock => mock.GetMetaDataMembers (typeof (ContactWithInheritanceHierarchy)))
-          .Returns (_metaModel.GetTable (typeof (ContactWithInheritanceHierarchy)).RowType.DataMembers.Where (dataMember => !dataMember.IsAssociation).ToArray())
-          .Verifiable();
+      PrepareReverseMapping (typeof (ContactWithInheritanceHierarchy));
 
       var rowWrapper = new RowWrapper (_readerMock.Object, _reverseMappingResolverMock.Object);
 
@@ -124,10 +118,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
           .Setup (mock => mock.GetValue (2))
           .Returns ((object) null)
           .Verifiable(); //return value of discriminator column
-      _reverseMappingResolverMock
-          .Setup (mock => mock.GetMetaDataMembers (typeof (ContactWithInheritanceHierarchy)))
-          .Returns (_metaModel.GetTable (typeof (ContactWithInheritanceHierarchy)).RowType.DataMembers.Where (dataMember => !dataMember.IsAssociation).ToArray())
-          .Verifiable();
+      PrepareReverseMapping (typeof (ContactWithInheritanceHierarchy));
 
       var rowWrapper = new RowWrapper (_readerMock.Object, _reverseMappingResolverMock.Object);
 
@@ -162,8 +153,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
 
       _reverseMappingResolverMock
           .Setup (mock => mock.GetMetaDataMembers (typeof (ContactWithInheritanceHierarchy)))
-          .Returns (_metaModel.GetMetaType (typeof (ContactWithInheritanceHierarchy.SupplierContact)).DataMembers.ToArray())
-          .Verifiable();
+          .Returns (_metaModel.GetMetaType (typeof (ContactWithInheritanceHierarchy.SupplierContact)).DataMembers.ToArray());
 
       var rowWrapper = new RowWrapper (_readerMock.Object, _reverseMappingResolverMock.Object);
 
@@ -184,7 +174,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
       _readerMock.Verify();
       _reverseMappingResolverMock.Verify();
 
-      Assert.That (contact.Equals (expectedContact), Is.True);
+      Assert.That (contact, Is.EqualTo (expectedContact));
     }
 
     [Test]
@@ -214,8 +204,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
 
       _reverseMappingResolverMock
           .Setup (mock => mock.GetMetaDataMembers (typeof (ContactWithInheritanceHierarchy)))
-          .Returns (_metaModel.GetMetaType (typeof (ContactWithInheritanceHierarchy.EmployeeContact)).DataMembers.ToArray())
-          .Verifiable();
+          .Returns (_metaModel.GetMetaType (typeof (ContactWithInheritanceHierarchy.EmployeeContact)).DataMembers.ToArray());
 
       var rowWrapper = new RowWrapper (_readerMock.Object, _reverseMappingResolverMock.Object);
 
@@ -238,7 +227,15 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
       _readerMock.Verify();
       _reverseMappingResolverMock.Verify();
 
-      Assert.That (contact.Equals (expectedContact), Is.True);
+      Assert.That (contact, Is.EqualTo (expectedContact));
+    }
+
+    private void PrepareReverseMapping (Type entityType)
+    {
+      _reverseMappingResolverMock
+          .Setup (mock => mock.GetMetaDataMembers (entityType))
+          .Returns (_metaModel.GetTable (entityType).RowType.DataMembers.Where (dataMember => !dataMember.IsAssociation).ToArray())
+          .Verifiable();
     }
   }
 }
