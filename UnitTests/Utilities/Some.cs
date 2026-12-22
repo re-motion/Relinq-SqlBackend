@@ -9,12 +9,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.Utilities
   {
     private static readonly Random s_random = new Random();
 
-    public static int Int32(int exclusiveUpperBound = int.MaxValue)
+    public static int Int32 (int exclusiveUpperBound = int.MaxValue)
     {
       return s_random.Next (exclusiveUpperBound);
     }
 
-    public static T Item<T>(params T[] items)
+    public static T Item<T> (params T[] items)
     {
       var index = Int32 (items.Length);
       return items[index];

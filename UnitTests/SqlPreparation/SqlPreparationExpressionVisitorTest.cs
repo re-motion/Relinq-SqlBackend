@@ -399,7 +399,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     }
 
     [Test]
-    public void VisitMemberExpression_WithInnerSqlSubStatementExpression()
+    public void VisitMemberExpression_WithInnerSqlSubStatementExpression ()
     {
       var selectProjection = Expression.Constant (new Cook());
       var fakeStatement = SqlStatementModelObjectMother.CreateSqlStatement (

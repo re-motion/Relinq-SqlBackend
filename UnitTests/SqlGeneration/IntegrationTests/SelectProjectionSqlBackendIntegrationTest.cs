@@ -580,7 +580,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       throw new NotImplementedException ();
     }
 
-    private static string CustomStaticThrowingMethodWithoutArguments()
+    private static string CustomStaticThrowingMethodWithoutArguments ()
     {
       throw new NotImplementedException ("This is a custom exception.");
     }

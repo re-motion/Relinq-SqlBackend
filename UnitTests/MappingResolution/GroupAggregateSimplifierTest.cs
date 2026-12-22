@@ -209,7 +209,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     }
 
     [Test]
-    public void IsSimplifiableGroupAggregate_False_DistinctQuery()
+    public void IsSimplifiableGroupAggregate_False_DistinctQuery ()
     {
       var sqlStatement = new SqlStatementBuilder (_simplifiableResolvedSqlStatement)
       {

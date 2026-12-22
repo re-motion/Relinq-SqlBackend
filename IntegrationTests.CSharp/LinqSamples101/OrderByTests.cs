@@ -12,7 +12,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// This sample uses orderby to sort Employees by hire date.
     /// </summary>
     [Test]
-    public void LinqToSqlOrderBy01()
+    public void LinqToSqlOrderBy01 ()
     {
       var q =
           from e in DB.Employees
@@ -26,7 +26,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// This sample uses where and orderby to sort Orders shipped to London by freight.
     /// </summary>
     [Test]
-    public void LinqToSqlOrderBy02()
+    public void LinqToSqlOrderBy02 ()
     {
       var q =
           from o in DB.Orders
@@ -41,7 +41,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// This sample uses orderby to sort Products by unit price from highest to lowest.
     /// </summary>
     [Test]
-    public void LinqToSqlOrderBy03()
+    public void LinqToSqlOrderBy03 ()
     {
       var q =
           from p in DB.Products
@@ -55,7 +55,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// This sample uses a compound orderby to sort Customers by city and then contact name.
     /// </summary>
     [Test]
-    public void LinqToSqlOrderBy04()
+    public void LinqToSqlOrderBy04 ()
     {
       var q =
           from c in DB.Customers
@@ -69,7 +69,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// This sample uses orderby to sort Orders from EmployeeID 1 by ship-to country, and then by freight from highest to lowest.
     /// </summary>
     [Test]
-    public void LinqToSqlOrderBy05()
+    public void LinqToSqlOrderBy05 ()
     {
       var q =
           from o in DB.Orders

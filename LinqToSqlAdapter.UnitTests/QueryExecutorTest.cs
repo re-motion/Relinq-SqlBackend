@@ -57,7 +57,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     }
 
     [Test] 
-    public void ExecuteScalar()
+    public void ExecuteScalar ()
     {
       _queryModel.ResultOperators.Add (new CountResultOperator());
 
@@ -142,12 +142,12 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
       Assert.That (result, Is.SameAs (fakeResult));
     }
 
-    private QueryExecutor CreateQueryExecutor(Mock<IQueryResultRetriever> retrieverMock)
+    private QueryExecutor CreateQueryExecutor (Mock<IQueryResultRetriever> retrieverMock)
     {
       return new QueryExecutor (_resolverStub.Object, retrieverMock.Object, ResultOperatorHandlerRegistry.CreateDefault (), CompoundMethodCallTransformerProvider.CreateDefault (), false);
     }
 
-    private static Mock<IQueryResultRetriever> GetRetrieverMockStrict(IEnumerable<DataContextTestClass.Customer> fakeResult)
+    private static Mock<IQueryResultRetriever> GetRetrieverMockStrict (IEnumerable<DataContextTestClass.Customer> fakeResult)
     {
       var retrieverMock = new Mock<IQueryResultRetriever> (MockBehavior.Strict);
       retrieverMock

@@ -157,7 +157,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Meth
     }
 
     [Test]
-    public void StartsWith_WithNonConstantValue()
+    public void StartsWith_WithNonConstantValue ()
     {
       CheckQuery (
           from c in Cooks where c.FirstName.StartsWith (c.Name) select c.ID,

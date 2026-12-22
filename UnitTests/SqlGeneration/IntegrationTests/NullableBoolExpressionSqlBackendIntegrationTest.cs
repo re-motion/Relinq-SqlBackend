@@ -376,7 +376,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     }
     
     [Test]
-    public void Bool_FirstOrDefaultFromSubQuery()
+    public void Bool_FirstOrDefaultFromSubQuery ()
     {
       CheckQuery (
           from r in Restaurants where (from r2 in r.Cooks select r2.IsFullTimeCook).FirstOrDefault() == true select r,
@@ -385,7 +385,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     }
     
     [Test]
-    public void NullableBool_FirstOrDefaultFromSubQuery()
+    public void NullableBool_FirstOrDefaultFromSubQuery ()
     {
       CheckQuery(
           from r in Restaurants where (from r2 in Kitchens where r == r2.Restaurant select r2.PassedLastInspection).FirstOrDefault() == true select r,

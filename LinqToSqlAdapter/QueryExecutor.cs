@@ -89,7 +89,7 @@ namespace Remotion.Linq.LinqToSqlAdapter
       return _resultRetriever.GetResults (projection, commandData.CommandText, commandData.Parameters);
     }
 
-    private SqlCommandData GenerateSqlCommand(QueryModel queryModel)
+    private SqlCommandData GenerateSqlCommand (QueryModel queryModel)
     {
       ISqlPreparationContext preparationContext = new SqlPreparationContext (new SqlStatementBuilder());
       IMappingResolutionContext mappingResolutionContext = new MappingResolutionContext ();

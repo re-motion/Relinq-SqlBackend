@@ -310,13 +310,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       return ((ResolvedSubStatementTableInfo) ((SqlTable) sqlTableBase).TableInfo).SqlStatement;
     }
 
-    private MethodInfo GetTupleMethod(string name)
+    private MethodInfo GetTupleMethod (string name)
     {
       Debug.Assert (_tupleCtor.DeclaringType != null);
       return _tupleCtor.DeclaringType.GetMethod(name);
     }
 
-    private PropertyInfo GetTupleProperty(string name)
+    private PropertyInfo GetTupleProperty (string name)
     {
       Debug.Assert (_tupleCtor.DeclaringType != null);
       return _tupleCtor.DeclaringType.GetProperty(name);

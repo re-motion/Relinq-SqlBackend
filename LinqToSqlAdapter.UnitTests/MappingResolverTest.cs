@@ -44,7 +44,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     private const string _unmappedInfoMsg = "System.Type.GUID";
 
     [SetUp]
-    public void SetUp()
+    public void SetUp ()
     {
       _generator = new UniqueIdentifierGenerator();
       _mappingResolver = new MappingResolver (new AttributeMappingSource().GetModel (typeof (DataContextTestClass)));
@@ -53,7 +53,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     }
 
     [Test]
-    public void ResolveTableInfo()
+    public void ResolveTableInfo ()
     {
       var unresolvedTableInfo = new UnresolvedTableInfo (typeof (DataContextTestClass.Customer));
 
@@ -75,7 +75,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     }
     
     [Test]
-    public void ResolveJoinInfo_ForeignKeyOnTheRight()
+    public void ResolveJoinInfo_ForeignKeyOnTheRight ()
     {
       var customerTableInfo = new ResolvedSimpleTableInfo (typeof (DataContextTestClass.Customer), "dbo.Customers", "t1");
       var customerPrimaryKey = new SqlColumnDefinitionExpression (typeof (string), customerTableInfo.TableAlias, "CustomerID", true);
@@ -96,7 +96,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     }
 
     [Test]
-    public void ResolveJoinInfo_ForeignKeyOnTheLeft()
+    public void ResolveJoinInfo_ForeignKeyOnTheLeft ()
     {
       var orderTableInfo = new ResolvedSimpleTableInfo (typeof (DataContextTestClass.Order), "dbo.Order", "t1");
 
@@ -234,7 +234,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
 
 
     [Test]
-    public void ResolveMemberExpression()
+    public void ResolveMemberExpression ()
     {
       var sqlEntityExpression = new SqlEntityDefinitionExpression (typeof (PersonTestClass), "p", null, e => e);
 
@@ -246,7 +246,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     }
 
     [Test]
-    public void ResolveMemberExpression_PrimaryKey()
+    public void ResolveMemberExpression_PrimaryKey ()
     {
       var sqlEntityExpression = new SqlEntityDefinitionExpression (typeof (DataContextTestClass.Customer), "c", null, e => e);
 
@@ -258,7 +258,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     }
 
     [Test]
-    public void ResolveMemberExpression_NonPrimaryKey()
+    public void ResolveMemberExpression_NonPrimaryKey ()
     {
       var sqlEntityExpression = new SqlEntityDefinitionExpression (typeof (DataContextTestClass.Customer), "c", null, e => e);
 
@@ -270,7 +270,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     }
 
     [Test]
-    public void ResolveMemberExpression_Association()
+    public void ResolveMemberExpression_Association ()
     {
       var referencedSqlExpression = new SqlEntityDefinitionExpression (typeof (DataContextTestClass.Customer), "c", null, e => e);
 
@@ -284,7 +284,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     }
 
     [Test]
-    public void ResolveMemberExpression_ShouldThrowUnmappedExceptionForType()
+    public void ResolveMemberExpression_ShouldThrowUnmappedExceptionForType ()
     {
       var sqlEntityExpression = new SqlEntityDefinitionExpression (typeof (PersonTestClass), "p", null, e => e);
 
@@ -300,7 +300,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     }
 
     [Test]
-    public void ResolveMemberExpression_ShouldThrowUnmappedExceptionForMember()
+    public void ResolveMemberExpression_ShouldThrowUnmappedExceptionForMember ()
     {
       var sqlEntityExpression = new SqlEntityDefinitionExpression (typeof (PersonTestClass), "p", null, e => e);
 
@@ -393,7 +393,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     }
 
     [Test]
-    public void ResolveTypeCheck_ForObviouslyTrueCheck_ShouldReturnConstantExpression()
+    public void ResolveTypeCheck_ForObviouslyTrueCheck_ShouldReturnConstantExpression ()
     {
       Expression customerExpression = Expression.Constant (new ContactWithInheritanceHierarchy.CustomerContact());
       Type desiredType = typeof (ContactWithInheritanceHierarchy);
@@ -417,7 +417,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     }
 
     [Test]
-    public void ResolveTypeCheck_ShouldThrowUnmappedItemException_WhenNoInheritanceCode()
+    public void ResolveTypeCheck_ShouldThrowUnmappedItemException_WhenNoInheritanceCode ()
     {
       Expression contactExpression = Expression.Constant (new DataContextTestClass.FakeClassWithoutInheritanceCodeBase());
       Type desiredType = typeof (DataContextTestClass.FakeClassWithoutInheritanceCode);
@@ -431,7 +431,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     }
 
     [Test]
-    public void ResolveTypeCheck_ShouldReturnBinaryExpression_WhenInheritanceCode()
+    public void ResolveTypeCheck_ShouldReturnBinaryExpression_WhenInheritanceCode ()
     {
       Expression contactExpression = Expression.Constant (new ContactWithInheritanceHierarchy());
       Type desiredType = new ContactWithInheritanceHierarchy.CustomerContact().GetType();

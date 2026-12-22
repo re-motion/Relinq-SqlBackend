@@ -45,7 +45,7 @@ namespace Remotion.Linq.IntegrationTests.Common.UnitTests.Utilities
     }
 
     [Test]
-    public void GetDiffSet_OneLineNotEqual()
+    public void GetDiffSet_OneLineNotEqual ()
     {
       string expected = "line is same" + Environment.NewLine
                         + "line not same";
@@ -60,7 +60,7 @@ namespace Remotion.Linq.IntegrationTests.Common.UnitTests.Utilities
     }
 
     [Test]
-    public void GetDiffSet_ActualHasMoreLines()
+    public void GetDiffSet_ActualHasMoreLines ()
     {
       string expected = "line is not same";
       string actual = "line is not the same" + Environment.NewLine
@@ -77,7 +77,7 @@ namespace Remotion.Linq.IntegrationTests.Common.UnitTests.Utilities
     }
 
     [Test]
-    public void GetDiffSet_ExpectedHasMoreLines()
+    public void GetDiffSet_ExpectedHasMoreLines ()
     {
       string actual = "line is not same";
       string expected = "line is not the same" + Environment.NewLine
@@ -94,7 +94,7 @@ namespace Remotion.Linq.IntegrationTests.Common.UnitTests.Utilities
     }
 
     [Test]
-    public void GetDiffSet_BreakLongLines()
+    public void GetDiffSet_BreakLongLines ()
     {
       string actual = "long line test";
       string expected = "long line test".PadRight (70) + "test";

@@ -83,7 +83,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public abstract SqlEntityExpression UpdateColumns (IEnumerable<SqlColumnExpression> columns);
 
-    public Expression GetIdentityExpression()
+    public Expression GetIdentityExpression ()
     {
       return _identityExpressionGenerator (this);
     }

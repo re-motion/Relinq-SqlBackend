@@ -44,7 +44,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
 
     [Ignore ("RM-6195")]
     [Test]
-    public void DistinctAndSkip()
+    public void DistinctAndSkip ()
     {
       CheckQuery (
           () => (from c in Cooks select c.FirstName).Distinct().Skip (5),
@@ -53,7 +53,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
 
     [Ignore ("RM-6195")]
     [Test]
-    public void DistinctAndSkipAndTake()
+    public void DistinctAndSkipAndTake ()
     {
       CheckQuery (
           () => (from c in Cooks select c.FirstName).Distinct().Skip (5).Take (10),

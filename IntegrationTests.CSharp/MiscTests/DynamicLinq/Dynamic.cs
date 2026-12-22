@@ -43,11 +43,11 @@ namespace System.Linq.Dynamic
 {
     public static class DynamicQueryable
     {
-        public static IQueryable<T> Where<T>(this IQueryable<T> source, string predicate, params object[] values) {
+        public static IQueryable<T> Where<T> (this IQueryable<T> source, string predicate, params object[] values) {
             return (IQueryable<T>)Where((IQueryable)source, predicate, values);
         }
 
-        public static IQueryable Where(this IQueryable source, string predicate, params object[] values) {
+        public static IQueryable Where (this IQueryable source, string predicate, params object[] values) {
             if (source == null) throw new ArgumentNullException (nameof(source));
             if (predicate == null) throw new ArgumentNullException (nameof(predicate));
             LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, typeof(bool), predicate, values);
@@ -58,7 +58,7 @@ namespace System.Linq.Dynamic
                     source.Expression, Expression.Quote(lambda)));
         }
 
-        public static IQueryable Select(this IQueryable source, string selector, params object[] values) {
+        public static IQueryable Select (this IQueryable source, string selector, params object[] values) {
             if (source == null) throw new ArgumentNullException (nameof(source));
             if (selector == null) throw new ArgumentNullException (nameof(selector));
             LambdaExpression lambda = DynamicExpression.ParseLambda(source.ElementType, null, selector, values);
@@ -69,11 +69,11 @@ namespace System.Linq.Dynamic
                     source.Expression, Expression.Quote(lambda)));
         }
 
-        public static IQueryable<T> OrderBy<T>(this IQueryable<T> source, string ordering, params object[] values) {
+        public static IQueryable<T> OrderBy<T> (this IQueryable<T> source, string ordering, params object[] values) {
             return (IQueryable<T>)OrderBy((IQueryable)source, ordering, values);
         }
 
-        public static IQueryable OrderBy(this IQueryable source, string ordering, params object[] values) {
+        public static IQueryable OrderBy (this IQueryable source, string ordering, params object[] values) {
             if (source == null) throw new ArgumentNullException (nameof(source));
             if (ordering == null) throw new ArgumentNullException (nameof(ordering));
             ParameterExpression[] parameters = new ParameterExpression[] {
@@ -94,7 +94,7 @@ namespace System.Linq.Dynamic
             return source.Provider.CreateQuery(queryExpr);
         }
 
-        public static IQueryable Take(this IQueryable source, int count) {
+        public static IQueryable Take (this IQueryable source, int count) {
             if (source == null) throw new ArgumentNullException (nameof(source));
             return source.Provider.CreateQuery(
                 Expression.Call(
@@ -103,7 +103,7 @@ namespace System.Linq.Dynamic
                     source.Expression, Expression.Constant(count)));
         }
 
-        public static IQueryable Skip(this IQueryable source, int count) {
+        public static IQueryable Skip (this IQueryable source, int count) {
             if (source == null) throw new ArgumentNullException (nameof(source));
             return source.Provider.CreateQuery(
                 Expression.Call(
@@ -112,7 +112,7 @@ namespace System.Linq.Dynamic
                     source.Expression, Expression.Constant(count)));
         }
 
-        public static IQueryable GroupBy(this IQueryable source, string keySelector, string elementSelector, params object[] values) {
+        public static IQueryable GroupBy (this IQueryable source, string keySelector, string elementSelector, params object[] values) {
             if (source == null) throw new ArgumentNullException (nameof(source));
             if (keySelector == null) throw new ArgumentNullException (nameof(keySelector));
             if (elementSelector == null) throw new ArgumentNullException (nameof(elementSelector));
@@ -125,7 +125,7 @@ namespace System.Linq.Dynamic
                     source.Expression, Expression.Quote(keyLambda), Expression.Quote(elementLambda)));
         }
 
-        public static bool Any(this IQueryable source) {
+        public static bool Any (this IQueryable source) {
             if (source == null) throw new ArgumentNullException (nameof(source));
             return (bool)source.Provider.Execute(
                 Expression.Call(
@@ -133,7 +133,7 @@ namespace System.Linq.Dynamic
                     new Type[] { source.ElementType }, source.Expression));
         }
 
-        public static int Count(this IQueryable source) {
+        public static int Count (this IQueryable source) {
             if (source == null) throw new ArgumentNullException (nameof(source));
             return (int)source.Provider.Execute(
                 Expression.Call(
@@ -144,7 +144,7 @@ namespace System.Linq.Dynamic
 
     public abstract class DynamicClass
     {
-        public override string ToString() {
+        public override string ToString () {
             PropertyInfo[] props = this.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public);
             StringBuilder sb = new StringBuilder();
             sb.Append("{");
@@ -164,7 +164,7 @@ namespace System.Linq.Dynamic
         string name;
         Type type;
 
-        public DynamicProperty(string name, Type type) {
+        public DynamicProperty (string name, Type type) {
             if (name == null) throw new ArgumentNullException (nameof(name));
             if (type == null) throw new ArgumentNullException (nameof(type));
             this.name = name;
@@ -182,29 +182,29 @@ namespace System.Linq.Dynamic
 
     public static class DynamicExpression
     {
-        public static Expression Parse(Type resultType, string expression, params object[] values) {
+        public static Expression Parse (Type resultType, string expression, params object[] values) {
             ExpressionParser parser = new ExpressionParser(null, expression, values);
             return parser.Parse(resultType);
         }
 
-        public static LambdaExpression ParseLambda(Type itType, Type resultType, string expression, params object[] values) {
+        public static LambdaExpression ParseLambda (Type itType, Type resultType, string expression, params object[] values) {
             return ParseLambda(new ParameterExpression[] { Expression.Parameter(itType, "") }, resultType, expression, values);
         }
 
-        public static LambdaExpression ParseLambda(ParameterExpression[] parameters, Type resultType, string expression, params object[] values) {
+        public static LambdaExpression ParseLambda (ParameterExpression[] parameters, Type resultType, string expression, params object[] values) {
             ExpressionParser parser = new ExpressionParser(parameters, expression, values);
             return Expression.Lambda(parser.Parse(resultType), parameters);
         }
 
-        public static Expression<Func<T, S>> ParseLambda<T, S>(string expression, params object[] values) {
+        public static Expression<Func<T, S>> ParseLambda<T, S> (string expression, params object[] values) {
             return (Expression<Func<T, S>>)ParseLambda(typeof(T), typeof(S), expression, values);
         }
 
-        public static Type CreateClass(params DynamicProperty[] properties) {
+        public static Type CreateClass (params DynamicProperty[] properties) {
             return ClassFactory.Instance.GetDynamicClass(properties);
         }
 
-        public static Type CreateClass(IEnumerable<DynamicProperty> properties) {
+        public static Type CreateClass (IEnumerable<DynamicProperty> properties) {
             return ClassFactory.Instance.GetDynamicClass(properties);
         }
     }
@@ -220,7 +220,7 @@ namespace System.Linq.Dynamic
         public DynamicProperty[] properties;
         public int hashCode;
 
-        public Signature(IEnumerable<DynamicProperty> properties) {
+        public Signature (IEnumerable<DynamicProperty> properties) {
             this.properties = properties.ToArray();
             hashCode = 0;
             foreach (DynamicProperty p in properties) {
@@ -228,15 +228,15 @@ namespace System.Linq.Dynamic
             }
         }
 
-        public override int GetHashCode() {
+        public override int GetHashCode () {
             return hashCode;
         }
 
-        public override bool Equals(object obj) {
+        public override bool Equals (object obj) {
             return obj is Signature ? Equals((Signature)obj) : false;
         }
 
-        public bool Equals(Signature other) {
+        public bool Equals (Signature other) {
             if (properties.Length != other.properties.Length) return false;
             for (int i = 0; i < properties.Length; i++) {
                 if (properties[i].Name != other.properties[i].Name ||
@@ -250,14 +250,14 @@ namespace System.Linq.Dynamic
     {
         public static readonly ClassFactory Instance = new ClassFactory();
 
-        static ClassFactory() { }  // Trigger lazy initialization of static fields
+        static ClassFactory () { }  // Trigger lazy initialization of static fields
 
         ModuleBuilder module;
         Dictionary<Signature, Type> classes;
         int classCount;
         ReaderWriterLock rwLock;
 
-        private ClassFactory() {
+        private ClassFactory () {
             AssemblyName name = new AssemblyName("DynamicClasses");
             AssemblyBuilder assembly = 
 #if NETFRAMEWORK
@@ -281,7 +281,7 @@ namespace System.Linq.Dynamic
             rwLock = new ReaderWriterLock();
         }
 
-        public Type GetDynamicClass(IEnumerable<DynamicProperty> properties) {
+        public Type GetDynamicClass (IEnumerable<DynamicProperty> properties) {
             rwLock.AcquireReaderLock(Timeout.Infinite);
             try {
                 Signature signature = new Signature(properties);
@@ -297,7 +297,7 @@ namespace System.Linq.Dynamic
             }
         }
 
-        Type CreateDynamicClass(DynamicProperty[] properties) {
+        Type CreateDynamicClass (DynamicProperty[] properties) {
             LockCookie cookie = rwLock.UpgradeToWriterLock(Timeout.Infinite);
             try {
                 string typeName = "DynamicClass" + (classCount + 1);
@@ -325,7 +325,7 @@ namespace System.Linq.Dynamic
             }
         }
 
-        FieldInfo[] GenerateProperties(TypeBuilder tb, DynamicProperty[] properties) {
+        FieldInfo[] GenerateProperties (TypeBuilder tb, DynamicProperty[] properties) {
             FieldInfo[] fields = new FieldBuilder[properties.Length];
             for (int i = 0; i < properties.Length; i++) {
                 DynamicProperty dp = properties[i];
@@ -353,7 +353,7 @@ namespace System.Linq.Dynamic
             return fields;
         }
 
-        void GenerateEquals(TypeBuilder tb, FieldInfo[] fields) {
+        void GenerateEquals (TypeBuilder tb, FieldInfo[] fields) {
             MethodBuilder mb = tb.DefineMethod("Equals",
                 MethodAttributes.Public | MethodAttributes.ReuseSlot |
                 MethodAttributes.Virtual | MethodAttributes.HideBySig,
@@ -388,7 +388,7 @@ namespace System.Linq.Dynamic
             gen.Emit(OpCodes.Ret);
         }
 
-        void GenerateGetHashCode(TypeBuilder tb, FieldInfo[] fields) {
+        void GenerateGetHashCode (TypeBuilder tb, FieldInfo[] fields) {
             MethodBuilder mb = tb.DefineMethod("GetHashCode",
                 MethodAttributes.Public | MethodAttributes.ReuseSlot |
                 MethodAttributes.Virtual | MethodAttributes.HideBySig,
@@ -412,7 +412,7 @@ namespace System.Linq.Dynamic
     {
         int position;
 
-        public ParseException(string message, int position)
+        public ParseException (string message, int position)
             : base(message) {
             this.position = position;
         }
@@ -421,7 +421,7 @@ namespace System.Linq.Dynamic
             get { return position; }
         }
 
-        public override string ToString() {
+        public override string ToString () {
             return string.Format(Res.ParseExceptionFormat, Message, position);
         }
     }
@@ -473,109 +473,109 @@ namespace System.Linq.Dynamic
 
         interface ILogicalSignatures
         {
-            void F(bool x, bool y);
-            void F(bool? x, bool? y);
+            void F (bool x, bool y);
+            void F (bool? x, bool? y);
         }
 
         interface IArithmeticSignatures
         {
-            void F(int x, int y);
-            void F(uint x, uint y);
-            void F(long x, long y);
-            void F(ulong x, ulong y);
-            void F(float x, float y);
-            void F(double x, double y);
-            void F(decimal x, decimal y);
-            void F(int? x, int? y);
-            void F(uint? x, uint? y);
-            void F(long? x, long? y);
-            void F(ulong? x, ulong? y);
-            void F(float? x, float? y);
-            void F(double? x, double? y);
-            void F(decimal? x, decimal? y);
+            void F (int x, int y);
+            void F (uint x, uint y);
+            void F (long x, long y);
+            void F (ulong x, ulong y);
+            void F (float x, float y);
+            void F (double x, double y);
+            void F (decimal x, decimal y);
+            void F (int? x, int? y);
+            void F (uint? x, uint? y);
+            void F (long? x, long? y);
+            void F (ulong? x, ulong? y);
+            void F (float? x, float? y);
+            void F (double? x, double? y);
+            void F (decimal? x, decimal? y);
         }
 
         interface IRelationalSignatures : IArithmeticSignatures
         {
-            void F(string x, string y);
-            void F(char x, char y);
-            void F(DateTime x, DateTime y);
-            void F(TimeSpan x, TimeSpan y);
-            void F(char? x, char? y);
-            void F(DateTime? x, DateTime? y);
-            void F(TimeSpan? x, TimeSpan? y);
+            void F (string x, string y);
+            void F (char x, char y);
+            void F (DateTime x, DateTime y);
+            void F (TimeSpan x, TimeSpan y);
+            void F (char? x, char? y);
+            void F (DateTime? x, DateTime? y);
+            void F (TimeSpan? x, TimeSpan? y);
         }
 
         interface IEqualitySignatures : IRelationalSignatures
         {
-            void F(bool x, bool y);
-            void F(bool? x, bool? y);
+            void F (bool x, bool y);
+            void F (bool? x, bool? y);
         }
 
         interface IAddSignatures : IArithmeticSignatures
         {
-            void F(DateTime x, TimeSpan y);
-            void F(TimeSpan x, TimeSpan y);
-            void F(DateTime? x, TimeSpan? y);
-            void F(TimeSpan? x, TimeSpan? y);
+            void F (DateTime x, TimeSpan y);
+            void F (TimeSpan x, TimeSpan y);
+            void F (DateTime? x, TimeSpan? y);
+            void F (TimeSpan? x, TimeSpan? y);
         }
 
         interface ISubtractSignatures : IAddSignatures
         {
-            void F(DateTime x, DateTime y);
-            void F(DateTime? x, DateTime? y);
+            void F (DateTime x, DateTime y);
+            void F (DateTime? x, DateTime? y);
         }
 
         interface INegationSignatures
         {
-            void F(int x);
-            void F(long x);
-            void F(float x);
-            void F(double x);
-            void F(decimal x);
-            void F(int? x);
-            void F(long? x);
-            void F(float? x);
-            void F(double? x);
-            void F(decimal? x);
+            void F (int x);
+            void F (long x);
+            void F (float x);
+            void F (double x);
+            void F (decimal x);
+            void F (int? x);
+            void F (long? x);
+            void F (float? x);
+            void F (double? x);
+            void F (decimal? x);
         }
 
         interface INotSignatures
         {
-            void F(bool x);
-            void F(bool? x);
+            void F (bool x);
+            void F (bool? x);
         }
 
         interface IEnumerableSignatures
         {
-            void Where(bool predicate);
-            void Any();
-            void Any(bool predicate);
-            void All(bool predicate);
-            void Count();
-            void Count(bool predicate);
-            void Min(object selector);
-            void Max(object selector);
-            void Sum(int selector);
-            void Sum(int? selector);
-            void Sum(long selector);
-            void Sum(long? selector);
-            void Sum(float selector);
-            void Sum(float? selector);
-            void Sum(double selector);
-            void Sum(double? selector);
-            void Sum(decimal selector);
-            void Sum(decimal? selector);
-            void Average(int selector);
-            void Average(int? selector);
-            void Average(long selector);
-            void Average(long? selector);
-            void Average(float selector);
-            void Average(float? selector);
-            void Average(double selector);
-            void Average(double? selector);
-            void Average(decimal selector);
-            void Average(decimal? selector);
+            void Where (bool predicate);
+            void Any ();
+            void Any (bool predicate);
+            void All (bool predicate);
+            void Count ();
+            void Count (bool predicate);
+            void Min (object selector);
+            void Max (object selector);
+            void Sum (int selector);
+            void Sum (int? selector);
+            void Sum (long selector);
+            void Sum (long? selector);
+            void Sum (float selector);
+            void Sum (float? selector);
+            void Sum (double selector);
+            void Sum (double? selector);
+            void Sum (decimal selector);
+            void Sum (decimal? selector);
+            void Average (int selector);
+            void Average (int? selector);
+            void Average (long selector);
+            void Average (long? selector);
+            void Average (float selector);
+            void Average (float? selector);
+            void Average (double selector);
+            void Average (double? selector);
+            void Average (decimal selector);
+            void Average (decimal? selector);
         }
 
         static readonly Type[] predefinedTypes = {
@@ -621,7 +621,7 @@ namespace System.Linq.Dynamic
         char ch;
         Token token;
 
-        public ExpressionParser(ParameterExpression[] parameters, string expression, object[] values) {
+        public ExpressionParser (ParameterExpression[] parameters, string expression, object[] values) {
             if (expression == null) throw new ArgumentNullException (nameof(expression));
             if (keywords == null) keywords = CreateKeywords();
             symbols = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
@@ -634,7 +634,7 @@ namespace System.Linq.Dynamic
             NextToken();
         }
 
-        void ProcessParameters(ParameterExpression[] parameters) {
+        void ProcessParameters (ParameterExpression[] parameters) {
             foreach (ParameterExpression pe in parameters)
                 if (!String.IsNullOrEmpty(pe.Name))
                     AddSymbol(pe.Name, pe);
@@ -642,7 +642,7 @@ namespace System.Linq.Dynamic
                 it = parameters[0];
         }
 
-        void ProcessValues(object[] values) {
+        void ProcessValues (object[] values) {
             for (int i = 0; i < values.Length; i++) {
                 object value = values[i];
                 if (i == values.Length - 1 && value is IDictionary<string, object>) {
@@ -654,13 +654,13 @@ namespace System.Linq.Dynamic
             }
         }
 
-        void AddSymbol(string name, object value) {
+        void AddSymbol (string name, object value) {
             if (symbols.ContainsKey(name))
                 throw ParseError(Res.DuplicateIdentifier, name);
             symbols.Add(name, value);
         }
 
-        public Expression Parse(Type resultType) {
+        public Expression Parse (Type resultType) {
             int exprPos = token.pos;
             Expression expr = ParseExpression();
             if (resultType != null)
@@ -671,7 +671,7 @@ namespace System.Linq.Dynamic
         }
 
 #pragma warning disable 0219
-        public IEnumerable<DynamicOrdering> ParseOrdering() {
+        public IEnumerable<DynamicOrdering> ParseOrdering () {
             List<DynamicOrdering> orderings = new List<DynamicOrdering>();
             while (true) {
                 Expression expr = ParseExpression();
@@ -693,7 +693,7 @@ namespace System.Linq.Dynamic
 #pragma warning restore 0219
 
         // ?: operator
-        Expression ParseExpression() {
+        Expression ParseExpression () {
             int errorPos = token.pos;
             Expression expr = ParseLogicalOr();
             if (token.id == TokenId.Question) {
@@ -708,7 +708,7 @@ namespace System.Linq.Dynamic
         }
 
         // ||, or operator
-        Expression ParseLogicalOr() {
+        Expression ParseLogicalOr () {
             Expression left = ParseLogicalAnd();
             while (token.id == TokenId.DoubleBar || TokenIdentifierIs("or")) {
                 Token op = token;
@@ -721,7 +721,7 @@ namespace System.Linq.Dynamic
         }
 
         // &&, and operator
-        Expression ParseLogicalAnd() {
+        Expression ParseLogicalAnd () {
             Expression left = ParseComparison();
             while (token.id == TokenId.DoubleAmphersand || TokenIdentifierIs("and")) {
                 Token op = token;
@@ -734,7 +734,7 @@ namespace System.Linq.Dynamic
         }
 
         // =, ==, !=, <>, >, >=, <, <= operators
-        Expression ParseComparison() {
+        Expression ParseComparison () {
             Expression left = ParseAdditive();
             while (token.id == TokenId.Equal || token.id == TokenId.DoubleEqual ||
                 token.id == TokenId.ExclamationEqual || token.id == TokenId.LessGreater ||
@@ -803,7 +803,7 @@ namespace System.Linq.Dynamic
         }
 
         // +, -, & operators
-        Expression ParseAdditive() {
+        Expression ParseAdditive () {
             Expression left = ParseMultiplicative();
             while (token.id == TokenId.Plus || token.id == TokenId.Minus ||
                 token.id == TokenId.Amphersand) {
@@ -830,7 +830,7 @@ namespace System.Linq.Dynamic
         }
 
         // *, /, %, mod operators
-        Expression ParseMultiplicative() {
+        Expression ParseMultiplicative () {
             Expression left = ParseUnary();
             while (token.id == TokenId.Asterisk || token.id == TokenId.Slash ||
                 token.id == TokenId.Percent || TokenIdentifierIs("mod")) {
@@ -855,7 +855,7 @@ namespace System.Linq.Dynamic
         }
 
         // -, !, not unary operators
-        Expression ParseUnary() {
+        Expression ParseUnary () {
             if (token.id == TokenId.Minus || token.id == TokenId.Exclamation ||
                 TokenIdentifierIs("not")) {
                 Token op = token;
@@ -880,7 +880,7 @@ namespace System.Linq.Dynamic
             return ParsePrimary();
         }
 
-        Expression ParsePrimary() {
+        Expression ParsePrimary () {
             Expression expr = ParsePrimaryStart();
             while (true) {
                 if (token.id == TokenId.Dot) {
@@ -897,7 +897,7 @@ namespace System.Linq.Dynamic
             return expr;
         }
 
-        Expression ParsePrimaryStart() {
+        Expression ParsePrimaryStart () {
             switch (token.id) {
                 case TokenId.Identifier:
                     return ParseIdentifier();
@@ -914,7 +914,7 @@ namespace System.Linq.Dynamic
             }
         }
 
-        Expression ParseStringLiteral() {
+        Expression ParseStringLiteral () {
             ValidateToken(TokenId.StringLiteral);
             char quote = token.text[0];
             string s = token.text.Substring(1, token.text.Length - 2);
@@ -935,7 +935,7 @@ namespace System.Linq.Dynamic
             return CreateLiteral(s, s);
         }
 
-        Expression ParseIntegerLiteral() {
+        Expression ParseIntegerLiteral () {
             ValidateToken(TokenId.IntegerLiteral);
             string text = token.text;
             if (text[0] != '-') {
@@ -959,7 +959,7 @@ namespace System.Linq.Dynamic
             }
         }
 
-        Expression ParseRealLiteral() {
+        Expression ParseRealLiteral () {
             ValidateToken(TokenId.RealLiteral);
             string text = token.text;
             object value = null;
@@ -977,13 +977,13 @@ namespace System.Linq.Dynamic
             return CreateLiteral(value, text);
         }
 
-        Expression CreateLiteral(object value, string text) {
+        Expression CreateLiteral (object value, string text) {
             ConstantExpression expr = Expression.Constant(value);
             literals.Add(expr, text);
             return expr;
         }
 
-        Expression ParseParenExpression() {
+        Expression ParseParenExpression () {
             ValidateToken(TokenId.OpenParen, Res.OpenParenExpected);
             NextToken();
             Expression e = ParseExpression();
@@ -992,7 +992,7 @@ namespace System.Linq.Dynamic
             return e;
         }
 
-        Expression ParseIdentifier() {
+        Expression ParseIdentifier () {
             ValidateToken(TokenId.Identifier);
             object value;
             if (keywords.TryGetValue(token.text, out value)) {
@@ -1020,14 +1020,14 @@ namespace System.Linq.Dynamic
             throw ParseError(Res.UnknownIdentifier, token.text);
         }
 
-        Expression ParseIt() {
+        Expression ParseIt () {
             if (it == null)
                 throw ParseError(Res.NoItInScope);
             NextToken();
             return it;
         }
 
-        Expression ParseIif() {
+        Expression ParseIif () {
             int errorPos = token.pos;
             NextToken();
             Expression[] args = ParseArgumentList();
@@ -1036,7 +1036,7 @@ namespace System.Linq.Dynamic
             return GenerateConditional(args[0], args[1], args[2], errorPos);
         }
 
-        Expression GenerateConditional(Expression test, Expression expr1, Expression expr2, int errorPos) {
+        Expression GenerateConditional (Expression test, Expression expr1, Expression expr2, int errorPos) {
             if (test.Type != typeof(bool))
                 throw ParseError(errorPos, Res.FirstExprMustBeBool);
             if (expr1.Type != expr2.Type) {
@@ -1059,7 +1059,7 @@ namespace System.Linq.Dynamic
             return Expression.Condition(test, expr1, expr2);
         }
 
-        Expression ParseNew() {
+        Expression ParseNew () {
             NextToken();
             ValidateToken(TokenId.OpenParen, Res.OpenParenExpected);
             NextToken();
@@ -1093,7 +1093,7 @@ namespace System.Linq.Dynamic
             return Expression.MemberInit(Expression.New(type), bindings);
         }
 
-        Expression ParseLambdaInvocation(LambdaExpression lambda) {
+        Expression ParseLambdaInvocation (LambdaExpression lambda) {
             int errorPos = token.pos;
             NextToken();
             Expression[] args = ParseArgumentList();
@@ -1103,7 +1103,7 @@ namespace System.Linq.Dynamic
             return Expression.Invoke(lambda, args);
         }
 
-        Expression ParseTypeAccess(Type type) {
+        Expression ParseTypeAccess (Type type) {
             int errorPos = token.pos;
             NextToken();
             if (token.id == TokenId.Question) {
@@ -1131,7 +1131,7 @@ namespace System.Linq.Dynamic
             return ParseMemberAccess(type, null);
         }
 
-        Expression GenerateConversion(Expression expr, Type type, int errorPos) {
+        Expression GenerateConversion (Expression expr, Type type, int errorPos) {
             Type exprType = expr.Type;
             if (exprType == type) return expr;
             if (exprType.IsValueType && type.IsValueType) {
@@ -1149,7 +1149,7 @@ namespace System.Linq.Dynamic
                 GetTypeName(exprType), GetTypeName(type));
         }
 
-        Expression ParseMemberAccess(Type type, Expression instance) {
+        Expression ParseMemberAccess (Type type, Expression instance) {
             if (instance != null) type = instance.Type;
             int errorPos = token.pos;
             string id = GetIdentifier();
@@ -1192,7 +1192,7 @@ namespace System.Linq.Dynamic
             }
         }
 
-        static Type FindGenericType(Type generic, Type type) {
+        static Type FindGenericType (Type generic, Type type) {
             while (type != null && type != typeof(object)) {
                 if (type.IsGenericType && type.GetGenericTypeDefinition() == generic) return type;
                 if (generic.IsInterface) {
@@ -1206,7 +1206,7 @@ namespace System.Linq.Dynamic
             return null;
         }
 
-        Expression ParseAggregate(Expression instance, Type elementType, string methodName, int errorPos) {
+        Expression ParseAggregate (Expression instance, Type elementType, string methodName, int errorPos) {
             ParameterExpression outerIt = it;
             ParameterExpression innerIt = Expression.Parameter(elementType, "");
             it = innerIt;
@@ -1231,7 +1231,7 @@ namespace System.Linq.Dynamic
             return Expression.Call(typeof(Enumerable), signature.Name, typeArgs, args);
         }
 
-        Expression[] ParseArgumentList() {
+        Expression[] ParseArgumentList () {
             ValidateToken(TokenId.OpenParen, Res.OpenParenExpected);
             NextToken();
             Expression[] args = token.id != TokenId.CloseParen ? ParseArguments() : new Expression[0];
@@ -1240,7 +1240,7 @@ namespace System.Linq.Dynamic
             return args;
         }
 
-        Expression[] ParseArguments() {
+        Expression[] ParseArguments () {
             List<Expression> argList = new List<Expression>();
             while (true) {
                 argList.Add(ParseExpression());
@@ -1250,7 +1250,7 @@ namespace System.Linq.Dynamic
             return argList.ToArray();
         }
 
-        Expression ParseElementAccess(Expression expr) {
+        Expression ParseElementAccess (Expression expr) {
             int errorPos = token.pos;
             ValidateToken(TokenId.OpenBracket, Res.OpenParenExpected);
             NextToken();
@@ -1280,39 +1280,39 @@ namespace System.Linq.Dynamic
             }
         }
 
-        static bool IsPredefinedType(Type type) {
+        static bool IsPredefinedType (Type type) {
             foreach (Type t in predefinedTypes) if (t == type) return true;
             return false;
         }
 
-        static bool IsNullableType(Type type) {
+        static bool IsNullableType (Type type) {
             return type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Nullable<>);
         }
 
-        static Type GetNonNullableType(Type type) {
+        static Type GetNonNullableType (Type type) {
             return IsNullableType(type) ? type.GetGenericArguments()[0] : type;
         }
 
-        static string GetTypeName(Type type) {
+        static string GetTypeName (Type type) {
             Type baseType = GetNonNullableType(type);
             string s = baseType.Name;
             if (type != baseType) s += '?';
             return s;
         }
 
-        static bool IsNumericType(Type type) {
+        static bool IsNumericType (Type type) {
             return GetNumericTypeKind(type) != 0;
         }
 
-        static bool IsSignedIntegralType(Type type) {
+        static bool IsSignedIntegralType (Type type) {
             return GetNumericTypeKind(type) == 2;
         }
 
-        static bool IsUnsignedIntegralType(Type type) {
+        static bool IsUnsignedIntegralType (Type type) {
             return GetNumericTypeKind(type) == 3;
         }
 
-        static int GetNumericTypeKind(Type type) {
+        static int GetNumericTypeKind (Type type) {
             type = GetNonNullableType(type);
             if (type.IsEnum) return 0;
             switch (Type.GetTypeCode(type)) {
@@ -1336,11 +1336,11 @@ namespace System.Linq.Dynamic
             }
         }
 
-        static bool IsEnumType(Type type) {
+        static bool IsEnumType (Type type) {
             return GetNonNullableType(type).IsEnum;
         }
 
-        void CheckAndPromoteOperand(Type signatures, string opName, ref Expression expr, int errorPos) {
+        void CheckAndPromoteOperand (Type signatures, string opName, ref Expression expr, int errorPos) {
             Expression[] args = new Expression[] { expr };
             MethodBase method;
             if (FindMethod(signatures, "F", false, args, out method) != 1)
@@ -1349,7 +1349,7 @@ namespace System.Linq.Dynamic
             expr = args[0];
         }
 
-        void CheckAndPromoteOperands(Type signatures, string opName, ref Expression left, ref Expression right, int errorPos) {
+        void CheckAndPromoteOperands (Type signatures, string opName, ref Expression left, ref Expression right, int errorPos) {
             Expression[] args = new Expression[] { left, right };
             MethodBase method;
             if (FindMethod(signatures, "F", false, args, out method) != 1)
@@ -1358,12 +1358,12 @@ namespace System.Linq.Dynamic
             right = args[1];
         }
 
-        Exception IncompatibleOperandsError(string opName, Expression left, Expression right, int pos) {
+        Exception IncompatibleOperandsError (string opName, Expression left, Expression right, int pos) {
             return ParseError(pos, Res.IncompatibleOperands,
                 opName, GetTypeName(left.Type), GetTypeName(right.Type));
         }
 
-        MemberInfo FindPropertyOrField(Type type, string memberName, bool staticAccess) {
+        MemberInfo FindPropertyOrField (Type type, string memberName, bool staticAccess) {
             BindingFlags flags = BindingFlags.Public | BindingFlags.DeclaredOnly |
                 (staticAccess ? BindingFlags.Static : BindingFlags.Instance);
             foreach (Type t in SelfAndBaseTypes(type)) {
@@ -1374,7 +1374,7 @@ namespace System.Linq.Dynamic
             return null;
         }
 
-        int FindMethod(Type type, string methodName, bool staticAccess, Expression[] args, out MethodBase method) {
+        int FindMethod (Type type, string methodName, bool staticAccess, Expression[] args, out MethodBase method) {
             BindingFlags flags = BindingFlags.Public | BindingFlags.DeclaredOnly |
                 (staticAccess ? BindingFlags.Static : BindingFlags.Instance);
             foreach (Type t in SelfAndBaseTypes(type)) {
@@ -1387,7 +1387,7 @@ namespace System.Linq.Dynamic
             return 0;
         }
 
-        int FindIndexer(Type type, Expression[] args, out MethodBase method) {
+        int FindIndexer (Type type, Expression[] args, out MethodBase method) {
             foreach (Type t in SelfAndBaseTypes(type)) {
                 MemberInfo[] members = t.GetDefaultMembers();
                 if (members.Length != 0) {
@@ -1403,7 +1403,7 @@ namespace System.Linq.Dynamic
             return 0;
         }
 
-        static IEnumerable<Type> SelfAndBaseTypes(Type type) {
+        static IEnumerable<Type> SelfAndBaseTypes (Type type) {
             if (type.IsInterface) {
                 List<Type> types = new List<Type>();
                 AddInterface(types, type);
@@ -1412,14 +1412,14 @@ namespace System.Linq.Dynamic
             return SelfAndBaseClasses(type);
         }
 
-        static IEnumerable<Type> SelfAndBaseClasses(Type type) {
+        static IEnumerable<Type> SelfAndBaseClasses (Type type) {
             while (type != null) {
                 yield return type;
                 type = type.BaseType;
             }
         }
 
-        static void AddInterface(List<Type> types, Type type) {
+        static void AddInterface (List<Type> types, Type type) {
             if (!types.Contains(type)) {
                 types.Add(type);
                 foreach (Type t in type.GetInterfaces()) AddInterface(types, t);
@@ -1433,7 +1433,7 @@ namespace System.Linq.Dynamic
             public Expression[] Args;
         }
 
-        int FindBestMethod(IEnumerable<MethodBase> methods, Expression[] args, out MethodBase method) {
+        int FindBestMethod (IEnumerable<MethodBase> methods, Expression[] args, out MethodBase method) {
             MethodData[] applicable = methods.
                 Select(m => new MethodData { MethodBase = m, Parameters = m.GetParameters() }).
                 Where(m => IsApplicable(m, args)).
@@ -1454,7 +1454,7 @@ namespace System.Linq.Dynamic
             return applicable.Length;
         }
 
-        bool IsApplicable(MethodData method, Expression[] args) {
+        bool IsApplicable (MethodData method, Expression[] args) {
             if (method.Parameters.Length != args.Length) return false;
             Expression[] promotedArgs = new Expression[args.Length];
             for (int i = 0; i < args.Length; i++) {
@@ -1468,7 +1468,7 @@ namespace System.Linq.Dynamic
             return true;
         }
 
-        Expression PromoteExpression(Expression expr, Type type, bool exact) {
+        Expression PromoteExpression (Expression expr, Type type, bool exact) {
             if (expr.Type == type) return expr;
             if (expr is ConstantExpression) {
                 ConstantExpression ce = (ConstantExpression)expr;
@@ -1507,7 +1507,7 @@ namespace System.Linq.Dynamic
             return null;
         }
 
-        static object ParseNumber(string text, Type type) {
+        static object ParseNumber (string text, Type type) {
             switch (Type.GetTypeCode(GetNonNullableType(type))) {
                 case TypeCode.SByte:
                     sbyte sb;
@@ -1557,7 +1557,7 @@ namespace System.Linq.Dynamic
             return null;
         }
 
-        static object ParseEnum(string name, Type type) {
+        static object ParseEnum (string name, Type type) {
             if (type.IsEnum) {
                 MemberInfo[] memberInfos = type.FindMembers(MemberTypes.Field,
                     BindingFlags.Public | BindingFlags.DeclaredOnly | BindingFlags.Static,
@@ -1567,7 +1567,7 @@ namespace System.Linq.Dynamic
             return null;
         }
 
-        static bool IsCompatibleWith(Type source, Type target) {
+        static bool IsCompatibleWith (Type source, Type target) {
             if (source == target) return true;
             if (!target.IsValueType) return target.IsAssignableFrom(source);
             Type st = GetNonNullableType(source);
@@ -1680,7 +1680,7 @@ namespace System.Linq.Dynamic
             return false;
         }
 
-        static bool IsBetterThan(Expression[] args, MethodData m1, MethodData m2) {
+        static bool IsBetterThan (Expression[] args, MethodData m1, MethodData m2) {
             bool better = false;
             for (int i = 0; i < args.Length; i++) {
                 int c = CompareConversions(args[i].Type,
@@ -1695,7 +1695,7 @@ namespace System.Linq.Dynamic
         // Return 1 if s -> t1 is a better conversion than s -> t2
         // Return -1 if s -> t2 is a better conversion than s -> t1
         // Return 0 if neither conversion is better
-        static int CompareConversions(Type s, Type t1, Type t2) {
+        static int CompareConversions (Type s, Type t1, Type t2) {
             if (t1 == t2) return 0;
             if (s == t1) return 1;
             if (s == t2) return -1;
@@ -1708,15 +1708,15 @@ namespace System.Linq.Dynamic
             return 0;
         }
 
-        Expression GenerateEqual(Expression left, Expression right) {
+        Expression GenerateEqual (Expression left, Expression right) {
             return Expression.Equal(left, right);
         }
 
-        Expression GenerateNotEqual(Expression left, Expression right) {
+        Expression GenerateNotEqual (Expression left, Expression right) {
             return Expression.NotEqual(left, right);
         }
 
-        Expression GenerateGreaterThan(Expression left, Expression right) {
+        Expression GenerateGreaterThan (Expression left, Expression right) {
             if (left.Type == typeof(string)) {
                 return Expression.GreaterThan(
                     GenerateStaticMethodCall("Compare", left, right),
@@ -1726,7 +1726,7 @@ namespace System.Linq.Dynamic
             return Expression.GreaterThan(left, right);
         }
 
-        Expression GenerateGreaterThanEqual(Expression left, Expression right) {
+        Expression GenerateGreaterThanEqual (Expression left, Expression right) {
             if (left.Type == typeof(string)) {
                 return Expression.GreaterThanOrEqual(
                     GenerateStaticMethodCall("Compare", left, right),
@@ -1736,7 +1736,7 @@ namespace System.Linq.Dynamic
             return Expression.GreaterThanOrEqual(left, right);
         }
 
-        Expression GenerateLessThan(Expression left, Expression right) {
+        Expression GenerateLessThan (Expression left, Expression right) {
             if (left.Type == typeof(string)) {
                 return Expression.LessThan(
                     GenerateStaticMethodCall("Compare", left, right),
@@ -1746,7 +1746,7 @@ namespace System.Linq.Dynamic
             return Expression.LessThan(left, right);
         }
 
-        Expression GenerateLessThanEqual(Expression left, Expression right) {
+        Expression GenerateLessThanEqual (Expression left, Expression right) {
             if (left.Type == typeof(string)) {
                 return Expression.LessThanOrEqual(
                     GenerateStaticMethodCall("Compare", left, right),
@@ -1756,43 +1756,43 @@ namespace System.Linq.Dynamic
             return Expression.LessThanOrEqual(left, right);
         }
 
-        Expression GenerateAdd(Expression left, Expression right) {
+        Expression GenerateAdd (Expression left, Expression right) {
             if (left.Type == typeof(string) && right.Type == typeof(string)) {
                 return GenerateStaticMethodCall("Concat", left, right);
             }
             return Expression.Add(left, right);
         }
 
-        Expression GenerateSubtract(Expression left, Expression right) {
+        Expression GenerateSubtract (Expression left, Expression right) {
             return Expression.Subtract(left, right);
         }
 
-        Expression GenerateStringConcat(Expression left, Expression right) {
+        Expression GenerateStringConcat (Expression left, Expression right) {
             return Expression.Call(
                 null,
                 typeof(string).GetMethod("Concat", new[] { typeof(object), typeof(object) }),
                 new[] { left, right });
         }
 
-        MethodInfo GetStaticMethod(string methodName, Expression left, Expression right) {
+        MethodInfo GetStaticMethod (string methodName, Expression left, Expression right) {
             return left.Type.GetMethod(methodName, new[] { left.Type, right.Type });
         }
 
-        Expression GenerateStaticMethodCall(string methodName, Expression left, Expression right) {
+        Expression GenerateStaticMethodCall (string methodName, Expression left, Expression right) {
             return Expression.Call(null, GetStaticMethod(methodName, left, right), new[] { left, right });
         }
 
-        void SetTextPos(int pos) {
+        void SetTextPos (int pos) {
             textPos = pos;
             ch = textPos < textLen ? text[textPos] : '\0';
         }
 
-        void NextChar() {
+        void NextChar () {
             if (textPos < textLen) textPos++;
             ch = textPos < textLen ? text[textPos] : '\0';
         }
 
-        void NextToken() {
+        void NextToken () {
             while (Char.IsWhiteSpace(ch)) NextChar();
             TokenId t;
             int tokenPos = textPos;
@@ -1969,38 +1969,38 @@ namespace System.Linq.Dynamic
             token.pos = tokenPos;
         }
 
-        bool TokenIdentifierIs(string id) {
+        bool TokenIdentifierIs (string id) {
             return token.id == TokenId.Identifier && String.Equals(id, token.text, StringComparison.OrdinalIgnoreCase);
         }
 
-        string GetIdentifier() {
+        string GetIdentifier () {
             ValidateToken(TokenId.Identifier, Res.IdentifierExpected);
             string id = token.text;
             if (id.Length > 1 && id[0] == '@') id = id.Substring(1);
             return id;
         }
 
-        void ValidateDigit() {
+        void ValidateDigit () {
             if (!Char.IsDigit(ch)) throw ParseError(textPos, Res.DigitExpected);
         }
 
-        void ValidateToken(TokenId t, string errorMessage) {
+        void ValidateToken (TokenId t, string errorMessage) {
             if (token.id != t) throw ParseError(errorMessage);
         }
 
-        void ValidateToken(TokenId t) {
+        void ValidateToken (TokenId t) {
             if (token.id != t) throw ParseError(Res.SyntaxError);
         }
 
-        Exception ParseError(string format, params object[] args) {
+        Exception ParseError (string format, params object[] args) {
             return ParseError(token.pos, format, args);
         }
 
-        Exception ParseError(int pos, string format, params object[] args) {
+        Exception ParseError (int pos, string format, params object[] args) {
             return new ParseException(string.Format(System.Globalization.CultureInfo.CurrentCulture, format, args), pos);
         }
 
-        static Dictionary<string, object> CreateKeywords() {
+        static Dictionary<string, object> CreateKeywords () {
             Dictionary<string, object> d = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
             d.Add("true", trueLiteral);
             d.Add("false", falseLiteral);

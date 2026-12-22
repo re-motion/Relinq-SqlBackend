@@ -57,8 +57,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     [Serializable]
     private struct UnmappedItemExceptionState : ISafeSerializationData
     {
-      void ISafeSerializationData.CompleteDeserialization
-          (object obj)
+      void ISafeSerializationData.CompleteDeserialization (object obj)
       {
         UnmappedItemException exception = (UnmappedItemException) obj;
         exception._state = this;

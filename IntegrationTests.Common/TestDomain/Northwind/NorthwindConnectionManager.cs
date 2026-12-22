@@ -29,7 +29,7 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind
   /// </summary>
   public class NorthwindConnectionManager : IConnectionManager
   {
-    public DbConnection Open()
+    public DbConnection Open ()
     {
       string connectionString = GetConnectionString();
       var conn = new SqlConnection (connectionString);

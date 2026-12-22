@@ -113,7 +113,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     }
 
     [Test]
-    public void GetCommand_NoParameterAdded_Works()
+    public void GetCommand_NoParameterAdded_Works ()
     {
       _sqlCommandBuilder.Append ("Test");
 

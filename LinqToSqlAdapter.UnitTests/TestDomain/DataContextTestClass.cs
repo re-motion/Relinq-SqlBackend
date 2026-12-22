@@ -80,7 +80,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
         return Equals ((Customer) obj);
       }
 
-      private bool Equals(Customer customer)
+      private bool Equals (Customer customer)
       {
         return customer.CompanyName == CompanyName && customer.Orders == Orders && customer.CustomerID == CustomerID;
       }

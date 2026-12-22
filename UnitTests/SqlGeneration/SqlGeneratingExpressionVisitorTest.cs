@@ -190,7 +190,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     }
 
     [Test]
-    public void GenerateSql_VisitSqlEntityExpression_NamedEntity()
+    public void GenerateSql_VisitSqlEntityExpression_NamedEntity ()
     {
       var sqlColumnListExpression = new SqlEntityDefinitionExpression (
           typeof (string),

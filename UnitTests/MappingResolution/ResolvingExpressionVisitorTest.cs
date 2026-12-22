@@ -299,7 +299,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     }
 
     [Test]
-    public void VisitBinaryExpression()
+    public void VisitBinaryExpression ()
     {
       var left = Expression.Constant (0);
       var right = Expression.Constant (1);
@@ -558,7 +558,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     }
 
     [Test]
-    public void VisitSqlInExpression_RevisitingTerminatesAfterInnerChanges_WithoutOuterChanges  ()
+    public void VisitSqlInExpression_RevisitingTerminatesAfterInnerChanges_WithoutOuterChanges ()
     {
       var left = Expression.Constant (0);
       var right = Expression.Constant (1);
@@ -631,7 +631,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     }
     
     [Test]
-    public void VisitSqlIsNullExpression_RevisitingTerminatesAfterInnerChanges_WithoutOuterChanges  ()
+    public void VisitSqlIsNullExpression_RevisitingTerminatesAfterInnerChanges_WithoutOuterChanges ()
     {
       var inner = Expression.Constant (0);
       var isNullExpression = new SqlIsNullExpression (inner);
@@ -705,7 +705,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     }
 
     [Test]
-    public void VisitSqlIsNotNullExpression_RevisitingTerminatesAfterInnerChanges_WithoutOuterChanges  ()
+    public void VisitSqlIsNotNullExpression_RevisitingTerminatesAfterInnerChanges_WithoutOuterChanges ()
     {
       var inner = Expression.Constant (0);
       var isNotNullExpression = new SqlIsNotNullExpression (inner);

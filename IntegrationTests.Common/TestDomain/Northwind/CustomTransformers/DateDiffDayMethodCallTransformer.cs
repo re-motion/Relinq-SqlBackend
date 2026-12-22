@@ -34,7 +34,7 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind.CustomTrans
   {
     public static readonly MethodInfo[] SupportedMethods = typeof (SqlMethods).GetMethods ().Where (mi => mi.Name == "DateDiffDay").ToArray ();
 
-    public Expression Transform(MethodCallExpression methodCallExpression)
+    public Expression Transform (MethodCallExpression methodCallExpression)
     {
       ArgumentUtility.CheckNotNull (nameof(methodCallExpression), methodCallExpression);
 

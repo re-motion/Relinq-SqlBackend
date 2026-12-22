@@ -180,7 +180,7 @@ namespace Remotion.Linq.IntegrationTests.Common.UnitTests.Utilities
     }
 
     [Test]
-    public void Serialize_AnonymousType_4()
+    public void Serialize_AnonymousType_4 ()
     {
       var instance = new { PublicProperty1 = 17, PublicProperty2 = "test", PublicProperty3 = "test2", PublicProperty4 = 12.0 };
 
