@@ -79,7 +79,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-99: Support .Count on Collections")]
+    [Ignore("RMLNQSQL-99: Support .Count on Collections")]
     public void Query_WithEntitySetCount ()
     {
       var query =
@@ -534,7 +534,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-101: DefaultIfEmpty on empty resultset returns Entity with all Fields null instead of just null")]
+    [Ignore("RMLNQSQL-101: DefaultIfEmpty on empty resultset returns Entity with all Fields null instead of just null")]
     public void DefaultIsEmpty_WithoutJoin_EmptyResult ()
     {
       var query =
@@ -625,7 +625,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-102: .Average DataType conversion")]
+    [Ignore("RMLNQSQL-102: .Average DataType conversion")]
     public void Average_OnTopLevel_WithIntProperty ()
     {
       double average =
@@ -645,7 +645,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-102: .Average DataType conversion")]
+    [Ignore("RMLNQSQL-102: .Average DataType conversion")]
     public void Average_OnTopLevel_WithIntProperty_CastToFloat ()
     {
       var query =
@@ -678,7 +678,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-100: Sum with empty Result Set and aggregated value is not nullable property should throw not supported exception")]
+    [Ignore("RMLNQSQL-100: Sum with empty Result Set and aggregated value is not nullable property should throw not supported exception")]
     public void Sum_WithEmptyResultSet_AndAggregatedValueIsNotNullableProperty_ThrowsNotSupportedException ()
     {
       if (IsLinqToSqlActive)

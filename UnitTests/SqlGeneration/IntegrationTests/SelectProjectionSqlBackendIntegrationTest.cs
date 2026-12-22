@@ -126,7 +126,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     }
 
     [Test]
-    [Ignore ("TODO 5679")]
+    [Ignore("TODO 5679")]
     public void BooleanConditions ()
     {
       CheckQuery(
@@ -558,7 +558,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     }
 
     [Test]
-    [Ignore ("TODO 5348")]
+    [Ignore("TODO 5348")]
     public void LocallyEvaluatedMethod_InsideNonLocalExpression_ShouldThrowException_OrBeExecutedInMemory ()
     {
       Assert.That(

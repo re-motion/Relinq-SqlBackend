@@ -84,7 +84,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// This sample uses AS to return FullContact or null.
     /// </summary>
     [Test]
-    [Ignore ("RM-3267: Support for TypeAs expressions")]
+    [Ignore("RM-3267: Support for TypeAs expressions")]
     public void LinqToSqlInheritance04 ()
     {
       var cons = from c in DB.Contacts
@@ -110,7 +110,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// This sample demonstrates that an unknown contact type will be automatically converted to the default contact type.
     /// </summary>
     [Test]
-    [Explicit ("Not tested: Submit")]
+    [Explicit("Not tested: Submit")]
     public void LinqToSqlInheritance06 ()
     {
       //Console.WriteLine("***** INSERT Unknown Contact using normal mapping *****");
@@ -142,7 +142,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// This sample demonstrates how to create a new shipper contact.
     /// </summary>
     [Test]
-    [Explicit ("Not tested: Submit")]
+    [Explicit("Not tested: Submit")]
     public void LinqToSqlInheritance07 ()
     {
       //Console.WriteLine("****** Before Insert Record ******");

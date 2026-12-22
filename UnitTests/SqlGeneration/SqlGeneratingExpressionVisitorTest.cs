@@ -515,7 +515,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     }
 
     [Test]
-    [SetCulture ("de-DE")]
+    [SetCulture("de-DE")]
     public void VisitSqlLiteralExpression_Double_CultureAgnostic ()
     {
       var expression = new SqlLiteralExpression(1.1);

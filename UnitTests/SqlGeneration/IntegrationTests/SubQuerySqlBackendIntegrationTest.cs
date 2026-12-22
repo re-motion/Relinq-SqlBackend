@@ -325,7 +325,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     }
 
     [Test]
-    [Ignore ("TODO 3265")]
+    [Ignore("TODO 3265")]
     public void InNewExpression ()
     {
       CheckQuery(

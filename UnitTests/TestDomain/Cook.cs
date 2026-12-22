@@ -52,7 +52,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.TestDomain
       return restaurant.SubKitchen.Cook;
     }
 
-    [MethodCallExpressionTransformer (typeof(FullNameTransformer))]
+    [MethodCallExpressionTransformer(typeof(FullNameTransformer))]
     public virtual string GetFullName ()
     {
       return FirstName + " " + Name;
@@ -60,17 +60,17 @@ namespace Remotion.Linq.SqlBackend.UnitTests.TestDomain
 
     public double WeightInLbs
     {
-      [MethodCallExpressionTransformer (typeof(ToLbsTransformer))]
+      [MethodCallExpressionTransformer(typeof(ToLbsTransformer))]
       get { return Weight * 2.20462262; }
     }
 
     public Cook this[int assistantIndex]
     {
-      [MethodCallExpressionTransformer (typeof(IndexerTransformer))]
+      [MethodCallExpressionTransformer(typeof(IndexerTransformer))]
       get { return Assistants.Take(assistantIndex).First(); }
     }
 
-    [MethodCallExpressionTransformer (typeof(AssistantCountTransformer))]
+    [MethodCallExpressionTransformer(typeof(AssistantCountTransformer))]
     public int GetAssistantCount ()
     {
       return Assistants.Count();

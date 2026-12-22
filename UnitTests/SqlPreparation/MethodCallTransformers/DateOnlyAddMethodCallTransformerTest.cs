@@ -29,7 +29,7 @@ using Remotion.Utilities;
 namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransformers
 {
   [TestFixture]
-  [SetCulture ("")]
+  [SetCulture("")]
   public class DateOnlyAddMethodCallTransformerTest
   {
     private ConstantExpression _dateOnlyInstance;

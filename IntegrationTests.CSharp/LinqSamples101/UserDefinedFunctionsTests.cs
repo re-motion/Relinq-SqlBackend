@@ -70,7 +70,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// This sample demonstrates selecting from a table-valued user-defined function.
     /// </summary>
     [Test]
-    [Explicit ("Not tested: User-defined function in first from clause. This cannot be tested because it will always cause Linq-to-Sql to execute the query.")]
+    [Explicit("Not tested: User-defined function in first from clause. This cannot be tested because it will always cause Linq-to-Sql to execute the query.")]
     public void LinqToSqlUserDefined03 ()
     {
       var q = from p in DB.Functions.ProductsUnderThisUnitPrice(10.25M)
@@ -84,7 +84,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// This sample demonstrates joining to the results of a table-valued user-defined function.
     /// </summary>
     [Test]
-    [Ignore ("RM-3313: Add a TableInfo type allowing user-defined functions to be used as tables")]
+    [Ignore("RM-3313: Add a TableInfo type allowing user-defined functions to be used as tables")]
     public void LinqToSqlUserDefined04 ()
     {
       var q = from c in DB.Categories

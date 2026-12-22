@@ -28,7 +28,7 @@ using Remotion.Utilities;
 namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransformers
 {
   [TestFixture]
-  [SetCulture ("")]
+  [SetCulture("")]
   public class DateTimeAddMethodCallTransformerTest
   {
     private ConstantExpression _dateTimeInstance;

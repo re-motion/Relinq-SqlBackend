@@ -20,12 +20,12 @@ using System.Data.Linq.Mapping;
 
 namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
 {
-  [Table (Name = "dbo.Contacts")]
-  [InheritanceMapping (Code = "Unknown", Type = typeof(ContactWithInheritanceHierarchy), IsDefault = true)]
-  [InheritanceMapping (Code = "Employee", Type = typeof(EmployeeContact))]
-  [InheritanceMapping (Code = "Supplier", Type = typeof(SupplierContact))]
-  [InheritanceMapping (Code = "Customer", Type = typeof(CustomerContact))]
-  [InheritanceMapping (Code = "Shipper", Type = typeof(ShipperContact))]
+  [Table(Name = "dbo.Contacts")]
+  [InheritanceMapping(Code = "Unknown", Type = typeof(ContactWithInheritanceHierarchy), IsDefault = true)]
+  [InheritanceMapping(Code = "Employee", Type = typeof(EmployeeContact))]
+  [InheritanceMapping(Code = "Supplier", Type = typeof(SupplierContact))]
+  [InheritanceMapping(Code = "Customer", Type = typeof(CustomerContact))]
+  [InheritanceMapping(Code = "Shipper", Type = typeof(ShipperContact))]
   public class ContactWithInheritanceHierarchy
   {
     #region inner classes
@@ -47,7 +47,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
       private string _HomePage;
       //private ShipperContact _ShipperContact;
 
-      [Column (Storage = "_HomePage", DbType = "NText", UpdateCheck = UpdateCheck.Never)]
+      [Column(Storage = "_HomePage", DbType = "NText", UpdateCheck = UpdateCheck.Never)]
       public string HomePage
       {
         get { return this._HomePage; }
@@ -75,14 +75,14 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
       private byte[] _Password;
       private System.Data.Linq.Binary _Photo;
 
-      [Column (Storage = "_Password", DbType = "NText", UpdateCheck = UpdateCheck.Never)]
+      [Column(Storage = "_Password", DbType = "NText", UpdateCheck = UpdateCheck.Never)]
       public byte[] Password
       {
         get { return this._Password; }
         set { this._Password = value; }
       }
 
-      [Column (Storage = "_Photo", DbType = "Image", CanBeNull = true, UpdateCheck = UpdateCheck.Never, Name = "PhotoColumn")]
+      [Column(Storage = "_Photo", DbType = "Image", CanBeNull = true, UpdateCheck = UpdateCheck.Never, Name = "PhotoColumn")]
       public System.Data.Linq.Binary Photo
       {
         get { return this._Photo; }
@@ -134,14 +134,14 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
     }
 
 
-    [Column (Storage = "_ContactID", AutoSync = AutoSync.OnInsert, DbType = "Int NOT NULL IDENTITY", IsPrimaryKey = true, IsDbGenerated = true)]
+    [Column(Storage = "_ContactID", AutoSync = AutoSync.OnInsert, DbType = "Int NOT NULL IDENTITY", IsPrimaryKey = true, IsDbGenerated = true)]
     public int ContactID
     {
       get { return this._ContactID; }
       set { this._ContactID = value; }
     }
 
-    [Column (Storage = "_ContactType", DbType = "NVarChar(50)", IsDiscriminator = true)]
+    [Column(Storage = "_ContactType", DbType = "NVarChar(50)", IsDiscriminator = true)]
     public string ContactType
     {
       get { return this._ContactType; }

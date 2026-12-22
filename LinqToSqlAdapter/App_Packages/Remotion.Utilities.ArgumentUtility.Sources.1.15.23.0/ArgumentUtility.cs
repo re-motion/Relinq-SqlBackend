@@ -57,7 +57,7 @@ namespace Remotion.Utilities
     [AssertionMethod]
     public static T CheckNotNull<T> (
         [InvokerParameterName] string argumentName,
-        [AssertionCondition (AssertionConditionType.IS_NOT_NULL)] [NoEnumeration] T actualValue)
+        [AssertionCondition(AssertionConditionType.IS_NOT_NULL)] [NoEnumeration] T actualValue)
     {
       // ReSharper disable CompareNonConstrainedGenericWithNull
       if (actualValue == null)
@@ -67,11 +67,11 @@ namespace Remotion.Utilities
       return actualValue;
     }
 
-    [Conditional ("DEBUG")]
+    [Conditional("DEBUG")]
     [AssertionMethod]
     public static void DebugCheckNotNull<T> (
         [InvokerParameterName] string argumentName,
-        [AssertionCondition (AssertionConditionType.IS_NOT_NULL)] [NoEnumeration] T actualValue)
+        [AssertionCondition(AssertionConditionType.IS_NOT_NULL)] [NoEnumeration] T actualValue)
     {
       CheckNotNull(argumentName, actualValue);
     }
@@ -79,7 +79,7 @@ namespace Remotion.Utilities
     [AssertionMethod]
     public static string CheckNotNullOrEmpty (
         [InvokerParameterName] string argumentName,
-        [AssertionCondition (AssertionConditionType.IS_NOT_NULL)] string actualValue)
+        [AssertionCondition(AssertionConditionType.IS_NOT_NULL)] string actualValue)
     {
       CheckNotNull(argumentName, actualValue);
       if (actualValue.Length == 0)
@@ -88,11 +88,11 @@ namespace Remotion.Utilities
       return actualValue;
     }
 
-    [Conditional ("DEBUG")]
+    [Conditional("DEBUG")]
     [AssertionMethod]
     public static void DebugCheckNotNullOrEmpty (
         [InvokerParameterName] string argumentName,
-        [AssertionCondition (AssertionConditionType.IS_NOT_NULL)] string actualValue)
+        [AssertionCondition(AssertionConditionType.IS_NOT_NULL)] string actualValue)
     {
       CheckNotNullOrEmpty(argumentName, actualValue);
     }
@@ -100,7 +100,7 @@ namespace Remotion.Utilities
     [AssertionMethod]
     public static T CheckNotNullOrEmpty<T> (
         [InvokerParameterName] string argumentName,
-        [AssertionCondition (AssertionConditionType.IS_NOT_NULL)] T enumerable)
+        [AssertionCondition(AssertionConditionType.IS_NOT_NULL)] T enumerable)
         where T: IEnumerable
     {
       CheckNotNull(argumentName, enumerable);
@@ -109,11 +109,11 @@ namespace Remotion.Utilities
       return enumerable;
     }
 
-    [Conditional ("DEBUG")]
+    [Conditional("DEBUG")]
     [AssertionMethod]
     public static void DebugCheckNotNullOrEmpty<T> (
         [InvokerParameterName] string argumentName,
-        [AssertionCondition (AssertionConditionType.IS_NOT_NULL)] T enumerable)
+        [AssertionCondition(AssertionConditionType.IS_NOT_NULL)] T enumerable)
         where T: IEnumerable
     {
       CheckNotNullOrEmpty(argumentName, enumerable);
@@ -122,7 +122,7 @@ namespace Remotion.Utilities
     [AssertionMethod]
     public static T CheckNotNullOrItemsNull<T> (
         [InvokerParameterName] string argumentName,
-        [AssertionCondition (AssertionConditionType.IS_NOT_NULL)] T enumerable)
+        [AssertionCondition(AssertionConditionType.IS_NOT_NULL)] T enumerable)
         where T: IEnumerable
     {
       CheckNotNull(argumentName, enumerable);
@@ -141,7 +141,7 @@ namespace Remotion.Utilities
     [AssertionMethod]
     public static T CheckNotNullOrEmptyOrItemsNull<T> (
         [InvokerParameterName] string argumentName,
-        [AssertionCondition (AssertionConditionType.IS_NOT_NULL)] T enumerable)
+        [AssertionCondition(AssertionConditionType.IS_NOT_NULL)] T enumerable)
         where T: IEnumerable
     {
       CheckNotNullOrItemsNull(argumentName, enumerable);
@@ -199,7 +199,7 @@ namespace Remotion.Utilities
 
     public static object CheckNotNullAndType (
         [InvokerParameterName] string argumentName,
-        [AssertionCondition (AssertionConditionType.IS_NOT_NULL)] [NoEnumeration] object actualValue,
+        [AssertionCondition(AssertionConditionType.IS_NOT_NULL)] [NoEnumeration] object actualValue,
         Type expectedType)
     {
       if (actualValue == null)
@@ -231,7 +231,7 @@ namespace Remotion.Utilities
     /// <exception cref="ArgumentException">The <paramref name="actualValue"/> is an instance of another type.</exception>
     public static TExpected CheckNotNullAndType<TExpected> (
         [InvokerParameterName] string argumentName,
-        [AssertionCondition (AssertionConditionType.IS_NOT_NULL)] [NoEnumeration] object actualValue)
+        [AssertionCondition(AssertionConditionType.IS_NOT_NULL)] [NoEnumeration] object actualValue)
         // where TExpected: struct
     {
       if (actualValue == null)
@@ -245,11 +245,11 @@ namespace Remotion.Utilities
     /// <summary>Checks of the <paramref name="actualValue"/> is of the <paramref name="expectedType"/>.</summary>
     /// <exception cref="ArgumentNullException">The <paramref name="actualValue"/> is a <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">The <paramref name="actualValue"/> is an instance of another type.</exception>
-    [Conditional ("DEBUG")]
+    [Conditional("DEBUG")]
     [AssertionMethod]
     public static void DebugCheckNotNullAndType (
         [InvokerParameterName] string argumentName,
-        [AssertionCondition (AssertionConditionType.IS_NOT_NULL)] [NoEnumeration] object actualValue,
+        [AssertionCondition(AssertionConditionType.IS_NOT_NULL)] [NoEnumeration] object actualValue,
         Type expectedType)
     {
       CheckNotNullAndType(argumentName, actualValue, expectedType);
@@ -309,8 +309,8 @@ namespace Remotion.Utilities
     /// <exception cref="ArgumentException">The <paramref name="actualType"/> cannot be assigned to <paramref name="expectedType"/>.</exception>
     public static Type CheckNotNullAndTypeIsAssignableFrom (
         [InvokerParameterName] string argumentName,
-        [AssertionCondition (AssertionConditionType.IS_NOT_NULL)] Type actualType,
-        [AssertionCondition (AssertionConditionType.IS_NOT_NULL)] Type expectedType)
+        [AssertionCondition(AssertionConditionType.IS_NOT_NULL)] Type actualType,
+        [AssertionCondition(AssertionConditionType.IS_NOT_NULL)] Type expectedType)
     {
       if (actualType == null)
         throw new ArgumentNullException(argumentName);
@@ -322,7 +322,7 @@ namespace Remotion.Utilities
     public static Type CheckTypeIsAssignableFrom (
         [InvokerParameterName] string argumentName,
         Type actualType,
-        [AssertionCondition (AssertionConditionType.IS_NOT_NULL)] Type expectedType)
+        [AssertionCondition(AssertionConditionType.IS_NOT_NULL)] Type expectedType)
     {
       CheckNotNull(nameof(expectedType), expectedType);
       if (actualType != null)
@@ -343,12 +343,12 @@ namespace Remotion.Utilities
 
     /// <summary>Checks whether <paramref name="actualType"/> can be assigned to <paramref name="expectedType"/>.</summary>
     /// <exception cref="ArgumentException">The <paramref name="actualType"/> cannot be assigned to <paramref name="expectedType"/>.</exception>
-    [Conditional ("DEBUG")]
+    [Conditional("DEBUG")]
     [AssertionMethod]
     public static void DebugCheckTypeIsAssignableFrom (
         [InvokerParameterName] string argumentName,
         Type actualType,
-        [AssertionCondition (AssertionConditionType.IS_NOT_NULL)] Type expectedType)
+        [AssertionCondition(AssertionConditionType.IS_NOT_NULL)] Type expectedType)
     {
       CheckTypeIsAssignableFrom(argumentName, actualType, expectedType);
     }

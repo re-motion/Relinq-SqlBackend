@@ -41,7 +41,7 @@ using Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind;
 namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
 {
   [TestFixture]
-  [Explicit ("Not tested: Stored procedures")]
+  [Explicit("Not tested: Stored procedures")]
   public class StoredProceduresTests:TestBase
   {
     /// <summary>

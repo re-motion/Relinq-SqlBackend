@@ -58,7 +58,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     }
 
     [Test]
-    [Ignore ("TODO 4769")]
+    [Ignore("TODO 4769")]
     public void CompileInvokeCombination ()
     {
       Expression<Func<Cook, bool>> predicate1 = c => c.ID > 100;

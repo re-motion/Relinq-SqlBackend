@@ -113,7 +113,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// This sample uses SELECT and a known type to return a sequence of employees' names.
     /// </summary>
     [Test]
-    [Ignore ("RM-3306: Support for MemberInitExpressions")]
+    [Ignore("RM-3306: Support for MemberInitExpressions")]
     public void LinqToSqlSelect06 ()
     {
       var q =
@@ -160,7 +160,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// a subsequence of the items in the order where there is a discount, and the money saved if shipping is not included.
     /// </summary>
     [Test]
-    [Ignore ("RM-3265: Support collections to be selected at the top level of a query")]
+    [Ignore("RM-3265: Support collections to be selected at the top level of a query")]
     public void LinqToSqlSelect09 ()
     {
       var q =
@@ -227,7 +227,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// This sample uses a Local Method Call to convert phone numbers to an international format and create XDocument.
     /// </summary>
     [Test]
-    [Ignore ("RM-5348: Support for NewArrayExpression")]
+    [Ignore("RM-5348: Support for NewArrayExpression")]
     public void LinqToSqlLocalMethodCall02 ()
     {
       var doc = new XDocument(

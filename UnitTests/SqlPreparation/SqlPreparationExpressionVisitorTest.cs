@@ -626,7 +626,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     }
 
     [Test]
-    [Ignore ("RMLNSQSQL-152: IMethodCallTransformer.Transform can cause infinite loop when returning the same object")]
+    [Ignore("RMLNSQSQL-152: IMethodCallTransformer.Transform can cause infinite loop when returning the same object")]
     public void VisitMethodCallExpression_ExpressionPropertiesVisitedBeforeTransformation ()
     {
       var method = MethodCallTransformerUtility.GetInstanceMethod(typeof(object), "ToString");
@@ -745,11 +745,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
     [CLSCompliant(false)]
     [Test]
-    [TestCase (null)]
-    [TestCase (42)]
-    [TestCase ("a string")]
-    [TestCase (new[] { 't', 'e', 's', 't' })]
-    [TestCase (new byte[] { 1, 2, 3, 4, 5, 6, 7, 8 })]
+    [TestCase(null)]
+    [TestCase(42)]
+    [TestCase("a string")]
+    [TestCase(new[] { 't', 'e', 's', 't' })]
+    [TestCase(new byte[] { 1, 2, 3, 4, 5, 6, 7, 8 })]
     public void VisitConstantExpression_WithNoEnumerable_LeavesExpressionUnchanged (object value)
     {
       var constantExpression = Expression.Constant(value);

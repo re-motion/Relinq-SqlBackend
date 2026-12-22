@@ -262,7 +262,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     }
 
     [Test]
-    [Ignore ("TODO 5120")]
+    [Ignore("TODO 5120")]
     public void EntityComparison_WithOptimizableImplicitJoin_BidirectionalRelationDetection ()
     {
       CheckQuery(
@@ -286,7 +286,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     }
 
     // ReSharper disable once UnusedParameter.Local
-    [MethodCallExpressionTransformer (typeof(GetNamedItemTransformer))]
+    [MethodCallExpressionTransformer(typeof(GetNamedItemTransformer))]
     private T GetNamedItem<T> (T o)
     {
       throw new NotImplementedException();

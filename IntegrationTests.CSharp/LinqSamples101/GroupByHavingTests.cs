@@ -45,7 +45,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// This sample uses group by to partition Products by CategoryID.
     /// </summary>
     [Test]
-    [Ignore ("RM-3265: Support collections to be selected at the top level of a query")]
+    [Ignore("RM-3265: Support collections to be selected at the top level of a query")]
     public void LinqToSqlGroupBy01 ()
     {
       var q =
@@ -187,7 +187,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// This sample uses Group By to group products by CategoryID and SupplierID.
     /// </summary>
     [Test]
-    [Ignore ("RM-3265: Support collections to be selected at the top level of a query")]
+    [Ignore("RM-3265: Support collections to be selected at the top level of a query")]
     public void LinqToSqlGroupBy09 ()
     {
       var categories =
@@ -203,7 +203,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// The second sequence contains products with unit price less than or equal to 10.
     /// </summary>
     [Test]
-    [Ignore ("RM-3265: Support collections to be selected at the top level of a query")]
+    [Ignore("RM-3265: Support collections to be selected at the top level of a query")]
     public void LinqToSqlGroupBy10 ()
     {
       var categories =

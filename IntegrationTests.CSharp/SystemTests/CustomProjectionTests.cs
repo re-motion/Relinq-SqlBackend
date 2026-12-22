@@ -75,7 +75,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-99: Support .Count on Collections")]
+    [Ignore("RMLNQSQL-99: Support .Count on Collections")]
     public void ComplexProjection ()
     {
       var query =
@@ -87,7 +87,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-99: Support .Count on Collections")]
+    [Ignore("RMLNQSQL-99: Support .Count on Collections")]
     public void ComplexProjection_WithSingleQuery ()
     {
       var query =

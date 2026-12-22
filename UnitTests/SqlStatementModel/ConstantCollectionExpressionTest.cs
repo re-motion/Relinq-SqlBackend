@@ -87,13 +87,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(constantCollectionExpression);
     }
 
-    [CLSCompliant (false)]
+    [CLSCompliant(false)]
     [Test]
-    [TestCase (new object[0], "[]")]
-    [TestCase (new object[] { 1 }, "[1]")]
-    [TestCase (new object[] { 1, "two" }, "[1, two]")]
-    [TestCase (new object[] { 4, 2, 42, 17, 4 }, "[4, 2, 42, 17, 4]")]
-    [TestCase (new object[] { 4, 2, "text", 42, 17, 4 }, "[4, 2, text, 42, 17, ...]")]
+    [TestCase(new object[0], "[]")]
+    [TestCase(new object[] { 1 }, "[1]")]
+    [TestCase(new object[] { 1, "two" }, "[1, two]")]
+    [TestCase(new object[] { 4, 2, 42, 17, 4 }, "[4, 2, 42, 17, 4]")]
+    [TestCase(new object[] { 4, 2, "text", 42, 17, 4 }, "[4, 2, text, 42, 17, ...]")]
     public void ToString (object[] items, string expectedResult)
     {
       var expression = new ConstantCollectionExpression(items);

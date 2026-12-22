@@ -58,7 +58,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     }
 
     [Test]
-    [Ignore ("RM-3306: Support for MemberInitExpressions")]
+    [Ignore("RM-3306: Support for MemberInitExpressions")]
     public void WithMemberInitExpression_InOuterMostLevel ()
     {
       var query = DB.Products.Select(
@@ -121,7 +121,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-93: When the Coalesce operator is used with relations"
+    [Ignore("RMLNQSQL-93: When the Coalesce operator is used with relations"
              + "(.i.e. their ID and ForeignKey-columns), nullable<valueType> gets compared with valueType, resulting in an ArgumentException")]
     public void CoalesceExpression_ColumnMember ()
     {

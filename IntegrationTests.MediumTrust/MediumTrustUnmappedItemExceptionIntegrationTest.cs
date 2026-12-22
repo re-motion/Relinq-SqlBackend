@@ -26,7 +26,7 @@ using Remotion.Linq.SqlBackend.UnitTests;
 namespace Remotion.Linq.SqlBackend.IntegrationTests.MediumTrust
 {
   [TestFixture]
-  [Ignore ("Serialization using ISafeSerializationData should actually work without the SerializationFormatter permission.")]
+  [Ignore("Serialization using ISafeSerializationData should actually work without the SerializationFormatter permission.")]
   public class MediumTrustUnmappedItemExceptionIntegrationTest
   {
     [Test]

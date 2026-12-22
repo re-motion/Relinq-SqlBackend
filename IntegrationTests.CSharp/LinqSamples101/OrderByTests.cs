@@ -85,7 +85,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// unit price in each category, and sorts the group by category id.
     /// </summary>
     [Test]
-    [Ignore ("RM-3265: Support collections to be selected at the top level of a query")]
+    [Ignore("RM-3265: Support collections to be selected at the top level of a query")]
     public void LinqToSqlOrderBy06 ()
     {
       var categories =

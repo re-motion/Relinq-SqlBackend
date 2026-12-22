@@ -20,7 +20,7 @@ using System.Data.Linq.Mapping;
 
 namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
 {
-  [Table (Name = "Person")]
+  [Table(Name = "Person")]
   internal class PersonTestClass
   {
     public PersonTestClass ()
@@ -33,10 +33,10 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
       Age = age;
     }
 
-    [Column (Name = "FirstName", IsPrimaryKey = true)]
+    [Column(Name = "FirstName", IsPrimaryKey = true)]
     public string First { get; set; }
 
-    [Column (Name = "Age")]
+    [Column(Name = "Age")]
     public int Age { get; set; }
 
     public override bool Equals (object obj)

@@ -151,7 +151,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     }
 
     [Test]
-    [Ignore ("TODO 3045")]
+    [Ignore("TODO 3045")]
     public void GroupBy_Aggregation_FromNestedSubQuery ()
     {
       CheckQuery(
@@ -172,7 +172,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     }
 
     [Test]
-    [Ignore ("TODO 3045")]
+    [Ignore("TODO 3045")]
     public void GroupBy_MinWithProjection_SelectingAnotherTable_InWhereCondition ()
     {
       CheckQuery(
@@ -328,7 +328,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     }
 
     [Test]
-    [Ignore ("TODO 3045")]
+    [Ignore("TODO 3045")]
     public void GroupBy_GroupInFromExpression_FromNestedSubQuery ()
     {
       CheckQuery(
@@ -396,7 +396,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     }
 
     [Test]
-    [Ignore ("TODO 3045")]
+    [Ignore("TODO 3045")]
     public void GroupBy_WithResultSelector_AndAggregate ()
     {
       CheckQuery(
@@ -411,7 +411,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     }
 
     [Test]
-    [Ignore ("TODO 3045")]
+    [Ignore("TODO 3045")]
     public void GroupBy_WithResultSelector_AndElementSelector_AndAggregate ()
     {
       CheckQuery(
@@ -426,7 +426,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     }
 
      [Test]
-     [Ignore ("TODO 3021/3045")]
+     [Ignore("TODO 3021/3045")]
     public void GroupBy_WithMemberInFromClause_AndGroupingComingFromSubQuery ()
     {
       CheckQuery(

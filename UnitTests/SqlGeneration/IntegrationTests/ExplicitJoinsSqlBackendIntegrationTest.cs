@@ -46,7 +46,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     }
 
     [Test]
-    [Ignore ("TODO 5120")]
+    [Ignore("TODO 5120")]
     public void ExplicitJoin_IncludingOptimizableImplicitJoins ()
     {
       CheckQuery(

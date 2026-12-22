@@ -24,5 +24,5 @@ using System.Reflection;
 // associated with an assembly.
 //
 
-[assembly: AssemblyCulture ("")]
-[assembly: CLSCompliant (true)]
+[assembly: AssemblyCulture("")]
+[assembly: CLSCompliant(true)]

@@ -64,7 +64,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-95: When using String.Insert(), the start-index is mis-calculated for values that are placed at the end of the string")]
+    [Ignore("RMLNQSQL-95: When using String.Insert(), the start-index is mis-calculated for values that are placed at the end of the string")]
     public void Insert_AtEndOfString ()
     {
       var query =

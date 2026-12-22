@@ -295,7 +295,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-104: Support conversion operator for Query Source")]
+    [Ignore("RMLNQSQL-104: Support conversion operator for Query Source")]
     public void SecondquerySource_WithCastToGenericIEnumerable ()
     {
       //This Pattern occurs in VBNet when using orderby in Subquery
@@ -307,7 +307,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-104: Support conversion operator for Query Source")]
+    [Ignore("RMLNQSQL-104: Support conversion operator for Query Source")]
     public void SecondQuerySource_WithExpressionCastToGeneric ()
     {
       var query =
@@ -322,7 +322,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-104: Support conversion operator for Query Source")]
+    [Ignore("RMLNQSQL-104: Support conversion operator for Query Source")]
     public void SecondQuerySource_WithExpressionCastToIEnumerable ()
     {
       var query =

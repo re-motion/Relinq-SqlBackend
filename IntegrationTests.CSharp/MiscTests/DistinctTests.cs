@@ -40,7 +40,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.MiscTests
   [TestFixture]
   public class DistinctTests : TestBase
   {
-    [Ignore ("RM-6195")]
+    [Ignore("RM-6195")]
     [Test]
     public void Distinct_BeforeSkip ()
     {
@@ -55,7 +55,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.MiscTests
       TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
-    [Ignore ("RM-6195")]
+    [Ignore("RM-6195")]
     [Test]
     public void Distinct_BeforeSkipTake ()
     {

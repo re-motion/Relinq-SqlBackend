@@ -89,7 +89,7 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
       return count;
     }
 
-    [Obsolete ("Use 'ExecuteBatchFile' instead.")]
+    [Obsolete("Use 'ExecuteBatchFile' instead.")]
     public int ExecuteBatch (string sqlFileName, bool useTransaction)
     {
       ArgumentUtility.CheckNotNull(nameof(sqlFileName), sqlFileName);

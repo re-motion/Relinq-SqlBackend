@@ -87,7 +87,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     }
 
     [Test]
-    [Ignore ("TODO 3021")]
+    [Ignore("TODO 3021")]
     public void AdditionalFromClause_WithNestedItemsFrom ()
     {
       CheckQuery(

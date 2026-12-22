@@ -285,11 +285,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     }
 
     [Test]
-    [TestCase ("String")]
-    [TestCase (new[] { 'c', 'h', 'a', 'r', 's' })]
-    [TestCase (new byte[] { 1, 1, 2, 3, 5, 8, 13, 21 })]
-    [TestCase (42)]
-    [CLSCompliant (false)]
+    [TestCase("String")]
+    [TestCase(new[] { 'c', 'h', 'a', 'r', 's' })]
+    [TestCase(new byte[] { 1, 1, 2, 3, 5, 8, 13, 21 })]
+    [TestCase(42)]
+    [CLSCompliant(false)]
     public void VisitQueryModel_ConstantExpression_NoCollection_ValueIsScalar (object value)
     {
       var constantExpression = Expression.Constant(value);
