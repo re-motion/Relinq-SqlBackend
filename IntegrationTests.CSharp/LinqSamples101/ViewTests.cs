@@ -54,7 +54,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           select new { i.OrderID, i.ProductName, i.Quantity, i.CustomerName };
 
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -68,7 +68,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           from qo in DB.QuarterlyOrders
           select qo;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
   }
 }

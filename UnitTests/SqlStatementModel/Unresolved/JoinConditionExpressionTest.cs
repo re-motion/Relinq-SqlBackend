@@ -36,33 +36,33 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     public void SetUp ()
     {
       var sqlTable = SqlStatementModelObjectMother.CreateSqlJoinedTable_WithUnresolvedJoinInfo();
-      _expression = new JoinConditionExpression (sqlTable);
+      _expression = new JoinConditionExpression(sqlTable);
     }
 
 
     [Test]
     public void VisitChildren_ReturnsThis_WithoutCallingVisitMethods ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_expression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_expression, visitorMock.Object);
 
-      Assert.That (result, Is.SameAs (_expression));
+      Assert.That(result, Is.SameAs(_expression));
       visitorMock.Verify();
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<JoinConditionExpression, IJoinConditionExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<JoinConditionExpression, IJoinConditionExpressionVisitor>(
           _expression,
-          mock => mock.VisitJoinCondition (_expression));
+          mock => mock.VisitJoinCondition(_expression));
     }
 
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_expression);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_expression);
     }
 
     [Test]
@@ -70,18 +70,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     {
       var result = _expression.ToString();
 
-      Assert.That (result, Is.EqualTo ("CONDITION(LEFT JOIN Cook.FirstName)"));
+      Assert.That(result, Is.EqualTo("CONDITION(LEFT JOIN Cook.FirstName)"));
     }
 
     [Test]
     public void ToString_Resolved ()
     {
-      var resolvedJoinInfo = new ResolvedJoinInfo (new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c"), Expression.Constant (true));
-      var expression = new JoinConditionExpression (new SqlJoinedTable (resolvedJoinInfo, JoinSemantics.Left));
+      var resolvedJoinInfo = new ResolvedJoinInfo(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), Expression.Constant(true));
+      var expression = new JoinConditionExpression(new SqlJoinedTable(resolvedJoinInfo, JoinSemantics.Left));
 
       var result = expression.ToString();
 
-      Assert.That (result, Is.EqualTo ("CONDITION(LEFT JOIN [CookTable] [c] ON True)"));
+      Assert.That(result, Is.EqualTo("CONDITION(LEFT JOIN [CookTable] [c] ON True)"));
     }
   }
 }

@@ -31,29 +31,29 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
     public static readonly MethodInfo[] SupportedMethods =
         new[]
         {
-            MethodCallTransformerUtility.GetInstanceMethod (typeof (string), "Insert", new[] { typeof (int), typeof (string) })
+            MethodCallTransformerUtility.GetInstanceMethod(typeof (string), "Insert", new[] { typeof (int), typeof (string) })
         };
 
     public Expression Transform (MethodCallExpression methodCallExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodCallExpression), methodCallExpression);
+      ArgumentUtility.CheckNotNull(nameof(methodCallExpression), methodCallExpression);
 
-      MethodCallTransformerUtility.CheckArgumentCount (methodCallExpression, 2);
-      MethodCallTransformerUtility.CheckInstanceMethod (methodCallExpression);
-      MethodCallTransformerUtility.CheckConstantExpression ("Insert", methodCallExpression.Arguments[0], "insertionIndex");
+      MethodCallTransformerUtility.CheckArgumentCount(methodCallExpression, 2);
+      MethodCallTransformerUtility.CheckInstanceMethod(methodCallExpression);
+      MethodCallTransformerUtility.CheckConstantExpression("Insert", methodCallExpression.Arguments[0], "insertionIndex");
 
-      var insertionIndexExpression = Expression.Add (methodCallExpression.Arguments[0], new SqlLiteralExpression (1));
-      var testExpression = Expression.Equal(new SqlLengthExpression (methodCallExpression.Object), insertionIndexExpression);
+      var insertionIndexExpression = Expression.Add(methodCallExpression.Arguments[0], new SqlLiteralExpression(1));
+      var testExpression = Expression.Equal(new SqlLengthExpression(methodCallExpression.Object), insertionIndexExpression);
 
-      var concatMethod = typeof (string).GetMethod ("Concat", new[] { typeof (string), typeof (string) });
-      var thenExpression = Expression.Add (methodCallExpression.Object, methodCallExpression.Arguments[1], concatMethod);
+      var concatMethod = typeof (string).GetMethod("Concat", new[] { typeof (string), typeof (string) });
+      var thenExpression = Expression.Add(methodCallExpression.Object, methodCallExpression.Arguments[1], concatMethod);
 
-      var elseExpression = new SqlFunctionExpression (
+      var elseExpression = new SqlFunctionExpression(
           methodCallExpression.Type,
           "STUFF",
           methodCallExpression.Object,
           insertionIndexExpression,
-          new SqlLiteralExpression (0),
+          new SqlLiteralExpression(0),
           methodCallExpression.Arguments[1]);
 
       return Expression.Condition(testExpression, thenExpression, elseExpression);

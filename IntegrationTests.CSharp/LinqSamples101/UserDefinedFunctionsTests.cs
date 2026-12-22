@@ -48,9 +48,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     public void LinqToSqlUserDefined01 ()
     {
       var q = from c in DB.Categories
-              select new { c.CategoryID, TotalUnitPrice = DB.Functions.TotalProductUnitPriceByCategory (c.CategoryID) };
+              select new { c.CategoryID, TotalUnitPrice = DB.Functions.TotalProductUnitPriceByCategory(c.CategoryID) };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -60,10 +60,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     public void LinqToSqlUserDefined02 ()
     {
       var q = from p in DB.Products
-              where p.UnitPrice == DB.Functions.MinUnitPriceByCategory (p.CategoryID)
+              where p.UnitPrice == DB.Functions.MinUnitPriceByCategory(p.CategoryID)
               select p;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -73,11 +73,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Explicit ("Not tested: User-defined function in first from clause. This cannot be tested because it will always cause Linq-to-Sql to execute the query.")]
     public void LinqToSqlUserDefined03 ()
     {
-      var q = from p in DB.Functions.ProductsUnderThisUnitPrice (10.25M)
+      var q = from p in DB.Functions.ProductsUnderThisUnitPrice(10.25M)
               where !(p.Discontinued ?? false)
               select p;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -88,11 +88,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     public void LinqToSqlUserDefined04 ()
     {
       var q = from c in DB.Categories
-              join p in DB.Functions.ProductsUnderThisUnitPrice (8.50M) on c.CategoryID equals p.CategoryID into prods
+              join p in DB.Functions.ProductsUnderThisUnitPrice(8.50M) on c.CategoryID equals p.CategoryID into prods
               from p in prods
               select new { c.CategoryID, c.CategoryName, p.ProductName, p.UnitPrice };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
   }
 }

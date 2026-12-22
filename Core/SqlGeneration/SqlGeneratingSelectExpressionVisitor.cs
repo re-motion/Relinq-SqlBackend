@@ -34,21 +34,21 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
   {
     public static new void GenerateSql (Expression expression, ISqlCommandBuilder commandBuilder, ISqlGenerationStage stage)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
 
-      EnsureNoCollectionExpression (expression);
+      EnsureNoCollectionExpression(expression);
 
-      var visitor = new SqlGeneratingSelectExpressionVisitor (commandBuilder, stage);
-      visitor.Visit (expression);
+      var visitor = new SqlGeneratingSelectExpressionVisitor(commandBuilder, stage);
+      visitor.Visit(expression);
     }
 
     protected static void EnsureNoCollectionExpression (Expression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      if (expression.Type != typeof (string) && !(expression is SqlGroupingSelectExpression) && typeof (IEnumerable).IsAssignableFrom (expression.Type))
+      if (expression.Type != typeof (string) && !(expression is SqlGroupingSelectExpression) && typeof (IEnumerable).IsAssignableFrom(expression.Type))
       {
         var message = 
             "Queries selecting collections are not supported because SQL is not well-suited to returning collections. You can use "
@@ -62,7 +62,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
             + Environment.NewLine
             + "Note that above query will group the query result in-memory, which might be inefficient, depending on the number of results returned "
             + "by the query.";
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
     }
 
@@ -73,51 +73,51 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     public override Expression VisitNamed (NamedExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      Visit (expression.Expression);
-      CommandBuilder.Append (" AS ");
-      CommandBuilder.AppendIdentifier (expression.Name ?? NamedExpression.DefaultName);
+      Visit(expression.Expression);
+      CommandBuilder.Append(" AS ");
+      CommandBuilder.AppendIdentifier(expression.Name ?? NamedExpression.DefaultName);
       
       return expression;
     }
 
     public virtual Expression VisitSqlGroupingSelect (SqlGroupingSelectExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var groupExpressions = new[] { expression.KeyExpression }.Concat (expression.AggregationExpressions);
+      var groupExpressions = new[] { expression.KeyExpression }.Concat(expression.AggregationExpressions);
 
-      CommandBuilder.AppendSeparated (", ", groupExpressions, (cb, exp) => Visit (exp));
+      CommandBuilder.AppendSeparated(", ", groupExpressions, (cb, exp) => Visit(exp));
 
       return expression;
     }
 
     public override Expression VisitSqlComputedColumn (SqlComputedColumnExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       // Because the column name changes for named entities, we only render the value
       // here and handle the column name in AppendColumnForEntity below.
-      Visit (expression.Value);
+      Visit(expression.Value);
 
       return expression;
     }
 
     protected override void AppendColumnForEntity (SqlEntityExpression entity, SqlColumnExpression column)
     {
-      Visit (column);
+      Visit(column);
       
       string alias = GetAliasForColumnOfEntity(column, entity);
       if (alias != null)
       {
-        CommandBuilder.Append (" AS ");
-        CommandBuilder.AppendIdentifier (alias);
+        CommandBuilder.Append(" AS ");
+        CommandBuilder.AppendIdentifier(alias);
       }
       else if (column is SqlComputedColumnExpression)
       {
-        CommandBuilder.Append (" AS ");
-        CommandBuilder.AppendIdentifier (column.ColumnName);
+        CommandBuilder.Append(" AS ");
+        CommandBuilder.AppendIdentifier(column.ColumnName);
       }
     }
 

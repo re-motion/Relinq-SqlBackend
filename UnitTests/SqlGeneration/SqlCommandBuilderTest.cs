@@ -39,143 +39,143 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GetCommandText_ReturnsAccumulatedText ()
     {
-      _sqlCommandBuilder.Append ("Test");
-      _sqlCommandBuilder.Append ("123");
+      _sqlCommandBuilder.Append("Test");
+      _sqlCommandBuilder.Append("123");
 
-      Assert.That (_sqlCommandBuilder.GetCommandText(), Is.EqualTo ("Test123"));
+      Assert.That(_sqlCommandBuilder.GetCommandText(), Is.EqualTo("Test123"));
     }
 
     [Test]
     public void GetCommandParameters_ReturnsCreatedParameters ()
     {
-      _sqlCommandBuilder.CreateParameter ("value");
-      _sqlCommandBuilder.CreateParameter ("otherValue");
+      _sqlCommandBuilder.CreateParameter("value");
+      _sqlCommandBuilder.CreateParameter("otherValue");
 
-      var expectedCommandParameter1 = new CommandParameter ("@1", "value");
-      var expectedCommandParameter2 = new CommandParameter ("@2", "otherValue");
-      Assert.That (_sqlCommandBuilder.GetCommandParameters (), Is.EqualTo (new[] { expectedCommandParameter1, expectedCommandParameter2 }));
+      var expectedCommandParameter1 = new CommandParameter("@1", "value");
+      var expectedCommandParameter2 = new CommandParameter("@2", "otherValue");
+      Assert.That(_sqlCommandBuilder.GetCommandParameters(), Is.EqualTo(new[] { expectedCommandParameter1, expectedCommandParameter2 }));
     }
 
     [Test]
     public void GetInMemoryProjectionBody ()
     {
-      Assert.That (_sqlCommandBuilder.GetInMemoryProjectionBody (), Is.Null);
+      Assert.That(_sqlCommandBuilder.GetInMemoryProjectionBody(), Is.Null);
 
-      var expression = Expression.Constant (0);
-      _sqlCommandBuilder.SetInMemoryProjectionBody (expression);
+      var expression = Expression.Constant(0);
+      _sqlCommandBuilder.SetInMemoryProjectionBody(expression);
 
-      Assert.That (_sqlCommandBuilder.GetInMemoryProjectionBody (), Is.SameAs (expression));
+      Assert.That(_sqlCommandBuilder.GetInMemoryProjectionBody(), Is.SameAs(expression));
     }
 
     [Test]
     public void GetCommand ()
     {
-      _sqlCommandBuilder.Append ("Test");
-      _sqlCommandBuilder.CreateParameter ("value");
+      _sqlCommandBuilder.Append("Test");
+      _sqlCommandBuilder.CreateParameter("value");
 
-      var body = Expression.Constant (0);
-      _sqlCommandBuilder.SetInMemoryProjectionBody (body);
+      var body = Expression.Constant(0);
+      _sqlCommandBuilder.SetInMemoryProjectionBody(body);
 
       var data = _sqlCommandBuilder.GetCommand();
 
-      Assert.That (data.CommandText, Is.EqualTo ("Test"));
+      Assert.That(data.CommandText, Is.EqualTo("Test"));
 
-      var expectedCommandParameter = new CommandParameter ("@1", "value");
-      Assert.That (_sqlCommandBuilder.GetCommandParameters (), Is.EqualTo (new[] { expectedCommandParameter }));
+      var expectedCommandParameter = new CommandParameter("@1", "value");
+      Assert.That(_sqlCommandBuilder.GetCommandParameters(), Is.EqualTo(new[] { expectedCommandParameter }));
 
-      var expectedInMemoryProjection = Expression.Lambda<Func<IDatabaseResultRow, int>> (body, _sqlCommandBuilder.InMemoryProjectionRowParameter);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedInMemoryProjection, data.GetInMemoryProjection<int> ());
+      var expectedInMemoryProjection = Expression.Lambda<Func<IDatabaseResultRow, int>>(body, _sqlCommandBuilder.InMemoryProjectionRowParameter);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedInMemoryProjection, data.GetInMemoryProjection<int>());
     }
 
     [Test]
     public void GetCommand_NoTextSet ()
     {
-      _sqlCommandBuilder.CreateParameter ("value");
+      _sqlCommandBuilder.CreateParameter("value");
 
-      var body = Expression.Constant (0);
-      _sqlCommandBuilder.SetInMemoryProjectionBody (body);
-      Assert.That (
-          () => _sqlCommandBuilder.GetCommand (),
+      var body = Expression.Constant(0);
+      _sqlCommandBuilder.SetInMemoryProjectionBody(body);
+      Assert.That(
+          () => _sqlCommandBuilder.GetCommand(),
           Throws.InvalidOperationException
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "Command text must be appended before a command can be created."));
     }
 
     [Test]
     public void GetCommand_NoProjectionSet ()
     {
-      _sqlCommandBuilder.Append ("Test");
-      _sqlCommandBuilder.CreateParameter ("value");
-      Assert.That (
-          () => _sqlCommandBuilder.GetCommand (),
+      _sqlCommandBuilder.Append("Test");
+      _sqlCommandBuilder.CreateParameter("value");
+      Assert.That(
+          () => _sqlCommandBuilder.GetCommand(),
           Throws.InvalidOperationException
-              .With.Message.EqualTo ("An in-memory projection body must be appended before a command can be created."));
+              .With.Message.EqualTo("An in-memory projection body must be appended before a command can be created."));
     }
 
     [Test]
     public void GetCommand_NoParameterAdded_Works ()
     {
-      _sqlCommandBuilder.Append ("Test");
+      _sqlCommandBuilder.Append("Test");
 
-      var body = Expression.Constant (0);
-      _sqlCommandBuilder.SetInMemoryProjectionBody (body);
+      var body = Expression.Constant(0);
+      _sqlCommandBuilder.SetInMemoryProjectionBody(body);
 
-      _sqlCommandBuilder.GetCommand ();
+      _sqlCommandBuilder.GetCommand();
     }
 
     [Test]
     public void CreateParameter_Value ()
     {
-      var result = _sqlCommandBuilder.CreateParameter ("test");
+      var result = _sqlCommandBuilder.CreateParameter("test");
 
-      Assert.That (result.Name, Is.EqualTo ("@1"));
-      Assert.That (result.Value, Is.EqualTo ("test"));
+      Assert.That(result.Name, Is.EqualTo("@1"));
+      Assert.That(result.Value, Is.EqualTo("test"));
     }
 
     [Test]
     public void GetOrCreateParameter ()
     {
-      var expression = Expression.Constant ("test");
-      var result = _sqlCommandBuilder.GetOrCreateParameter (expression);
+      var expression = Expression.Constant("test");
+      var result = _sqlCommandBuilder.GetOrCreateParameter(expression);
 
-      Assert.That (result.Name, Is.EqualTo ("@1"));
-      Assert.That (result.Value, Is.EqualTo ("test"));
+      Assert.That(result.Name, Is.EqualTo("@1"));
+      Assert.That(result.Value, Is.EqualTo("test"));
     }
 
     [Test]
     public void GetOrCreateParameter_Twice ()
     {
-      var expression = Expression.Constant ("test");
-      var result1 = _sqlCommandBuilder.GetOrCreateParameter (expression);
-      var result2 = _sqlCommandBuilder.GetOrCreateParameter (expression);
+      var expression = Expression.Constant("test");
+      var result1 = _sqlCommandBuilder.GetOrCreateParameter(expression);
+      var result2 = _sqlCommandBuilder.GetOrCreateParameter(expression);
 
-      Assert.That (result1, Is.EqualTo (result2));
-      Assert.That (_sqlCommandBuilder.GetCommandParameters(), Has.Length.EqualTo (1));
+      Assert.That(result1, Is.EqualTo(result2));
+      Assert.That(_sqlCommandBuilder.GetCommandParameters(), Has.Length.EqualTo(1));
     }
 
     [Test]
     public void AppendParameter ()
     {
-      _sqlCommandBuilder.AppendParameter ("test");
+      _sqlCommandBuilder.AppendParameter("test");
 
       var commandParameter = _sqlCommandBuilder.GetCommandParameters();
 
-      Assert.That (commandParameter[0].Name, Is.EqualTo ("@1"));
-      Assert.That (commandParameter[0].Value, Is.EqualTo ("test"));
+      Assert.That(commandParameter[0].Name, Is.EqualTo("@1"));
+      Assert.That(commandParameter[0].Value, Is.EqualTo("test"));
     }
 
     [Test]
     public void AppendStringLiteral ()
     {
-      _sqlCommandBuilder.AppendStringLiteral ("'test'");
-      Assert.That (_sqlCommandBuilder.GetCommandText(), Is.EqualTo ("'''test'''"));
+      _sqlCommandBuilder.AppendStringLiteral("'test'");
+      Assert.That(_sqlCommandBuilder.GetCommandText(), Is.EqualTo("'''test'''"));
     }
 
     [Test]
     public void AppendSeparated ()
     {
-      _sqlCommandBuilder.AppendSeparated (",", new List<string> { "Hugo", "Sepp" },(cb, value) => cb.Append(value));
-      Assert.That (_sqlCommandBuilder.GetCommandText (), Is.EqualTo ("Hugo,Sepp"));
+      _sqlCommandBuilder.AppendSeparated(",", new List<string> { "Hugo", "Sepp" },(cb, value) => cb.Append(value));
+      Assert.That(_sqlCommandBuilder.GetCommandText(), Is.EqualTo("Hugo,Sepp"));
     }
 
     [Test]

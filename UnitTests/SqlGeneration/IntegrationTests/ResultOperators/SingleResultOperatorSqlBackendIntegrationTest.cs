@@ -29,44 +29,44 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void Single ()
     {
-      CheckQuery (
+      CheckQuery(
           () => (from c in Cooks select c.FirstName).Single(),
           "SELECT TOP (2) [t0].[FirstName] AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<string> (new ColumnID ("value", 0)));
-      CheckQuery (
+          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
+      CheckQuery(
           () => (from c in Cooks select c.FirstName).SingleOrDefault(),
           "SELECT TOP (2) [t0].[FirstName] AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<string> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void Single_WithPredicate ()
     {
-      CheckQuery (
-          () => (from c in Cooks select c.FirstName).Single (fn => fn != null),
+      CheckQuery(
+          () => (from c in Cooks select c.FirstName).Single(fn => fn != null),
           "SELECT TOP (2) [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] IS NOT NULL)",
-          row => (object) row.GetValue<string> (new ColumnID ("value", 0)));
-      CheckQuery (
-          () => (from c in Cooks select c.FirstName).SingleOrDefault (fn => fn != null),
+          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
+      CheckQuery(
+          () => (from c in Cooks select c.FirstName).SingleOrDefault(fn => fn != null),
           "SELECT TOP (2) [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] IS NOT NULL)",
-          row => (object) row.GetValue<string> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void Single_WithEntityExpression_RMLNQSQL_133 ()
     {
-      CheckQuery (
-          Cooks.Where (c => c.Assistants.Single().CookRating == CookRating.Regular),
+      CheckQuery(
+          Cooks.Where(c => c.Assistants.Single().CookRating == CookRating.Regular),
           "SELECT [t0].[ID],[t0].[FirstName],[t0].[Name],[t0].[IsStarredCook],[t0].[IsFullTimeCook],[t0].[SubstitutedID],[t0].[KitchenID],[t0].[KnifeID],[t0].[KnifeClassID],[t0].[CookRating] "
           + "FROM [CookTable] AS [t0] "
           + "WHERE ((SELECT TOP (2) [t1].[CookRating] AS [value] FROM [CookTable] AS [t1] WHERE ([t0].[ID] = [t1].[AssistedID])) = @1)",
-          new CommandParameter ("@1", 0));
-      CheckQuery (
-          Cooks.Where (c => c.Assistants.SingleOrDefault ().CookRating == CookRating.Regular),
+          new CommandParameter("@1", 0));
+      CheckQuery(
+          Cooks.Where(c => c.Assistants.SingleOrDefault().CookRating == CookRating.Regular),
           "SELECT [t0].[ID],[t0].[FirstName],[t0].[Name],[t0].[IsStarredCook],[t0].[IsFullTimeCook],[t0].[SubstitutedID],[t0].[KitchenID],[t0].[KnifeID],[t0].[KnifeClassID],[t0].[CookRating] "
           + "FROM [CookTable] AS [t0] "
           + "WHERE ((SELECT TOP (2) [t1].[CookRating] AS [value] FROM [CookTable] AS [t1] WHERE ([t0].[ID] = [t1].[AssistedID])) = @1)",
-          new CommandParameter ("@1", 0));
+          new CommandParameter("@1", 0));
     }
   }
 }

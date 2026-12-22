@@ -32,54 +32,54 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     [SetUp]
     public void SetUp ()
     {
-      _sqlExistsExpression = new SqlExistsExpression (Expression.Constant ("test"));
+      _sqlExistsExpression = new SqlExistsExpression(Expression.Constant("test"));
     }
 
     [Test]
     public void Initialization_CheckType ()
     {
-      Assert.That (_sqlExistsExpression.Type, Is.EqualTo (typeof (bool)));
+      Assert.That(_sqlExistsExpression.Type, Is.EqualTo(typeof (bool)));
     }
 
     [Test]
     public void VisitChildren_SameSource ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
 
       visitorMock
-          .Setup (mock => mock.Visit (_sqlExistsExpression.Expression))
-          .Returns (_sqlExistsExpression.Expression)
+          .Setup(mock => mock.Visit(_sqlExistsExpression.Expression))
+          .Returns(_sqlExistsExpression.Expression)
           .Verifiable();
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_sqlExistsExpression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_sqlExistsExpression, visitorMock.Object);
 
       visitorMock.Verify();
 
-      Assert.That (result, Is.SameAs (_sqlExistsExpression));
+      Assert.That(result, Is.SameAs(_sqlExistsExpression));
     }
 
     [Test]
     public void VisitChildren_NewSource ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
-      var newPrefix = Expression.Constant (3);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
+      var newPrefix = Expression.Constant(3);
 
       visitorMock
-          .Setup (mock => mock.Visit (_sqlExistsExpression.Expression))
-          .Returns (newPrefix)
+          .Setup(mock => mock.Visit(_sqlExistsExpression.Expression))
+          .Returns(newPrefix)
           .Verifiable();
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_sqlExistsExpression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_sqlExistsExpression, visitorMock.Object);
 
       visitorMock.Verify();
 
-      Assert.That (result, Is.Not.SameAs (_sqlExistsExpression));
+      Assert.That(result, Is.Not.SameAs(_sqlExistsExpression));
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlExistsExpression, ISqlExistsExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlExistsExpression, ISqlExistsExpressionVisitor>(
           _sqlExistsExpression,
           mock => mock.VisitSqlExists(_sqlExistsExpression));
     }
@@ -87,7 +87,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_sqlExistsExpression);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_sqlExistsExpression);
     }
 
     [Test]
@@ -95,7 +95,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     {
       var result = _sqlExistsExpression.ToString();
 
-      Assert.That (result, Is.EqualTo ("EXISTS(\"test\")"));
+      Assert.That(result, Is.EqualTo("EXISTS(\"test\")"));
     }
   }
 }

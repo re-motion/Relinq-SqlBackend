@@ -36,10 +36,10 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
     public SqlEntityReferenceExpression (Type itemType, string tableAlias, string entityName, SqlEntityExpression referencedEntity)
         : base(itemType, tableAlias, entityName, referencedEntity.IdentityExpressionGenerator)
     {
-      ArgumentUtility.CheckNotNull (nameof(referencedEntity), referencedEntity);
+      ArgumentUtility.CheckNotNull(nameof(referencedEntity), referencedEntity);
 
       _referencedEntity = referencedEntity;
-      _columns = Array.AsReadOnly (referencedEntity.Columns.Select (col => GetColumn (col.Type, col.ColumnName, col.IsPrimaryKey)).ToArray ());
+      _columns = Array.AsReadOnly(referencedEntity.Columns.Select(col => GetColumn(col.Type, col.ColumnName, col.IsPrimaryKey)).ToArray());
     }
 
     private SqlEntityReferenceExpression (
@@ -50,10 +50,10 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
         IEnumerable<SqlColumnExpression> columns)
         : base (itemType, tableAlias, entityName, referencedEntity.IdentityExpressionGenerator)
     {
-      ArgumentUtility.CheckNotNull (nameof(referencedEntity), referencedEntity);
+      ArgumentUtility.CheckNotNull(nameof(referencedEntity), referencedEntity);
 
       _referencedEntity = referencedEntity;
-      _columns = Array.AsReadOnly (columns.ToArray());
+      _columns = Array.AsReadOnly(columns.ToArray());
     }
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
@@ -75,27 +75,27 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
     // For example, for an entity referencing another entity "e0" from a substatement "q0", the column "ID" will be represented as: q0.e0_ID
     public override sealed SqlColumnExpression GetColumn (Type type, string columnName, bool isPrimaryKeyColumn)
     {
-      return new SqlColumnReferenceExpression (type, TableAlias, columnName, isPrimaryKeyColumn, _referencedEntity);
+      return new SqlColumnReferenceExpression(type, TableAlias, columnName, isPrimaryKeyColumn, _referencedEntity);
     }
 
     public override SqlEntityExpression Update (Type itemType, string tableAlias, string entityName)
     {
-      return new SqlEntityReferenceExpression (itemType, tableAlias, entityName, _referencedEntity);
+      return new SqlEntityReferenceExpression(itemType, tableAlias, entityName, _referencedEntity);
     }
 
     public override SqlEntityExpression UpdateColumns (IEnumerable<SqlColumnExpression> columns)
     {
-      return new SqlEntityReferenceExpression (Type, TableAlias, Name, _referencedEntity, columns);
+      return new SqlEntityReferenceExpression(Type, TableAlias, Name, _referencedEntity, columns);
     }
 
     public override SqlEntityExpression CreateReference (string newTableAlias, Type newType)
     {
-      return new SqlEntityReferenceExpression (newType, newTableAlias, null, this);
+      return new SqlEntityReferenceExpression(newType, newTableAlias, null, this);
     }
 
     public override string ToString ()
     {
-      return string.Format ("[{0}]{1} (ENTITY-REF)", TableAlias, _referencedEntity.Name != null ? string.Format (".[{0}]", _referencedEntity.Name) : "");
+      return string.Format("[{0}]{1} (ENTITY-REF)", TableAlias, _referencedEntity.Name != null ? string.Format(".[{0}]", _referencedEntity.Name) : "");
     }
   }
 }

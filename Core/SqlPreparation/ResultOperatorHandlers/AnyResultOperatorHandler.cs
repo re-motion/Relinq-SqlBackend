@@ -30,20 +30,20 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
   {
     public override void HandleResultOperator (AnyResultOperator resultOperator, SqlStatementBuilder sqlStatementBuilder, UniqueIdentifierGenerator generator, ISqlPreparationStage stage, ISqlPreparationContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(resultOperator), resultOperator);
-      ArgumentUtility.CheckNotNull (nameof(sqlStatementBuilder), sqlStatementBuilder);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(resultOperator), resultOperator);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatementBuilder), sqlStatementBuilder);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
       // No name required for the select projection inside of an EXISTS expression
       var sqlSubStatement = sqlStatementBuilder.GetStatementAndResetBuilder();
-      var subStatementExpression = new SqlSubStatementExpression (sqlSubStatement);
+      var subStatementExpression = new SqlSubStatementExpression(sqlSubStatement);
 
-      var sqlExistsExpression = new SqlExistsExpression (subStatementExpression);
+      var sqlExistsExpression = new SqlExistsExpression(subStatementExpression);
 
-      sqlStatementBuilder.SelectProjection = stage.PrepareSelectExpression (sqlExistsExpression, context);
-      UpdateDataInfo (resultOperator, sqlStatementBuilder, sqlSubStatement.DataInfo);
+      sqlStatementBuilder.SelectProjection = stage.PrepareSelectExpression(sqlExistsExpression, context);
+      UpdateDataInfo(resultOperator, sqlStatementBuilder, sqlSubStatement.DataInfo);
     }
   }
 }

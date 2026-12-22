@@ -28,7 +28,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void OneOrderByClause ()
     {
-      CheckQuery (
+      CheckQuery(
           from s in Cooks orderby s.Name select s.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] ORDER BY [t0].[Name] ASC");
     }
@@ -36,7 +36,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void SeveralOrderings ()
     {
-      CheckQuery (
+      CheckQuery(
           from s in Cooks orderby s.Name , s.FirstName descending , s.Weight select s.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] ORDER BY [t0].[Name] ASC, [t0].[FirstName] DESC, [t0].[Weight] ASC");
     }
@@ -44,7 +44,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void SeveralOrderByClauses ()
     {
-      CheckQuery (
+      CheckQuery(
           from s in Cooks
           orderby s.Name , s.FirstName descending , s.Weight
           orderby s.ID , s.IsFullTimeCook descending
@@ -56,7 +56,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void SeveralOrderByClauses_SeparatedByOtherClauses ()
     {
-      CheckQuery (
+      CheckQuery(
           from s in Cooks
           orderby s.Name
           where s.FirstName != null
@@ -70,25 +70,25 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void WithConstantExpression ()
     {
-      CheckQuery (
+      CheckQuery(
           from s in Cooks orderby 1 select s.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] ORDER BY (SELECT @1) ASC",
-          new CommandParameter ("@1", 1));
+          new CommandParameter("@1", 1));
     }
 
     [Test]
     public void WithConstantExpression_InComplexExpression ()
     {
-      CheckQuery (
+      CheckQuery(
           from s in Cooks orderby s.Name + " " + s.FirstName select s.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] ORDER BY (([t0].[Name] + @1) + [t0].[FirstName]) ASC",
-          new CommandParameter ("@1", " "));
+          new CommandParameter("@1", " "));
     }
 
     [Test]
     public void AutomaticOrderByHandlingInSubStatements_InSelectClause_WithoutTopExpression ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks select (from k in Kitchens orderby k.Name where k.Cook==c select k).Count(),
           "SELECT (SELECT COUNT(*) AS [value] FROM [KitchenTable] AS [t1] LEFT OUTER JOIN [CookTable] AS [t2] ON ([t1].[ID] = [t2].[KitchenID]) "+
           "WHERE ([t2].[ID] = [t0].[ID])) AS [value] FROM [CookTable] AS [t0]");
@@ -97,7 +97,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void AutomaticOrderByHandlingInSubStatements_InSelectClause_WithTopExpression ()
     {
-      CheckQuery (
+      CheckQuery(
          from c in Cooks select (from k in Kitchens orderby k.Name where k.Cook == c select k).Single(),
          "SELECT [q3].[ID],[q3].[Name],[q3].[RestaurantID],[q3].[LastCleaningDay],[q3].[PassedLastInspection],[q3].[LastInspectionScore] "
           + "FROM [CookTable] AS [t0] "
@@ -110,7 +110,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void AutomaticOrderByHandlingInSubStatements_InWhereClause_WithTopExpression ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks
           where (from sc in Cooks orderby sc.Name select sc.Name).Single() != null
           select c,
@@ -122,7 +122,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void AutomaticOrderByHandlingInSubStatements_InWhereClause_WithoutTopExpression ()
     {
-      CheckQuery (
+      CheckQuery(
           (from c in Cooks
           where (from sc in Cooks orderby sc.Name select sc).Count()>0
           select c),

@@ -31,20 +31,20 @@ namespace Remotion.Development.UnitTesting
     public static T SerializeAndDeserialize<T> (T t)
     {
       if (t == null)
-        throw new ArgumentNullException (nameof(t));
+        throw new ArgumentNullException(nameof(t));
 
-      return (T) Serializer.Deserialize (Serializer.Serialize ((object) t));
+      return (T) Serializer.Deserialize(Serializer.Serialize((object) t));
     }
 
     public static byte[] Serialize (object o)
     {
       if (o == null)
-        throw new ArgumentNullException (nameof(o));
+        throw new ArgumentNullException(nameof(o));
 
-      using (MemoryStream stream = new MemoryStream ())
+      using (MemoryStream stream = new MemoryStream())
       {
-        BinaryFormatter formatter = new BinaryFormatter ();
-        formatter.Serialize (stream, o);
+        BinaryFormatter formatter = new BinaryFormatter();
+        formatter.Serialize(stream, o);
         return stream.ToArray();
       }
     }
@@ -52,12 +52,12 @@ namespace Remotion.Development.UnitTesting
     public static object Deserialize (byte[] bytes)
     {
       if (bytes == null)
-        throw new ArgumentNullException (nameof(bytes));
+        throw new ArgumentNullException(nameof(bytes));
 
-      using (MemoryStream stream = new MemoryStream (bytes))
+      using (MemoryStream stream = new MemoryStream(bytes))
       {
-        BinaryFormatter formatter = new BinaryFormatter ();
-        return formatter.Deserialize (stream);
+        BinaryFormatter formatter = new BinaryFormatter();
+        return formatter.Deserialize(stream);
       }
     }
   }

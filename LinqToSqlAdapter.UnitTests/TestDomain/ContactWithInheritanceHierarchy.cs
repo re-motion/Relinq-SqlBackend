@@ -61,7 +61,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
         if (_HomePage != ((SupplierContact) obj).HomePage)
           return false;
 
-        return base.Equals (obj);
+        return base.Equals(obj);
       }
 
       public override int GetHashCode ()
@@ -100,7 +100,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
         if (_Photo != ((EmployeeContact) obj).Photo)
           return false;
 
-        return base.Equals (obj);
+        return base.Equals(obj);
       }
 
       public override int GetHashCode ()

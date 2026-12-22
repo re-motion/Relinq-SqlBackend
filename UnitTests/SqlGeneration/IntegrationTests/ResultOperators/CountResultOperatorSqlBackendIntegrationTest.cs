@@ -28,37 +28,37 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void SimpleCount ()
     {
-      CheckQuery (
+      CheckQuery(
           () => (from c in Cooks select c).Count(),
           "SELECT COUNT(*) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<int>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void CountWithOrderings ()
     {
-      CheckQuery (
+      CheckQuery(
           () => (from c in Cooks orderby c.Name select c).Count(),
           "SELECT COUNT(*) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<int>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void CountWithProperty ()
     {
-      CheckQuery (
+      CheckQuery(
           () => (from c in Cooks select c.FirstName).Count(),
           "SELECT COUNT(*) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<int>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void CountWithPredicate ()
     {
-      CheckQuery (
-          () => (from c in Cooks select c.FirstName).Count (name => name != null),
+      CheckQuery(
+          () => (from c in Cooks select c.FirstName).Count(name => name != null),
           "SELECT COUNT(*) AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] IS NOT NULL)",
-          row => (object) row.GetValue<int> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<int>(new ColumnID("value", 0)));
     }
   }
 }

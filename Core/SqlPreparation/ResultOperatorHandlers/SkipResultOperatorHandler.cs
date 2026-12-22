@@ -56,13 +56,13 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
         ISqlPreparationStage stage,
         ISqlPreparationContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(resultOperator), resultOperator);
-      ArgumentUtility.CheckNotNull (nameof(sqlStatementBuilder), sqlStatementBuilder);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(resultOperator), resultOperator);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatementBuilder), sqlStatementBuilder);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      EnsureNoSetOperations (sqlStatementBuilder, generator, stage, context);
+      EnsureNoSetOperations(sqlStatementBuilder, generator, stage, context);
 
       // We move the statement into a subquery and change it to return the row number in addition to the original projection. Then, we use that
       // row number from the outer statement to skip the desired amount of rows. We also add an order by clause to the outer statement to ensure
@@ -77,17 +77,17 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
 
       var originalDataInfo = sqlStatementBuilder.DataInfo;
 
-      var subStatementWithRowNumber = CreateSubStatementWithRowNumber (sqlStatementBuilder, generator, stage, context);
+      var subStatementWithRowNumber = CreateSubStatementWithRowNumber(sqlStatementBuilder, generator, stage, context);
 
       sqlStatementBuilder.SelectProjection = subStatementWithRowNumber.OriginalProjectionSelector;
-      sqlStatementBuilder.SqlTables.Add (subStatementWithRowNumber.SubStatementTable);
-      sqlStatementBuilder.AddWhereCondition (Expression.GreaterThan (subStatementWithRowNumber.RowNumberSelector, resultOperator.Count));
-      sqlStatementBuilder.Orderings.Add (new Ordering (subStatementWithRowNumber.RowNumberSelector, OrderingDirection.Asc));
+      sqlStatementBuilder.SqlTables.Add(subStatementWithRowNumber.SubStatementTable);
+      sqlStatementBuilder.AddWhereCondition(Expression.GreaterThan(subStatementWithRowNumber.RowNumberSelector, resultOperator.Count));
+      sqlStatementBuilder.Orderings.Add(new Ordering(subStatementWithRowNumber.RowNumberSelector, OrderingDirection.Asc));
       sqlStatementBuilder.DataInfo = originalDataInfo;
       sqlStatementBuilder.RowNumberSelector = subStatementWithRowNumber.RowNumberSelector;
       sqlStatementBuilder.CurrentRowNumberOffset = resultOperator.Count;
 
-      AddMappingForItemExpression (context, originalDataInfo, subStatementWithRowNumber.OriginalProjectionSelector);
+      AddMappingForItemExpression(context, originalDataInfo, subStatementWithRowNumber.OriginalProjectionSelector);
     }
 
     private SubStatementWithRowNumber CreateSubStatementWithRowNumber (
@@ -98,49 +98,49 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
     {
       var originalSelectProjection = sqlStatementBuilder.SelectProjection;
 
-      IncludeRowNumberInSelectProjection (sqlStatementBuilder, stage, context);
+      IncludeRowNumberInSelectProjection(sqlStatementBuilder, stage, context);
 
       // Orderings are not allowed in SQL substatements unless a TOP expression is present
       if (sqlStatementBuilder.TopExpression == null) 
         sqlStatementBuilder.Orderings.Clear();
 
-      sqlStatementBuilder.RecalculateDataInfo (originalSelectProjection);
+      sqlStatementBuilder.RecalculateDataInfo(originalSelectProjection);
       // No NamedExpression required here because the row number tuple's items already have named members
-      var newSqlStatement = sqlStatementBuilder.GetStatementAndResetBuilder ();
+      var newSqlStatement = sqlStatementBuilder.GetStatementAndResetBuilder();
 
-      var tableInfo = new ResolvedSubStatementTableInfo (generator.GetUniqueIdentifier ("q"), newSqlStatement);
-      var sqlTable = new SqlTable (tableInfo, JoinSemantics.Inner);
+      var tableInfo = new ResolvedSubStatementTableInfo(generator.GetUniqueIdentifier("q"), newSqlStatement);
+      var sqlTable = new SqlTable(tableInfo, JoinSemantics.Inner);
 
-      var originalProjectionSelector = Expression.MakeMemberAccess (
-          new SqlTableReferenceExpression (sqlTable), 
-          newSqlStatement.SelectProjection.Type.GetProperty ("Key"));
-      var rowNumberSelector = Expression.MakeMemberAccess (
-          new SqlTableReferenceExpression (sqlTable), 
-          newSqlStatement.SelectProjection.Type.GetProperty ("Value"));
+      var originalProjectionSelector = Expression.MakeMemberAccess(
+          new SqlTableReferenceExpression(sqlTable), 
+          newSqlStatement.SelectProjection.Type.GetProperty("Key"));
+      var rowNumberSelector = Expression.MakeMemberAccess(
+          new SqlTableReferenceExpression(sqlTable), 
+          newSqlStatement.SelectProjection.Type.GetProperty("Value"));
 
-      return new SubStatementWithRowNumber (sqlTable, originalProjectionSelector, rowNumberSelector);
+      return new SubStatementWithRowNumber(sqlTable, originalProjectionSelector, rowNumberSelector);
     }
 
     private void IncludeRowNumberInSelectProjection (SqlStatementBuilder sqlStatementBuilder, ISqlPreparationStage stage, ISqlPreparationContext context)
     {
       var rowNumberExpression = CreateRowNumberExpression(sqlStatementBuilder);
 
-      var tupleType = typeof (KeyValuePair<,>).MakeGenericType (sqlStatementBuilder.SelectProjection.Type, rowNumberExpression.Type);
-      Expression newSelectProjection = Expression.New (
-          tupleType.GetConstructors ()[0],
+      var tupleType = typeof (KeyValuePair<,>).MakeGenericType(sqlStatementBuilder.SelectProjection.Type, rowNumberExpression.Type);
+      Expression newSelectProjection = Expression.New(
+          tupleType.GetConstructors()[0],
           new[] { sqlStatementBuilder.SelectProjection, rowNumberExpression },
-          new[] { tupleType.GetMethod ("get_Key"), tupleType.GetMethod ("get_Value") });
+          new[] { tupleType.GetMethod("get_Key"), tupleType.GetMethod("get_Value") });
 
-      sqlStatementBuilder.SelectProjection = stage.PrepareSelectExpression (newSelectProjection, context);
+      sqlStatementBuilder.SelectProjection = stage.PrepareSelectExpression(newSelectProjection, context);
     }
 
     private Expression CreateRowNumberExpression (SqlStatementBuilder sqlStatementBuilder)
     {
       var orderings = sqlStatementBuilder.Orderings.ToArray();
       if (orderings.Length == 0)
-        orderings = new[] { new Ordering (Expression.Constant (1), OrderingDirection.Asc) };
+        orderings = new[] { new Ordering(Expression.Constant(1), OrderingDirection.Asc) };
       
-      return new SqlRowNumberExpression (orderings);
+      return new SqlRowNumberExpression(orderings);
     }
   }
 }

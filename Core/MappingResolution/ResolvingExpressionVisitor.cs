@@ -45,24 +45,24 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         IMappingResolutionContext context,
         UniqueIdentifierGenerator generator)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(resolver), resolver);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(resolver), resolver);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
 
-      var entityIdentityResolver = new EntityIdentityResolver (stage, resolver, context);
+      var entityIdentityResolver = new EntityIdentityResolver(stage, resolver, context);
       var comparisonSplitter = new CompoundExpressionComparisonSplitter();
-      var namedExpressionCombiner = new NamedExpressionCombiner (context);
-      var groupAggregateSimplifier = new GroupAggregateSimplifier (stage, context);
+      var namedExpressionCombiner = new NamedExpressionCombiner(context);
+      var groupAggregateSimplifier = new GroupAggregateSimplifier(stage, context);
 
-      var visitor1 = new ResolvingExpressionVisitor (
+      var visitor1 = new ResolvingExpressionVisitor(
           resolver, stage, context, generator, entityIdentityResolver, comparisonSplitter, namedExpressionCombiner, groupAggregateSimplifier, false);
-      var result1 = visitor1.Visit (expression);
+      var result1 = visitor1.Visit(expression);
 
-      var visitor2 = new ResolvingExpressionVisitor (
+      var visitor2 = new ResolvingExpressionVisitor(
           resolver, stage, context, generator, entityIdentityResolver, comparisonSplitter, namedExpressionCombiner, groupAggregateSimplifier, true);
-      var result2 = visitor2.Visit (result1);
+      var result2 = visitor2.Visit(result1);
       return result2;
     }
 
@@ -133,14 +133,14 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         IGroupAggregateSimplifier groupAggregateSimplifier,
         bool resolveEntityRefMemberExpressions)
     {
-      ArgumentUtility.CheckNotNull (nameof(resolver), resolver);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(entityIdentityResolver), entityIdentityResolver);
-      ArgumentUtility.CheckNotNull (nameof(compoundComparisonSplitter), compoundComparisonSplitter);
-      ArgumentUtility.CheckNotNull (nameof(namedExpressionCombiner), namedExpressionCombiner);
-      ArgumentUtility.CheckNotNull (nameof(groupAggregateSimplifier), groupAggregateSimplifier);
+      ArgumentUtility.CheckNotNull(nameof(resolver), resolver);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(entityIdentityResolver), entityIdentityResolver);
+      ArgumentUtility.CheckNotNull(nameof(compoundComparisonSplitter), compoundComparisonSplitter);
+      ArgumentUtility.CheckNotNull(nameof(namedExpressionCombiner), namedExpressionCombiner);
+      ArgumentUtility.CheckNotNull(nameof(groupAggregateSimplifier), groupAggregateSimplifier);
       
       _resolver = resolver;
       _stage = stage;
@@ -156,166 +156,166 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public Expression VisitSqlTableReference (SqlTableReferenceExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var resolvedExpression = _stage.ResolveTableReferenceExpression (expression, _context);
-      return Visit (resolvedExpression);
+      var resolvedExpression = _stage.ResolveTableReferenceExpression(expression, _context);
+      return Visit(resolvedExpression);
     }
 
     protected override Expression VisitConstant (ConstantExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var resolvedExpression = _resolver.ResolveConstantExpression (expression);
+      var resolvedExpression = _resolver.ResolveConstantExpression(expression);
       if (resolvedExpression != expression)
-        return Visit (resolvedExpression);
+        return Visit(resolvedExpression);
       else
         return expression;
     }
 
     protected override Expression VisitMember (MemberExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       // First process any nested expressions
       // E.g, for (kitchen.Cook).FirstName, first process kitchen => newExpression1 (SqlEntity)
       // then newExpression1.Cook => newExpression2 (SqlEntityRef/SqlEntity)
       // then newExpression2.FirstName => result (SqlColumn)
 
-      var sourceExpression = Visit (expression.Expression);
-      var resolved = _stage.ResolveMemberAccess (sourceExpression, expression.Member, _resolver, _context);
+      var sourceExpression = Visit(expression.Expression);
+      var resolved = _stage.ResolveMemberAccess(sourceExpression, expression.Member, _resolver, _context);
 
-      Assertion.DebugAssert (resolved != expression);
-      return Visit (resolved);
+      Assertion.DebugAssert(resolved != expression);
+      return Visit(resolved);
     }
 
     protected override Expression VisitBinary (BinaryExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var baseVisitedExpression = (BinaryExpression) base.VisitBinary (expression);
+      var baseVisitedExpression = (BinaryExpression) base.VisitBinary(expression);
 
-      var binaryExpressionWithEntityComparisonResolved = _entityIdentityResolver.ResolvePotentialEntityComparison (baseVisitedExpression);
-      var result = _compoundComparisonSplitter.SplitPotentialCompoundComparison (binaryExpressionWithEntityComparisonResolved);
+      var binaryExpressionWithEntityComparisonResolved = _entityIdentityResolver.ResolvePotentialEntityComparison(baseVisitedExpression);
+      var result = _compoundComparisonSplitter.SplitPotentialCompoundComparison(binaryExpressionWithEntityComparisonResolved);
 
       if (result != baseVisitedExpression)
-        return Visit (result);
+        return Visit(result);
 
       return result;
     }
 
     protected override Expression VisitTypeBinary (TypeBinaryExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var newExpression = Visit (expression.Expression);
-      var resolvedTypeExpression = _resolver.ResolveTypeCheck (newExpression, expression.TypeOperand);
-      return Visit (resolvedTypeExpression);
+      var newExpression = Visit(expression.Expression);
+      var resolvedTypeExpression = _resolver.ResolveTypeCheck(newExpression, expression.TypeOperand);
+      return Visit(resolvedTypeExpression);
     }
 
     public virtual Expression VisitSqlSubStatement (SqlSubStatementExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var resolvedSqlStatement = _stage.ResolveSqlStatement (expression.SqlStatement, _context);
-      var resolvedExpression = Equals (resolvedSqlStatement, expression.SqlStatement)
+      var resolvedSqlStatement = _stage.ResolveSqlStatement(expression.SqlStatement, _context);
+      var resolvedExpression = Equals(resolvedSqlStatement, expression.SqlStatement)
                                    ? expression
-                                   : new SqlSubStatementExpression (resolvedSqlStatement);
+                                   : new SqlSubStatementExpression(resolvedSqlStatement);
 
-      return _groupAggregateSimplifier.SimplifyIfPossible (resolvedExpression, expression.SqlStatement.SelectProjection);
+      return _groupAggregateSimplifier.SimplifyIfPossible(resolvedExpression, expression.SqlStatement.SelectProjection);
     }
 
     public virtual Expression VisitJoinCondition (JoinConditionExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       var resolvedLeftJoinInfo = expression.JoinedTable.JoinInfo.GetResolvedJoinInfo();
-      return Visit (resolvedLeftJoinInfo.JoinCondition);
+      return Visit(resolvedLeftJoinInfo.JoinCondition);
     }
 
     public Expression VisitNamed (NamedExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var baseVisitedExpression =  (NamedExpression) VisitExtension (expression);
+      var baseVisitedExpression =  (NamedExpression) VisitExtension(expression);
 
-      var result = _namedExpressionCombiner.ProcessNames (baseVisitedExpression);
+      var result = _namedExpressionCombiner.ProcessNames(baseVisitedExpression);
 
       if (result != baseVisitedExpression)
-        return Visit (result);
+        return Visit(result);
       
       return baseVisitedExpression;
     }
 
     public Expression VisitSqlExists (SqlExistsExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var baseVisitedExpression = (SqlExistsExpression) VisitExtension (expression);
+      var baseVisitedExpression = (SqlExistsExpression) VisitExtension(expression);
 
       // Within an EXISTS query, an entity can be replaced by its IdentityExpression, so try to simplify it.
-      var newInnerExpression = _entityIdentityResolver.ResolvePotentialEntity (baseVisitedExpression.Expression);
+      var newInnerExpression = _entityIdentityResolver.ResolvePotentialEntity(baseVisitedExpression.Expression);
 
       if (newInnerExpression != baseVisitedExpression.Expression)
-        return Visit (new SqlExistsExpression (newInnerExpression));
+        return Visit(new SqlExistsExpression(newInnerExpression));
 
       return baseVisitedExpression;
     }
 
     public Expression VisitSqlIn (SqlInExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var baseVisitedExpression = (SqlInExpression) VisitExtension (expression);
+      var baseVisitedExpression = (SqlInExpression) VisitExtension(expression);
 
-      var expressionWithSimplifiedEntities = _entityIdentityResolver.ResolvePotentialEntityComparison (baseVisitedExpression);
+      var expressionWithSimplifiedEntities = _entityIdentityResolver.ResolvePotentialEntityComparison(baseVisitedExpression);
 
       if (expressionWithSimplifiedEntities != baseVisitedExpression)
-        return Visit (expressionWithSimplifiedEntities);
+        return Visit(expressionWithSimplifiedEntities);
 
       return baseVisitedExpression;
     }
 
     public Expression VisitSqlIsNull (SqlIsNullExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var baseVisitedExpression = (SqlIsNullExpression) VisitExtension (expression);
+      var baseVisitedExpression = (SqlIsNullExpression) VisitExtension(expression);
 
-      var expressionWithEntityComparisonResolved = _entityIdentityResolver.ResolvePotentialEntityComparison (baseVisitedExpression);
-      var result = _compoundComparisonSplitter.SplitPotentialCompoundComparison (expressionWithEntityComparisonResolved);
+      var expressionWithEntityComparisonResolved = _entityIdentityResolver.ResolvePotentialEntityComparison(baseVisitedExpression);
+      var result = _compoundComparisonSplitter.SplitPotentialCompoundComparison(expressionWithEntityComparisonResolved);
 
       if (baseVisitedExpression != result)
-        return Visit (result);
+        return Visit(result);
 
       return baseVisitedExpression;
     }
 
     public Expression VisitSqlIsNotNull (SqlIsNotNullExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var baseVisitedExpression = (SqlIsNotNullExpression) VisitExtension (expression);
+      var baseVisitedExpression = (SqlIsNotNullExpression) VisitExtension(expression);
 
-      var expressionWithEntityComparisonResolved = _entityIdentityResolver.ResolvePotentialEntityComparison (baseVisitedExpression);
-      var result = _compoundComparisonSplitter.SplitPotentialCompoundComparison (expressionWithEntityComparisonResolved);
+      var expressionWithEntityComparisonResolved = _entityIdentityResolver.ResolvePotentialEntityComparison(baseVisitedExpression);
+      var result = _compoundComparisonSplitter.SplitPotentialCompoundComparison(expressionWithEntityComparisonResolved);
 
       if (baseVisitedExpression != result)
-        return Visit (result);
+        return Visit(result);
 
       return baseVisitedExpression;
     }
 
     public virtual Expression VisitSqlEntityRefMember (SqlEntityRefMemberExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       if (!_resolveEntityRefMemberExpressions)
-        return VisitExtension (expression);
+        return VisitExtension(expression);
 
-      var unresolvedJoinInfo = new UnresolvedJoinInfo (expression.OriginatingEntity, expression.MemberInfo, JoinCardinality.One);
+      var unresolvedJoinInfo = new UnresolvedJoinInfo(expression.OriginatingEntity, expression.MemberInfo, JoinCardinality.One);
       // No revisiting required since this visitor does not handle ISqlEntityExpressions.
-      return _stage.ResolveEntityRefMemberExpression (expression, unresolvedJoinInfo, _context);
+      return _stage.ResolveEntityRefMemberExpression(expression, unresolvedJoinInfo, _context);
     }
   }
 }

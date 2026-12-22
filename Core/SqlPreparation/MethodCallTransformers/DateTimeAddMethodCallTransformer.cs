@@ -42,108 +42,108 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
   {
     public static readonly MethodInfo[] SupportedMethods = new[]
       {
-        MethodCallTransformerUtility.GetInstanceMethod (typeof (DateTime), "Add", typeof (TimeSpan)),
-        MethodCallTransformerUtility.GetInstanceMethod (typeof (DateTime), "AddDays", typeof (double)),
-        MethodCallTransformerUtility.GetInstanceMethod (typeof (DateTime), "AddHours", typeof (double)),
-        MethodCallTransformerUtility.GetInstanceMethod (typeof (DateTime), "AddMilliseconds", typeof (double)),
-        MethodCallTransformerUtility.GetInstanceMethod (typeof (DateTime), "AddMinutes", typeof (double)),
-        MethodCallTransformerUtility.GetInstanceMethod (typeof (DateTime), "AddMonths", typeof (int)),
-        MethodCallTransformerUtility.GetInstanceMethod (typeof (DateTime), "AddSeconds", typeof (double)),
-        MethodCallTransformerUtility.GetInstanceMethod (typeof (DateTime), "AddTicks", typeof (long)),
-        MethodCallTransformerUtility.GetInstanceMethod (typeof (DateTime), "AddYears", typeof (int))
+        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "Add", typeof (TimeSpan)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "AddDays", typeof (double)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "AddHours", typeof (double)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "AddMilliseconds", typeof (double)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "AddMinutes", typeof (double)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "AddMonths", typeof (int)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "AddSeconds", typeof (double)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "AddTicks", typeof (long)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "AddYears", typeof (int))
       };
 
     public Expression Transform (MethodCallExpression methodCallExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodCallExpression), methodCallExpression);
+      ArgumentUtility.CheckNotNull(nameof(methodCallExpression), methodCallExpression);
 
-      MethodCallTransformerUtility.CheckArgumentCount (methodCallExpression, 1);
-      MethodCallTransformerUtility.CheckInstanceMethod (methodCallExpression);
+      MethodCallTransformerUtility.CheckArgumentCount(methodCallExpression, 1);
+      MethodCallTransformerUtility.CheckInstanceMethod(methodCallExpression);
 
       switch (methodCallExpression.Method.Name)
       {
         case "Add":
-          Trace.Assert (methodCallExpression.Method.Name == "Add");
+          Trace.Assert(methodCallExpression.Method.Name == "Add");
           var constantTimeSpanExpression = methodCallExpression.Arguments[0] as ConstantExpression;
           if (constantTimeSpanExpression == null)
           {
             var message =
-                string.Format (
+                string.Format(
                     "The method 'System.DateTime.Add' can only be transformed to SQL when its argument is a constant value. Expression: '{0}'.",
                     methodCallExpression);
-            throw new NotSupportedException (message);
+            throw new NotSupportedException(message);
           }
 
-          return AddTimeSpan ((TimeSpan) constantTimeSpanExpression.Value, methodCallExpression.Object);
+          return AddTimeSpan((TimeSpan) constantTimeSpanExpression.Value, methodCallExpression.Object);
         case "AddDays":
-          return AddWithConversion (
+          return AddWithConversion(
               methodCallExpression.Arguments[0], TimeSpan.TicksPerDay / TimeSpan.TicksPerMillisecond, methodCallExpression.Object);
         case "AddHours":
-          return AddWithConversion (
+          return AddWithConversion(
               methodCallExpression.Arguments[0], TimeSpan.TicksPerHour / TimeSpan.TicksPerMillisecond, methodCallExpression.Object);
         case "AddMilliseconds":
-          return AddMilliseconds (methodCallExpression.Arguments[0], methodCallExpression.Object);
+          return AddMilliseconds(methodCallExpression.Arguments[0], methodCallExpression.Object);
         case "AddMinutes":
-          return AddWithConversion (
+          return AddWithConversion(
               methodCallExpression.Arguments[0], TimeSpan.TicksPerMinute / TimeSpan.TicksPerMillisecond, methodCallExpression.Object);
         case "AddMonths":
-          return AddUnits (methodCallExpression.Arguments[0], "month", methodCallExpression.Object);
+          return AddUnits(methodCallExpression.Arguments[0], "month", methodCallExpression.Object);
         case "AddSeconds":
-          return AddWithConversion (
+          return AddWithConversion(
               methodCallExpression.Arguments[0], TimeSpan.TicksPerSecond / TimeSpan.TicksPerMillisecond, methodCallExpression.Object);
         case "AddTicks":
-          return AddTicks (methodCallExpression.Arguments[0], methodCallExpression.Object);
+          return AddTicks(methodCallExpression.Arguments[0], methodCallExpression.Object);
         case "AddYears":
-          return AddUnits (methodCallExpression.Arguments[0], "year", methodCallExpression.Object);
+          return AddUnits(methodCallExpression.Arguments[0], "year", methodCallExpression.Object);
         default:
-          var argumentExceptionMessage = string.Format (
+          var argumentExceptionMessage = string.Format(
               "The method '{0}.{1}' is not a supported method.", methodCallExpression.Method.DeclaringType, methodCallExpression.Method.Name);
-          throw new ArgumentException (argumentExceptionMessage, nameof(methodCallExpression));
+          throw new ArgumentException(argumentExceptionMessage, nameof(methodCallExpression));
       }
     }
 
     private Expression AddWithConversion (Expression value, double factorToMilliseconds, Expression dateTime)
     {
       // Convert the value to milliseconds first, then add as milliseconds.
-      var milliseconds = Expression.Multiply (value, new SqlLiteralExpression (factorToMilliseconds));
-      return AddMilliseconds (milliseconds, dateTime);
+      var milliseconds = Expression.Multiply(value, new SqlLiteralExpression(factorToMilliseconds));
+      return AddMilliseconds(milliseconds, dateTime);
     }
 
     private Expression AddTimeSpan (TimeSpan timeSpan, Expression dateTime)
     {
       // Add a timespan constant by using its ticks value as a long constant.
-      var ticks = Expression.Constant (timeSpan.Ticks, typeof (long));
-      return AddTicks (ticks, dateTime);
+      var ticks = Expression.Constant(timeSpan.Ticks, typeof (long));
+      return AddTicks(ticks, dateTime);
     }
 
     private Expression AddTicks (Expression ticks, Expression dateTime)
     {
       // Add ticks by converting them to milliseconds (truncating divide by 10000).
-      var milliseconds = Expression.Divide (ticks, new SqlLiteralExpression (TimeSpan.TicksPerMillisecond));
-      return AddMilliseconds (milliseconds, dateTime);
+      var milliseconds = Expression.Divide(ticks, new SqlLiteralExpression(TimeSpan.TicksPerMillisecond));
+      return AddMilliseconds(milliseconds, dateTime);
     }
 
     private Expression AddMilliseconds (Expression milliseconds, Expression dateTime)
     {
       // Convert milliseconds value to long first (truncating).
       if (milliseconds.Type != typeof (long))
-        milliseconds = new SqlConvertExpression (typeof (long), milliseconds);
+        milliseconds = new SqlConvertExpression(typeof (long), milliseconds);
 
       // Add milliseconds in two steps: extract the days and add them as a "day" value, then add the remaining milliseconds as a "milliseconds" value.
       // This two-step part is required because SQL Server can only add 32-bit INTs using DATEADD, no BIGINTs. The milliseconds in a day (86,400,000) 
       // fit into an INT. The second INT for days can express up to +/- 2^31 (or so) days, which equals about five million years. This is much
       // more than a SQL DATETIME can hold.
-      var days = Expression.Divide (milliseconds, new SqlLiteralExpression (TimeSpan.TicksPerDay / TimeSpan.TicksPerMillisecond));
-      var remainingMilliseconds = Expression.Modulo (milliseconds, new SqlLiteralExpression (TimeSpan.TicksPerDay / TimeSpan.TicksPerMillisecond));
-      return AddUnits (remainingMilliseconds, "millisecond", AddUnits (days, "day", dateTime));
+      var days = Expression.Divide(milliseconds, new SqlLiteralExpression(TimeSpan.TicksPerDay / TimeSpan.TicksPerMillisecond));
+      var remainingMilliseconds = Expression.Modulo(milliseconds, new SqlLiteralExpression(TimeSpan.TicksPerDay / TimeSpan.TicksPerMillisecond));
+      return AddUnits(remainingMilliseconds, "millisecond", AddUnits(days, "day", dateTime));
     }
 
     private Expression AddUnits (Expression value, string unit, Expression dateTime)
     {
-      return new SqlFunctionExpression (
+      return new SqlFunctionExpression(
           typeof (DateTime),
           "DATEADD",
-          new SqlCustomTextExpression (unit, typeof (string)),
+          new SqlCustomTextExpression(unit, typeof (string)),
           value,
           dateTime);
     }

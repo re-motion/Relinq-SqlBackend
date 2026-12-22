@@ -27,11 +27,11 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
   {
     public static IJoinInfo ApplyContext (IJoinInfo joinInfo, SqlExpressionContext expressionContext, IMappingResolutionStage stage, IMappingResolutionContext mappingResolutionContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinInfo), joinInfo);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(joinInfo), joinInfo);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
 
-      var visitor = new SqlContextJoinInfoVisitor (stage, expressionContext, mappingResolutionContext);
-      return joinInfo.Accept (visitor);
+      var visitor = new SqlContextJoinInfoVisitor(stage, expressionContext, mappingResolutionContext);
+      return joinInfo.Accept(visitor);
     }
 
     private readonly IMappingResolutionStage _stage;
@@ -40,9 +40,9 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     protected SqlContextJoinInfoVisitor (IMappingResolutionStage stage, SqlExpressionContext expressionContext, IMappingResolutionContext mappingResolutionContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(expressionContext), expressionContext);
-      ArgumentUtility.CheckNotNull (nameof(mappingResolutionContext), mappingResolutionContext);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(expressionContext), expressionContext);
+      ArgumentUtility.CheckNotNull(nameof(mappingResolutionContext), mappingResolutionContext);
 
       _stage = stage;
       _expressionContext = expressionContext;
@@ -51,25 +51,25 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public IJoinInfo VisitUnresolvedJoinInfo (UnresolvedJoinInfo joinInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinInfo), joinInfo);
+      ArgumentUtility.CheckNotNull(nameof(joinInfo), joinInfo);
 
       return joinInfo;
     }
 
     public IJoinInfo VisitUnresolvedCollectionJoinInfo (UnresolvedCollectionJoinInfo joinInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinInfo), joinInfo);
+      ArgumentUtility.CheckNotNull(nameof(joinInfo), joinInfo);
 
       return joinInfo;
     }
 
     public IJoinInfo VisitResolvedJoinInfo (ResolvedJoinInfo joinInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinInfo), joinInfo);
+      ArgumentUtility.CheckNotNull(nameof(joinInfo), joinInfo);
 
-      var newTableInfo = (IResolvedTableInfo) _stage.ApplyContext (joinInfo.ForeignTableInfo, _expressionContext, _mappingResolutionContext); 
+      var newTableInfo = (IResolvedTableInfo) _stage.ApplyContext(joinInfo.ForeignTableInfo, _expressionContext, _mappingResolutionContext); 
       if (joinInfo.ForeignTableInfo != newTableInfo)
-        return new ResolvedJoinInfo (newTableInfo, joinInfo.JoinCondition);
+        return new ResolvedJoinInfo(newTableInfo, joinInfo.JoinCondition);
       return joinInfo;
     }
   }

@@ -39,7 +39,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
 
     public SqlPreparationContext (ISqlPreparationContext parentContext, SqlStatementBuilder sqlStatementBuilder)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlStatementBuilder), sqlStatementBuilder);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatementBuilder), sqlStatementBuilder);
 
       _parentContext = parentContext;
       _sqlStatementBuilder = sqlStatementBuilder;
@@ -53,29 +53,29 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
 
     public void AddExpressionMapping (Expression original, Expression replacement)
     {
-      ArgumentUtility.CheckNotNull (nameof(original), original);
-      ArgumentUtility.CheckNotNull (nameof(replacement), replacement);
+      ArgumentUtility.CheckNotNull(nameof(original), original);
+      ArgumentUtility.CheckNotNull(nameof(replacement), replacement);
 
       _mapping[original] = replacement;
     }
 
     public void AddSqlTable (SqlTable sqlTable)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlTable), sqlTable);
+      ArgumentUtility.CheckNotNull(nameof(sqlTable), sqlTable);
 
-      _sqlStatementBuilder.SqlTables.Add (sqlTable);
+      _sqlStatementBuilder.SqlTables.Add(sqlTable);
     }
 
     public Expression GetExpressionMapping (Expression original)
     {
-      ArgumentUtility.CheckNotNull (nameof(original), original);
+      ArgumentUtility.CheckNotNull(nameof(original), original);
 
       Expression result;
-      if (_mapping.TryGetValue (original, out result))
+      if (_mapping.TryGetValue(original, out result))
         return result;
 
       if (_parentContext != null)
-        return _parentContext.GetExpressionMapping (original);
+        return _parentContext.GetExpressionMapping(original);
 
       return null;
     }

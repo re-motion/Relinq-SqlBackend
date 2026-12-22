@@ -32,38 +32,38 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void VBCompareStringExpression ()
     {
-      var parameterExpression = Expression.Parameter (typeof (Cook), "c");
+      var parameterExpression = Expression.Parameter(typeof (Cook), "c");
       var vbCompareStringExpression =
-          Expression.Equal (
-              Expression.Call (
-                  typeof (Operators).GetMethod ("CompareString"), 
-                  Expression.Constant ("string1"), 
-                  Expression.MakeMemberAccess (parameterExpression, typeof (Cook).GetProperty ("Name")), 
-                  Expression.Constant (true)),
-              Expression.Constant (0));
+          Expression.Equal(
+              Expression.Call(
+                  typeof (Operators).GetMethod("CompareString"), 
+                  Expression.Constant("string1"), 
+                  Expression.MakeMemberAccess(parameterExpression, typeof (Cook).GetProperty("Name")), 
+                  Expression.Constant(true)),
+              Expression.Constant(0));
       var query = Cooks
-          .Where (Expression.Lambda<Func<Cook, bool>> (vbCompareStringExpression, parameterExpression))
-          .Select (c => c.Name);
+          .Where(Expression.Lambda<Func<Cook, bool>>(vbCompareStringExpression, parameterExpression))
+          .Select(c => c.Name);
 
-      CheckQuery (
+      CheckQuery(
           query,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE (@1 = [t0].[Name])",
-          new CommandParameter ("@1", "string1"));
+          new CommandParameter("@1", "string1"));
     }
 
     [Test]
     public void InformationIsNothingCall ()
     {
-      var parameterExpression = Expression.Parameter (typeof (Cook), "c");
+      var parameterExpression = Expression.Parameter(typeof (Cook), "c");
       var vbCompareStringExpression =
-            Expression.Call (
-                typeof (Information).GetMethod ("IsNothing"),
-                Expression.MakeMemberAccess (parameterExpression, typeof (Cook).GetProperty ("Name")));
+            Expression.Call(
+                typeof (Information).GetMethod("IsNothing"),
+                Expression.MakeMemberAccess(parameterExpression, typeof (Cook).GetProperty("Name")));
       var query = Cooks
-          .Where (Expression.Lambda<Func<Cook, bool>> (vbCompareStringExpression, parameterExpression))
-          .Select (c => c.Name);
+          .Where(Expression.Lambda<Func<Cook, bool>>(vbCompareStringExpression, parameterExpression))
+          .Select(c => c.Name);
 
-      CheckQuery (
+      CheckQuery(
           query,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[Name] IS NULL)");
     }

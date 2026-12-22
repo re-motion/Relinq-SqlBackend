@@ -36,8 +36,8 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     protected SqlEntityExpression (Type entityType, string tableAlias, string entityName, Func<SqlEntityExpression, Expression> identityExpressionGenerator)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableAlias), tableAlias);
-      ArgumentUtility.CheckNotNull (nameof(identityExpressionGenerator), identityExpressionGenerator);
+      ArgumentUtility.CheckNotNull(nameof(tableAlias), tableAlias);
+      ArgumentUtility.CheckNotNull(nameof(identityExpressionGenerator), identityExpressionGenerator);
 
       _entityType = entityType;
       _tableAlias = tableAlias;
@@ -85,16 +85,16 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public Expression GetIdentityExpression ()
     {
-      return _identityExpressionGenerator (this);
+      return _identityExpressionGenerator(this);
     }
 
     protected override Expression Accept (ExpressionVisitor visitor)
     {
       var specificVisitor = visitor as IResolvedSqlExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlEntity (this);
+        return specificVisitor.VisitSqlEntity(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
   }
 }

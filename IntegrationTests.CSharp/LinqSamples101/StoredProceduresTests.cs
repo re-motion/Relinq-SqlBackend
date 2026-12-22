@@ -50,9 +50,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlStoredProc01 ()
     {
-      int count = DB.CustomersCountByRegion ("WA");
+      int count = DB.CustomersCountByRegion("WA");
 
-      TestExecutor.Execute (count, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(count, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -61,9 +61,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlStoredProc02 ()
     {
-      ISingleResult<CustomersByCityResult> result = DB.CustomersByCity ("London");
+      ISingleResult<CustomersByCityResult> result = DB.CustomersByCity("London");
 
-      TestExecutor.Execute (result, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(result, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -75,10 +75,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlStoredProc03_1 ()
     {
-      IMultipleResults result = DB.WholeOrPartialCustomersSet (1);
-      IEnumerable<WholeCustomersSetResult> shape1 = result.GetResult<WholeCustomersSetResult> ();
+      IMultipleResults result = DB.WholeOrPartialCustomersSet(1);
+      IEnumerable<WholeCustomersSetResult> shape1 = result.GetResult<WholeCustomersSetResult>();
 
-      TestExecutor.Execute (shape1, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(shape1, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -90,10 +90,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlStoredProc03_2 ()
     {
-      IMultipleResults result = DB.WholeOrPartialCustomersSet (2);
-      IEnumerable<PartialCustomersSetResult> shape2 = result.GetResult<PartialCustomersSetResult> ();
+      IMultipleResults result = DB.WholeOrPartialCustomersSet(2);
+      IEnumerable<PartialCustomersSetResult> shape2 = result.GetResult<PartialCustomersSetResult>();
 
-      TestExecutor.Execute (shape2, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(shape2, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -102,10 +102,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlStoredProc04_1 ()
     {
-      IMultipleResults result = DB.GetCustomerAndOrders ("SEVES");
+      IMultipleResults result = DB.GetCustomerAndOrders("SEVES");
 
-      IEnumerable<CustomerResultSet> customer = result.GetResult<CustomerResultSet> ();
-      TestExecutor.Execute (customer, MethodBase.GetCurrentMethod ());
+      IEnumerable<CustomerResultSet> customer = result.GetResult<CustomerResultSet>();
+      TestExecutor.Execute(customer, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -114,10 +114,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlStoredProc04_2 ()
     {
-      IMultipleResults result = DB.GetCustomerAndOrders ("SEVES");
+      IMultipleResults result = DB.GetCustomerAndOrders("SEVES");
 
-      IEnumerable<OrdersResultSet> orders = result.GetResult<OrdersResultSet> ();
-      TestExecutor.Execute (orders, MethodBase.GetCurrentMethod ());
+      IEnumerable<OrdersResultSet> orders = result.GetResult<OrdersResultSet>();
+      TestExecutor.Execute(orders, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -132,9 +132,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       // Out parameters are passed by ref, to support scenarios where
       // the parameter is 'in/out'.  In this case, the parameter is only
       // 'out'.
-      DB.CustomerTotalSales (customerID, ref totalSales);
+      DB.CustomerTotalSales(customerID, ref totalSales);
 
-      TestExecutor.Execute (totalSales, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(totalSales, MethodBase.GetCurrentMethod());
     }
   }
 }

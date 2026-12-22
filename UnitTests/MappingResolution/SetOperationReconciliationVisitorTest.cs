@@ -35,46 +35,46 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [SetUp]
     public void SetUp ()
     {
-      _stageMock = new Mock<IMappingResolutionStage> (MockBehavior.Strict);
-      _reconciliationContextMock = new Mock<ISetOperationReconciliationContext> (MockBehavior.Strict);
+      _stageMock = new Mock<IMappingResolutionStage>(MockBehavior.Strict);
+      _reconciliationContextMock = new Mock<ISetOperationReconciliationContext>(MockBehavior.Strict);
     }
 
     [Test]
     public void ApplyReconciliation_SqlEntity_RequiringReconciliation_AppliesReconciliationViaStage ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Cook));
-      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Cook));
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
 
       _reconciliationContextMock
-          .Setup (mock => mock.IsReconciliationRequired (entityExpression))
-          .Returns (true)
+          .Setup(mock => mock.IsReconciliationRequired(entityExpression))
+          .Returns(true)
           .Verifiable();
       _stageMock
-          .Setup (mock => mock.ApplySetOperationReconciliationContext (entityExpression, _reconciliationContextMock.Object))
-          .Returns (fakeResult)
+          .Setup(mock => mock.ApplySetOperationReconciliationContext(entityExpression, _reconciliationContextMock.Object))
+          .Returns(fakeResult)
           .Verifiable();
 
-      var result = SetOperationReconciliationVisitor.ApplyReconciliation (entityExpression, _reconciliationContextMock.Object, _stageMock.Object);
+      var result = SetOperationReconciliationVisitor.ApplyReconciliation(entityExpression, _reconciliationContextMock.Object, _stageMock.Object);
 
       _reconciliationContextMock.Verify();
       _stageMock.Verify();
-      Assert.That (result, Is.SameAs (fakeResult));
+      Assert.That(result, Is.SameAs(fakeResult));
     }
 
     [Test]
     public void ApplyReconciliation_SqlEntity_NotRequiringReconciliation_ReturnsSameExpression ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Cook));
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
 
       _reconciliationContextMock
-          .Setup (mock => mock.IsReconciliationRequired (entityExpression))
-          .Returns (false)
+          .Setup(mock => mock.IsReconciliationRequired(entityExpression))
+          .Returns(false)
           .Verifiable();
 
-      var result = SetOperationReconciliationVisitor.ApplyReconciliation (entityExpression, _reconciliationContextMock.Object, _stageMock.Object);
+      var result = SetOperationReconciliationVisitor.ApplyReconciliation(entityExpression, _reconciliationContextMock.Object, _stageMock.Object);
 
       _reconciliationContextMock.Verify();
-      Assert.That (result, Is.SameAs (entityExpression));
+      Assert.That(result, Is.SameAs(entityExpression));
     }
 
     [Test]
@@ -82,30 +82,30 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var columnExpression = SqlStatementModelObjectMother.CreateSqlColumn();
 
-      var result = SetOperationReconciliationVisitor.ApplyReconciliation (columnExpression, _reconciliationContextMock.Object, _stageMock.Object);
+      var result = SetOperationReconciliationVisitor.ApplyReconciliation(columnExpression, _reconciliationContextMock.Object, _stageMock.Object);
 
-      Assert.That (result, Is.SameAs (columnExpression));
+      Assert.That(result, Is.SameAs(columnExpression));
     }
 
     [Test]
     public void ApplyReconciliation_SqlEntityConstant_ReturnsSameExpression ()
     {
-      var entityConstantExpression = new SqlEntityConstantExpression (typeof (Cook), new Cook(), Expression.Constant (0));
+      var entityConstantExpression = new SqlEntityConstantExpression(typeof (Cook), new Cook(), Expression.Constant(0));
 
-      var result = SetOperationReconciliationVisitor.ApplyReconciliation (
+      var result = SetOperationReconciliationVisitor.ApplyReconciliation(
           entityConstantExpression, _reconciliationContextMock.Object, _stageMock.Object);
 
-      Assert.That (result, Is.SameAs (entityConstantExpression));
+      Assert.That(result, Is.SameAs(entityConstantExpression));
     }
 
     [Test]
     public void ApplyReconciliation_NonSqlSpecificExpression_ReturnsSameExpression ()
     {
-      var expression = Expression.Constant (0);
+      var expression = Expression.Constant(0);
 
-      var result = SetOperationReconciliationVisitor.ApplyReconciliation (expression, _reconciliationContextMock.Object, _stageMock.Object);
+      var result = SetOperationReconciliationVisitor.ApplyReconciliation(expression, _reconciliationContextMock.Object, _stageMock.Object);
 
-      Assert.That (result, Is.SameAs (expression));
+      Assert.That(result, Is.SameAs(expression));
     }
   }
 }

@@ -39,27 +39,27 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     [SetUp]
     public void SetUp ()
     {
-      _generator = new UniqueIdentifierGenerator ();
-      _stage = new DefaultSqlPreparationStage (new CompoundMethodCallTransformerProvider (), new ResultOperatorHandlerRegistry (), _generator);
-      _handler = new SumResultOperatorHandler ();
-      _sqlStatementBuilder = new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatement ())
+      _generator = new UniqueIdentifierGenerator();
+      _stage = new DefaultSqlPreparationStage(new CompoundMethodCallTransformerProvider(), new ResultOperatorHandlerRegistry(), _generator);
+      _handler = new SumResultOperatorHandler();
+      _sqlStatementBuilder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement())
       {
-        DataInfo = new StreamedSequenceInfo (typeof (int[]), Expression.Constant (5))
+        DataInfo = new StreamedSequenceInfo(typeof (int[]), Expression.Constant(5))
       };
-      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext ();
+      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
     }
 
     [Test]
     public void HandleResultOperator ()
     {
-      _sqlStatementBuilder.SelectProjection = new NamedExpression (null, _sqlStatementBuilder.SelectProjection);
-      var averageResultOperator = new SumResultOperator ();
+      _sqlStatementBuilder.SelectProjection = new NamedExpression(null, _sqlStatementBuilder.SelectProjection);
+      var averageResultOperator = new SumResultOperator();
 
-      _handler.HandleResultOperator (averageResultOperator, _sqlStatementBuilder, _generator, _stage, _context);
+      _handler.HandleResultOperator(averageResultOperator, _sqlStatementBuilder, _generator, _stage, _context);
 
-      Assert.That (((AggregationExpression) _sqlStatementBuilder.SelectProjection).AggregationModifier, Is.EqualTo (AggregationModifier.Sum));
-      Assert.That (_sqlStatementBuilder.DataInfo, Is.TypeOf (typeof (StreamedScalarValueInfo)));
-      Assert.That (((StreamedScalarValueInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo (typeof (int)));
+      Assert.That(((AggregationExpression) _sqlStatementBuilder.SelectProjection).AggregationModifier, Is.EqualTo(AggregationModifier.Sum));
+      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof (StreamedScalarValueInfo)));
+      Assert.That(((StreamedScalarValueInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof (int)));
     }
     
   }

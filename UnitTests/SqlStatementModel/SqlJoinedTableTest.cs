@@ -33,26 +33,26 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void SameType ()
     {
       var oldJoinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook();
-      var sqlJoinedTable = new SqlJoinedTable (oldJoinInfo, JoinSemantics.Left);
+      var sqlJoinedTable = new SqlJoinedTable(oldJoinInfo, JoinSemantics.Left);
 
-      var newJoinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_CookSubstitution ();
+      var newJoinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_CookSubstitution();
       sqlJoinedTable.JoinInfo = newJoinInfo;
 
-      Assert.That (sqlJoinedTable.JoinInfo.ItemType, Is.EqualTo (newJoinInfo.ItemType));
-      Assert.That (sqlJoinedTable.JoinSemantics, Is.EqualTo (JoinSemantics.Left));
+      Assert.That(sqlJoinedTable.JoinInfo.ItemType, Is.EqualTo(newJoinInfo.ItemType));
+      Assert.That(sqlJoinedTable.JoinSemantics, Is.EqualTo(JoinSemantics.Left));
     }
 
     [Test]
     public void DifferentType ()
     {
       var oldJoinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook();
-      var sqlJoinedTable = new SqlJoinedTable (oldJoinInfo, JoinSemantics.Left);
+      var sqlJoinedTable = new SqlJoinedTable(oldJoinInfo, JoinSemantics.Left);
       var newJoinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenRestaurant();
 
-      Assert.That (
+      Assert.That(
           () => sqlJoinedTable.JoinInfo = newJoinInfo,
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Parameter 'value' has type 'Remotion.Linq.SqlBackend.UnitTests.TestDomain.Restaurant' "
                   + "when type 'Remotion.Linq.SqlBackend.UnitTests.TestDomain.Cook' was expected.",
                   "value"));
@@ -61,57 +61,57 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      var oldJoinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook ();
-      var sqlJoinedTable = new SqlJoinedTable (oldJoinInfo, JoinSemantics.Left);
+      var oldJoinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook();
+      var sqlJoinedTable = new SqlJoinedTable(oldJoinInfo, JoinSemantics.Left);
 
       var visitorMock = new Mock<ISqlTableBaseVisitor>();
-      visitorMock.Setup (mock => mock.VisitSqlJoinedTable (sqlJoinedTable)).Verifiable();
+      visitorMock.Setup(mock => mock.VisitSqlJoinedTable(sqlJoinedTable)).Verifiable();
 
-      sqlJoinedTable.Accept (visitorMock.Object);
+      sqlJoinedTable.Accept(visitorMock.Object);
 
       visitorMock.Verify();
-      Assert.That (sqlJoinedTable.JoinSemantics, Is.EqualTo (JoinSemantics.Left));
+      Assert.That(sqlJoinedTable.JoinSemantics, Is.EqualTo(JoinSemantics.Left));
     }
 
     [Test]
     public void Accept_ITableInfoVisitor ()
     {
       var oldJoinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook();
-      var sqlJoinedTable = new SqlJoinedTable (oldJoinInfo, JoinSemantics.Left);
-      var fakeResult = new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c");
+      var sqlJoinedTable = new SqlJoinedTable(oldJoinInfo, JoinSemantics.Left);
+      var fakeResult = new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c");
 
       var visitorMock = new Mock<ITableInfoVisitor>();
       visitorMock
-          .Setup (mock => mock.VisitSqlJoinedTable (sqlJoinedTable))
-          .Returns (fakeResult)
+          .Setup(mock => mock.VisitSqlJoinedTable(sqlJoinedTable))
+          .Returns(fakeResult)
           .Verifiable();
 
-      var result = ((ITableInfo) sqlJoinedTable).Accept (visitorMock.Object);
+      var result = ((ITableInfo) sqlJoinedTable).Accept(visitorMock.Object);
 
       visitorMock.Verify();
-      Assert.That (result, Is.SameAs (fakeResult));
+      Assert.That(result, Is.SameAs(fakeResult));
     }
 
     [Test]
     public new void ToString ()
     {
-      var joinedTable = new SqlJoinedTable (SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook(), JoinSemantics.Left);
+      var joinedTable = new SqlJoinedTable(SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook(), JoinSemantics.Left);
 
-      var result = joinedTable.ToString ();
+      var result = joinedTable.ToString();
 
-      Assert.That (result, Is.EqualTo ("LEFT JOIN Kitchen.Cook"));
+      Assert.That(result, Is.EqualTo("LEFT JOIN Kitchen.Cook"));
     }
 
     [Test]
     public void ToString_WithJoins ()
     {
-      var joinedTable = new SqlJoinedTable (SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook(), JoinSemantics.Left);
-      var joinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook ();
-      var memberInfo = typeof (Kitchen).GetProperty ("Cook");
-      joinedTable.GetOrAddLeftJoin (joinInfo, memberInfo);
+      var joinedTable = new SqlJoinedTable(SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook(), JoinSemantics.Left);
+      var joinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook();
+      var memberInfo = typeof (Kitchen).GetProperty("Cook");
+      joinedTable.GetOrAddLeftJoin(joinInfo, memberInfo);
 
-      var result = joinedTable.ToString ();
-      Assert.That (result, Is.EqualTo ("LEFT JOIN Kitchen.Cook LEFT JOIN Kitchen.Cook"));
+      var result = joinedTable.ToString();
+      Assert.That(result, Is.EqualTo("LEFT JOIN Kitchen.Cook LEFT JOIN Kitchen.Cook"));
     }
   }
 }

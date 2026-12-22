@@ -33,18 +33,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void NamedEntity ()
     {
       // from c in Cooks select c [with name = "inner"]
-      var subMainFromClause = new MainFromClause ("c", typeof(Cook), Expression.Constant (Cooks));
-      var subSelectClause = new SelectClause (new NamedExpression ("inner", new QuerySourceReferenceExpression (subMainFromClause)));
-      var subQuery = new QueryModel (subMainFromClause, subSelectClause);
+      var subMainFromClause = new MainFromClause("c", typeof(Cook), Expression.Constant(Cooks));
+      var subSelectClause = new SelectClause(new NamedExpression("inner", new QuerySourceReferenceExpression(subMainFromClause)));
+      var subQuery = new QueryModel(subMainFromClause, subSelectClause);
 
       // from x in (subQuery) where x.ID == null select x
-      var outerMainFromClause = new MainFromClause ("x", typeof(Cook), new SubQueryExpression (subQuery));
-      var outerWhereClause = new WhereClause(Expression.Equal(Expression.MakeMemberAccess (new QuerySourceReferenceExpression (outerMainFromClause), typeof (Cook).GetProperty ("ID")), Expression.Constant (1)));
-      var outerSelectClause = new SelectClause (new QuerySourceReferenceExpression (outerMainFromClause));
-      var outerQuery = new QueryModel (outerMainFromClause, outerSelectClause);
-      outerQuery.BodyClauses.Add (outerWhereClause);
+      var outerMainFromClause = new MainFromClause("x", typeof(Cook), new SubQueryExpression(subQuery));
+      var outerWhereClause = new WhereClause(Expression.Equal(Expression.MakeMemberAccess(new QuerySourceReferenceExpression(outerMainFromClause), typeof (Cook).GetProperty("ID")), Expression.Constant(1)));
+      var outerSelectClause = new SelectClause(new QuerySourceReferenceExpression(outerMainFromClause));
+      var outerQuery = new QueryModel(outerMainFromClause, outerSelectClause);
+      outerQuery.BodyClauses.Add(outerWhereClause);
 
-      CheckQuery (
+      CheckQuery(
           outerQuery, 
           "SELECT [q0].[inner_ID] AS [ID],[q0].[inner_FirstName] AS [FirstName],[q0].[inner_Name] AS [Name],"
           + "[q0].[inner_IsStarredCook] AS [IsStarredCook],[q0].[inner_IsFullTimeCook] AS [IsFullTimeCook],"

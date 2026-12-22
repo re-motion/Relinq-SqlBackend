@@ -39,17 +39,17 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
 
     public new Expression VisitNew (NewExpression expression)
     {
-      return base.VisitNew (expression);
+      return base.VisitNew(expression);
     }
 
     public new Expression VisitMethodCall (MethodCallExpression expression)
     {
-      return base.VisitMethodCall (expression);
+      return base.VisitMethodCall(expression);
     }
 
     public new Expression VisitUnary (UnaryExpression expression)
     {
-      return base.VisitUnary (expression);
+      return base.VisitUnary(expression);
     }
   }
 }

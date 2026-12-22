@@ -35,7 +35,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     public SqlSubStatementExpression (SqlStatement sqlStatement)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlStatement), sqlStatement);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatement), sqlStatement);
 
       _sqlStatement = sqlStatement;
     }
@@ -64,13 +64,13 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     protected override Expression Accept (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
       var specificVisitor = visitor as ISqlSubStatementVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlSubStatement (this);
+        return specificVisitor.VisitSqlSubStatement(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
@@ -80,8 +80,8 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     
     public SqlTable ConvertToSqlTable (string uniqueIdentifier)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(uniqueIdentifier), uniqueIdentifier);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(uniqueIdentifier), uniqueIdentifier);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(uniqueIdentifier), uniqueIdentifier);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(uniqueIdentifier), uniqueIdentifier);
       
       var joinSemantic = CalculateJoinSemantic();
 
@@ -89,10 +89,10 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
       if (SqlStatement.DataInfo is StreamedSequenceInfo)
         sequenceStatement = SqlStatement;
       else
-        sequenceStatement = ConvertValueStatementToSequenceStatement ();
+        sequenceStatement = ConvertValueStatementToSequenceStatement();
 
-      var resolvedSubStatementTableInfo = new ResolvedSubStatementTableInfo (uniqueIdentifier, sequenceStatement);
-      return new SqlTable (resolvedSubStatementTableInfo, joinSemantic);
+      var resolvedSubStatementTableInfo = new ResolvedSubStatementTableInfo(uniqueIdentifier, sequenceStatement);
+      return new SqlTable(resolvedSubStatementTableInfo, joinSemantic);
     }
 
     private JoinSemantics CalculateJoinSemantic ()
@@ -106,15 +106,15 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     private SqlStatement ConvertValueStatementToSequenceStatement ()
     {
-      var newDataInfo = new StreamedSequenceInfo (typeof (IEnumerable<>).MakeGenericType (SqlStatement.DataInfo.DataType), SqlStatement.SelectProjection);
+      var newDataInfo = new StreamedSequenceInfo(typeof (IEnumerable<>).MakeGenericType(SqlStatement.DataInfo.DataType), SqlStatement.SelectProjection);
 
-      var adjustedStatementBuilder = new SqlStatementBuilder (SqlStatement) { DataInfo = newDataInfo };
+      var adjustedStatementBuilder = new SqlStatementBuilder(SqlStatement) { DataInfo = newDataInfo };
       if (SqlStatement.DataInfo is StreamedSingleValueInfo && SqlStatement.SqlTables.Count!=0)
       {
         // A sub-statement might use a different TopExpression than 1 (or none at all) in order to provoke a SQL error when more than one item is 
         // returned. When we convert the statement to a sequence statement, however, we must ensure that the exact "only 1 value is returned" 
         // semantics is ensured because we can't provoke a SQL error (but instead would return strange result sets).
-        adjustedStatementBuilder.TopExpression = new SqlLiteralExpression (1);
+        adjustedStatementBuilder.TopExpression = new SqlLiteralExpression(1);
       }
 
       return adjustedStatementBuilder.GetSqlStatement();

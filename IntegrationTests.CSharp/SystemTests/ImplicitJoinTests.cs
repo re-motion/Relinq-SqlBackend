@@ -50,7 +50,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where o.Customer.CustomerID == "SUPRD"
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

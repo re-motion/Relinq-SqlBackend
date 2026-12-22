@@ -48,7 +48,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     public void LinqToSqlCount01 ()
     {
       var q = DB.Customers.Count();
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
     
     ///<summary>
@@ -57,8 +57,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlCount02 ()
     {
-      var q = DB.Products.Count (p => !p.Discontinued);
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Products.Count(p => !p.Discontinued);
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
     
     /// <summary>
@@ -67,8 +67,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlCount03 ()
     {
-      var q = DB.Orders.Select (o => o.Freight).Sum();
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Orders.Select(o => o.Freight).Sum();
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -77,8 +77,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlCount04 ()
     {
-      var q = DB.Products.Sum (p => p.UnitsOnOrder);
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Products.Sum(p => p.UnitsOnOrder);
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
     
     /// <summary>
@@ -87,8 +87,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlCount05 ()
     {
-      var q = DB.Products.Select (p => p.UnitPrice).Min();
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Products.Select(p => p.UnitPrice).Min();
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
     
     /// <summary>
@@ -97,8 +97,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlCount06 ()
     {
-      var q = DB.Orders.Min (o => o.Freight);
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Orders.Min(o => o.Freight);
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -117,11 +117,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
                      CategoryID = g.Key,
                      CheapestProducts =
               from p2 in g
-              where p2.UnitPrice == g.Min (p3 => p3.UnitPrice)
+              where p2.UnitPrice == g.Min(p3 => p3.UnitPrice)
               select p2
                  };
 
-      TestExecutor.Execute (categories, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(categories, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -130,8 +130,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlCount08 ()
     {
-      var q = DB.Employees.Select (e => e.HireDate).Max();
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Employees.Select(e => e.HireDate).Max();
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -140,8 +140,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlCount09 ()
     {
-      var q = DB.Products.Max (p => p.UnitsInStock);
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Products.Max(p => p.UnitsInStock);
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
     
     /// <summary>
@@ -160,11 +160,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
                      g.Key,
                      MostExpensiveProducts =
               from p2 in g
-              where p2.UnitPrice == g.Max (p3 => p3.UnitPrice)
+              where p2.UnitPrice == g.Max(p3 => p3.UnitPrice)
               select p2
                  };
 
-      TestExecutor.Execute (categories, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(categories, MethodBase.GetCurrentMethod());
     }
 
 
@@ -174,8 +174,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlCount11 ()
     {
-      var q = DB.Orders.Select (o => o.Freight).Average();
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Orders.Select(o => o.Freight).Average();
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
 
@@ -185,8 +185,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlCount12 ()
     {
-      var q = DB.Products.Average (p => p.UnitPrice);
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Products.Average(p => p.UnitPrice);
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
 
@@ -206,11 +206,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
                      g.Key,
                      ExpensiveProducts =
               from p2 in g
-              where p2.UnitPrice > g.Average (p3 => p3.UnitPrice)
+              where p2.UnitPrice > g.Average(p3 => p3.UnitPrice)
               select p2
                  };
 
-      TestExecutor.Execute (categories, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(categories, MethodBase.GetCurrentMethod());
     }
   }
 }

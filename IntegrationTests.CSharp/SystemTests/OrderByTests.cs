@@ -53,7 +53,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
                 select c)
           select i;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -65,10 +65,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
               (from c in DB.Customers
                 where c == o.Customer
                 orderby c.City
-                select c).Take (10)
+                select c).Take(10)
           select i;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -84,7 +84,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
                   .Single() != null && o.EmployeeID < 6
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -100,7 +100,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
                   .Count() > 0 && o.EmployeeID < 6
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

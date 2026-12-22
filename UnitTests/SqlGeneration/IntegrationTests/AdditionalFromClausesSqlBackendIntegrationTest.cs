@@ -28,7 +28,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void SimpleAdditionalFromClause_TwoTables ()
     {
-      CheckQuery (
+      CheckQuery(
           from s in Cooks from k in Kitchens select s.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] CROSS JOIN [KitchenTable] AS [t1]");
     }
@@ -36,15 +36,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void SelectMany_WithoutResultSelector ()
     {
-      CheckQuery (
-          Cooks.SelectMany (c => Kitchens).Select (k => k.ID),
+      CheckQuery(
+          Cooks.SelectMany(c => Kitchens).Select(k => k.ID),
           "SELECT [t1].[ID] AS [value] FROM [CookTable] AS [t0] CROSS JOIN [KitchenTable] AS [t1]");
     }
 
     [Test]
     public void SimpleAdditionalFromClause_ThreeTables ()
     {
-      CheckQuery (
+      CheckQuery(
           from s in Cooks from k in Kitchens from r in Restaurants select k.Name,
           "SELECT [t1].[Name] AS [value] FROM [CookTable] AS [t0] CROSS JOIN [KitchenTable] AS [t1] CROSS JOIN [RestaurantTable] AS [t2]");
     }
@@ -52,19 +52,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void SimpleAdditionalFromClause_WithJoins ()
     {
-      CheckQuery (
+      CheckQuery(
           from s in Cooks from k in Kitchens where s.Substitution.Name == "Hugo" select k.Cook.FirstName,
           "SELECT [t2].[FirstName] AS [value] FROM [CookTable] AS [t0] " +
           "LEFT OUTER JOIN [CookTable] AS [t3] ON ([t0].[ID] = [t3].[SubstitutedID]) " +
           "CROSS JOIN [KitchenTable] AS [t1] LEFT OUTER JOIN [CookTable] AS [t2] ON ([t1].[ID] = [t2].[KitchenID]) WHERE ([t3].[Name] = @1)",
-          new CommandParameter ("@1", "Hugo")
+          new CommandParameter("@1", "Hugo")
           );
     }
 
     [Test]
     public void AdditionalFromClause_WithMemberAccess ()
     {
-      CheckQuery (
+      CheckQuery(
           from s in Cooks from a in s.Assistants select a.Name,
           "SELECT [t1].[Name] AS [value] FROM [CookTable] AS [t0] "
           + "CROSS JOIN [CookTable] AS [t1] WHERE ([t0].[ID] = [t1].[AssistedID])"
@@ -74,7 +74,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void AdditionalFromClause_WithMemberAccess_AndCrossJoin ()
     {
-      CheckQuery (
+      CheckQuery(
           from s in Cooks from a in s.Assistants from r in Restaurants from c in r.Cooks where a.Name != null select c.Name,
           "SELECT [t3].[Name] AS [value] FROM [CookTable] AS [t0] "
           + "CROSS JOIN [CookTable] AS [t1] "
@@ -90,7 +90,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Ignore ("TODO 3021")]
     public void AdditionalFromClause_WithNestedItemsFrom ()
     {
-      CheckQuery (
+      CheckQuery(
         from c in Cooks
         let nested = new { Source = Cooks }
         from y in nested.Source

@@ -30,7 +30,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
   {
     public ColumnID (string columnName, int position)
     {
-      ArgumentUtility.CheckNotNull (nameof(columnName), columnName);
+      ArgumentUtility.CheckNotNull(nameof(columnName), columnName);
 
       ColumnName = columnName;
       Position = position;
@@ -41,7 +41,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     public override string ToString ()
     {
-      return string.Format ("col: {0} ({1})", ColumnName, Position);
+      return string.Format("col: {0} ({1})", ColumnName, Position);
     }
   }
 }

@@ -43,10 +43,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _stage = CreateDefaultSqlPreparationStage();
       _handler = new ConcatResultOperatorHandler();
 
-      var selectProjection = ExpressionHelper.CreateExpression (typeof (int));
+      var selectProjection = ExpressionHelper.CreateExpression(typeof (int));
       _sqlStatementBuilder = new SqlStatementBuilder
                              {
-                                 DataInfo = new StreamedSequenceInfo (typeof (int[]), selectProjection),
+                                 DataInfo = new StreamedSequenceInfo(typeof (int[]), selectProjection),
                                  SelectProjection = selectProjection
                              };
       _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
@@ -57,16 +57,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     {
       var resultOperator = CreateValidResultOperator();
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
 
-      Assert.That (_sqlStatementBuilder.SetOperationCombinedStatements, Has.Count.EqualTo (1));
-      Assert.That (_sqlStatementBuilder.SetOperationCombinedStatements[0].SetOperation, Is.EqualTo (SetOperation.UnionAll));
+      Assert.That(_sqlStatementBuilder.SetOperationCombinedStatements, Has.Count.EqualTo(1));
+      Assert.That(_sqlStatementBuilder.SetOperationCombinedStatements[0].SetOperation, Is.EqualTo(SetOperation.UnionAll));
     }
 
     private static ConcatResultOperator CreateValidResultOperator ()
     {
-      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement (Expression.Constant (0));
-      return new ConcatResultOperator ("x", typeof (int), new SqlSubStatementExpression (sqlStatement));
+      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement(Expression.Constant(0));
+      return new ConcatResultOperator("x", typeof (int), new SqlSubStatementExpression(sqlStatement));
     }
   }
 }

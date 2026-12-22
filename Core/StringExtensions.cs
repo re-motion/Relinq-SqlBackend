@@ -25,27 +25,27 @@ namespace Remotion.Linq.SqlBackend
   {
     public static bool SqlLike (this string source, string pattern)
     {
-      throw new NotImplementedException ("This method is only meant for translation to SQL.");
+      throw new NotImplementedException("This method is only meant for translation to SQL.");
     }
 
     public static bool SqlContainsFulltext (this string source, string searchCondition)
     {
-      throw new NotImplementedException ("This method is only meant for translation to SQL.");
+      throw new NotImplementedException("This method is only meant for translation to SQL.");
     }
 
     public static bool SqlContainsFulltext (this string source, string searchCondition, string language)
     {
-      throw new NotImplementedException ("This method is only meant for translation to SQL.");
+      throw new NotImplementedException("This method is only meant for translation to SQL.");
     }
 
     public static bool SqlContainsFreetext (this string source, string searchCondition)
     {
-      throw new NotImplementedException ("This method is only meant for translation to SQL.");
+      throw new NotImplementedException("This method is only meant for translation to SQL.");
     }
 
     public static bool SqlContainsFreetext (this string source, string searchCondition, string language)
     {
-      throw new NotImplementedException ("This method is only meant for translation to SQL.");
+      throw new NotImplementedException("This method is only meant for translation to SQL.");
     }
   }
 }

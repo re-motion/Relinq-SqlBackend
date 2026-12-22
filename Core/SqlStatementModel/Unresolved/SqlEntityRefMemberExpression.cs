@@ -35,10 +35,10 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Unresolved
     
     public SqlEntityRefMemberExpression (SqlEntityExpression originatingEntity, MemberInfo memberInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(originatingEntity), originatingEntity);
-      ArgumentUtility.CheckNotNull (nameof(memberInfo), memberInfo); 
+      ArgumentUtility.CheckNotNull(nameof(originatingEntity), originatingEntity);
+      ArgumentUtility.CheckNotNull(nameof(memberInfo), memberInfo); 
 
-      _type = ReflectionUtility.GetMemberReturnType (memberInfo);
+      _type = ReflectionUtility.GetMemberReturnType(memberInfo);
       _originatingEntity = originatingEntity;
       _memberInfo = memberInfo;
     }
@@ -65,24 +65,24 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Unresolved
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
       return this;
     }
 
     protected override Expression Accept (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
       var specificVisitor = visitor as ISqlEntityRefMemberExpressionVisitor;
       if (specificVisitor != null)
         return specificVisitor.VisitSqlEntityRefMember(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
     {
-      return string.Format ("{0}.[{1}]", _originatingEntity, _memberInfo.Name);
+      return string.Format("{0}.[{1}]", _originatingEntity, _memberInfo.Name);
     }
   }
 }

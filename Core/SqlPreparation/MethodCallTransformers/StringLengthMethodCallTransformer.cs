@@ -31,17 +31,17 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
     public static readonly MethodInfo[] SupportedMethods =
         new[]
         {
-            MethodCallTransformerUtility.GetInstanceMethod (typeof (string), "get_Length")
+            MethodCallTransformerUtility.GetInstanceMethod(typeof (string), "get_Length")
         };
 
     public Expression Transform (MethodCallExpression methodCallExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodCallExpression), methodCallExpression);
+      ArgumentUtility.CheckNotNull(nameof(methodCallExpression), methodCallExpression);
 
-      MethodCallTransformerUtility.CheckArgumentCount (methodCallExpression, 0);
-      MethodCallTransformerUtility.CheckInstanceMethod (methodCallExpression);
+      MethodCallTransformerUtility.CheckArgumentCount(methodCallExpression, 0);
+      MethodCallTransformerUtility.CheckInstanceMethod(methodCallExpression);
 
-      return new SqlLengthExpression (methodCallExpression.Object);
+      return new SqlLengthExpression(methodCallExpression.Object);
     }
   }
 }

@@ -43,7 +43,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
     public new Expression VisitQuerySourceReference (QuerySourceReferenceExpression expression)
     {
-      return base.VisitQuerySourceReference (expression);
+      return base.VisitQuerySourceReference(expression);
     }
   }
 }

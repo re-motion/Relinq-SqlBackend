@@ -24,7 +24,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
   [Database (Name = "DATACONTEXT")]
   internal class DataContextTestClass : DataContext
   {
-    private static readonly MappingSource mappingSource = new AttributeMappingSource ();
+    private static readonly MappingSource mappingSource = new AttributeMappingSource();
 
     #region constructors
 
@@ -46,7 +46,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
     {
       private string _CustomerID;
       private string _CompanyName;
-      private readonly EntitySet<Order> _Orders = new EntitySet<Order> ();
+      private readonly EntitySet<Order> _Orders = new EntitySet<Order>();
 
       [Column (Storage = "_CustomerID", DbType = "NChar(5) NOT NULL", CanBeNull = false, IsPrimaryKey = true)]
       public string CustomerID
@@ -69,7 +69,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
       public EntitySet<Order> Orders
       {
         get { return _Orders; }
-        set { _Orders.Assign (value); }
+        set { _Orders.Assign(value); }
       }
 
       public override bool Equals (object obj)
@@ -77,7 +77,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
         if (!(obj is Customer))
           return false;
 
-        return Equals ((Customer) obj);
+        return Equals((Customer) obj);
       }
 
       private bool Equals (Customer customer)
@@ -104,7 +104,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
 
       private string _RegionDescription;
 
-      private readonly EntitySet<Territory> _Territories = new EntitySet<Territory> ();
+      private readonly EntitySet<Territory> _Territories = new EntitySet<Territory>();
 
 
       [Column (Storage = "_RegionID", DbType = "Int NOT NULL", IsPrimaryKey = true)]
@@ -131,7 +131,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
       public EntitySet<Territory> Territories
       {
         get { return _Territories; }
-        set { _Territories.Assign (value); }
+        set { _Territories.Assign(value); }
       }
     }
 
@@ -209,12 +209,12 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
             if ((previousValue != null))
             {
               _Customer.Entity = null;
-              previousValue.Orders.Remove (this);
+              previousValue.Orders.Remove(this);
             }
             _Customer.Entity = value;
             if ((value != null))
             {
-              value.Orders.Add (this);
+              value.Orders.Add(this);
               _CustomerID = value.CustomerID;
             }
             else

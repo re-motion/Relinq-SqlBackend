@@ -33,17 +33,17 @@ namespace Remotion.Linq.SqlBackend.IntegrationTests.MediumTrust
     public void MediumTrust ()
     {
       var permissions = PermissionSets
-          .GetMediumTrust (AppDomain.CurrentDomain.BaseDirectory, Environment.MachineName)
-          .Concat (
+          .GetMediumTrust(AppDomain.CurrentDomain.BaseDirectory, Environment.MachineName)
+          .Concat(
               new IPermission[]
               {
-                  new ReflectionPermission (ReflectionPermissionFlag.MemberAccess),
+                  new ReflectionPermission(ReflectionPermissionFlag.MemberAccess),
                   // new SecurityPermission (SecurityPermissionFlag.SerializationFormatter)
               })
           .ToArray();
 
-      var testFixtureResults = SandboxTestRunner.RunTestFixturesInSandbox (new[] { typeof (UnmappedItemExceptionTest) }, permissions, null);
-      var testResults = testFixtureResults.SelectMany (r => r.TestResults).ToArray();
+      var testFixtureResults = SandboxTestRunner.RunTestFixturesInSandbox(new[] { typeof (UnmappedItemExceptionTest) }, permissions, null);
+      var testResults = testFixtureResults.SelectMany(r => r.TestResults).ToArray();
 
       foreach (var testResult in testResults)
       {
@@ -56,15 +56,15 @@ namespace Remotion.Linq.SqlBackend.IntegrationTests.MediumTrust
           var securityException = testResult.Exception as SecurityException;
           if (securityException != null)
           {
-            Console.WriteLine ("Action:");
-            Console.WriteLine (securityException.Action);
-            Console.WriteLine ("Demanded:");
-            Console.WriteLine (securityException.Demanded);
+            Console.WriteLine("Action:");
+            Console.WriteLine(securityException.Action);
+            Console.WriteLine("Demanded:");
+            Console.WriteLine(securityException.Demanded);
           }
           throw;
         }
       }
-      Assert.That (testResults.Count (r => r.Status == SandboxTestStatus.Succeeded), Is.GreaterThan (0));
+      Assert.That(testResults.Count(r => r.Status == SandboxTestStatus.Succeeded), Is.GreaterThan(0));
     }
   }
 }

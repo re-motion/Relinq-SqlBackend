@@ -30,7 +30,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     public SqlIsNotNullExpression (Expression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       _expression = expression;      
     }
@@ -52,10 +52,10 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      var newExpression = visitor.Visit (_expression);
+      var newExpression = visitor.Visit(_expression);
 
       if (newExpression != _expression)
-        return new SqlIsNotNullExpression (newExpression);
+        return new SqlIsNotNullExpression(newExpression);
       else
         return this;
     }
@@ -64,14 +64,14 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
     {
       var specificVisitor = visitor as ISqlNullCheckExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlIsNotNull (this);
+        return specificVisitor.VisitSqlIsNotNull(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
     {
-      return string.Format ("{0} IS NOT NULL", _expression);
+      return string.Format("{0} IS NOT NULL", _expression);
     }
   }
 }

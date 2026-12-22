@@ -49,7 +49,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     public SqlStatementBuilder (SqlStatement sqlStatement)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlStatement), sqlStatement);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatement), sqlStatement);
 
       DataInfo = sqlStatement.DataInfo;
       SelectProjection = sqlStatement.SelectProjection;
@@ -60,20 +60,20 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
       RowNumberSelector = sqlStatement.RowNumberSelector;
       CurrentRowNumberOffset = sqlStatement.CurrentRowNumberOffset;
 
-      SqlTables = new List<SqlTable> (sqlStatement.SqlTables);
-      Orderings = new List<Ordering> (sqlStatement.Orderings);
-      SetOperationCombinedStatements = new List<SetOperationCombinedStatement> (sqlStatement.SetOperationCombinedStatements);
+      SqlTables = new List<SqlTable>(sqlStatement.SqlTables);
+      Orderings = new List<Ordering>(sqlStatement.Orderings);
+      SetOperationCombinedStatements = new List<SetOperationCombinedStatement>(sqlStatement.SetOperationCombinedStatements);
     }
 
     public SqlStatement GetSqlStatement ()
     {
       if (DataInfo == null)
-        throw new InvalidOperationException ("A DataInfo must be set before the SqlStatement can be retrieved.");
+        throw new InvalidOperationException("A DataInfo must be set before the SqlStatement can be retrieved.");
 
       if (SelectProjection == null)
-        throw new InvalidOperationException ("A SelectProjection must be set before the SqlStatement can be retrieved.");
+        throw new InvalidOperationException("A SelectProjection must be set before the SqlStatement can be retrieved.");
       
-      return new SqlStatement (
+      return new SqlStatement(
           DataInfo,
           SelectProjection,
           SqlTables,
@@ -90,7 +90,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     public void AddWhereCondition (Expression translatedExpression)
     {
       if (WhereCondition != null)
-        WhereCondition = Expression.AndAlso (WhereCondition, translatedExpression);
+        WhereCondition = Expression.AndAlso(WhereCondition, translatedExpression);
       else
         WhereCondition = translatedExpression;
     }
@@ -110,11 +110,11 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
       {
         var sequenceInfo = DataInfo as StreamedSequenceInfo;
         if (sequenceInfo != null)
-          DataInfo = new StreamedSequenceInfo (typeof (IQueryable<>).MakeGenericType (SelectProjection.Type), SelectProjection);
+          DataInfo = new StreamedSequenceInfo(typeof (IQueryable<>).MakeGenericType(SelectProjection.Type), SelectProjection);
 
         var singleValueInfo = DataInfo as StreamedSingleValueInfo;
         if (singleValueInfo != null)
-          DataInfo = new StreamedSingleValueInfo (SelectProjection.Type, singleValueInfo.ReturnDefaultWhenEmpty);
+          DataInfo = new StreamedSingleValueInfo(SelectProjection.Type, singleValueInfo.ReturnDefaultWhenEmpty);
 
         // For scalar queries, the DataInfo never needs to be recalculated.
       }
@@ -122,42 +122,42 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     public override string ToString ()
     {
-      var sb = new StringBuilder ("SELECT ");
+      var sb = new StringBuilder("SELECT ");
       if (IsDistinctQuery)
-        sb.Append ("DISTINCT ");
+        sb.Append("DISTINCT ");
       if (TopExpression != null)
-        sb.Append ("TOP (").Append (TopExpression).Append (") ");
+        sb.Append("TOP (").Append(TopExpression).Append(") ");
       if (SelectProjection != null)
-        sb.Append (SelectProjection);
+        sb.Append(SelectProjection);
       if (SqlTables.Count > 0)
       {
-        sb.Append (" FROM ");
-        sb.Append (SqlTables.First());
-        SqlTables.Skip (1).Aggregate (sb, (builder, table) => builder.Append (", ").Append (table));
+        sb.Append(" FROM ");
+        sb.Append(SqlTables.First());
+        SqlTables.Skip(1).Aggregate(sb, (builder, table) => builder.Append(", ").Append(table));
       }
       if (WhereCondition != null)
-        sb.Append (" WHERE ").Append (WhereCondition);
+        sb.Append(" WHERE ").Append(WhereCondition);
       if (GroupByExpression != null)
-        sb.Append (" GROUP BY ").Append (GroupByExpression);
+        sb.Append(" GROUP BY ").Append(GroupByExpression);
       if (Orderings.Count > 0)
       {
-        sb.Append (" ORDER BY ");
-        Orderings.Aggregate (
+        sb.Append(" ORDER BY ");
+        Orderings.Aggregate(
             sb,
             (builder, ordering) => builder
-                                       .Append (ordering.Expression)
-                                       .Append (" ")
-                                       .Append (ordering.OrderingDirection.ToString().ToUpper()));
+                                       .Append(ordering.Expression)
+                                       .Append(" ")
+                                       .Append(ordering.OrderingDirection.ToString().ToUpper()));
       }
 
       foreach (var combinedStatement in SetOperationCombinedStatements)
       {
         sb
-            .Append (" ")
-            .Append (combinedStatement.SetOperation.ToString().ToUpper())
-            .Append (" (")
-            .Append (combinedStatement.SqlStatement)
-            .Append (")");
+            .Append(" ")
+            .Append(combinedStatement.SetOperation.ToString().ToUpper())
+            .Append(" (")
+            .Append(combinedStatement.SqlStatement)
+            .Append(")");
       }
 
       return sb.ToString();

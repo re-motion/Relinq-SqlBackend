@@ -33,38 +33,38 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     public void SetUp ()
     {
       _entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression();
-      _columnExpression = new SqlColumnReferenceExpression (typeof (string), "c", "columnName", false, _entityExpression);
+      _columnExpression = new SqlColumnReferenceExpression(typeof (string), "c", "columnName", false, _entityExpression);
     }
 
     [Test]
     public void Initialize_SetReferenceEntity ()
     {
-      Assert.That (_columnExpression.ReferencedEntity, Is.SameAs (_entityExpression));
+      Assert.That(_columnExpression.ReferencedEntity, Is.SameAs(_entityExpression));
     }
 
     [Test]
     public void Update ()
     {
-      var result = _columnExpression.Update (typeof (char), "f", "test", false);
+      var result = _columnExpression.Update(typeof (char), "f", "test", false);
 
-      var expectedResult = new SqlColumnReferenceExpression (typeof (char), "f", "test", false, _entityExpression);
+      var expectedResult = new SqlColumnReferenceExpression(typeof (char), "f", "test", false, _entityExpression);
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees (result, expectedResult);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(result, expectedResult);
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlColumnReferenceExpression, ISqlColumnExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlColumnReferenceExpression, ISqlColumnExpressionVisitor>(
           _columnExpression,
-          mock => mock.VisitSqlColumnReference (_columnExpression));
+          mock => mock.VisitSqlColumnReference(_columnExpression));
     }
 
 
     [Test]
     public void Accept_VisitorSupportingExpressionType_IResolvedSqlExpressionVisitor ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlColumnReferenceExpression, IResolvedSqlExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlColumnReferenceExpression, IResolvedSqlExpressionVisitor>(
           _columnExpression,
           mock => mock.VisitSqlColumn(_columnExpression));
     }
@@ -72,21 +72,21 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [Test]
     public void ToString_NoEntityName ()
     {
-      var referencedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Cook), null);
-      var columnExpression = new SqlColumnReferenceExpression (typeof (int), "t0", "ID", true, referencedEntity);
-      var result = columnExpression.ToString ();
+      var referencedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), null);
+      var columnExpression = new SqlColumnReferenceExpression(typeof (int), "t0", "ID", true, referencedEntity);
+      var result = columnExpression.ToString();
 
-      Assert.That (result, Is.EqualTo ("[t0].[ID] (REF)"));
+      Assert.That(result, Is.EqualTo("[t0].[ID] (REF)"));
     }
 
     [Test]
     public void ToString_WithEntityName ()
     {
-      var referencedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Cook), "e1");
-      var columnExpression = new SqlColumnReferenceExpression (typeof (int), "t0", "ID", true, referencedEntity);
-      var result = columnExpression.ToString ();
+      var referencedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), "e1");
+      var columnExpression = new SqlColumnReferenceExpression(typeof (int), "t0", "ID", true, referencedEntity);
+      var result = columnExpression.ToString();
 
-      Assert.That (result, Is.EqualTo ("[t0].[e1_ID] (REF)"));
+      Assert.That(result, Is.EqualTo("[t0].[e1_ID] (REF)"));
     }
   }
 }

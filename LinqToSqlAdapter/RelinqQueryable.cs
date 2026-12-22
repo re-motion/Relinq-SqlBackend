@@ -28,7 +28,7 @@ namespace Remotion.Linq.LinqToSqlAdapter
   public class RelinqQueryable<T> : QueryableBase<T>
   {
     public RelinqQueryable (IQueryParser queryParser, IQueryExecutor executor)
-        : base (new DefaultQueryProvider (typeof (RelinqQueryable<>), queryParser, executor))
+        : base (new DefaultQueryProvider(typeof (RelinqQueryable<>), queryParser, executor))
     {
     }
 

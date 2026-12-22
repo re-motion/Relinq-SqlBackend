@@ -32,17 +32,17 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
     public static readonly MethodInfo[] SupportedMethods =
         new[]
         {
-            MethodCallTransformerUtility.GetInstanceMethod (typeof (string), "StartsWith", typeof (string))
+            MethodCallTransformerUtility.GetInstanceMethod(typeof (string), "StartsWith", typeof (string))
         };
 
     public Expression Transform (MethodCallExpression methodCallExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodCallExpression), methodCallExpression);
+      ArgumentUtility.CheckNotNull(nameof(methodCallExpression), methodCallExpression);
 
-      MethodCallTransformerUtility.CheckArgumentCount (methodCallExpression, 1);
-      MethodCallTransformerUtility.CheckInstanceMethod (methodCallExpression);
+      MethodCallTransformerUtility.CheckArgumentCount(methodCallExpression, 1);
+      MethodCallTransformerUtility.CheckInstanceMethod(methodCallExpression);
 
-      return SqlLikeExpression.Create (methodCallExpression.Object, methodCallExpression.Arguments[0], "", "%");
+      return SqlLikeExpression.Create(methodCallExpression.Object, methodCallExpression.Arguments[0], "", "%");
     }
   }
 }

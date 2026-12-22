@@ -31,21 +31,21 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public override SqlColumnExpression Update (Type type, string owningTableAlias, string columnName, bool isPrimaryKey)
     {
-      return new SqlColumnDefinitionExpression (type, owningTableAlias, columnName, isPrimaryKey);
+      return new SqlColumnDefinitionExpression(type, owningTableAlias, columnName, isPrimaryKey);
     }
 
     protected override Expression Accept (ExpressionVisitor visitor)
     {
       var specificVisitor = visitor as ISqlColumnExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlColumnDefinition (this);
+        return specificVisitor.VisitSqlColumnDefinition(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
     {
-      return string.Format ("[{0}].[{1}]", OwningTableAlias, ColumnName);
+      return string.Format("[{0}].[{1}]", OwningTableAlias, ColumnName);
     }
   }
 }

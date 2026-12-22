@@ -80,7 +80,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public virtual void SetUp ()
     {
       _cooks = ExpressionHelper.CreateQueryable<Cook>();
-      _knives = ExpressionHelper.CreateQueryable<Knife> ();
+      _knives = ExpressionHelper.CreateQueryable<Knife>();
       _kitchens = ExpressionHelper.CreateQueryable<Kitchen>();
       _restaurants = ExpressionHelper.CreateQueryable<Restaurant>();
       _chefs = ExpressionHelper.CreateQueryable<Chef>();
@@ -93,24 +93,24 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       var generator = new UniqueIdentifierGenerator();
 
       var resultOperatorHandlerRegistry = ResultOperatorHandlerRegistry.CreateDefault();
-      var defaultSqlPreparationStage = new DefaultSqlPreparationStage (CompoundMethodCallTransformerProvider.CreateDefault(), resultOperatorHandlerRegistry, generator);
-      var sqlStatement = defaultSqlPreparationStage.PrepareSqlStatement (queryModel, null);
+      var defaultSqlPreparationStage = new DefaultSqlPreparationStage(CompoundMethodCallTransformerProvider.CreateDefault(), resultOperatorHandlerRegistry, generator);
+      var sqlStatement = defaultSqlPreparationStage.PrepareSqlStatement(queryModel, null);
 
       var resolver = new MappingResolverStub();
-      var mappingResolutionStage = new DefaultMappingResolutionStage (resolver, generator);
+      var mappingResolutionStage = new DefaultMappingResolutionStage(resolver, generator);
       var mappingResolutionContext = new MappingResolutionContext();
-      var newSqlStatement = mappingResolutionStage.ResolveSqlStatement (sqlStatement, mappingResolutionContext);
+      var newSqlStatement = mappingResolutionStage.ResolveSqlStatement(sqlStatement, mappingResolutionContext);
 
       var commandBuilder = new SqlCommandBuilder();
       var sqlGenerationStage = new DefaultSqlGenerationStage();
-      sqlGenerationStage.GenerateTextForOuterSqlStatement (commandBuilder, newSqlStatement);
+      sqlGenerationStage.GenerateTextForOuterSqlStatement(commandBuilder, newSqlStatement);
 
       return commandBuilder.GetCommand();
     }
 
     protected void CheckQuery<T> (IQueryable<T> queryable, string expectedStatement, params CommandParameter[] expectedParameters)
     {
-      CheckQuery (queryable, expectedStatement, null, expectedParameters);
+      CheckQuery(queryable, expectedStatement, null, expectedParameters);
     }
 
     protected void CheckQuery<T> (
@@ -119,7 +119,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
         Expression<Func<IDatabaseResultRow, object>> expectedInMemoryProjection,
         params CommandParameter[] expectedParameters)
     {
-      CheckQuery (queryable.Expression, expectedStatement, expectedInMemoryProjection, expectedParameters);
+      CheckQuery(queryable.Expression, expectedStatement, expectedInMemoryProjection, expectedParameters);
     }
 
     protected void CheckQuery<T> (
@@ -129,12 +129,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
         bool simplifyInMemoryProjection,
         params CommandParameter[] expectedParameters)
     {
-      CheckQuery (queryable.Expression, expectedStatement, expectedInMemoryProjection, simplifyInMemoryProjection, expectedParameters);
+      CheckQuery(queryable.Expression, expectedStatement, expectedInMemoryProjection, simplifyInMemoryProjection, expectedParameters);
     }
 
     protected void CheckQuery<T> (Expression<Func<T>> queryLambda, string expectedStatement, params CommandParameter[] expectedParameters)
     {
-      CheckQuery (queryLambda, expectedStatement, null, expectedParameters);
+      CheckQuery(queryLambda, expectedStatement, null, expectedParameters);
     }
 
     protected void CheckQuery<T> (
@@ -143,7 +143,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
         Expression<Func<IDatabaseResultRow, object>> expectedInMemoryProjection,
         params CommandParameter[] expectedParameters)
     {
-      CheckQuery (queryLambda.Body, expectedStatement, expectedInMemoryProjection, expectedParameters);
+      CheckQuery(queryLambda.Body, expectedStatement, expectedInMemoryProjection, expectedParameters);
     }
 
     protected void CheckQuery (
@@ -152,8 +152,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
         Expression<Func<IDatabaseResultRow, object>> expectedInMemoryProjection,
         params CommandParameter[] expectedParameters)
     {
-      var queryModel = ExpressionHelper.ParseQuery (queryExpression);
-      CheckQuery (queryModel, expectedStatement, expectedInMemoryProjection, expectedParameters);
+      var queryModel = ExpressionHelper.ParseQuery(queryExpression);
+      CheckQuery(queryModel, expectedStatement, expectedInMemoryProjection, expectedParameters);
     }
 
     protected void CheckQuery (
@@ -163,13 +163,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
         bool simplify,
         params CommandParameter[] expectedParameters)
     {
-      var queryModel = ExpressionHelper.ParseQuery (queryExpression);
-      CheckQuery (queryModel, expectedStatement, expectedInMemoryProjection, simplify, expectedParameters);
+      var queryModel = ExpressionHelper.ParseQuery(queryExpression);
+      CheckQuery(queryModel, expectedStatement, expectedInMemoryProjection, simplify, expectedParameters);
     }
 
     protected void CheckQuery (QueryModel queryModel, string expectedStatement, params CommandParameter[] expectedParameters)
     {
-      CheckQuery (queryModel, expectedStatement, null, expectedParameters);
+      CheckQuery(queryModel, expectedStatement, null, expectedParameters);
     }
 
     protected void CheckQuery (
@@ -178,7 +178,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
         Expression<Func<IDatabaseResultRow, object>> expectedInMemoryProjection,
         params CommandParameter[] expectedParameters)
     {
-      CheckQuery (queryModel, expectedStatement, expectedInMemoryProjection, true, expectedParameters);
+      CheckQuery(queryModel, expectedStatement, expectedInMemoryProjection, true, expectedParameters);
     }
 
     protected void CheckQuery (
@@ -188,20 +188,20 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
         bool simplifyInMemoryProjection,
         params CommandParameter[] expectedParameters)
     {
-      var result = GenerateSql (queryModel);
+      var result = GenerateSql(queryModel);
 
       try
       {
-        Assert.That (result.CommandText, Is.EqualTo (expectedStatement));
+        Assert.That(result.CommandText, Is.EqualTo(expectedStatement));
       }
       catch
       {
-        Console.WriteLine ("Full generated statement: " + result.CommandText);
-        Console.WriteLine ("Full expected statement:  " + expectedStatement);
+        Console.WriteLine("Full generated statement: " + result.CommandText);
+        Console.WriteLine("Full expected statement:  " + expectedStatement);
         throw;
       }
 
-      Assert.That (result.Parameters, Is.EqualTo (expectedParameters));
+      Assert.That(result.Parameters, Is.EqualTo(expectedParameters));
 
       if (expectedInMemoryProjection != null)
       {
@@ -209,12 +209,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
         if (simplifyInMemoryProjection)
         {
           // TODO RMLNQSQL-91: This point requires the actual method filter
-          checkedInMemoryProjection = PartialEvaluatingExpressionVisitor.EvaluateIndependentSubtrees (
+          checkedInMemoryProjection = PartialEvaluatingExpressionVisitor.EvaluateIndependentSubtrees(
               checkedInMemoryProjection,
               new TestEvaluatableExpressionFilter());
-          checkedInMemoryProjection = ReplaceConvertExpressionMarker (checkedInMemoryProjection);
+          checkedInMemoryProjection = ReplaceConvertExpressionMarker(checkedInMemoryProjection);
         }
-        SqlExpressionTreeComparer.CheckAreEqualTrees (checkedInMemoryProjection, result.GetInMemoryProjection<object> ());
+        SqlExpressionTreeComparer.CheckAreEqualTrees(checkedInMemoryProjection, result.GetInMemoryProjection<object>());
       }
     }
 
@@ -237,10 +237,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           var conversionMethodCall = methodCallExpression.Arguments.Single() as MethodCallExpression;
           if (conversionMethodCall == null || conversionMethodCall.Object != null || conversionMethodCall.Arguments.Count != 1)
           {
-            throw new InvalidOperationException (
+            throw new InvalidOperationException(
                 "The argument to ConvertExpressionMarker must be a MethodCallExpression to a static method with a single argument.");
           }
-          return Expression.Convert (conversionMethodCall.Arguments.Single(), conversionMethodCall.Type, conversionMethodCall.Method);
+          return Expression.Convert(conversionMethodCall.Arguments.Single(), conversionMethodCall.Type, conversionMethodCall.Method);
         }
 
         return expr;
@@ -251,13 +251,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     {
       public static Expression Transform (Expression expression, Func<Expression, Expression> transformation)
       {
-        return new AdHocExpressionVisitor (transformation).Visit (expression);
+        return new AdHocExpressionVisitor(transformation).Visit(expression);
       }
 
       public static T TransformAndRetainType<T> (T expression, Func<Expression, Expression> transformation)
         where T : Expression
       {
-        return (T) new AdHocExpressionVisitor (transformation).Visit (expression);
+        return (T) new AdHocExpressionVisitor(transformation).Visit(expression);
       }
 
       private readonly Func<Expression, Expression> _transformation;
@@ -269,7 +269,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
 
       public override Expression Visit (Expression expression)
       {
-        return _transformation (base.Visit (expression));
+        return _transformation(base.Visit(expression));
       }
     }
   }

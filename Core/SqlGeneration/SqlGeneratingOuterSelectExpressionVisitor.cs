@@ -33,21 +33,21 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
   /// </summary>
   public class SqlGeneratingOuterSelectExpressionVisitor : SqlGeneratingSelectExpressionVisitor, ISqlConvertedBooleanExpressionVisitor
   {
-    private static readonly MethodInfo s_getValueMethod = typeof (IDatabaseResultRow).GetMethod ("GetValue");
-    private static readonly MethodInfo s_getEntityMethod = typeof (IDatabaseResultRow).GetMethod ("GetEntity");
+    private static readonly MethodInfo s_getValueMethod = typeof (IDatabaseResultRow).GetMethod("GetValue");
+    private static readonly MethodInfo s_getEntityMethod = typeof (IDatabaseResultRow).GetMethod("GetEntity");
 
     private readonly SetOperationsMode _setOperationsMode;
 
     public static void GenerateSql (Expression expression, ISqlCommandBuilder commandBuilder, ISqlGenerationStage stage, SetOperationsMode setOperationsMode)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
 
-      EnsureNoCollectionExpression (expression);
+      EnsureNoCollectionExpression(expression);
 
-      var visitor = new SqlGeneratingOuterSelectExpressionVisitor (commandBuilder, stage, setOperationsMode);
-      visitor.Visit (expression);
+      var visitor = new SqlGeneratingOuterSelectExpressionVisitor(commandBuilder, stage, setOperationsMode);
+      visitor.Visit(expression);
     }
 
     protected SqlGeneratingOuterSelectExpressionVisitor (ISqlCommandBuilder commandBuilder, ISqlGenerationStage stage, SetOperationsMode setOperationsMode)
@@ -60,68 +60,68 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     public override Expression VisitNamed (NamedExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var result = base.VisitNamed (expression);
-      SetInMemoryProjectionForNamedExpression (expression.Type, Expression.Constant (GetNextColumnID (expression.Name ?? NamedExpression.DefaultName)));
+      var result = base.VisitNamed(expression);
+      SetInMemoryProjectionForNamedExpression(expression.Type, Expression.Constant(GetNextColumnID(expression.Name ?? NamedExpression.DefaultName)));
 
       return result;
     }
 
     public virtual Expression VisitSqlConvertedBoolean (SqlConvertedBooleanExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       var namedExpression = expression.Expression as NamedExpression;
       if (namedExpression != null)
       {
         // Since ADO.NET returns bit columns as actual boolean values (not as integer values), we need to convert the NamedExpression back to be
         // of type bool/bool? instead of int/int?.
-        var conversionToBool = GetBitConversionExpression (
+        var conversionToBool = GetBitConversionExpression(
             sourceType: namedExpression.Type, targetType: expression.Type, convertedExpression: namedExpression.Expression);
 
-        var newNamedExpression = new NamedExpression (namedExpression.Name, conversionToBool);
-        return Visit (newNamedExpression);
+        var newNamedExpression = new NamedExpression(namedExpression.Name, conversionToBool);
+        return Visit(newNamedExpression);
       }
       else
       {
-        Visit (expression.Expression);
+        Visit(expression.Expression);
         return expression;
       }
     }
 
     public override Expression VisitSqlEntity (SqlEntityExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       var columnIds = expression.Columns
-          .Select (e => GetNextColumnID (GetAliasForColumnOfEntity (e, expression) ?? e.ColumnName))
+          .Select(e => GetNextColumnID(GetAliasForColumnOfEntity(e, expression) ?? e.ColumnName))
           .ToArray();
 
-      var result = base.VisitSqlEntity (expression);
+      var result = base.VisitSqlEntity(expression);
 
-      var newInMemoryProjectionBody = Expression.Call (
+      var newInMemoryProjectionBody = Expression.Call(
           CommandBuilder.InMemoryProjectionRowParameter,
-          s_getEntityMethod.MakeGenericMethod (expression.Type),
-          Expression.Constant (columnIds));
-      CommandBuilder.SetInMemoryProjectionBody (newInMemoryProjectionBody);
+          s_getEntityMethod.MakeGenericMethod(expression.Type),
+          Expression.Constant(columnIds));
+      CommandBuilder.SetInMemoryProjectionBody(newInMemoryProjectionBody);
 
       return result;
     }
 
     protected override Expression VisitNew (NewExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       var projectionExpressions = new List<Expression>();
-      CommandBuilder.AppendSeparated (",", expression.Arguments, (cb, expr) => projectionExpressions.Add (VisitArgumentOfLocalEvaluation (expr)));
+      CommandBuilder.AppendSeparated(",", expression.Arguments, (cb, expr) => projectionExpressions.Add(VisitArgumentOfLocalEvaluation(expr)));
 
       // ReSharper disable ConditionIsAlwaysTrueOrFalse
       // ReSharper disable HeuristicUnreachableCode
       if (expression.Members == null)
-        CommandBuilder.SetInMemoryProjectionBody (Expression.New (expression.Constructor, projectionExpressions));
+        CommandBuilder.SetInMemoryProjectionBody(Expression.New(expression.Constructor, projectionExpressions));
       else
-        CommandBuilder.SetInMemoryProjectionBody (Expression.New (expression.Constructor, projectionExpressions, expression.Members));
+        CommandBuilder.SetInMemoryProjectionBody(Expression.New(expression.Constructor, projectionExpressions, expression.Members));
       // ReSharper restore HeuristicUnreachableCode
       // ReSharper restore ConditionIsAlwaysTrueOrFalse
 
@@ -130,7 +130,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     protected override Expression VisitMethodCall (MethodCallExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       if (_setOperationsMode == SetOperationsMode.StatementIsSetCombined)
       {
@@ -144,25 +144,25 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
                       + "Try the following query:"
                       + Environment.NewLine
                       + "    SomeOrders.Select (o => o.ID).Concat (OtherOrders.Select (o => o.ID)).Select (i => SomeMethod (i))";
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
 
-      var allItems = expression.Object != null ? new[] { expression.Object }.Concat (expression.Arguments) : expression.Arguments;
+      var allItems = expression.Object != null ? new[] { expression.Object }.Concat(expression.Arguments) : expression.Arguments;
       var projectionItems = new List<Expression>();
-      CommandBuilder.AppendSeparated (",", allItems, (cb, expr) => projectionItems.Add (VisitArgumentOfLocalEvaluation (expr)));
+      CommandBuilder.AppendSeparated(",", allItems, (cb, expr) => projectionItems.Add(VisitArgumentOfLocalEvaluation(expr)));
 
       var instance = expression.Object != null ? projectionItems.First() : null;
-      var arguments = expression.Object != null ? projectionItems.Skip (1) : projectionItems;
+      var arguments = expression.Object != null ? projectionItems.Skip(1) : projectionItems;
 
-      var newInMemoryProjection = Expression.Call (instance, expression.Method, arguments);
-      CommandBuilder.SetInMemoryProjectionBody (newInMemoryProjection);
+      var newInMemoryProjection = Expression.Call(instance, expression.Method, arguments);
+      CommandBuilder.SetInMemoryProjectionBody(newInMemoryProjection);
 
       // If there are no projection items, we need to emit a NULL constant for the MethodCallExpression to avoid producing an empty SELECT list
       if (projectionItems.Count == 0)
       {
-        Visit (Expression.Constant (null));
+        Visit(Expression.Constant(null));
         // Don't forget to increment the column position!
-        GetNextColumnID ("");
+        GetNextColumnID("");
       }
 
       return expression;
@@ -170,14 +170,14 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     protected override Expression VisitUnary (UnaryExpression expression)
     {
-      var result = base.VisitUnary (expression);
+      var result = base.VisitUnary(expression);
 
       var oldInMemoryProjectionBody = CommandBuilder.GetInMemoryProjectionBody();
       if (oldInMemoryProjectionBody != null
           && (expression.NodeType == ExpressionType.Convert || expression.NodeType == ExpressionType.ConvertChecked))
       {
-        var newInMemoryProjectionBody = Expression.MakeUnary (expression.NodeType, oldInMemoryProjectionBody, expression.Type, expression.Method);
-        CommandBuilder.SetInMemoryProjectionBody (newInMemoryProjectionBody);
+        var newInMemoryProjectionBody = Expression.MakeUnary(expression.NodeType, oldInMemoryProjectionBody, expression.Type, expression.Method);
+        CommandBuilder.SetInMemoryProjectionBody(newInMemoryProjectionBody);
       }
 
       return result;
@@ -185,7 +185,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     public override Expression VisitSqlGroupingSelect (SqlGroupingSelectExpression expression)
     {
-      throw new NotSupportedException (
+      throw new NotSupportedException(
           "This SQL generator does not support queries returning groupings that result from a GroupBy operator because SQL is not suited to "
           + "efficiently return "
           + "LINQ groupings. Use 'group into' and either return the items of the groupings by feeding them into an additional from clause, or perform "
@@ -204,7 +204,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     protected ColumnID GetNextColumnID (string columnName)
     {
-      return new ColumnID (columnName, ColumnPosition++);
+      return new ColumnID(columnName, ColumnPosition++);
     }
 
     private Expression VisitArgumentOfLocalEvaluation (Expression argumentExpression)
@@ -222,32 +222,32 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
           // However, we can only perform such tricks if there are no set operations. With set operations, constants are often used as discriminators,
           // e.g., Cooks.Select(c => new { Type = "Cook", ID = c.ID }).Union(Kitchens.Select(k => new { Type = "Kitchen", ID = k.ID })).
           // Since there is only _one_ in-memory projection here, we cannot do as much in memory as we wanted.
-          Visit (new NamedExpression (namedExpression.Name, Expression.Constant (null)));
+          Visit(new NamedExpression(namedExpression.Name, Expression.Constant(null)));
           return namedExpression.Expression;
         }
         else
         {
-          Visit (argumentExpression);
+          Visit(argumentExpression);
           var argumentInMemoryProjectionBody = CommandBuilder.GetInMemoryProjectionBody();
-          Assertion.DebugAssert (argumentInMemoryProjectionBody != null);
+          Assertion.DebugAssert(argumentInMemoryProjectionBody != null);
 
           return argumentInMemoryProjectionBody;
         }
       }
       finally
       {
-        CommandBuilder.SetInMemoryProjectionBody (null);
+        CommandBuilder.SetInMemoryProjectionBody(null);
       }
     }
 
     private void SetInMemoryProjectionForNamedExpression (Type typeOfValue, Expression columnID)
     {
-      var newInMemoryProjectionBody = Expression.Call (
+      var newInMemoryProjectionBody = Expression.Call(
           CommandBuilder.InMemoryProjectionRowParameter,
-          s_getValueMethod.MakeGenericMethod (typeOfValue),
+          s_getValueMethod.MakeGenericMethod(typeOfValue),
           columnID);
 
-      CommandBuilder.SetInMemoryProjectionBody (newInMemoryProjectionBody);
+      CommandBuilder.SetInMemoryProjectionBody(newInMemoryProjectionBody);
     }
 
     private Expression GetBitConversionExpression (Type sourceType, Type targetType, Expression convertedExpression)
@@ -256,9 +256,9 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
       // For columns, we don't want that, as they already are of type BIT and we want to avoid the noise.
 
       if (convertedExpression is SqlColumnExpression)
-        return Expression.Convert (convertedExpression, targetType, BooleanUtility.GetIntToBoolConversionMethod (sourceType));
+        return Expression.Convert(convertedExpression, targetType, BooleanUtility.GetIntToBoolConversionMethod(sourceType));
       else
-        return new SqlConvertExpression (targetType, convertedExpression);
+        return new SqlConvertExpression(targetType, convertedExpression);
     }
   }
 }

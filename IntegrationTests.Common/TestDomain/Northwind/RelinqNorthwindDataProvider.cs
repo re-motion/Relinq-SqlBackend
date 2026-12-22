@@ -48,37 +48,37 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind
 
     public RelinqNorthwindDataProvider ()
     {
-      _manager = new NorthwindConnectionManager ();
-      _context = new NorthwindDataContext (_manager.GetConnectionString ());
-      _resolver = new MappingResolver (_context.Mapping);
-      _retriever = new QueryResultRetriever (_manager, _resolver);
+      _manager = new NorthwindConnectionManager();
+      _context = new NorthwindDataContext(_manager.GetConnectionString());
+      _resolver = new MappingResolver(_context.Mapping);
+      _retriever = new QueryResultRetriever(_manager, _resolver);
       
-      _resultOperatorHandlerRegistry = ResultOperatorHandlerRegistry.CreateDefault ();
+      _resultOperatorHandlerRegistry = ResultOperatorHandlerRegistry.CreateDefault();
 
-      var methodBasedTransformerRegistry = MethodInfoBasedMethodCallTransformerRegistry.CreateDefault ();
-      var nameBasedTransformerRegistry = NameBasedMethodCallTransformerRegistry.CreateDefault ();
+      var methodBasedTransformerRegistry = MethodInfoBasedMethodCallTransformerRegistry.CreateDefault();
+      var nameBasedTransformerRegistry = NameBasedMethodCallTransformerRegistry.CreateDefault();
 
-      _methodCallTransformerProvider = new CompoundMethodCallTransformerProvider (methodBasedTransformerRegistry, nameBasedTransformerRegistry);
-      methodBasedTransformerRegistry.Register (
-          typeof (SqlMethods).GetMethod ("Like", new[] { typeof (string), typeof (string) }), 
+      _methodCallTransformerProvider = new CompoundMethodCallTransformerProvider(methodBasedTransformerRegistry, nameBasedTransformerRegistry);
+      methodBasedTransformerRegistry.Register(
+          typeof (SqlMethods).GetMethod("Like", new[] { typeof (string), typeof (string) }), 
           new LikeMethodCallTransformer());
-      methodBasedTransformerRegistry.Register (DateDiffDayMethodCallTransformer.SupportedMethods, new DateDiffDayMethodCallTransformer());
+      methodBasedTransformerRegistry.Register(DateDiffDayMethodCallTransformer.SupportedMethods, new DateDiffDayMethodCallTransformer());
 
-      foreach (var userDefinedFunction in _context.GetType ().GetMethods ().Where (mi => mi.IsDefined (typeof (FunctionAttribute), false)))
-        methodBasedTransformerRegistry.Register (userDefinedFunction, new UserDefinedFunctionTransformer ());
+      foreach (var userDefinedFunction in _context.GetType().GetMethods().Where(mi => mi.IsDefined(typeof (FunctionAttribute), false)))
+        methodBasedTransformerRegistry.Register(userDefinedFunction, new UserDefinedFunctionTransformer());
 
       var customNodeTypeRegistry = new MethodInfoBasedNodeTypeRegistry();
-      customNodeTypeRegistry.Register (new[] { typeof (EntitySet<>).GetMethod ("Contains") }, typeof (ContainsExpressionNode));
+      customNodeTypeRegistry.Register(new[] { typeof (EntitySet<>).GetMethod("Contains") }, typeof (ContainsExpressionNode));
       
       var nodeTypeProvider = ExpressionTreeParser.CreateDefaultNodeTypeProvider();
-      nodeTypeProvider.InnerProviders.Add (customNodeTypeRegistry);
+      nodeTypeProvider.InnerProviders.Add(customNodeTypeRegistry);
       
-      var transformerRegistry = ExpressionTransformerRegistry.CreateDefault ();
-      var processor = ExpressionTreeParser.CreateDefaultProcessor (transformerRegistry);
-      var expressionTreeParser = new ExpressionTreeParser (nodeTypeProvider, processor);
-      _queryParser = new QueryParser (expressionTreeParser);
+      var transformerRegistry = ExpressionTransformerRegistry.CreateDefault();
+      var processor = ExpressionTreeParser.CreateDefaultProcessor(transformerRegistry);
+      var expressionTreeParser = new ExpressionTreeParser(nodeTypeProvider, processor);
+      _queryParser = new QueryParser(expressionTreeParser);
 
-      _executor = new QueryExecutor (_resolver, _retriever, _resultOperatorHandlerRegistry, _methodCallTransformerProvider, false);
+      _executor = new QueryExecutor(_resolver, _retriever, _resultOperatorHandlerRegistry, _methodCallTransformerProvider, false);
     }
 
     public IQueryable ProductsUntyped
@@ -93,52 +93,52 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind
 
     public IQueryable<Customer> Customers
     {
-      get { return CreateQueryable<Customer> (); }
+      get { return CreateQueryable<Customer>(); }
     }
 
     public IQueryable<Employee> Employees
     {
-      get { return CreateQueryable<Employee> (); }
+      get { return CreateQueryable<Employee>(); }
     }
 
     public IQueryable<Category> Categories
     {
-      get { return CreateQueryable<Category> (); }
+      get { return CreateQueryable<Category>(); }
     }
 
     public IQueryable<Order> Orders
     {
-      get { return CreateQueryable<Order> (); }
+      get { return CreateQueryable<Order>(); }
     }
 
     public IQueryable<OrderDetail> OrderDetails
     {
-      get { return CreateQueryable<OrderDetail> (); }
+      get { return CreateQueryable<OrderDetail>(); }
     }
 
     public IQueryable<Contact> Contacts
     {
-      get { return CreateQueryable<Contact> (); }
+      get { return CreateQueryable<Contact>(); }
     }
 
     public IQueryable<Invoices> Invoices
     {
-      get { return CreateQueryable<Invoices> (); }
+      get { return CreateQueryable<Invoices>(); }
     }
 
     public IQueryable<QuarterlyOrder> QuarterlyOrders
     {
-      get { return CreateQueryable<QuarterlyOrder> (); }
+      get { return CreateQueryable<QuarterlyOrder>(); }
     }
 
     public IQueryable<Shipper> Shippers
     {
-      get { return CreateQueryable<Shipper> (); }
+      get { return CreateQueryable<Shipper>(); }
     }
 
     public IQueryable<Supplier> Suppliers
     {
-      get { return CreateQueryable<Supplier> (); }
+      get { return CreateQueryable<Supplier>(); }
     }
 
     public NorthwindDataContext Functions
@@ -148,47 +148,47 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind
 
     public decimal? TotalProductUnitPriceByCategory (int categoryID)
     {
-      throw new NotImplementedException ("Stored procedures are not relevant for the re-linq SQL backend integration tests.");
+      throw new NotImplementedException("Stored procedures are not relevant for the re-linq SQL backend integration tests.");
     }
 
     public decimal? MinUnitPriceByCategory (int? nullable)
     {
-      throw new NotImplementedException ("Stored procedures are not relevant for the re-linq SQL backend integration tests.");
+      throw new NotImplementedException("Stored procedures are not relevant for the re-linq SQL backend integration tests.");
     }
 
     public IQueryable<ProductsUnderThisUnitPriceResult> ProductsUnderThisUnitPrice (decimal @decimal)
     {
-      throw new NotImplementedException ("Stored procedures are not relevant for the re-linq SQL backend integration tests.");
+      throw new NotImplementedException("Stored procedures are not relevant for the re-linq SQL backend integration tests.");
     }
 
     public int CustomersCountByRegion (string wa)
     {
-      throw new NotImplementedException ("Stored procedures are not relevant for the re-linq SQL backend integration tests.");
+      throw new NotImplementedException("Stored procedures are not relevant for the re-linq SQL backend integration tests.");
     }
 
     public ISingleResult<CustomersByCityResult> CustomersByCity (string london)
     {
-      throw new NotImplementedException ("Stored procedures are not relevant for the re-linq SQL backend integration tests.");
+      throw new NotImplementedException("Stored procedures are not relevant for the re-linq SQL backend integration tests.");
     }
 
     public IMultipleResults WholeOrPartialCustomersSet (int p0)
     {
-      throw new NotImplementedException ("Stored procedures are not relevant for the re-linq SQL backend integration tests.");
+      throw new NotImplementedException("Stored procedures are not relevant for the re-linq SQL backend integration tests.");
     }
 
     public IMultipleResults GetCustomerAndOrders (string seves)
     {
-      throw new NotImplementedException ("Stored procedures are not relevant for the re-linq SQL backend integration tests.");
+      throw new NotImplementedException("Stored procedures are not relevant for the re-linq SQL backend integration tests.");
     }
 
     public void CustomerTotalSales (string customerID, ref decimal? totalSales)
     {
-      throw new NotImplementedException ("Stored procedures are not relevant for the re-linq SQL backend integration tests.");
+      throw new NotImplementedException("Stored procedures are not relevant for the re-linq SQL backend integration tests.");
     }
 
     private IQueryable<T> CreateQueryable<T> ()
     {
-      return new RelinqQueryable<T> (_queryParser, _executor);
+      return new RelinqQueryable<T>(_queryParser, _executor);
     }
   }
 }

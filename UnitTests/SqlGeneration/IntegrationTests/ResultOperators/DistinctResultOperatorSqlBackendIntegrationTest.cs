@@ -28,17 +28,17 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void SimpleDistinct ()
     {
-      CheckQuery (
+      CheckQuery(
           () => (from c in Cooks select c.FirstName).Distinct(),
           "SELECT DISTINCT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<string> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void OrderBy_BeforeDistinct ()
     {
-      CheckQuery (
-          () => (from c in Cooks orderby c.Name select c.ID).Distinct (),
+      CheckQuery(
+          () => (from c in Cooks orderby c.Name select c.ID).Distinct(),
           "SELECT DISTINCT [t0].[ID] AS [value] " 
           + "FROM [CookTable] AS [t0]");
     }

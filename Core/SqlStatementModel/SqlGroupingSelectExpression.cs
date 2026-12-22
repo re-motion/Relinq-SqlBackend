@@ -30,12 +30,12 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
   {
     public static SqlGroupingSelectExpression CreateWithNames (Expression unnamedKeySelector, Expression unnamedElementSelector)
     {
-      ArgumentUtility.CheckNotNull (nameof(unnamedKeySelector), unnamedKeySelector);
-      ArgumentUtility.CheckNotNull (nameof(unnamedElementSelector), unnamedElementSelector);
+      ArgumentUtility.CheckNotNull(nameof(unnamedKeySelector), unnamedKeySelector);
+      ArgumentUtility.CheckNotNull(nameof(unnamedElementSelector), unnamedElementSelector);
 
-      return new SqlGroupingSelectExpression (
-          new NamedExpression ("key", unnamedKeySelector),
-          new NamedExpression ("element", unnamedElementSelector));
+      return new SqlGroupingSelectExpression(
+          new NamedExpression("key", unnamedKeySelector),
+          new NamedExpression("element", unnamedElementSelector));
     }
 
     private readonly Type _type;
@@ -50,11 +50,11 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     public SqlGroupingSelectExpression (Expression keyExpression, Expression elementExpression, IEnumerable<Expression> aggregationExpressions)
     {
-      ArgumentUtility.CheckNotNull (nameof(keyExpression), keyExpression);
-      ArgumentUtility.CheckNotNull (nameof(elementExpression), elementExpression);
-      ArgumentUtility.CheckNotNull (nameof(aggregationExpressions), aggregationExpressions);
+      ArgumentUtility.CheckNotNull(nameof(keyExpression), keyExpression);
+      ArgumentUtility.CheckNotNull(nameof(elementExpression), elementExpression);
+      ArgumentUtility.CheckNotNull(nameof(aggregationExpressions), aggregationExpressions);
 
-      _type = typeof (IGrouping<,>).MakeGenericType (keyExpression.Type,elementExpression.Type);
+      _type = typeof (IGrouping<,>).MakeGenericType(keyExpression.Type,elementExpression.Type);
       _keyExpression = keyExpression;
       _elementExpression = elementExpression;
       _aggregationExpressions = aggregationExpressions.ToList();
@@ -87,33 +87,33 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     public string AddAggregationExpressionWithName (Expression unnamedExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(unnamedExpression), unnamedExpression);
+      ArgumentUtility.CheckNotNull(nameof(unnamedExpression), unnamedExpression);
 
       var name = "a" + _aggregationExpressions.Count;
-      _aggregationExpressions.Add (new NamedExpression (name, unnamedExpression));
+      _aggregationExpressions.Add(new NamedExpression(name, unnamedExpression));
       return name;
     }
 
     public SqlGroupingSelectExpression Update (Expression newKeyEpression, Expression newElementExpression, IEnumerable<Expression> aggregations)
     {
-      return new SqlGroupingSelectExpression (newKeyEpression, newElementExpression, aggregations);
+      return new SqlGroupingSelectExpression(newKeyEpression, newElementExpression, aggregations);
     }
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
-      var newKeyExpression = visitor.Visit (KeyExpression);
-      var newElementExpression = visitor.Visit (ElementExpression);
+      var newKeyExpression = visitor.Visit(KeyExpression);
+      var newElementExpression = visitor.Visit(ElementExpression);
 
       var originalAggregationExpressions = AggregationExpressions;
-      var newAggregationExpressions = visitor.VisitAndConvert (originalAggregationExpressions, "VisitChildren");
+      var newAggregationExpressions = visitor.VisitAndConvert(originalAggregationExpressions, "VisitChildren");
 
       if (newKeyExpression != KeyExpression 
           || newElementExpression != ElementExpression 
           || newAggregationExpressions != originalAggregationExpressions)
       {
-        var newSqlGroupingSelectExpression = new SqlGroupingSelectExpression (newKeyExpression, newElementExpression, newAggregationExpressions);
+        var newSqlGroupingSelectExpression = new SqlGroupingSelectExpression(newKeyExpression, newElementExpression, newAggregationExpressions);
         return newSqlGroupingSelectExpression;
       }
       return this;
@@ -123,18 +123,18 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     {
       var specificVisitor = visitor as ISqlGroupingSelectExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlGroupingSelect (this);
+        return specificVisitor.VisitSqlGroupingSelect(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
     {
-      return String.Format (
+      return String.Format(
           "GROUPING (KEY: {0}, ELEMENT: {1}, AGGREGATIONS: ({2}))", 
           KeyExpression, 
           ElementExpression,
-          string.Join (", ", AggregationExpressions.Select (e => e.ToString())));
+          string.Join(", ", AggregationExpressions.Select(e => e.ToString())));
     }
   }
 }

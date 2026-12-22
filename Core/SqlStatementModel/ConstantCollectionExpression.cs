@@ -52,7 +52,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     /// </summary>
     public ConstantCollectionExpression (IEnumerable collection)
     {
-      ArgumentUtility.CheckNotNull (nameof(collection), collection);
+      ArgumentUtility.CheckNotNull(nameof(collection), collection);
 
       // ReSharper disable PossibleMultipleEnumeration
       _items = collection;
@@ -73,12 +73,12 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     protected override Expression Accept (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
       if (visitor is IConstantCollectionExpressionVisitor collectionExpressionVisitor)
-        return collectionExpressionVisitor.VisitConstantCollection (this);
+        return collectionExpressionVisitor.VisitConstantCollection(this);
 
-      return base.Accept (visitor);
+      return base.Accept(visitor);
     }
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
@@ -91,23 +91,23 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     public override string ToString ()
     {
       var enumerator = _items.GetEnumerator();
-      var stringBuilder = new StringBuilder (1024);
-      stringBuilder.Append ('[');
+      var stringBuilder = new StringBuilder(1024);
+      stringBuilder.Append('[');
       for (int i = 0; i < 5; i++)
       {
         if (!enumerator.MoveNext())
           break;
 
         if (i > 0)
-          stringBuilder.Append (", ");
+          stringBuilder.Append(", ");
 
-        stringBuilder.Append (enumerator.Current);
+        stringBuilder.Append(enumerator.Current);
       }
 
       if (enumerator.MoveNext())
-        stringBuilder.Append (", ...");
+        stringBuilder.Append(", ...");
 
-      stringBuilder.Append (']');
+      stringBuilder.Append(']');
 
       if (enumerator is IDisposable disposable)
         disposable.Dispose();

@@ -31,46 +31,46 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
 
     public CheckingTestExecutor (Func<MethodBase, string> resourceNameGenerator)
     {
-      ArgumentUtility.CheckNotNull (nameof(resourceNameGenerator), resourceNameGenerator);
+      ArgumentUtility.CheckNotNull(nameof(resourceNameGenerator), resourceNameGenerator);
       _resourceNameGenerator = resourceNameGenerator;
     }
 
     public void Execute (object queryResult, MethodBase executingMethod)
     {
-      ArgumentUtility.CheckNotNull (nameof(executingMethod), executingMethod);
+      ArgumentUtility.CheckNotNull(nameof(executingMethod), executingMethod);
 
-      var referenceResult = GetReferenceResult (executingMethod);
-      var actualResult = GetActualResult (queryResult);
+      var referenceResult = GetReferenceResult(executingMethod);
+      var actualResult = GetActualResult(queryResult);
 
-      var result = new ComparisonResult (referenceResult, actualResult);
-      Assert.That (result.IsEqual, Is.True, "The actual results differ from the expected results." + Environment.NewLine + result.GetDiffSet());
+      var result = new ComparisonResult(referenceResult, actualResult);
+      Assert.That(result.IsEqual, Is.True, "The actual results differ from the expected results." + Environment.NewLine + result.GetDiffSet());
     }
 
     private static string GetActualResult (object queryResult)
     {
       var stringWriter = new StringWriter();
       // Ignore bidirectional associations - we are only interested in the foreign key properties of associations (eg., CategoryID rather than Category)
-      var serializer = new TestResultSerializer (stringWriter, info => !info.IsDefined (typeof (System.Data.Linq.Mapping.AssociationAttribute), false));
-      serializer.Serialize (queryResult);
+      var serializer = new TestResultSerializer(stringWriter, info => !info.IsDefined(typeof (System.Data.Linq.Mapping.AssociationAttribute), false));
+      serializer.Serialize(queryResult);
       return stringWriter.ToString();
     }
 
     private string GetReferenceResult (MethodBase executingMethod)
     {
-      var resultFileName = Path.Combine (TestContext.CurrentContext.TestDirectory, _resourceNameGenerator (executingMethod));
+      var resultFileName = Path.Combine(TestContext.CurrentContext.TestDirectory, _resourceNameGenerator(executingMethod));
 
       try
       {
-        return File.ReadAllText (resultFileName);
+        return File.ReadAllText(resultFileName);
       }
       catch (Exception)
       {
-        var message = string.Format (
+        var message = string.Format(
               "No reference result exists for method: '{0}.{1}': File '{2}' could not be found.",
               executingMethod.DeclaringType,
               executingMethod.Name,
               resultFileName);
-        throw new FileNotFoundException (message);
+        throw new FileNotFoundException(message);
       }
     }
   }

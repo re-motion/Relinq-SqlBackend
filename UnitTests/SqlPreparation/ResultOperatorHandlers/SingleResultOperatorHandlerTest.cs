@@ -43,73 +43,73 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     [SetUp]
     public void SetUp ()
     {
-      _generator = new UniqueIdentifierGenerator ();
-      _stage = new DefaultSqlPreparationStage (
+      _generator = new UniqueIdentifierGenerator();
+      _stage = new DefaultSqlPreparationStage(
           CompoundMethodCallTransformerProvider.CreateDefault(), ResultOperatorHandlerRegistry.CreateDefault(), _generator);
       _handler = new SingleResultOperatorHandler();
-      _sqlStatementBuilder = new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatement())
+      _sqlStatementBuilder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement())
                              {
-                                 DataInfo = new StreamedSequenceInfo (typeof (Cook[]), Expression.Constant (new Cook()))
+                                 DataInfo = new StreamedSequenceInfo(typeof (Cook[]), Expression.Constant(new Cook()))
                              };
-      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext ();
+      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
     }
 
     [Test]
     public void HandleResultOperator ()
     {
-      var resultOperator = new SingleResultOperator (false);
+      var resultOperator = new SingleResultOperator(false);
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, _generator, _stage, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, _generator, _stage, _context);
 
-      Assert.That (((SqlLiteralExpression) _sqlStatementBuilder.TopExpression).Value, Is.EqualTo(2));
-      Assert.That (_sqlStatementBuilder.DataInfo, Is.TypeOf (typeof (StreamedSingleValueInfo)));
-      Assert.That (((StreamedSingleValueInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo (typeof (Cook)));
+      Assert.That(((SqlLiteralExpression) _sqlStatementBuilder.TopExpression).Value, Is.EqualTo(2));
+      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof (StreamedSingleValueInfo)));
+      Assert.That(((StreamedSingleValueInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof (Cook)));
     }
 
     [Test]
     public void HandleResultOperator_SingleAfterTopExpression ()
     {
-      _sqlStatementBuilder.TopExpression = Expression.Constant ("top");
+      _sqlStatementBuilder.TopExpression = Expression.Constant("top");
 
-      var resultOperator = new SingleResultOperator (false);
+      var resultOperator = new SingleResultOperator(false);
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, _generator, _stage, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, _generator, _stage, _context);
 
-      Assert.That (((SqlLiteralExpression) _sqlStatementBuilder.TopExpression).Value, Is.EqualTo (2));
-      Assert.That (_sqlStatementBuilder.SqlTables.Count, Is.EqualTo (1));
-      Assert.That (((SqlTable) _sqlStatementBuilder.SqlTables[0]).TableInfo, Is.TypeOf (typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(((SqlLiteralExpression) _sqlStatementBuilder.TopExpression).Value, Is.EqualTo(2));
+      Assert.That(_sqlStatementBuilder.SqlTables.Count, Is.EqualTo(1));
+      Assert.That(((SqlTable) _sqlStatementBuilder.SqlTables[0]).TableInfo, Is.TypeOf(typeof (ResolvedSubStatementTableInfo)));
     }
 
     [Test]
     public void HandleResultOperator_SingleAfterGroupExpression ()
     {
-      _sqlStatementBuilder.TopExpression = Expression.Constant ("group");
+      _sqlStatementBuilder.TopExpression = Expression.Constant("group");
 
-      var resultOperator = new SingleResultOperator (false);
+      var resultOperator = new SingleResultOperator(false);
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, _generator, _stage, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, _generator, _stage, _context);
 
-      Assert.That (((SqlLiteralExpression) _sqlStatementBuilder.TopExpression).Value, Is.EqualTo (2));
-      Assert.That (_sqlStatementBuilder.SqlTables.Count, Is.EqualTo (1));
-      Assert.That (((SqlTable) _sqlStatementBuilder.SqlTables[0]).TableInfo, Is.TypeOf (typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(((SqlLiteralExpression) _sqlStatementBuilder.TopExpression).Value, Is.EqualTo(2));
+      Assert.That(_sqlStatementBuilder.SqlTables.Count, Is.EqualTo(1));
+      Assert.That(((SqlTable) _sqlStatementBuilder.SqlTables[0]).TableInfo, Is.TypeOf(typeof (ResolvedSubStatementTableInfo)));
     }
 
     [Test]
     public void HandleResultOperator_SingleAfterSkipExpression ()
     {
       _sqlStatementBuilder.WhereCondition = null;
-      _sqlStatementBuilder.RowNumberSelector = Expression.Constant (5);
-      _sqlStatementBuilder.CurrentRowNumberOffset = Expression.Constant (3);
+      _sqlStatementBuilder.RowNumberSelector = Expression.Constant(5);
+      _sqlStatementBuilder.CurrentRowNumberOffset = Expression.Constant(3);
 
       var resultOperator = new SingleResultOperator(false);
 
-      var expectedWhereCondition = Expression.LessThanOrEqual (
-                _sqlStatementBuilder.RowNumberSelector, Expression.Add (_sqlStatementBuilder.CurrentRowNumberOffset, new SqlLiteralExpression(2)));
+      var expectedWhereCondition = Expression.LessThanOrEqual(
+                _sqlStatementBuilder.RowNumberSelector, Expression.Add(_sqlStatementBuilder.CurrentRowNumberOffset, new SqlLiteralExpression(2)));
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, _generator, _stage, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, _generator, _stage, _context);
 
-      Assert.That (_sqlStatementBuilder.SqlTables.Count, Is.EqualTo (1));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedWhereCondition, _sqlStatementBuilder.WhereCondition);
+      Assert.That(_sqlStatementBuilder.SqlTables.Count, Is.EqualTo(1));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedWhereCondition, _sqlStatementBuilder.WhereCondition);
     }
   }
 }

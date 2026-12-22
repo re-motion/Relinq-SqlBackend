@@ -40,14 +40,14 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
 
     public override IResultOperatorHandler GetItem (Type key)
     {
-      ArgumentUtility.CheckNotNull (nameof(key), key);
+      ArgumentUtility.CheckNotNull(nameof(key), key);
 
       IResultOperatorHandler handler;
 
       var currentType = key;
       do
       {
-        handler = GetItemExact (currentType);
+        handler = GetItemExact(currentType);
         currentType = currentType.BaseType;
       } while (handler == null && currentType != null);
 
@@ -58,8 +58,8 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
     {
       foreach (var handlerType in itemTypes)
       {
-        var handler = (IResultOperatorHandler) Activator.CreateInstance (handlerType);
-        Register (handler.SupportedResultOperatorType, handler);
+        var handler = (IResultOperatorHandler) Activator.CreateInstance(handlerType);
+        Register(handler.SupportedResultOperatorType, handler);
       }
     }
   }

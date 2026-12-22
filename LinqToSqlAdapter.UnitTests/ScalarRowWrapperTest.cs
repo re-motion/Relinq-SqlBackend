@@ -39,50 +39,50 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void GetValue_ShouldReturnValue ()
     {
-      var columnID = new ColumnID ("Name", 0);
-      var scalarRowWrapper = new ScalarRowWrapper (_readerMock.Object);
+      var columnID = new ColumnID("Name", 0);
+      var scalarRowWrapper = new ScalarRowWrapper(_readerMock.Object);
       _readerMock
-          .Setup (mock => mock.GetValue (columnID.Position))
-          .Returns ("Peter")
+          .Setup(mock => mock.GetValue(columnID.Position))
+          .Returns("Peter")
           .Verifiable();
 
-      var value = scalarRowWrapper.GetValue<string> (columnID);
+      var value = scalarRowWrapper.GetValue<string>(columnID);
 
       _readerMock.Verify();
-      Assert.That ("Peter", Is.EqualTo (value));
+      Assert.That("Peter", Is.EqualTo(value));
     }
 
     [Test]
     public void GetValue_ShouldThrowException ()
     {
-      var scalarRowWrapper = new ScalarRowWrapper (_readerMock.Object);
-      Assert.That (
-          () => scalarRowWrapper.GetValue<string> (new ColumnID ("Name", 1)),
+      var scalarRowWrapper = new ScalarRowWrapper(_readerMock.Object);
+      Assert.That(
+          () => scalarRowWrapper.GetValue<string>(new ColumnID("Name", 1)),
           Throws.ArgumentException);
     }
 
     [Test]
     public void GetEntity_ShouldThrowException ()
     {
-      var scalarRowWrapper = new ScalarRowWrapper (_readerMock.Object);
-      Assert.That (
-          () => scalarRowWrapper.GetEntity<PersonTestClass> (null),
+      var scalarRowWrapper = new ScalarRowWrapper(_readerMock.Object);
+      Assert.That(
+          () => scalarRowWrapper.GetEntity<PersonTestClass>(null),
           Throws.ArgumentException);
     }
 
     [Test]
     public void GetEntity_WithSingleColumn ()
     {
-      var columnID = new ColumnID ("Name", 0);
+      var columnID = new ColumnID("Name", 0);
       _readerMock
-          .Setup (mock => mock.GetValue (columnID.Position))
-          .Returns ("Peter")
+          .Setup(mock => mock.GetValue(columnID.Position))
+          .Returns("Peter")
           .Verifiable();
 
-      var scalarRowWrapper = new ScalarRowWrapper (_readerMock.Object);
+      var scalarRowWrapper = new ScalarRowWrapper(_readerMock.Object);
 
-      var value = scalarRowWrapper.GetEntity<string> (columnID);
-      Assert.That ("Peter", Is.EqualTo (value));
+      var value = scalarRowWrapper.GetEntity<string>(columnID);
+      Assert.That("Peter", Is.EqualTo(value));
     }
 
     [Test]
@@ -90,13 +90,13 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     {
       var columnIDs = new[]
                       {
-                          new ColumnID ("FirstName", 1),
-                          new ColumnID ("Age", 2)
+                          new ColumnID("FirstName", 1),
+                          new ColumnID("Age", 2)
                       };
 
-      var scalarRowWrapper = new ScalarRowWrapper (_readerMock.Object);
-      Assert.That (
-          () => scalarRowWrapper.GetEntity<PersonTestClass> (columnIDs),
+      var scalarRowWrapper = new ScalarRowWrapper(_readerMock.Object);
+      Assert.That(
+          () => scalarRowWrapper.GetEntity<PersonTestClass>(columnIDs),
           Throws.ArgumentException);
     }
   }

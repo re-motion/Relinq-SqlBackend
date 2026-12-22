@@ -51,7 +51,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       var cons = from c in DB.Contacts
                  select c;
 
-      TestExecutor.Execute (cons, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(cons, MethodBase.GetCurrentMethod());
 
     }
 
@@ -61,10 +61,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlInheritance02 ()
     {
-      var cons = from c in DB.Contacts.OfType<CustomerContact> ()
+      var cons = from c in DB.Contacts.OfType<CustomerContact>()
                  select c;
 
-      TestExecutor.Execute (cons, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(cons, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -77,7 +77,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
                  where c is ShipperContact
                  select c;
 
-      TestExecutor.Execute (cons, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(cons, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -90,7 +90,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       var cons = from c in DB.Contacts
                  select c as FullContact;
 
-      TestExecutor.Execute (cons, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(cons, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -103,7 +103,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
                  where c.ContactType == "Customer" && ((CustomerContact) c).City == "London"
                  select c;
 
-      TestExecutor.Execute (cons, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(cons, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>

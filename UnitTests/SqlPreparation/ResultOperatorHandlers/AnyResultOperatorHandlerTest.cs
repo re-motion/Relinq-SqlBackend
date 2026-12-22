@@ -46,9 +46,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _stageMock = new Mock<ISqlPreparationStage>();
       _generator = new UniqueIdentifierGenerator();
       _handler = new AnyResultOperatorHandler();
-      _sqlStatementBuilder = new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatement())
+      _sqlStatementBuilder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement())
                              {
-                                 DataInfo = new StreamedSequenceInfo (typeof (Cook[]), Expression.Constant (new Cook()))
+                                 DataInfo = new StreamedSequenceInfo(typeof (Cook[]), Expression.Constant(new Cook()))
                              };
       _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
     }
@@ -56,32 +56,32 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     [Test]
     public void HandleResultOperator ()
     {
-      var resultOperator = new AnyResultOperator ();
+      var resultOperator = new AnyResultOperator();
       var sqlStatement = _sqlStatementBuilder.GetSqlStatement();
 
-      var fakePreparedSelectProjection = Expression.Constant (false);
+      var fakePreparedSelectProjection = Expression.Constant(false);
 
       _stageMock
-         .Setup (mock => mock.PrepareSelectExpression (It.Is<Expression> (e => e is SqlExistsExpression), _context))
-         .Callback (
+         .Setup(mock => mock.PrepareSelectExpression(It.Is<Expression>(e => e is SqlExistsExpression), _context))
+         .Callback(
              (Expression expression, ISqlPreparationContext context) =>
              {
-               Assert.That (expression, Is.TypeOf (typeof (SqlExistsExpression)));
+               Assert.That(expression, Is.TypeOf(typeof (SqlExistsExpression)));
 
-               var expectedExistsExpression = new SqlExistsExpression (new SqlSubStatementExpression (sqlStatement));
-               SqlExpressionTreeComparer.CheckAreEqualTrees (expectedExistsExpression, expression);
+               var expectedExistsExpression = new SqlExistsExpression(new SqlSubStatementExpression(sqlStatement));
+               SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExistsExpression, expression);
              })
-         .Returns (fakePreparedSelectProjection)
+         .Returns(fakePreparedSelectProjection)
          .Verifiable();
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, _generator, _stageMock.Object, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, _generator, _stageMock.Object, _context);
 
-      Assert.That (_sqlStatementBuilder.DataInfo, Is.TypeOf (typeof (StreamedScalarValueInfo)));
-      Assert.That (((StreamedScalarValueInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo (typeof (Boolean)));
+      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof (StreamedScalarValueInfo)));
+      Assert.That(((StreamedScalarValueInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof (Boolean)));
 
       _stageMock.Verify();
 
-      Assert.That (_sqlStatementBuilder.SelectProjection, Is.SameAs (fakePreparedSelectProjection));
+      Assert.That(_sqlStatementBuilder.SelectProjection, Is.SameAs(fakePreparedSelectProjection));
     }
   }
 }

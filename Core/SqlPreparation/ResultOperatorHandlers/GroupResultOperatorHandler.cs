@@ -37,26 +37,26 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
         ISqlPreparationStage stage,
         ISqlPreparationContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(resultOperator), resultOperator);
-      ArgumentUtility.CheckNotNull (nameof(sqlStatementBuilder), sqlStatementBuilder);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(resultOperator), resultOperator);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatementBuilder), sqlStatementBuilder);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      EnsureNoTopExpression (sqlStatementBuilder, generator, stage, context);
-      EnsureNoGroupExpression (sqlStatementBuilder, generator, stage, context);
-      EnsureNoDistinctQuery (sqlStatementBuilder, generator, stage, context);
-      EnsureNoSetOperations (sqlStatementBuilder, generator, stage, context);
-      UpdateDataInfo (resultOperator, sqlStatementBuilder, sqlStatementBuilder.DataInfo);
+      EnsureNoTopExpression(sqlStatementBuilder, generator, stage, context);
+      EnsureNoGroupExpression(sqlStatementBuilder, generator, stage, context);
+      EnsureNoDistinctQuery(sqlStatementBuilder, generator, stage, context);
+      EnsureNoSetOperations(sqlStatementBuilder, generator, stage, context);
+      UpdateDataInfo(resultOperator, sqlStatementBuilder, sqlStatementBuilder.DataInfo);
 
-      var preparedKeySelector = stage.PrepareResultOperatorItemExpression (resultOperator.KeySelector, context);
-      preparedKeySelector = HandlePotentialConstantExpression (preparedKeySelector);
-      preparedKeySelector = HandlePotentialSubStatementExpression (preparedKeySelector, sqlStatementBuilder, generator);
+      var preparedKeySelector = stage.PrepareResultOperatorItemExpression(resultOperator.KeySelector, context);
+      preparedKeySelector = HandlePotentialConstantExpression(preparedKeySelector);
+      preparedKeySelector = HandlePotentialSubStatementExpression(preparedKeySelector, sqlStatementBuilder, generator);
 
-      var preparedElementSelector = stage.PrepareResultOperatorItemExpression (resultOperator.ElementSelector, context);
+      var preparedElementSelector = stage.PrepareResultOperatorItemExpression(resultOperator.ElementSelector, context);
 
       sqlStatementBuilder.GroupByExpression = preparedKeySelector;
-      sqlStatementBuilder.SelectProjection = SqlGroupingSelectExpression.CreateWithNames (preparedKeySelector, preparedElementSelector);
+      sqlStatementBuilder.SelectProjection = SqlGroupingSelectExpression.CreateWithNames(preparedKeySelector, preparedElementSelector);
     }
 
     private Expression HandlePotentialConstantExpression (Expression preparedKeySelector)
@@ -67,11 +67,11 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
       
       var subSqlStatement = new SqlStatementBuilder
                             {
-                                DataInfo = new StreamedSingleValueInfo (constantExpression.Type, false),
-                                SelectProjection = new NamedExpression (null, constantExpression)
+                                DataInfo = new StreamedSingleValueInfo(constantExpression.Type, false),
+                                SelectProjection = new NamedExpression(null, constantExpression)
                             }.GetSqlStatement();
 
-      return new SqlSubStatementExpression (subSqlStatement);
+      return new SqlSubStatementExpression(subSqlStatement);
     }
 
     private Expression HandlePotentialSubStatementExpression (
@@ -83,10 +83,10 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
       if (subStatementExpression == null)
         return preparedKeySelector;
 
-      var sqlTable = subStatementExpression.ConvertToSqlTable (generator.GetUniqueIdentifier ("t"));
-      sqlStatementBuilder.SqlTables.Add (sqlTable);
+      var sqlTable = subStatementExpression.ConvertToSqlTable(generator.GetUniqueIdentifier("t"));
+      sqlStatementBuilder.SqlTables.Add(sqlTable);
 
-      return new SqlTableReferenceExpression (sqlTable);
+      return new SqlTableReferenceExpression(sqlTable);
     }
   }
 }

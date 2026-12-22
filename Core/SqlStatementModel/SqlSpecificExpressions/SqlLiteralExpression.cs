@@ -41,7 +41,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
     }
 
     public SqlLiteralExpression ([NotNull]string value)
-      : this (ArgumentUtility.CheckNotNull (nameof(value), value), typeof (string))
+      : this (ArgumentUtility.CheckNotNull(nameof(value), value), typeof (string))
     {
     }
 
@@ -79,13 +79,13 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     protected override Expression Accept (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
       var specificVisitor = visitor as ISqlSpecificExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlLiteral (this);
+        return specificVisitor.VisitSqlLiteral(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()

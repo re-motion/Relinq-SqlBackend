@@ -30,7 +30,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Unresolved
 
     public UnresolvedTableInfo (Type itemType)
     {
-      ArgumentUtility.CheckNotNull (nameof(itemType), itemType);
+      ArgumentUtility.CheckNotNull(nameof(itemType), itemType);
 
       _itemType = itemType;
     }
@@ -42,18 +42,18 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Unresolved
 
     public virtual ITableInfo Accept (ITableInfoVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
-      return visitor.VisitUnresolvedTableInfo (this);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
+      return visitor.VisitUnresolvedTableInfo(this);
     }
 
     public virtual IResolvedTableInfo GetResolvedTableInfo ()
     {
-      throw new InvalidOperationException ("This table has not yet been resolved; call the resolution step first.");
+      throw new InvalidOperationException("This table has not yet been resolved; call the resolution step first.");
     }
 
     public override string ToString ()
     {
-      return string.Format ("TABLE({0})", ItemType.Name);
+      return string.Format("TABLE({0})", ItemType.Name);
     }
   }
 }

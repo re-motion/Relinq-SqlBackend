@@ -31,7 +31,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [SetUp]
     public void SetUp ()
     {
-      _sqlCustomTextExpression = new SqlCustomTextExpression ("test", typeof (string));
+      _sqlCustomTextExpression = new SqlCustomTextExpression("test", typeof (string));
     }
 
 
@@ -42,20 +42,20 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
       var visitor = new Mock<ExpressionVisitor>();
       var stage = new Mock<ISqlGenerationStage>();
 
-      _sqlCustomTextExpression.Generate (commandBuilder, visitor.Object, stage.Object);
+      _sqlCustomTextExpression.Generate(commandBuilder, visitor.Object, stage.Object);
 
-      Assert.That (commandBuilder.GetCommandText(), Is.EqualTo ("test"));
+      Assert.That(commandBuilder.GetCommandText(), Is.EqualTo("test"));
     }
 
     [Test]
     public void VisitChildren_ReturnsThis ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_sqlCustomTextExpression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_sqlCustomTextExpression, visitorMock.Object);
 
       visitorMock.Verify();
-      Assert.That (result, Is.SameAs (_sqlCustomTextExpression));
+      Assert.That(result, Is.SameAs(_sqlCustomTextExpression));
     }
 
     [Test]
@@ -63,7 +63,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     {
       var result = _sqlCustomTextExpression.ToString();
 
-      Assert.That (result, Is.EqualTo ("test"));
+      Assert.That(result, Is.EqualTo("test"));
     }
   }
 }

@@ -51,7 +51,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           from c in DB.Customers
           select new { c.CustomerID, Location = c.City + ", " + c.Country };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -65,7 +65,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           where p.ProductName.Length < 10
           select p;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -76,10 +76,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from c in DB.Customers
-          where c.ContactName.Contains ("Anders")
+          where c.ContactName.Contains("Anders")
           select c;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -91,9 +91,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from c in DB.Customers
-          select new { c.ContactName, SpacePos = c.ContactName.IndexOf (" ") };
+          select new { c.ContactName, SpacePos = c.ContactName.IndexOf(" ") };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -104,10 +104,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from c in DB.Customers
-          where c.ContactName.StartsWith ("Maria")
+          where c.ContactName.StartsWith("Maria")
           select c;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -118,10 +118,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from c in DB.Customers
-          where c.ContactName.EndsWith ("Anders")
+          where c.ContactName.EndsWith("Anders")
           select c;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -132,9 +132,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from p in DB.Products
-          select p.ProductName.Substring (3);
+          select p.ProductName.Substring(3);
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -145,10 +145,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from e in DB.Employees
-          where e.HomePhone.Substring (6, 3) == "555"
+          where e.HomePhone.Substring(6, 3) == "555"
           select e;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -159,9 +159,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from e in DB.Employees
-          select new { LastName = e.LastName.ToUpper (), e.FirstName };
+          select new { LastName = e.LastName.ToUpper(), e.FirstName };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -172,9 +172,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from c in DB.Categories
-          select c.CategoryName.ToLower ();
+          select c.CategoryName.ToLower();
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -186,9 +186,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from e in DB.Employees
-          select e.HomePhone.Substring (0, 5).Trim ();
+          select e.HomePhone.Substring(0, 5).Trim();
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -200,10 +200,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from e in DB.Employees
-          where e.HomePhone.Substring (4, 1) == ")"
-          select e.HomePhone.Insert (5, ":");
+          where e.HomePhone.Substring(4, 1) == ")"
+          select e.HomePhone.Insert(5, ":");
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -215,10 +215,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from e in DB.Employees
-          where e.HomePhone.Substring (4, 1) == ")"
-          select e.HomePhone.Remove (9);
+          where e.HomePhone.Substring(4, 1) == ")"
+          select e.HomePhone.Remove(9);
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -230,10 +230,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from e in DB.Employees
-          where e.HomePhone.Substring (4, 1) == ")"
-          select e.HomePhone.Remove (0, 6);
+          where e.HomePhone.Substring(4, 1) == ")"
+          select e.HomePhone.Remove(0, 6);
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -248,11 +248,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           select new
           {
             s.CompanyName,
-            Country = s.Country.Replace ("UK", "United Kingdom")
-                               .Replace ("USA", "United States of America")
+            Country = s.Country.Replace("UK", "United Kingdom")
+                               .Replace("USA", "United States of America")
           };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -267,7 +267,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           where o.OrderDate.Value.Year == 1997
           select o;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -282,7 +282,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           where o.OrderDate.Value.Month == 12
           select o;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -297,7 +297,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           where o.OrderDate.Value.Day == 31
           select o;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
   }

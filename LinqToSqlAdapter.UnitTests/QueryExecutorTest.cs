@@ -43,47 +43,47 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     public void SetUp ()
     {
       // var query = from c in Customers select null
-      _mainFromClause = new MainFromClause ("c", typeof (DataContextTestClass.Customer), Expression.Constant (new DataContextTestClass.Customer[0]));
-      _selectClause = new SelectClause (Expression.Constant (null, typeof (DataContextTestClass.Customer)));
-      _queryModel = new QueryModel (_mainFromClause, _selectClause);
+      _mainFromClause = new MainFromClause("c", typeof (DataContextTestClass.Customer), Expression.Constant(new DataContextTestClass.Customer[0]));
+      _selectClause = new SelectClause(Expression.Constant(null, typeof (DataContextTestClass.Customer)));
+      _queryModel = new QueryModel(_mainFromClause, _selectClause);
 
       _resolverStub = new Mock<IMappingResolver>();
       _resolverStub
-          .Setup (stub => stub.ResolveTableInfo (It.IsAny<UnresolvedTableInfo>(), It.IsAny<UniqueIdentifierGenerator>()))
-          .Returns (new ResolvedSimpleTableInfo (typeof (DataContextTestClass.Customer), "CustomerTable", "t0"));
+          .Setup(stub => stub.ResolveTableInfo(It.IsAny<UnresolvedTableInfo>(), It.IsAny<UniqueIdentifierGenerator>()))
+          .Returns(new ResolvedSimpleTableInfo(typeof (DataContextTestClass.Customer), "CustomerTable", "t0"));
       _resolverStub
-          .Setup (stub => stub.ResolveConstantExpression ((ConstantExpression) _selectClause.Selector))
-          .Returns (_selectClause.Selector);
+          .Setup(stub => stub.ResolveConstantExpression((ConstantExpression) _selectClause.Selector))
+          .Returns(_selectClause.Selector);
     }
 
     [Test] 
     public void ExecuteScalar ()
     {
-      _queryModel.ResultOperators.Add (new CountResultOperator());
+      _queryModel.ResultOperators.Add(new CountResultOperator());
 
       object fakeResult = 10;
 
-      var retrieverMock = GetRetrieverMockStrictScalar (fakeResult);
+      var retrieverMock = GetRetrieverMockStrictScalar(fakeResult);
 
-      var executor = CreateQueryExecutor (retrieverMock);
-      var result = executor.ExecuteScalar<object> (_queryModel);
+      var executor = CreateQueryExecutor(retrieverMock);
+      var result = executor.ExecuteScalar<object>(_queryModel);
 
       retrieverMock.Verify();
-      Assert.That (result, Is.SameAs (fakeResult));
+      Assert.That(result, Is.SameAs(fakeResult));
     }
 
     [Test]
     public void ExecuteSingle ()
     {
-      var fakeResult = new[] { new DataContextTestClass.Customer () };
+      var fakeResult = new[] { new DataContextTestClass.Customer() };
 
-      var retrieverMock = GetRetrieverMockStrict (fakeResult);
+      var retrieverMock = GetRetrieverMockStrict(fakeResult);
 
-      var executor = CreateQueryExecutor (retrieverMock);
-      var result = executor.ExecuteSingle<DataContextTestClass.Customer> (_queryModel, true);
+      var executor = CreateQueryExecutor(retrieverMock);
+      var result = executor.ExecuteSingle<DataContextTestClass.Customer>(_queryModel, true);
 
       retrieverMock.Verify();
-      Assert.That (result, Is.SameAs (fakeResult[0]));
+      Assert.That(result, Is.SameAs(fakeResult[0]));
     }
 
     [Test]
@@ -91,13 +91,13 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     {
       var fakeResult = new DataContextTestClass.Customer[0];
 
-      var retrieverMock = GetRetrieverMockStrict (fakeResult);
+      var retrieverMock = GetRetrieverMockStrict(fakeResult);
 
-      var executor = CreateQueryExecutor (retrieverMock);
-      var result = executor.ExecuteSingle<DataContextTestClass.Customer> (_queryModel, true);
+      var executor = CreateQueryExecutor(retrieverMock);
+      var result = executor.ExecuteSingle<DataContextTestClass.Customer>(_queryModel, true);
 
       retrieverMock.Verify();
-      Assert.That (result, Is.EqualTo (default (DataContextTestClass.Customer)));
+      Assert.That(result, Is.EqualTo(default (DataContextTestClass.Customer)));
     }
 
     [Test]
@@ -105,13 +105,13 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     {
       var fakeResult = new DataContextTestClass.Customer[0];
 
-      var retrieverMock = GetRetrieverMockStrict (fakeResult);
+      var retrieverMock = GetRetrieverMockStrict(fakeResult);
 
-      var executor = CreateQueryExecutor (retrieverMock);
-      Assert.That (
-          () => executor.ExecuteSingle<DataContextTestClass.Customer> (_queryModel, false),
+      var executor = CreateQueryExecutor(retrieverMock);
+      Assert.That(
+          () => executor.ExecuteSingle<DataContextTestClass.Customer>(_queryModel, false),
           Throws.InvalidOperationException
-              .With.Message.EqualTo ("Sequence contains no elements"));
+              .With.Message.EqualTo("Sequence contains no elements"));
     }
 
     [Test]
@@ -119,13 +119,13 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     {
       var fakeResult = new[] { new DataContextTestClass.Customer(),new DataContextTestClass.Customer() };
 
-      var retrieverMock = GetRetrieverMockStrict (fakeResult);
+      var retrieverMock = GetRetrieverMockStrict(fakeResult);
 
-      var executor = CreateQueryExecutor (retrieverMock);
-      Assert.That (
-          () => executor.ExecuteSingle<DataContextTestClass.Customer> (_queryModel, false),
+      var executor = CreateQueryExecutor(retrieverMock);
+      Assert.That(
+          () => executor.ExecuteSingle<DataContextTestClass.Customer>(_queryModel, false),
           Throws.InvalidOperationException
-              .With.Message.EqualTo ("Sequence contains more than one element"));
+              .With.Message.EqualTo("Sequence contains more than one element"));
     }
 
     [Test]
@@ -133,41 +133,41 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     {
       var fakeResult = new[] { new DataContextTestClass.Customer(), new DataContextTestClass.Customer() };
 
-      var retrieverMock = GetRetrieverMockStrict (fakeResult);
+      var retrieverMock = GetRetrieverMockStrict(fakeResult);
 
-      var executor = CreateQueryExecutor (retrieverMock);
-      var result = executor.ExecuteCollection<DataContextTestClass.Customer> (_queryModel);
+      var executor = CreateQueryExecutor(retrieverMock);
+      var result = executor.ExecuteCollection<DataContextTestClass.Customer>(_queryModel);
 
       retrieverMock.Verify();
-      Assert.That (result, Is.SameAs (fakeResult));
+      Assert.That(result, Is.SameAs(fakeResult));
     }
 
     private QueryExecutor CreateQueryExecutor (Mock<IQueryResultRetriever> retrieverMock)
     {
-      return new QueryExecutor (_resolverStub.Object, retrieverMock.Object, ResultOperatorHandlerRegistry.CreateDefault (), CompoundMethodCallTransformerProvider.CreateDefault (), false);
+      return new QueryExecutor(_resolverStub.Object, retrieverMock.Object, ResultOperatorHandlerRegistry.CreateDefault(), CompoundMethodCallTransformerProvider.CreateDefault(), false);
     }
 
     private static Mock<IQueryResultRetriever> GetRetrieverMockStrict (IEnumerable<DataContextTestClass.Customer> fakeResult)
     {
-      var retrieverMock = new Mock<IQueryResultRetriever> (MockBehavior.Strict);
+      var retrieverMock = new Mock<IQueryResultRetriever>(MockBehavior.Strict);
       retrieverMock
-          .Setup (stub => stub.GetResults (
+          .Setup(stub => stub.GetResults(
               It.IsAny<Func<IDatabaseResultRow, DataContextTestClass.Customer>>(),
               "SELECT NULL AS [value] FROM [CustomerTable] AS [t0]",
               new CommandParameter[0]))
-          .Returns (fakeResult)
+          .Returns(fakeResult)
           .Verifiable();
       return retrieverMock;
     }
 
     private static Mock<IQueryResultRetriever> GetRetrieverMockStrictScalar (object fakeResult)
     {
-      var retrieverMock = new Mock<IQueryResultRetriever> (MockBehavior.Strict);
+      var retrieverMock = new Mock<IQueryResultRetriever>(MockBehavior.Strict);
       retrieverMock
-          .Setup (stub => stub.GetScalar (It.IsAny< Func<IDatabaseResultRow, object>>(), 
+          .Setup(stub => stub.GetScalar(It.IsAny< Func<IDatabaseResultRow, object>>(), 
               "SELECT COUNT(*) AS [value] FROM [CustomerTable] AS [t0]",
               new CommandParameter[0]))
-          .Returns (fakeResult)
+          .Returns(fakeResult)
           .Verifiable();
       return retrieverMock;
     }

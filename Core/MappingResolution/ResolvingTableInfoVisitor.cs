@@ -36,21 +36,21 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public static IResolvedTableInfo ResolveTableInfo (ITableInfo tableInfo, IMappingResolver resolver, UniqueIdentifierGenerator generator, IMappingResolutionStage stage, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
-      ArgumentUtility.CheckNotNull (nameof(resolver), resolver);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
+      ArgumentUtility.CheckNotNull(nameof(resolver), resolver);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      var visitor = new ResolvingTableInfoVisitor (resolver, generator, stage, context);
-      return (IResolvedTableInfo) tableInfo.Accept (visitor);
+      var visitor = new ResolvingTableInfoVisitor(resolver, generator, stage, context);
+      return (IResolvedTableInfo) tableInfo.Accept(visitor);
     }
 
     protected ResolvingTableInfoVisitor (IMappingResolver resolver, UniqueIdentifierGenerator generator, IMappingResolutionStage stage, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(resolver), resolver);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(resolver), resolver);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
       _resolver = resolver;
       _generator = generator;
@@ -80,40 +80,40 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public ITableInfo VisitUnresolvedTableInfo (UnresolvedTableInfo tableInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
-      var result =  _resolver.ResolveTableInfo (tableInfo, _generator);
-      return result.Accept (this);
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
+      var result =  _resolver.ResolveTableInfo(tableInfo, _generator);
+      return result.Accept(this);
     }
 
     public ITableInfo VisitSimpleTableInfo (ResolvedSimpleTableInfo tableInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
       return tableInfo;
     }
 
     public ITableInfo VisitSubStatementTableInfo (ResolvedSubStatementTableInfo tableInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
 
-      var newSqlStatement = _stage.ResolveSqlStatement (tableInfo.SqlStatement, _context);
-      if (newSqlStatement.Equals (tableInfo.SqlStatement))
+      var newSqlStatement = _stage.ResolveSqlStatement(tableInfo.SqlStatement, _context);
+      if (newSqlStatement.Equals(tableInfo.SqlStatement))
         return tableInfo;
       else
-        return new ResolvedSubStatementTableInfo (tableInfo.TableAlias, newSqlStatement);
+        return new ResolvedSubStatementTableInfo(tableInfo.TableAlias, newSqlStatement);
     }
 
     public ITableInfo VisitJoinedGroupingTableInfo (ResolvedJoinedGroupingTableInfo tableInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
 
-      var newSqlStatement = _stage.ResolveSqlStatement (tableInfo.SqlStatement, _context);
-      if (newSqlStatement.Equals (tableInfo.SqlStatement))
+      var newSqlStatement = _stage.ResolveSqlStatement(tableInfo.SqlStatement, _context);
+      if (newSqlStatement.Equals(tableInfo.SqlStatement))
       {
         return tableInfo;
       }
       else
       {
-        return new ResolvedJoinedGroupingTableInfo (
+        return new ResolvedJoinedGroupingTableInfo(
             tableInfo.TableAlias,
             newSqlStatement,
             tableInfo.AssociatedGroupingSelectExpression,
@@ -123,12 +123,12 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public ITableInfo VisitSqlJoinedTable (SqlJoinedTable joinedTable)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinedTable), joinedTable);
+      ArgumentUtility.CheckNotNull(nameof(joinedTable), joinedTable);
 
-      var resolvedJoinInfo = _stage.ResolveJoinInfo (joinedTable.JoinInfo, _context);
+      var resolvedJoinInfo = _stage.ResolveJoinInfo(joinedTable.JoinInfo, _context);
       joinedTable.JoinInfo = resolvedJoinInfo;
 
-      return joinedTable.GetResolvedTableInfo ();
+      return joinedTable.GetResolvedTableInfo();
     }
 
     public ITableInfo VisitUnresolvedGroupReferenceTableInfo (UnresolvedGroupReferenceTableInfo tableInfo)
@@ -136,40 +136,40 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       var groupSourceSubStatementTableInfo = tableInfo.ReferencedGroupSource.GetResolvedTableInfo() as ResolvedSubStatementTableInfo;
       if (groupSourceSubStatementTableInfo == null)
       {
-        var message = string.Format (
+        var message = string.Format(
             "This SQL generator only supports sequences in from expressions if they are members of an entity or if they come from a GroupBy operator. "
             + "Sequence: '{0}'", tableInfo);
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
 
       var groupingSelectExpression = groupSourceSubStatementTableInfo.SqlStatement.SelectProjection as SqlGroupingSelectExpression;
       if (groupingSelectExpression == null)
       {
-        throw new NotSupportedException (
+        throw new NotSupportedException(
             "When a sequence retrieved by a subquery is used in a from expression, the subquery must end with a GroupBy operator.");
       }
 
-      var elementSelectingStatementBuilder = new SqlStatementBuilder (groupSourceSubStatementTableInfo.SqlStatement) { GroupByExpression = null };
+      var elementSelectingStatementBuilder = new SqlStatementBuilder(groupSourceSubStatementTableInfo.SqlStatement) { GroupByExpression = null };
 
-      var currentKeyExpression = Expression.MakeMemberAccess (
-          new SqlTableReferenceExpression (tableInfo.ReferencedGroupSource), 
-          groupingSelectExpression.Type.GetProperty ("Key"));
+      var currentKeyExpression = Expression.MakeMemberAccess(
+          new SqlTableReferenceExpression(tableInfo.ReferencedGroupSource), 
+          groupingSelectExpression.Type.GetProperty("Key"));
 
-      var groupKeyJoinCondition = _stage.ResolveWhereExpression (
-          Expression.OrElse (
-              Expression.AndAlso (new SqlIsNullExpression (groupingSelectExpression.KeyExpression), new SqlIsNullExpression (currentKeyExpression)),
-              Expression.AndAlso (
-                  Expression.AndAlso (
-                      new SqlIsNotNullExpression (groupingSelectExpression.KeyExpression), 
-                      new SqlIsNotNullExpression (currentKeyExpression)),
-                  Expression.Equal (groupingSelectExpression.KeyExpression, currentKeyExpression))), 
+      var groupKeyJoinCondition = _stage.ResolveWhereExpression(
+          Expression.OrElse(
+              Expression.AndAlso(new SqlIsNullExpression(groupingSelectExpression.KeyExpression), new SqlIsNullExpression(currentKeyExpression)),
+              Expression.AndAlso(
+                  Expression.AndAlso(
+                      new SqlIsNotNullExpression(groupingSelectExpression.KeyExpression), 
+                      new SqlIsNotNullExpression(currentKeyExpression)),
+                  Expression.Equal(groupingSelectExpression.KeyExpression, currentKeyExpression))), 
           _context);
-      elementSelectingStatementBuilder.AddWhereCondition (groupKeyJoinCondition);
+      elementSelectingStatementBuilder.AddWhereCondition(groupKeyJoinCondition);
 
       elementSelectingStatementBuilder.SelectProjection = groupingSelectExpression.ElementExpression;
-      elementSelectingStatementBuilder.RecalculateDataInfo (groupingSelectExpression);
+      elementSelectingStatementBuilder.RecalculateDataInfo(groupingSelectExpression);
 
-      return new ResolvedJoinedGroupingTableInfo (
+      return new ResolvedJoinedGroupingTableInfo(
           _generator.GetUniqueIdentifier("q"), 
           elementSelectingStatementBuilder.GetSqlStatement(), 
           groupingSelectExpression,

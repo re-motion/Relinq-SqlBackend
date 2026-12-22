@@ -28,19 +28,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void Min_OnTopLevel ()
     {
-      CheckQuery (
-          () => (from c in Cooks select c.ID).Min (),
+      CheckQuery(
+          () => (from c in Cooks select c.ID).Min(),
           "SELECT MIN([t0].[ID]) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<int>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void Min_InSubquery ()
     {
-      CheckQuery (
-           from s in Cooks where (from s2 in Cooks select s2.ID).Min () > 5 select s.Name,
+      CheckQuery(
+           from s in Cooks where (from s2 in Cooks select s2.ID).Min() > 5 select s.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ((SELECT MIN([t1].[ID]) AS [value] FROM [CookTable] AS [t1]) > @1)",
-          new CommandParameter ("@1", 5));
+          new CommandParameter("@1", 5));
     }
   }
 }

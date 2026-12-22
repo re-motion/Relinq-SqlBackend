@@ -50,10 +50,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Explicit ("Not tested: Identity")]
     public void LinqToSqlObjectIdentity01 ()
     {
-      Customer cust1 = DB.Customers.First (c => c.CustomerID == "BONAP");
-      Customer cust2 = DB.Customers.First (c => c.CustomerID == "BONAP");
+      Customer cust1 = DB.Customers.First(c => c.CustomerID == "BONAP");
+      Customer cust2 = DB.Customers.First(c => c.CustomerID == "BONAP");
 
-      TestExecutor.Execute (ReferenceEquals (cust1, cust2), MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(ReferenceEquals(cust1, cust2), MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -64,15 +64,15 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Explicit ("Not tested: Identity")]
     public void LinqToSqlObjectIdentity02 ()
     {
-      Customer cust1 = DB.Customers.First (c => c.CustomerID == "BONAP");
+      Customer cust1 = DB.Customers.First(c => c.CustomerID == "BONAP");
       Customer cust2 = (
           from o in DB.Orders
           where o.Customer.CustomerID == "BONAP"
           select o)
-          .First ()
+          .First()
           .Customer;
 
-      TestExecutor.Execute (ReferenceEquals (cust1, cust2), MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(ReferenceEquals(cust1, cust2), MethodBase.GetCurrentMethod());
     }
   }
 }

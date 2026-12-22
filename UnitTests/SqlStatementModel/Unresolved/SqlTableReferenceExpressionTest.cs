@@ -34,82 +34,82 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [SetUp]
     public void SetUp ()
     {
-      _tableReferenceExpression = new SqlTableReferenceExpression (SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook)));
+      _tableReferenceExpression = new SqlTableReferenceExpression(SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook)));
     }
 
     [Test]
     public void Initialize ()
     {
       var sqlTable = SqlStatementModelObjectMother.CreateSqlTable_WithUnresolvedTableInfo();
-      Assert.That (new SqlTableReferenceExpression (sqlTable).Type, Is.EqualTo (sqlTable.TableInfo.ItemType));
+      Assert.That(new SqlTableReferenceExpression(sqlTable).Type, Is.EqualTo(sqlTable.TableInfo.ItemType));
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlTableReferenceExpression, ISqlTableReferenceExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlTableReferenceExpression, ISqlTableReferenceExpressionVisitor>(
           _tableReferenceExpression,
-          mock => mock.VisitSqlTableReference (_tableReferenceExpression));
+          mock => mock.VisitSqlTableReference(_tableReferenceExpression));
     }
 
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_tableReferenceExpression);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_tableReferenceExpression);
     }
 
     [Test]
     public void ToString_SqlTableWithResolvedTableInfo ()
     {
-      var sqlTable = new SqlTable (new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c"), JoinSemantics.Left);
-      var expression = new SqlTableReferenceExpression (sqlTable);
+      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), JoinSemantics.Left);
+      var expression = new SqlTableReferenceExpression(sqlTable);
       var result = expression.ToString();
 
-      Assert.That (result, Is.EqualTo ("TABLE-REF(c)"));
+      Assert.That(result, Is.EqualTo("TABLE-REF(c)"));
     }
 
     [Test]
     public void ToString_SqlTableWithUnresolvedTableInfo ()
     {
-      var sqlTable = new SqlTable (new UnresolvedTableInfo (typeof (Cook)), JoinSemantics.Left);
-      var expression = new SqlTableReferenceExpression (sqlTable);
+      var sqlTable = new SqlTable(new UnresolvedTableInfo(typeof (Cook)), JoinSemantics.Left);
+      var expression = new SqlTableReferenceExpression(sqlTable);
       var result = expression.ToString();
 
-      Assert.That (result, Is.EqualTo ("TABLE-REF(UnresolvedTableInfo(Cook))"));
+      Assert.That(result, Is.EqualTo("TABLE-REF(UnresolvedTableInfo(Cook))"));
     }
 
     [Test]
     public void ToString_SqlJoinedTableWithResolvedJoinInfo ()
     {
       var sqlTable =
-          new SqlJoinedTable (
-              new ResolvedJoinInfo (
-                  new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c"), Expression.Constant (true)),
+          new SqlJoinedTable(
+              new ResolvedJoinInfo(
+                  new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), Expression.Constant(true)),
               JoinSemantics.Left);
-      var expression = new SqlTableReferenceExpression (sqlTable);
+      var expression = new SqlTableReferenceExpression(sqlTable);
       var result = expression.ToString();
 
-      Assert.That (result, Is.EqualTo ("TABLE-REF(c)"));
+      Assert.That(result, Is.EqualTo("TABLE-REF(c)"));
     }
 
     [Test]
     public void ToString_SqlJoinedTableWithUnresolvedJoinInfo ()
     {
-      var sqlTable = new SqlJoinedTable (SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook(), JoinSemantics.Left);
-      var expression = new SqlTableReferenceExpression (sqlTable);
+      var sqlTable = new SqlJoinedTable(SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook(), JoinSemantics.Left);
+      var expression = new SqlTableReferenceExpression(sqlTable);
       var result = expression.ToString();
 
-      Assert.That (result, Is.EqualTo ("TABLE-REF(UnresolvedJoinInfo(Cook))"));
+      Assert.That(result, Is.EqualTo("TABLE-REF(UnresolvedJoinInfo(Cook))"));
     }
 
     [Test]
     public void ToString_OtherSqlTable ()
     {
-      var sqlTable = new OtherSqlTable (typeof (Cook), JoinSemantics.Left);
-      var expression = new SqlTableReferenceExpression (sqlTable);
+      var sqlTable = new OtherSqlTable(typeof (Cook), JoinSemantics.Left);
+      var expression = new SqlTableReferenceExpression(sqlTable);
       var result = expression.ToString();
 
-      Assert.That (result, Is.EqualTo ("TABLE-REF (OtherSqlTable (Cook))"));
+      Assert.That(result, Is.EqualTo("TABLE-REF (OtherSqlTable (Cook))"));
     }
   }
 

@@ -35,8 +35,8 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public DefaultMappingResolutionStage (IMappingResolver resolver, UniqueIdentifierGenerator uniqueIdentifierGenerator)
     {
-      ArgumentUtility.CheckNotNull (nameof(resolver), resolver);
-      ArgumentUtility.CheckNotNull (nameof(uniqueIdentifierGenerator), uniqueIdentifierGenerator);
+      ArgumentUtility.CheckNotNull(nameof(resolver), resolver);
+      ArgumentUtility.CheckNotNull(nameof(uniqueIdentifierGenerator), uniqueIdentifierGenerator);
       
       _uniqueIdentifierGenerator = uniqueIdentifierGenerator;
       _resolver = resolver;
@@ -54,194 +54,194 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public virtual Expression ResolveSelectExpression (Expression expression, SqlStatementBuilder sqlStatementBuilder, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(sqlStatementBuilder), sqlStatementBuilder);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatementBuilder), sqlStatementBuilder);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      var resolvedExpression = ResolvingSelectExpressionVisitor.ResolveExpression (expression, _resolver, this, context, _uniqueIdentifierGenerator, sqlStatementBuilder);
-      return ApplyContext (resolvedExpression, SqlExpressionContext.ValueRequired, context);
+      var resolvedExpression = ResolvingSelectExpressionVisitor.ResolveExpression(expression, _resolver, this, context, _uniqueIdentifierGenerator, sqlStatementBuilder);
+      return ApplyContext(resolvedExpression, SqlExpressionContext.ValueRequired, context);
     }
 
     public virtual Expression ResolveWhereExpression (Expression expression,  IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      var resolvedExpression = ResolveExpression (expression, context);
-      return ApplyContext (resolvedExpression, SqlExpressionContext.PredicateRequired, context);
+      var resolvedExpression = ResolveExpression(expression, context);
+      return ApplyContext(resolvedExpression, SqlExpressionContext.PredicateRequired, context);
     }
 
     public Expression ResolveGroupByExpression (Expression expression, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      var resolvedExpression = ResolveExpression (expression, context);
-      return ApplyContext (resolvedExpression, SqlExpressionContext.ValueRequired, context);
+      var resolvedExpression = ResolveExpression(expression, context);
+      return ApplyContext(resolvedExpression, SqlExpressionContext.ValueRequired, context);
     }
 
     public virtual Expression ResolveOrderingExpression (Expression expression, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      var resolvedExpression = ResolveExpression (expression, context);
-      return ApplyContext (resolvedExpression, SqlExpressionContext.SingleValueRequired, context);
+      var resolvedExpression = ResolveExpression(expression, context);
+      return ApplyContext(resolvedExpression, SqlExpressionContext.SingleValueRequired, context);
     }
 
     public virtual Expression ResolveTopExpression (Expression expression, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      var resolvedExpression = ResolveExpression (expression, context);
-      return ApplyContext (resolvedExpression, SqlExpressionContext.SingleValueRequired, context);
+      var resolvedExpression = ResolveExpression(expression, context);
+      return ApplyContext(resolvedExpression, SqlExpressionContext.SingleValueRequired, context);
     }
 
     public Expression ResolveAggregationExpression (Expression expression, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      var resolvedExpression = ResolveExpression (expression, context);
-      return ApplyContext (resolvedExpression, SqlExpressionContext.ValueRequired, context);
+      var resolvedExpression = ResolveExpression(expression, context);
+      return ApplyContext(resolvedExpression, SqlExpressionContext.ValueRequired, context);
     }
 
     public virtual IResolvedTableInfo ResolveTableInfo (ITableInfo tableInfo, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      var resolvedTableInfo = ResolvingTableInfoVisitor.ResolveTableInfo (tableInfo, _resolver, _uniqueIdentifierGenerator, this, context);
-      return (IResolvedTableInfo) ApplyContext (resolvedTableInfo, SqlExpressionContext.ValueRequired, context);
+      var resolvedTableInfo = ResolvingTableInfoVisitor.ResolveTableInfo(tableInfo, _resolver, _uniqueIdentifierGenerator, this, context);
+      return (IResolvedTableInfo) ApplyContext(resolvedTableInfo, SqlExpressionContext.ValueRequired, context);
     }
 
     public virtual ResolvedJoinInfo ResolveJoinInfo (IJoinInfo joinInfo, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinInfo), joinInfo);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(joinInfo), joinInfo);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      var resolvedJoinInfo = ResolvingJoinInfoVisitor.ResolveJoinInfo (joinInfo, _resolver, _uniqueIdentifierGenerator, this, context);
-      return (ResolvedJoinInfo) ApplyContext (resolvedJoinInfo, SqlExpressionContext.ValueRequired, context);
+      var resolvedJoinInfo = ResolvingJoinInfoVisitor.ResolveJoinInfo(joinInfo, _resolver, _uniqueIdentifierGenerator, this, context);
+      return (ResolvedJoinInfo) ApplyContext(resolvedJoinInfo, SqlExpressionContext.ValueRequired, context);
     }
 
     public Expression ResolveJoinCondition (Expression joinCondition, IMappingResolutionContext mappingResolutionContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinCondition), joinCondition);
-      ArgumentUtility.CheckNotNull (nameof(mappingResolutionContext), mappingResolutionContext);
+      ArgumentUtility.CheckNotNull(nameof(joinCondition), joinCondition);
+      ArgumentUtility.CheckNotNull(nameof(mappingResolutionContext), mappingResolutionContext);
 
-      var resolvedJoinCondition = ResolveExpression (joinCondition, mappingResolutionContext);
-      return ApplyContext (resolvedJoinCondition, SqlExpressionContext.PredicateRequired, mappingResolutionContext);
+      var resolvedJoinCondition = ResolveExpression(joinCondition, mappingResolutionContext);
+      return ApplyContext(resolvedJoinCondition, SqlExpressionContext.PredicateRequired, mappingResolutionContext);
     }
 
     public virtual SqlStatement ResolveSqlStatement (SqlStatement sqlStatement, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlStatement), sqlStatement);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatement), sqlStatement);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
       
-      return SqlStatementResolver.ResolveExpressions (this, sqlStatement, context);
+      return SqlStatementResolver.ResolveExpressions(this, sqlStatement, context);
     }
 
     public virtual Expression ResolveCollectionSourceExpression (Expression expression, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      var resolvedExpression = ResolveExpression (expression, context);
-      return ApplyContext (resolvedExpression, SqlExpressionContext.ValueRequired, context);
+      var resolvedExpression = ResolveExpression(expression, context);
+      return ApplyContext(resolvedExpression, SqlExpressionContext.ValueRequired, context);
     }
 
     public virtual SqlEntityExpression ResolveEntityRefMemberExpression (SqlEntityRefMemberExpression expression, IJoinInfo joinInfo, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(joinInfo), joinInfo);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(joinInfo), joinInfo);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      var originatingSqlTable = context.GetSqlTableForEntityExpression (expression.OriginatingEntity);
-      var join = originatingSqlTable.GetOrAddLeftJoin (joinInfo, expression.MemberInfo);
-      join.JoinInfo = ResolveJoinInfo (join.JoinInfo, context);
-      var sqlTableReferenceExpression = new SqlTableReferenceExpression (join);
+      var originatingSqlTable = context.GetSqlTableForEntityExpression(expression.OriginatingEntity);
+      var join = originatingSqlTable.GetOrAddLeftJoin(joinInfo, expression.MemberInfo);
+      join.JoinInfo = ResolveJoinInfo(join.JoinInfo, context);
+      var sqlTableReferenceExpression = new SqlTableReferenceExpression(join);
       
-      return (SqlEntityExpression) ResolveExpression (sqlTableReferenceExpression, context);
+      return (SqlEntityExpression) ResolveExpression(sqlTableReferenceExpression, context);
     }
 
     public Expression ResolveTableReferenceExpression (SqlTableReferenceExpression expression, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      return expression.SqlTable.GetResolvedTableInfo ().ResolveReference (expression.SqlTable, _resolver, context, _uniqueIdentifierGenerator);
+      return expression.SqlTable.GetResolvedTableInfo().ResolveReference(expression.SqlTable, _resolver, context, _uniqueIdentifierGenerator);
     }
 
     public Expression ResolveMemberAccess (Expression resolvedSourceExpression, MemberInfo memberInfo, IMappingResolver mappingResolver, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(resolvedSourceExpression), resolvedSourceExpression);
-      ArgumentUtility.CheckNotNull (nameof(memberInfo), memberInfo);
-      ArgumentUtility.CheckNotNull (nameof(mappingResolver), mappingResolver);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(resolvedSourceExpression), resolvedSourceExpression);
+      ArgumentUtility.CheckNotNull(nameof(memberInfo), memberInfo);
+      ArgumentUtility.CheckNotNull(nameof(mappingResolver), mappingResolver);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      return MemberAccessResolver.ResolveMemberAccess (resolvedSourceExpression, memberInfo, mappingResolver, this, context);
+      return MemberAccessResolver.ResolveMemberAccess(resolvedSourceExpression, memberInfo, mappingResolver, this, context);
     }
 
     public ISetOperationReconciliationContext ResolveSetOperationReconciliationContext (Expression[] projectionExpressions)
     {
-      ArgumentUtility.CheckNotNullOrItemsNull (nameof(projectionExpressions), projectionExpressions);
+      ArgumentUtility.CheckNotNullOrItemsNull(nameof(projectionExpressions), projectionExpressions);
 
-      return _resolver.TryResolveSetOperationReconciliationContext (projectionExpressions, out var reconciliationContext)
+      return _resolver.TryResolveSetOperationReconciliationContext(projectionExpressions, out var reconciliationContext)
           ? reconciliationContext
           : null;
     }
 
     public virtual Expression ApplyContext (Expression expression, SqlExpressionContext expressionContext, IMappingResolutionContext mappingResolutionContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(mappingResolutionContext), mappingResolutionContext);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(mappingResolutionContext), mappingResolutionContext);
 
-      return SqlContextExpressionVisitor.ApplySqlExpressionContext (expression, expressionContext, this, mappingResolutionContext);
+      return SqlContextExpressionVisitor.ApplySqlExpressionContext(expression, expressionContext, this, mappingResolutionContext);
     }
 
     public virtual SqlStatement ApplySelectionContext (SqlStatement sqlStatement, SqlExpressionContext expressionContext, IMappingResolutionContext mappingResolutionContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlStatement), sqlStatement);
-      ArgumentUtility.CheckNotNull (nameof(mappingResolutionContext), mappingResolutionContext);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatement), sqlStatement);
+      ArgumentUtility.CheckNotNull(nameof(mappingResolutionContext), mappingResolutionContext);
 
-      return SqlContextSelectionAdjuster.ApplyContext (sqlStatement, expressionContext, this, mappingResolutionContext);
+      return SqlContextSelectionAdjuster.ApplyContext(sqlStatement, expressionContext, this, mappingResolutionContext);
     }
 
     public SqlEntityExpression ApplySetOperationReconciliationContext (SqlEntityExpression entityExpression, ISetOperationReconciliationContext reconciliationContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(entityExpression), entityExpression);
-      ArgumentUtility.CheckNotNull (nameof(reconciliationContext), reconciliationContext);
+      ArgumentUtility.CheckNotNull(nameof(entityExpression), entityExpression);
+      ArgumentUtility.CheckNotNull(nameof(reconciliationContext), reconciliationContext);
 
-      if (!reconciliationContext.IsReconciliationRequired (entityExpression))
+      if (!reconciliationContext.IsReconciliationRequired(entityExpression))
         return entityExpression;
 
-      var reconciledColumns = reconciliationContext.GetReconciledColumns (entityExpression);
-      return entityExpression.UpdateColumns (reconciledColumns);
+      var reconciledColumns = reconciliationContext.GetReconciledColumns(entityExpression);
+      return entityExpression.UpdateColumns(reconciledColumns);
     }
 
     public virtual ITableInfo ApplyContext (ITableInfo tableInfo, SqlExpressionContext expressionContext, IMappingResolutionContext mappingResolutionContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
-      ArgumentUtility.CheckNotNull (nameof(mappingResolutionContext), mappingResolutionContext);
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
+      ArgumentUtility.CheckNotNull(nameof(mappingResolutionContext), mappingResolutionContext);
 
-      return SqlContextTableInfoVisitor.ApplyContext (tableInfo, expressionContext, this, mappingResolutionContext);
+      return SqlContextTableInfoVisitor.ApplyContext(tableInfo, expressionContext, this, mappingResolutionContext);
     }
 
     public virtual IJoinInfo ApplyContext (IJoinInfo joinInfo, SqlExpressionContext expressionContext, IMappingResolutionContext mappingResolutionContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinInfo), joinInfo);
-      ArgumentUtility.CheckNotNull (nameof(mappingResolutionContext), mappingResolutionContext);
+      ArgumentUtility.CheckNotNull(nameof(joinInfo), joinInfo);
+      ArgumentUtility.CheckNotNull(nameof(mappingResolutionContext), mappingResolutionContext);
 
-      return SqlContextJoinInfoVisitor.ApplyContext (joinInfo, expressionContext, this, mappingResolutionContext);
+      return SqlContextJoinInfoVisitor.ApplyContext(joinInfo, expressionContext, this, mappingResolutionContext);
     }
 
     protected virtual Expression ResolveExpression (Expression expression, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      return ResolvingExpressionVisitor.ResolveExpression (expression, _resolver, this, context, _uniqueIdentifierGenerator);
+      return ResolvingExpressionVisitor.ResolveExpression(expression, _resolver, this, context, _uniqueIdentifierGenerator);
     }
   }
 }

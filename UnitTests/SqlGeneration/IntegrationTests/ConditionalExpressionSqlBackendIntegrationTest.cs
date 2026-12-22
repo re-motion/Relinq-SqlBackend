@@ -29,25 +29,25 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void ConditionalExpressionInWhereClause ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks where c.FirstName == (c.FirstName == "Hugo" ? "test1" : "test2") select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE "
           + "([t0].[FirstName] = CASE WHEN ([t0].[FirstName] = @1) THEN @2 ELSE @3 END)",
-          new CommandParameter ("@1", "Hugo"),
-          new CommandParameter ("@2", "test1"),
-          new CommandParameter ("@3", "test2"));
+          new CommandParameter("@1", "Hugo"),
+          new CommandParameter("@2", "test1"),
+          new CommandParameter("@3", "test2"));
     }
 
     [Test]
     public void ConditionalExpressionInSelectClause ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks select c.FirstName == "Hugo" ? "test1" : "test2",
           "SELECT CASE WHEN ([t0].[FirstName] = @1) THEN @2 ELSE @3 END AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<string> (new ColumnID ("value", 0)),
-          new CommandParameter ("@1", "Hugo"),
-          new CommandParameter ("@2", "test1"),
-          new CommandParameter ("@3", "test2"));
+          row => (object) row.GetValue<string>(new ColumnID("value", 0)),
+          new CommandParameter("@1", "Hugo"),
+          new CommandParameter("@2", "test1"),
+          new CommandParameter("@3", "test2"));
     }
   }
 }

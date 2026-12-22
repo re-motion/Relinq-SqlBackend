@@ -25,21 +25,21 @@ namespace Remotion.Linq.SqlBackend.UnitTests.Utilities
   {
     public override ITestRegistry GetItem (Type key)
     {
-      return GetItemExact (key);
+      return GetItemExact(key);
     }
 
     protected override void RegisterForTypes (IEnumerable<Type> itemTypes)
     {
       foreach (var itemType in itemTypes)
       {
-        var handler = (ITestRegistry) Activator.CreateInstance (itemType);
-        Register (itemType, handler);
+        var handler = (ITestRegistry) Activator.CreateInstance(itemType);
+        Register(itemType, handler);
       }
     }
 
     public new ITestRegistry GetItemExact (Type key)
     {
-      return base.GetItemExact (key);
+      return base.GetItemExact(key);
     }
   }
 }

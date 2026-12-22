@@ -29,61 +29,61 @@ namespace Remotion.Linq.SqlBackend.UnitTests
     [Test]
     public void MakeBinaryWithOperandConversion_LeftOperand_LiftedToTypeOfRight ()
     {
-      var left = Expression.Constant (0, typeof (int));
-      var right = Expression.Constant (0, typeof (int?));
+      var left = Expression.Constant(0, typeof (int));
+      var right = Expression.Constant(0, typeof (int?));
 
-      var result = ConversionUtility.MakeBinaryWithOperandConversion (ExpressionType.Equal, left, right, false, null);
+      var result = ConversionUtility.MakeBinaryWithOperandConversion(ExpressionType.Equal, left, right, false, null);
 
-      var expectedExpression = BinaryExpression.Equal (Expression.Convert (left, typeof (int?)), right);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedExpression, result);
+      var expectedExpression = BinaryExpression.Equal(Expression.Convert(left, typeof (int?)), right);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
 
     [Test]
     public void MakeBinaryWithOperandConversion_RightOperand_LiftedToTypeOfLeft ()
     {
-      var left = Expression.Constant (0, typeof (int?));
-      var right = Expression.Constant (0, typeof (int));
+      var left = Expression.Constant(0, typeof (int?));
+      var right = Expression.Constant(0, typeof (int));
 
-      var result = ConversionUtility.MakeBinaryWithOperandConversion (ExpressionType.Equal, left, right, false, null);
+      var result = ConversionUtility.MakeBinaryWithOperandConversion(ExpressionType.Equal, left, right, false, null);
 
-      var expectedExpression = BinaryExpression.Equal (left, Expression.Convert (right, typeof (int?)));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedExpression, result);
+      var expectedExpression = BinaryExpression.Equal(left, Expression.Convert(right, typeof (int?)));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
 
     [Test]
     public void MakeBinaryWithOperandConversion_BothOperands_LiftedToObject ()
     {
-      var left = Expression.Constant (null, typeof (string));
-      var right = Expression.Constant (null, typeof (Cook));
+      var left = Expression.Constant(null, typeof (string));
+      var right = Expression.Constant(null, typeof (Cook));
 
-      var result = ConversionUtility.MakeBinaryWithOperandConversion (ExpressionType.Equal, left, right, false, null);
+      var result = ConversionUtility.MakeBinaryWithOperandConversion(ExpressionType.Equal, left, right, false, null);
 
-      var expectedExpression = BinaryExpression.Equal (Expression.Convert (left, typeof (object)), Expression.Convert (right, typeof (object)));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedExpression, result);
+      var expectedExpression = BinaryExpression.Equal(Expression.Convert(left, typeof (object)), Expression.Convert(right, typeof (object)));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
 
     [Test]
     public void MakeBinaryWithOperandConversion_NoLifting ()
     {
-      var left = Expression.Constant (0, typeof (int?));
-      var right = Expression.Constant (0, typeof (int?));
+      var left = Expression.Constant(0, typeof (int?));
+      var right = Expression.Constant(0, typeof (int?));
 
-      var result = ConversionUtility.MakeBinaryWithOperandConversion (ExpressionType.Equal, left, right, false, null);
+      var result = ConversionUtility.MakeBinaryWithOperandConversion(ExpressionType.Equal, left, right, false, null);
 
-      var expectedExpression = BinaryExpression.Equal (left, right);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedExpression, result);
+      var expectedExpression = BinaryExpression.Equal(left, right);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
 
     [Test]
     public void MakeBinaryWithOperandConversion_Coalesce ()
     {
-      var left = Expression.Constant (0, typeof (int?));
-      var right = Expression.Constant (0, typeof (int));
+      var left = Expression.Constant(0, typeof (int?));
+      var right = Expression.Constant(0, typeof (int));
 
-      var result = ConversionUtility.MakeBinaryWithOperandConversion (ExpressionType.Coalesce, left, right, false, null);
+      var result = ConversionUtility.MakeBinaryWithOperandConversion(ExpressionType.Coalesce, left, right, false, null);
 
-      var expectedExpression = BinaryExpression.Coalesce (left, right);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedExpression, result);
+      var expectedExpression = BinaryExpression.Coalesce(left, right);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
   }
 }

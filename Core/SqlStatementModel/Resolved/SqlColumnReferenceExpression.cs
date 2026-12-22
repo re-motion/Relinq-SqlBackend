@@ -32,7 +32,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
     public SqlColumnReferenceExpression (Type type, string tableAlias, string referencedColumnName, bool isPrimaryKey, SqlEntityExpression referencedEntity)
       : base (type, tableAlias, referencedColumnName, isPrimaryKey)
     {
-      ArgumentUtility.CheckNotNull (nameof(referencedEntity), referencedEntity);
+      ArgumentUtility.CheckNotNull(nameof(referencedEntity), referencedEntity);
 
       _referencedEntity = referencedEntity;
     }
@@ -46,19 +46,19 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
     {
       var specificVisitor = visitor as ISqlColumnExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlColumnReference (this);
+        return specificVisitor.VisitSqlColumnReference(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override SqlColumnExpression Update (Type type, string tableAlias, string columnName, bool isPrimaryKey)
     {
-      return new SqlColumnReferenceExpression (type, tableAlias, columnName, isPrimaryKey, _referencedEntity);
+      return new SqlColumnReferenceExpression(type, tableAlias, columnName, isPrimaryKey, _referencedEntity);
     }
 
     public override string ToString ()
     {
-      return string.Format ("[{0}].[{1}{2}] (REF)", OwningTableAlias, ReferencedEntity.Name != null ? ReferencedEntity.Name + "_" : "", ColumnName);
+      return string.Format("[{0}].[{1}{2}] (REF)", OwningTableAlias, ReferencedEntity.Name != null ? ReferencedEntity.Name + "_" : "", ColumnName);
     }
   }
 }

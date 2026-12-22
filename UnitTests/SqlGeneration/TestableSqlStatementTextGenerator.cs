@@ -30,37 +30,37 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
 
     public new void BuildSelectPart (SqlStatement sqlStatement, ISqlCommandBuilder commandBuilder, bool outerStatement)
     {
-      base.BuildSelectPart (sqlStatement, commandBuilder, outerStatement);
+      base.BuildSelectPart(sqlStatement, commandBuilder, outerStatement);
     }
 
     public new void BuildFromPart (SqlStatement sqlStatement, ISqlCommandBuilder commandBuilder)
     {
-      base.BuildFromPart (sqlStatement, commandBuilder);
+      base.BuildFromPart(sqlStatement, commandBuilder);
     }
 
     public new void BuildWherePart (SqlStatement sqlStatement, ISqlCommandBuilder commandBuilder)
     {
-      base.BuildWherePart (sqlStatement, commandBuilder);
+      base.BuildWherePart(sqlStatement, commandBuilder);
     }
 
     public new void BuildOrderByPart (SqlStatement sqlStatement, ISqlCommandBuilder commandBuilder)
     {
-      base.BuildOrderByPart (sqlStatement, commandBuilder);
+      base.BuildOrderByPart(sqlStatement, commandBuilder);
     }
 
     public new void BuildDistinctPart (SqlStatement sqlStatement, ISqlCommandBuilder commandBuilder)
     {
-      base.BuildDistinctPart (sqlStatement, commandBuilder);
+      base.BuildDistinctPart(sqlStatement, commandBuilder);
     }
 
     public new void BuildTopPart (SqlStatement sqlStatement, ISqlCommandBuilder commandBuilder)
     {
-      base.BuildTopPart (sqlStatement, commandBuilder);
+      base.BuildTopPart(sqlStatement, commandBuilder);
     }
 
     public new void BuildSetOperationCombinedStatementsPart (SqlStatement sqlStatement, ISqlCommandBuilder commandBuilder)
     {
-      base.BuildSetOperationCombinedStatementsPart (sqlStatement, commandBuilder);
+      base.BuildSetOperationCombinedStatementsPart(sqlStatement, commandBuilder);
     }
   }
 }

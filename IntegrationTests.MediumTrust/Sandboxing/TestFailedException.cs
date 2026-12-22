@@ -31,11 +31,11 @@ namespace Remotion.Linq.SqlBackend.IntegrationTests.MediumTrust.Sandboxing
   {
     private static string CreateMessage (Type declaringType, string testName, SandboxTestStatus status)
     {
-      return string.Format ("Test '{0}.{1}' failed. Status: {2}.", declaringType, testName, status);
+      return string.Format("Test '{0}.{1}' failed. Status: {2}.", declaringType, testName, status);
     }
 
     public TestFailedException (Type declaringType, string testName, SandboxTestStatus status, Exception exception)
-      : base (CreateMessage (declaringType, testName, status), exception)
+      : base (CreateMessage(declaringType, testName, status), exception)
     {
     }
 

@@ -32,10 +32,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     {
       var collection = new[] { 4, 2 };
 
-      var result = new ConstantCollectionExpression (collection);
+      var result = new ConstantCollectionExpression(collection);
 
-      Assert.That (result.Collection, Is.EqualTo (collection));
-      Assert.That (result.IsEmptyCollection, Is.False);
+      Assert.That(result.Collection, Is.EqualTo(collection));
+      Assert.That(result.IsEmptyCollection, Is.False);
     }
 
     [Test]
@@ -43,16 +43,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     {
       var collection = new string[0];
 
-      var result = new ConstantCollectionExpression (collection);
+      var result = new ConstantCollectionExpression(collection);
 
-      Assert.That (result.Collection, Is.EqualTo (collection));
-      Assert.That (result.IsEmptyCollection, Is.True);
+      Assert.That(result.Collection, Is.EqualTo(collection));
+      Assert.That(result.IsEmptyCollection, Is.True);
     }
 
     private static IEnumerable<IEnumerable> GetCollectionTestCasesForGetItems ()
     {
       var emptyCollectionStub = new Mock<ICollection>();
-      emptyCollectionStub.Setup (_ => _.GetEnumerator()).Returns (Mock.Of<IEnumerator>());
+      emptyCollectionStub.Setup(_ => _.GetEnumerator()).Returns(Mock.Of<IEnumerator>());
       yield return emptyCollectionStub.Object;
 
       yield return new[] { 17, 4, 42 };
@@ -64,27 +64,27 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [TestCaseSource(nameof(GetCollectionTestCasesForGetItems))]
     public void GetItems (IEnumerable collection)
     {
-      var constantCollectionExpression = new ConstantCollectionExpression (collection);
+      var constantCollectionExpression = new ConstantCollectionExpression(collection);
       var result = constantCollectionExpression.GetItems();
-      Assert.That (result, Is.EqualTo (collection));
+      Assert.That(result, Is.EqualTo(collection));
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
       var collection = new[] { 4, 2, 42 };
-      var constantCollectionExpression = new ConstantCollectionExpression (collection);
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<ConstantCollectionExpression, IConstantCollectionExpressionVisitor> (
+      var constantCollectionExpression = new ConstantCollectionExpression(collection);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<ConstantCollectionExpression, IConstantCollectionExpressionVisitor>(
           constantCollectionExpression,
-          mock => mock.VisitConstantCollection (constantCollectionExpression));
+          mock => mock.VisitConstantCollection(constantCollectionExpression));
     }
 
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
       var collection = new[] { 4, 2, 42 };
-      var constantCollectionExpression = new ConstantCollectionExpression (collection);
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (constantCollectionExpression);
+      var constantCollectionExpression = new ConstantCollectionExpression(collection);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(constantCollectionExpression);
     }
 
     [CLSCompliant (false)]
@@ -96,8 +96,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [TestCase (new object[] { 4, 2, "text", 42, 17, 4 }, "[4, 2, text, 42, 17, ...]")]
     public void ToString (object[] items, string expectedResult)
     {
-      var expression = new ConstantCollectionExpression (items);
-      Assert.That (expression.ToString(), Is.EqualTo (expectedResult));
+      var expression = new ConstantCollectionExpression(items);
+      Assert.That(expression.ToString(), Is.EqualTo(expectedResult));
     }
   }
 }

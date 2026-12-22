@@ -29,12 +29,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void GroupBy_TopLevel ()
     {
-      Assert.That (
-          () => CheckQuery (
-              () => Cooks.GroupBy (c => c.Name),
+      Assert.That(
+          () => CheckQuery(
+              () => Cooks.GroupBy(c => c.Name),
               ""),
           Throws.InstanceOf<NotSupportedException>()
-              .With.Message.Contains (
+              .With.Message.Contains(
                   "This SQL generator does not support queries returning groupings that result from a GroupBy operator because SQL is not suited to "
                   + "efficiently return LINQ groupings. Use 'group into' and either return the items of the groupings by feeding them into an additional "
                   + "from clause, or perform an aggregation on the groupings."));
@@ -43,18 +43,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void GroupBy_SelectKey ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks group c by c.Name into cooksByName select cooksByName.Key,
           "SELECT [q0].[key] AS [value] FROM (" +
             "SELECT [t1].[Name] AS [key] FROM [CookTable] AS [t1] " +
             "GROUP BY [t1].[Name]) AS [q0]",
-          row => (object) row.GetValue<string> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void GroupBy_SelectAndCheckEntityKey ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks
           group c by c.Substitution into cooksBySubstitution
           where cooksBySubstitution.Key != null
@@ -69,13 +69,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
               + "[t2].[KnifeID],[t2].[KnifeClassID],[t2].[CookRating]"
               + ") AS [q0] "
           + "WHERE ([q0].[key_ID] IS NOT NULL)",
-          row => (object) row.GetValue<string> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void GroupBy_SelectKey_Nesting ()
     {
-      CheckQuery (
+      CheckQuery(
           from r in Restaurants
           from x in (
             from c in r.Cooks group c by c.Name into cooksByName 
@@ -85,51 +85,51 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           "SELECT [q1].[Cooks_key] AS [value] FROM [RestaurantTable] AS [t2] CROSS APPLY (SELECT [t2].[ID] AS [RestaurantID],"
             + "[q0].[key] AS [Cooks_key] FROM (SELECT [t3].[Name] AS [key] FROM [CookTable] AS [t3] WHERE ([t2].[ID] = [t3].[RestaurantID]) "
             + "GROUP BY [t3].[Name]) AS [q0]) AS [q1]",
-          row => (object) row.GetValue<string> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void GroupBy_SelectKeyAndAggregate ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks group c.ID by c.Name into cooksByName select new { Name = cooksByName.Key, Count = cooksByName.Count() }, 
           "SELECT [q0].[key] AS [Name],[q0].[a0] AS [Count] FROM ("+
             "SELECT [t1].[Name] AS [key], COUNT(*) AS [a0] FROM [CookTable] AS [t1] "+
             "GROUP BY [t1].[Name]) AS [q0]",
             row => (object) new { 
-                Name = row.GetValue<string> (new ColumnID ("Name", 0)), 
-                Count = row.GetValue<int> (new ColumnID ("Count", 1)) });
+                Name = row.GetValue<string>(new ColumnID("Name", 0)), 
+                Count = row.GetValue<int>(new ColumnID("Count", 1)) });
     }
 
     [Test]
     public void GoupBy_CountInWhereCondition ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks group c by c.Name into cooksByName where cooksByName.Count() > 0 select cooksByName.Key,
           "SELECT [q0].[key] AS [value] FROM (" +
             "SELECT [t1].[Name] AS [key], COUNT(*) AS [a0] FROM [CookTable] AS [t1] "+
             "GROUP BY [t1].[Name]) AS [q0] "+
             "WHERE ([q0].[a0] > @1)",
-            new CommandParameter ("@1", 0));
+            new CommandParameter("@1", 0));
     }
 
     [Test]
     public void GroupBy_Min_WithNonTrivialElementExpression ()
     {
-      CheckQuery (
-          from c in Cooks group c.Weight by c.Name into cooksByName where cooksByName.Min () > 18 select cooksByName.Key, 
+      CheckQuery(
+          from c in Cooks group c.Weight by c.Name into cooksByName where cooksByName.Min() > 18 select cooksByName.Key, 
           "SELECT [q0].[key] AS [value] FROM (" +
             "SELECT [t1].[Name] AS [key], MIN([t1].[Weight]) AS [a0] FROM [CookTable] AS [t1] "+
             "GROUP BY [t1].[Name]) AS [q0] "+
             "WHERE ([q0].[a0] > @1)",
-            new CommandParameter ("@1", 18.0));
+            new CommandParameter("@1", 18.0));
     }
 
     [Test]
     public void GroupBy_Min_WithProjection ()
     {
-      CheckQuery (
-          from c in Cooks group c by c.Name into cooksByName where cooksByName.Min (c => c.Weight) > 18 select cooksByName.Key,
+      CheckQuery(
+          from c in Cooks group c by c.Name into cooksByName where cooksByName.Min(c => c.Weight) > 18 select cooksByName.Key,
           "SELECT [q0].[key] AS [value] FROM (" +
             "SELECT [t1].[Name] AS [key], MIN([t1].[Weight]) AS [a0] FROM [CookTable] AS [t1] " +
             "GROUP BY [t1].[Name]) AS [q0] " +
@@ -140,45 +140,45 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void GroupBy_Min_WithProjection_AndNestedElements ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks group new { c.ID, c.FirstName } by c.Name into cooksByName 
-          where cooksByName.Min (c => c.ID) > 18 select cooksByName.Key,
+          where cooksByName.Min(c => c.ID) > 18 select cooksByName.Key,
           "SELECT [q0].[key] AS [value] FROM (" +
             "SELECT [t1].[Name] AS [key], MIN([t1].[ID]) AS [a0] FROM [CookTable] AS [t1] " +
             "GROUP BY [t1].[Name]) AS [q0] " +
             "WHERE ([q0].[a0] > @1)",
-            new CommandParameter ("@1", 18));
+            new CommandParameter("@1", 18));
     }
 
     [Test]
     [Ignore ("TODO 3045")]
     public void GroupBy_Aggregation_FromNestedSubQuery ()
     {
-      CheckQuery (
+      CheckQuery(
         from x in
           (
             from c in Cooks
             group c.ID by c.Name into cooksByName
             select cooksByName
-          ).Take (3)
-        where x.Min (c => c) > 18
+          ).Take(3)
+        where x.Min(c => c) > 18
         select x.Key,
         "SELECT [q1].[key] AS [value] "
             + "FROM (SELECT TOP (@1) [q0].[key] AS [key],[q0].[a0] AS [a0] FROM ("
                 + "SELECT [t2].[Name] AS [key], MIN([t2].[ID]) AS [a0] FROM [CookTable] AS [t2] GROUP BY [t2].[Name]) AS [q0]"
             + ") AS [q1] "
             + "WHERE ([q1].[a0] > @3)",
-        new CommandParameter ("@1", 18));
+        new CommandParameter("@1", 18));
     }
 
     [Test]
     [Ignore ("TODO 3045")]
     public void GroupBy_MinWithProjection_SelectingAnotherTable_InWhereCondition ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks group c.Weight by c.Name into cooksByName 
           from k in Kitchens
-          where cooksByName.Min (c => k.ID) > 18 select cooksByName.Key,
+          where cooksByName.Min(c => k.ID) > 18 select cooksByName.Key,
           "SELECT [q0].[key] AS [value] "
           + "FROM (SELECT [t1].[Name] AS [key] FROM [CookTable] AS [t1] GROUP BY [t1].[Name]) AS [q0] "
           + "CROSS JOIN [KitchenTable] AS [t2] "
@@ -189,13 +189,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
                   + "WHERE ((([t1].[Name] IS NULL) AND ([q0].[key] IS NULL)) "
                   + "OR ((([t1].[Name] IS NOT NULL) AND ([q0].[key] IS NOT NULL)) AND ([t1].[Name] = [q0].[key])))) AS [q3]"
               + ") > @1)",
-          new CommandParameter ("@1", 18));
+          new CommandParameter("@1", 18));
     }
 
     [Test]
     public void GroupBy_UseGroupInFromExpression_SimpleElement ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks
           group c.ID by c.Name
           into cooksByName
@@ -210,15 +210,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           + "OR ((([t1].[Name] IS NOT NULL) AND ([q0].[key] IS NOT NULL)) AND ([t1].[Name] = [q0].[key])))) AS [q2]",
           row => (object) new 
           { 
-              Key = row.GetValue<string> (new ColumnID ("Key", 0)), 
-              CookID = row.GetValue<int> (new ColumnID ("CookID", 1))
+              Key = row.GetValue<string>(new ColumnID("Key", 0)), 
+              CookID = row.GetValue<int>(new ColumnID("CookID", 1))
           });
     }
     
     [Test]
     public void GroupBy_UseGroupInFromExpression_EntityElement ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks
           group c by c.Name
           into cooksByName
@@ -247,25 +247,25 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           + "WHERE ([q2].[element_ID] IS NOT NULL)",
           row => (object) new 
           {
-            Key = row.GetValue<string> (new ColumnID ("Key", 0)),
-            CookID = row.GetEntity<Cook> (
-              new ColumnID ("CookID_ID", 1),
-              new ColumnID ("CookID_FirstName", 2),
-              new ColumnID ("CookID_Name", 3),
-              new ColumnID ("CookID_IsStarredCook", 4),
-              new ColumnID ("CookID_IsFullTimeCook", 5),
-              new ColumnID ("CookID_SubstitutedID", 6),
-              new ColumnID ("CookID_KitchenID", 7),
-              new ColumnID ("CookID_KnifeID", 8),
-              new ColumnID ("CookID_KnifeClassID", 9),
-              new ColumnID ("CookID_CookRating", 10))
+            Key = row.GetValue<string>(new ColumnID("Key", 0)),
+            CookID = row.GetEntity<Cook>(
+              new ColumnID("CookID_ID", 1),
+              new ColumnID("CookID_FirstName", 2),
+              new ColumnID("CookID_Name", 3),
+              new ColumnID("CookID_IsStarredCook", 4),
+              new ColumnID("CookID_IsFullTimeCook", 5),
+              new ColumnID("CookID_SubstitutedID", 6),
+              new ColumnID("CookID_KitchenID", 7),
+              new ColumnID("CookID_KnifeID", 8),
+              new ColumnID("CookID_KnifeClassID", 9),
+              new ColumnID("CookID_CookRating", 10))
           });
     }
 
     [Test]
     public void GroupBy_UseGroupInFromExpression_BooleanElement ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks
           group c.IsFullTimeCook by c.Name
             into fullTimeCooksByName
@@ -281,7 +281,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void GroupBy_UseGroupInFromExpression_UseGroupFromSubQuery ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks
           group c.Weight by c.Name 
           into weightsByName
@@ -304,7 +304,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void GroupBy_UseGroupInFromExpression_GroupByEntity ()
     {
-      CheckQuery (
+      CheckQuery(
          from r in Restaurants
          from c in r.Cooks
          group c.ID by r into cooksByRestaurant
@@ -331,13 +331,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Ignore ("TODO 3045")]
     public void GroupBy_GroupInFromExpression_FromNestedSubQuery ()
     {
-      CheckQuery (
+      CheckQuery(
         from x in
           (
             from c in Cooks
             group c.ID by c.Name into cooksByName
             select cooksByName
-          ).Take (3)
+          ).Take(3)
         from y in x
         select new { x.Key, y },
         "SELECT [q1].[key] AS [Key],[q3].[element] AS [y] "
@@ -348,35 +348,35 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
                     + "SELECT [t2].[ID] AS [element] FROM [CookTable] AS [t2] "
                     + "WHERE ((([t2].[Name] IS NULL) AND ([q1].[key] IS NULL)) "
                         + "OR ((([t2].[Name] IS NOT NULL) AND ([q1].[key] IS NOT NULL)) AND ([t2].[Name] = [q1].[key])))) AS [q3]",
-        new CommandParameter ("@1", 3));
+        new CommandParameter("@1", 3));
     }
 
     [Test]
     public void GroupBy_WithResultSelector ()
     {
-      CheckQuery (
-        Cooks.GroupBy  (c => c.Name, (key, group) => new { Name = key }),
+      CheckQuery(
+        Cooks.GroupBy(c => c.Name, (key, group) => new { Name = key }),
         "SELECT [q0].[key] AS [Name] "
         + "FROM (SELECT [t1].[Name] AS [key] FROM [CookTable] AS [t1] GROUP BY [t1].[Name]) AS [q0]",
-          row => (object) new { Name = row.GetValue<string> (new ColumnID ("Name", 0)) });
+          row => (object) new { Name = row.GetValue<string>(new ColumnID("Name", 0)) });
     }
 
     [Test]
     public void GroupBy_WithResultSelector_AndElementSelector ()
     {
-      CheckQuery (
-        Cooks.GroupBy (c => c.Name, c => c.ID, (key, group) => new { Name = key }),
+      CheckQuery(
+        Cooks.GroupBy(c => c.Name, c => c.ID, (key, group) => new { Name = key }),
         "SELECT [q0].[key] AS [Name] "
         + "FROM (SELECT [t1].[Name] AS [key] FROM [CookTable] AS [t1] GROUP BY [t1].[Name]) AS [q0]",
-          row => (object) new { Name = row.GetValue<string> (new ColumnID ("Name", 0)) });
+          row => (object) new { Name = row.GetValue<string>(new ColumnID("Name", 0)) });
     }
 
     [Test]
     public void GroupBy_SubqueryUsedAsGroupByKey ()
     {
       var query = (from c in Cooks
-                   group c by Kitchens.Where (k => k != null).Select(k => k.Name).First()).Select (g => g.Key);
-      CheckQuery (
+                   group c by Kitchens.Where(k => k != null).Select(k => k.Name).First()).Select(g => g.Key);
+      CheckQuery(
           query, 
           "SELECT [q1].[key] AS [value] FROM ("
             + "SELECT [t0].[value] AS [key] "
@@ -388,7 +388,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void GroupBy_WithConstantKey_GetsReplacedBySubquery ()
     {
-      CheckQuery (Cooks.GroupBy (c => 0).Select (c => c.Key),
+      CheckQuery(Cooks.GroupBy(c => 0).Select(c => c.Key),
         "SELECT [q1].[key] AS [value] FROM ("
           + "SELECT [t0].[value] AS [key] FROM [CookTable] AS [t2] CROSS APPLY (SELECT @1 AS [value]) AS [t0] GROUP BY [t0].[value]"
         + ") AS [q1]",
@@ -399,14 +399,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Ignore ("TODO 3045")]
     public void GroupBy_WithResultSelector_AndAggregate ()
     {
-      CheckQuery (
-        Cooks.GroupBy (c => c.Name, (key, group) => new { Name = key, Count = group.Count() }),
+      CheckQuery(
+        Cooks.GroupBy(c => c.Name, (key, group) => new { Name = key, Count = group.Count() }),
         "SELECT [q0].[key] AS [Name],[q0].[a0] AS [Count] "
         + "FROM (SELECT [t1].[Name] AS [key], COUNT(*) AS [a0] FROM [CookTable] AS [t1] GROUP BY [t1].[Name]) AS [q0]",
           row => (object) new 
           { 
-            Name = row.GetValue<string> (new ColumnID ("Name", 0)),
-            Count = row.GetValue<int> (new ColumnID ("Count", 1))
+            Name = row.GetValue<string>(new ColumnID("Name", 0)),
+            Count = row.GetValue<int>(new ColumnID("Count", 1))
           });
     }
 
@@ -414,14 +414,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Ignore ("TODO 3045")]
     public void GroupBy_WithResultSelector_AndElementSelector_AndAggregate ()
     {
-      CheckQuery (
-        Cooks.GroupBy (c => c.Name, c => c.ID, (key, group) => new { Name = key, Count = group.Min () }),
+      CheckQuery(
+        Cooks.GroupBy(c => c.Name, c => c.ID, (key, group) => new { Name = key, Count = group.Min() }),
         "SELECT [q0].[key] AS [Name], [q0].[a0] AS [Count] "
         + "FROM (SELECT [t1].[Name] AS [key],MIN([t1].[ID]) AS [a0] FROM [CookTable] [t1] GROUP BY [t1].[Name]) AS [q0]",
         row => (object) new 
           { 
-            Name = row.GetValue<string> (new ColumnID ("Name_key", 0)),
-            Count = row.GetValue<int> (new ColumnID ("Count", 1))
+            Name = row.GetValue<string>(new ColumnID("Name_key", 0)),
+            Count = row.GetValue<int>(new ColumnID("Count", 1))
           });
     }
 
@@ -429,13 +429,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
      [Ignore ("TODO 3021/3045")]
     public void GroupBy_WithMemberInFromClause_AndGroupingComingFromSubQuery ()
     {
-      CheckQuery (
+      CheckQuery(
           from x in
             (
               from c in Cooks
               group c.ID by c.Name into cooksByName
               select new { X = cooksByName, Y = 12 }
-            ).Take (3)
+            ).Take(3)
           from y in x.X
           select new { x.X.Key, y },
           "SELECT [q1].[X_key] AS [Key],[q3].[element] AS [y] "
@@ -446,15 +446,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
                   + "SELECT [t2].[ID] AS [element] FROM [CookTable] AS [t2] "
                   + "WHERE ((([t2].[Name] IS NULL) AND ([q1].[X_key] IS NULL)) "
                       + "OR ((([t2].[Name] IS NOT NULL) AND ([q1].[X_key] IS NOT NULL)) AND ([t2].[Name] = [q1].[X_key])))) AS [q3]",
-          new CommandParameter ("@1", 3),
-          new CommandParameter ("@2", 12));
+          new CommandParameter("@1", 3),
+          new CommandParameter("@2", 12));
     }
 
     [Test]
     public void GroupBy_AfterTake ()
     {
-      CheckQuery (
-          Cooks.Take (10).GroupBy (c => c.Kitchen.ID).Select (g => g.Key),
+      CheckQuery(
+          Cooks.Take(10).GroupBy(c => c.Kitchen.ID).Select(g => g.Key),
           "SELECT [q1].[key] AS [value] "
           + "FROM (SELECT [q0].[KitchenID] AS [key] "
           + "FROM (SELECT TOP (10) [t2].[ID],[t2].[FirstName],[t2].[Name],[t2].[IsStarredCook],[t2].[IsFullTimeCook],[t2].[SubstitutedID],"
@@ -466,8 +466,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void GroupBy_AfterDistinct ()
     {
-      CheckQuery (
-          Cooks.Distinct().GroupBy (c => c.Kitchen.ID).Select (g => g.Key),
+      CheckQuery(
+          Cooks.Distinct().GroupBy(c => c.Kitchen.ID).Select(g => g.Key),
           "SELECT [q1].[key] AS [value] "
           + "FROM (SELECT [q0].[KitchenID] AS [key] "
           + "FROM (SELECT DISTINCT [t2].[ID],[t2].[FirstName],[t2].[Name],[t2].[IsStarredCook],[t2].[IsFullTimeCook],[t2].[SubstitutedID],"
@@ -480,8 +480,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void GroupBy_AfterGroupBy ()
     {
-      CheckQuery (
-          Cooks.GroupBy (c => c).GroupBy (c => c.Key.Kitchen.ID).Select (g => g.Key),
+      CheckQuery(
+          Cooks.GroupBy(c => c).GroupBy(c => c.Key.Kitchen.ID).Select(g => g.Key),
           "SELECT [q1].[key] AS [value] FROM ("
           + "SELECT [q0].[key_KitchenID] AS [key] FROM ("
           + "SELECT [t2].[ID] AS [key_ID],[t2].[FirstName] AS [key_FirstName],[t2].[Name] AS [key_Name],[t2].[IsStarredCook] AS [key_IsStarredCook],"

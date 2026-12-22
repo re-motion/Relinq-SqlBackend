@@ -45,8 +45,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp
     [OneTimeSetUp]
     public void SetUp ()
     {
-      Console.WriteLine ("Setting up database...");
-      NorthwindSetup.SetupDatabase ();
+      Console.WriteLine("Setting up database...");
+      NorthwindSetup.SetupDatabase();
     }
   }
 }

@@ -36,24 +36,24 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
         ISqlPreparationStage stage,
         ISqlPreparationContext context)
     {
-      EnsureNoTopExpression (sqlStatementBuilder, generator, stage, context);
-      EnsureNoGroupExpression (sqlStatementBuilder, generator, stage, context);
-      EnsureNoSetOperations (sqlStatementBuilder, generator, stage, context);
-      UpdateDataInfo (resultOperator, sqlStatementBuilder, sqlStatementBuilder.DataInfo);
+      EnsureNoTopExpression(sqlStatementBuilder, generator, stage, context);
+      EnsureNoGroupExpression(sqlStatementBuilder, generator, stage, context);
+      EnsureNoSetOperations(sqlStatementBuilder, generator, stage, context);
+      UpdateDataInfo(resultOperator, sqlStatementBuilder, sqlStatementBuilder.DataInfo);
 
-      var preparedTopExpression = stage.PrepareTopExpression (resultOperator.Count, context);
+      var preparedTopExpression = stage.PrepareTopExpression(resultOperator.Count, context);
       if (sqlStatementBuilder.RowNumberSelector != null)
       {
-        var whereCondition = Expression.LessThanOrEqual (
+        var whereCondition = Expression.LessThanOrEqual(
             sqlStatementBuilder.RowNumberSelector,
-            Expression.Add (sqlStatementBuilder.CurrentRowNumberOffset, preparedTopExpression));
-        sqlStatementBuilder.AddWhereCondition (whereCondition);
+            Expression.Add(sqlStatementBuilder.CurrentRowNumberOffset, preparedTopExpression));
+        sqlStatementBuilder.AddWhereCondition(whereCondition);
       }
       else
       {
         var topExpressionAsConstantExpression = preparedTopExpression as ConstantExpression;
         if (topExpressionAsConstantExpression != null)
-          sqlStatementBuilder.TopExpression = new SqlLiteralExpression ((int) topExpressionAsConstantExpression.Value);
+          sqlStatementBuilder.TopExpression = new SqlLiteralExpression((int) topExpressionAsConstantExpression.Value);
         else
           sqlStatementBuilder.TopExpression = preparedTopExpression;
       }

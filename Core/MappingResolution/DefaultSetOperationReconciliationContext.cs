@@ -43,32 +43,32 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
       public Builder (Func<IEnumerable<Column>, ISetOperationReconciliationContext> factory)
       {
-        ArgumentUtility.CheckNotNull (nameof(factory), factory);
+        ArgumentUtility.CheckNotNull(nameof(factory), factory);
 
         _factory = factory;
       }
 
       public void AddSqlColumn (SqlEntityExpression entity, SqlColumnExpression column)
       {
-        ArgumentUtility.CheckNotNull (nameof(entity), entity);
-        ArgumentUtility.CheckNotNull (nameof(column), column);
+        ArgumentUtility.CheckNotNull(nameof(entity), entity);
+        ArgumentUtility.CheckNotNull(nameof(column), column);
 
-        var columnEntry = new ColumnEntry (entity, column);
+        var columnEntry = new ColumnEntry(entity, column);
 
-        if (_columnIndexLookup.TryGetValue (column.ColumnName, out var columnIndex))
+        if (_columnIndexLookup.TryGetValue(column.ColumnName, out var columnIndex))
         {
-          _columns[columnIndex] = _columns[columnIndex].AddEntry (columnEntry);
+          _columns[columnIndex] = _columns[columnIndex].AddEntry(columnEntry);
         }
         else
         {
-          _columnIndexLookup.Add (column.ColumnName, _columns.Count);
-          _columns.Add (new Column (column.ColumnName, column.Type, new[] { columnEntry }));
+          _columnIndexLookup.Add(column.ColumnName, _columns.Count);
+          _columns.Add(new Column(column.ColumnName, column.Type, new[] { columnEntry }));
         }
       }
 
       public ISetOperationReconciliationContext Build ()
       {
-        return _factory (_columns);
+        return _factory(_columns);
       }
     }
 
@@ -82,9 +82,9 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
       public Column (string name, Type type, IEnumerable<ColumnEntry> entries)
       {
-        ArgumentUtility.CheckNotNull (nameof(name), name);
-        ArgumentUtility.CheckNotNull (nameof(type), type);
-        ArgumentUtility.CheckNotNull (nameof(entries), entries);
+        ArgumentUtility.CheckNotNull(nameof(name), name);
+        ArgumentUtility.CheckNotNull(nameof(type), type);
+        ArgumentUtility.CheckNotNull(nameof(entries), entries);
 
         Name = name;
         Type = type;
@@ -94,13 +94,13 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         {
           if (name != entry.Column.ColumnName)
           {
-            throw new ArgumentException (
+            throw new ArgumentException(
                 $"The column name '{name}' does not match up with the name of previous columns '{entry.Column.ColumnName}'.",
                 nameof(name));
           }
           if (type != entry.Column.Type)
           {
-            throw new ArgumentException (
+            throw new ArgumentException(
                 $"The column type '{type}' does not match up with the type of previous columns '{entry.Column.Type}'.",
                 nameof(type));
           }
@@ -109,9 +109,9 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
       public Column AddEntry (ColumnEntry entry)
       {
-        ArgumentUtility.CheckNotNull (nameof(entry), entry);
+        ArgumentUtility.CheckNotNull(nameof(entry), entry);
 
-        return new Column (Name, Type, Entries.Concat (new[] { entry }));
+        return new Column(Name, Type, Entries.Concat(new[] { entry }));
       }
     }
 
@@ -123,10 +123,10 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
       public ColumnEntry (SqlEntityExpression entity, SqlColumnExpression column)
       {
-        ArgumentUtility.CheckNotNull (nameof(entity), entity);
-        ArgumentUtility.CheckNotNull (nameof(column), column);
-        if (!entity.Columns.Contains (column))
-          throw new ArgumentException ($"The column '{column}' does not belong to the entity '{entity.Name}'.", nameof(column));
+        ArgumentUtility.CheckNotNull(nameof(entity), entity);
+        ArgumentUtility.CheckNotNull(nameof(column), column);
+        if (!entity.Columns.Contains(column))
+          throw new ArgumentException($"The column '{column}' does not belong to the entity '{entity.Name}'.", nameof(column));
 
         Entity = entity;
         Column = column;
@@ -135,7 +135,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public static Builder CreateBuilder ()
     {
-      return new Builder(e => new DefaultSetOperationReconciliationContext (e));
+      return new Builder(e => new DefaultSetOperationReconciliationContext(e));
     }
 
     protected readonly IReadOnlyList<Column> Columns;
@@ -145,7 +145,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public DefaultSetOperationReconciliationContext (IEnumerable<Column> columns)
     {
-      ArgumentUtility.CheckNotNull (nameof(columns), columns);
+      ArgumentUtility.CheckNotNull(nameof(columns), columns);
 
       Columns = columns.ToArray();
 
@@ -157,15 +157,15 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       {
         foreach (var columnEntry in column.Entries)
         {
-          entitiesRequiringReconciliation.Add (columnEntry.Entity);
+          entitiesRequiringReconciliation.Add(columnEntry.Entity);
 
-          if (columnIndexLookup.ContainsKey (columnEntry.Column))
+          if (columnIndexLookup.ContainsKey(columnEntry.Column))
           {
-            throw new InvalidOperationException (
+            throw new InvalidOperationException(
                 $"The column '{columnEntry.Column}' is used in multiple times in the same reconciliation context.");
           }
 
-          columnIndexLookup.Add (columnEntry.Column, columnIndex);
+          columnIndexLookup.Add(columnEntry.Column, columnIndex);
         }
 
         columnIndex += 1;
@@ -177,20 +177,20 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public virtual bool IsReconciliationRequired (SqlEntityExpression entityExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(entityExpression), entityExpression);
+      ArgumentUtility.CheckNotNull(nameof(entityExpression), entityExpression);
 
-      return EntitiesRequiringReconciliation.Contains (entityExpression);
+      return EntitiesRequiringReconciliation.Contains(entityExpression);
     }
 
     public virtual SqlColumnExpression[] GetReconciledColumns (SqlEntityExpression entityExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(entityExpression), entityExpression);
+      ArgumentUtility.CheckNotNull(nameof(entityExpression), entityExpression);
 
       var result = new SqlColumnExpression[Columns.Count];
       for (var i = 0; i < result.Length; i++)
       {
         var column = Columns[i];
-        result[i] = SqlComputedColumnExpression.CreateConstant (
+        result[i] = SqlComputedColumnExpression.CreateConstant(
             null,
             column.Type,
             entityExpression.TableAlias,
@@ -200,9 +200,9 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
       foreach (var column in entityExpression.Columns)
       {
-        if (!ColumnIndexLookup.TryGetValue (column, out var columnIndex))
+        if (!ColumnIndexLookup.TryGetValue(column, out var columnIndex))
         {
-          throw new InvalidOperationException (
+          throw new InvalidOperationException(
               $"Column '{column}' is not supported in set operation reconciliation context"
               + $" that claims to support the entity '{entityExpression.Name}'.");
         }

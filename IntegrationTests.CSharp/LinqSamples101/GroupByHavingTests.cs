@@ -53,7 +53,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           group p by p.CategoryID into g
           select g;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -68,10 +68,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           select new
           {
             g.Key,
-            MaxPrice = g.Max (p => p.UnitPrice)
+            MaxPrice = g.Max(p => p.UnitPrice)
           };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -86,10 +86,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           select new
           {
             g.Key,
-            MinPrice = g.Min (p => p.UnitPrice)
+            MinPrice = g.Min(p => p.UnitPrice)
           };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -104,10 +104,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           select new
           {
             g.Key,
-            AveragePrice = g.Average (p => p.UnitPrice)
+            AveragePrice = g.Average(p => p.UnitPrice)
           };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -122,10 +122,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           select new
           {
             g.Key,
-            TotalPrice = g.Sum (p => p.UnitPrice)
+            TotalPrice = g.Sum(p => p.UnitPrice)
           };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -140,10 +140,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           select new
           {
             g.Key,
-            NumProducts = g.Count ()
+            NumProducts = g.Count()
           };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -158,10 +158,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           select new
           {
             g.Key,
-            NumProducts = g.Count (p => p.Discontinued)
+            NumProducts = g.Count(p => p.Discontinued)
           };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -173,14 +173,14 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       var q =
           from p in DB.Products
           group p by p.CategoryID into g
-          where g.Count () >= 10
+          where g.Count() >= 10
           select new
           {
             g.Key,
-            ProductCount = g.Count ()
+            ProductCount = g.Count()
           };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -195,7 +195,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           group p by new { p.CategoryID, p.SupplierID } into g
           select new { g.Key, g };
 
-      TestExecutor.Execute (categories, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(categories, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -211,7 +211,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           group p by new { Criterion = p.UnitPrice > 10 } into g
           select g;
 
-      TestExecutor.Execute (categories, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(categories, MethodBase.GetCurrentMethod());
     }
   }
 }

@@ -36,258 +36,258 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [SetUp]
     public void SetUp ()
     {
-      _stageMock = new Mock<ISqlGenerationStage> (MockBehavior.Strict);
-      _commandBuilder = new SqlCommandBuilder ();
+      _stageMock = new Mock<ISqlGenerationStage>(MockBehavior.Strict);
+      _commandBuilder = new SqlCommandBuilder();
     }
 
     [Test]
     public void GenerateSql_Collection ()
     {
-      var expression = Expression.Constant (new Cook[] { });
-      Assert.That (
-          () => SqlGeneratingSelectExpressionVisitor.GenerateSql (expression, _commandBuilder, _stageMock.Object),
+      var expression = Expression.Constant(new Cook[] { });
+      Assert.That(
+          () => SqlGeneratingSelectExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object),
           Throws.InstanceOf<NotSupportedException>()
-              .With.Message.Contains ("Queries selecting collections are not supported because SQL is not well-suited to returning collections."));
+              .With.Message.Contains("Queries selecting collections are not supported because SQL is not well-suited to returning collections."));
     }
 
     [Test]
     public void GenerateSql_Collection_Grouping ()
     {
-      var expression = SqlStatementModelObjectMother.CreateSqlGroupingSelectExpression ();
-      SqlGeneratingSelectExpressionVisitor.GenerateSql (expression, _commandBuilder, _stageMock.Object);
+      var expression = SqlStatementModelObjectMother.CreateSqlGroupingSelectExpression();
+      SqlGeneratingSelectExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("@1"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("@1"));
     }
 
     [Test]
     public void GenerateTextForSelectExpression_CollectionInSelectProjection_StringsNotDetectedAsCollections ()
     {
-      var expression = Expression.Constant ("test");
-      SqlGeneratingSelectExpressionVisitor.GenerateSql (expression, _commandBuilder, _stageMock.Object);
+      var expression = Expression.Constant("test");
+      SqlGeneratingSelectExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("@1"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("@1"));
     }
 
     [Test]
     public void VisitNamedExpression_NameIsNull ()
     {
-      var columnExpression = new SqlColumnDefinitionExpression (typeof (string), "c", "Name", false);
-      var expression = new NamedExpression (null, columnExpression);
+      var columnExpression = new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false);
+      var expression = new NamedExpression(null, columnExpression);
 
-      SqlGeneratingSelectExpressionVisitor.GenerateSql (expression, _commandBuilder, _stageMock.Object);
+      SqlGeneratingSelectExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("[c].[Name] AS [value]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[c].[Name] AS [value]"));
     }
 
     [Test]
     public void VisitNamedExpression_NameIsNotNull ()
     {
-      var columnExpression = new SqlColumnDefinitionExpression (typeof (string), "c", "Name", false);
-      var expression = new NamedExpression ("test", columnExpression);
+      var columnExpression = new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false);
+      var expression = new NamedExpression("test", columnExpression);
 
-      SqlGeneratingSelectExpressionVisitor.GenerateSql (expression, _commandBuilder, _stageMock.Object);
+      SqlGeneratingSelectExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("[c].[Name] AS [test]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[c].[Name] AS [test]"));
     }
 
     [Test]
     public void GenerateSql_VisitSqlEntityExpression_UnnamedEntity ()
     {
-      var sqlColumnListExpression = new SqlEntityDefinitionExpression (
+      var sqlColumnListExpression = new SqlEntityDefinitionExpression(
           typeof (string),
           "t",
           null,
           e => e,
           new[]
           {
-              new SqlColumnDefinitionExpression (typeof (string), "t", "ID", true),
-              new SqlColumnDefinitionExpression (typeof (string), "t", "Name", false),
-              new SqlColumnDefinitionExpression (typeof (string), "t", "City", false)
+              new SqlColumnDefinitionExpression(typeof (string), "t", "ID", true),
+              new SqlColumnDefinitionExpression(typeof (string), "t", "Name", false),
+              new SqlColumnDefinitionExpression(typeof (string), "t", "City", false)
           });
-      SqlGeneratingSelectExpressionVisitor.GenerateSql (
+      SqlGeneratingSelectExpressionVisitor.GenerateSql(
           sqlColumnListExpression, _commandBuilder, _stageMock.Object);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("[t].[ID],[t].[Name],[t].[City]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[t].[ID],[t].[Name],[t].[City]"));
     }
 
     [Test]
     public void GenerateSql_VisitSqlEntityExpression_NamedEntity ()
     {
-      var sqlColumnListExpression = new SqlEntityDefinitionExpression (
+      var sqlColumnListExpression = new SqlEntityDefinitionExpression(
           typeof (string),
           "t",
           "Test",
           e => e,
           new[]
           {
-              new SqlColumnDefinitionExpression (typeof (string), "t", "ID", true),
-              new SqlColumnDefinitionExpression (typeof (string), "t", "Name", false),
-              new SqlColumnDefinitionExpression (typeof (string), "t", "City", false)
+              new SqlColumnDefinitionExpression(typeof (string), "t", "ID", true),
+              new SqlColumnDefinitionExpression(typeof (string), "t", "Name", false),
+              new SqlColumnDefinitionExpression(typeof (string), "t", "City", false)
           });
-      SqlGeneratingSelectExpressionVisitor.GenerateSql (
+      SqlGeneratingSelectExpressionVisitor.GenerateSql(
           sqlColumnListExpression, _commandBuilder, _stageMock.Object);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("[t].[ID] AS [Test_ID],[t].[Name] AS [Test_Name],[t].[City] AS [Test_City]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[t].[ID] AS [Test_ID],[t].[Name] AS [Test_Name],[t].[City] AS [Test_City]"));
     }
 
     [Test]
     public void VisitSqlComputedColumnExpression ()
     {
-      var expression = SqlComputedColumnExpression.CreateConstant (
+      var expression = SqlComputedColumnExpression.CreateConstant(
           "constant",
           typeof (int),
           "s",
           "ID",
           false);
 
-      SqlGeneratingSelectExpressionVisitor.GenerateSql (expression, _commandBuilder, _stageMock.Object);
+      SqlGeneratingSelectExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("@1"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("@1"));
 
-      var parameters = _commandBuilder.GetCommandParameters ();
-      Assert.That (parameters.Length, Is.EqualTo (1));
-      Assert.That (parameters[0].Value, Is.EqualTo ("constant"));
+      var parameters = _commandBuilder.GetCommandParameters();
+      Assert.That(parameters.Length, Is.EqualTo(1));
+      Assert.That(parameters[0].Value, Is.EqualTo("constant"));
     }
 
     [Test]
     public void GenerateSql_VisitSqlEntityExpression_UnnamedEntity_ComputedColumn ()
     {
-      var sqlColumnListExpression = new SqlEntityDefinitionExpression (
+      var sqlColumnListExpression = new SqlEntityDefinitionExpression(
           typeof (string),
           "t",
           null,
           e => e,
           new SqlColumnExpression[]
           {
-              new SqlColumnDefinitionExpression (typeof (string), "t", "ID", true),
-              SqlComputedColumnExpression.CreateConstant ("constant", typeof (string), "t", "Name", false)
+              new SqlColumnDefinitionExpression(typeof (string), "t", "ID", true),
+              SqlComputedColumnExpression.CreateConstant("constant", typeof (string), "t", "Name", false)
           });
-      SqlGeneratingSelectExpressionVisitor.GenerateSql (
+      SqlGeneratingSelectExpressionVisitor.GenerateSql(
           sqlColumnListExpression, _commandBuilder, _stageMock.Object);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("[t].[ID],@1 AS [Name]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[t].[ID],@1 AS [Name]"));
     }
 
     [Test]
     public void GenerateSql_VisitSqlEntityExpression_NamedEntity_ComputedColumn ()
     {
-      var sqlColumnListExpression = new SqlEntityDefinitionExpression (
+      var sqlColumnListExpression = new SqlEntityDefinitionExpression(
           typeof (string),
           "t",
           "Test",
           e => e,
           new SqlColumnExpression[]
           {
-              new SqlColumnDefinitionExpression (typeof (string), "t", "ID", true),
-              SqlComputedColumnExpression.CreateConstant ("constant", typeof (string), "t", "Name", false)
+              new SqlColumnDefinitionExpression(typeof (string), "t", "ID", true),
+              SqlComputedColumnExpression.CreateConstant("constant", typeof (string), "t", "Name", false)
           });
-      SqlGeneratingSelectExpressionVisitor.GenerateSql (
+      SqlGeneratingSelectExpressionVisitor.GenerateSql(
           sqlColumnListExpression, _commandBuilder, _stageMock.Object);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("[t].[ID] AS [Test_ID],@1 AS [Test_Name]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[t].[ID] AS [Test_ID],@1 AS [Test_Name]"));
     }
 
     [Test]
     public void GenerateSql_VisitSqlEntityExpression_NamedEntity_StarColumn ()
     {
-      var sqlColumnListExpression = new SqlEntityDefinitionExpression (
+      var sqlColumnListExpression = new SqlEntityDefinitionExpression(
           typeof (string),
           "t",
           "Test",
-          e => e.GetColumn (typeof (int), "ID", true),
+          e => e.GetColumn(typeof (int), "ID", true),
           new[]
           {
-              new SqlColumnDefinitionExpression (typeof (string), "t", "*", false)
+              new SqlColumnDefinitionExpression(typeof (string), "t", "*", false)
           });
-      SqlGeneratingSelectExpressionVisitor.GenerateSql (sqlColumnListExpression, _commandBuilder, _stageMock.Object);
+      SqlGeneratingSelectExpressionVisitor.GenerateSql(sqlColumnListExpression, _commandBuilder, _stageMock.Object);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("[t].*"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[t].*"));
     }
 
     [Test]
     public void GenerateSql_VisitSqlEntityExpression_UnnamedEntity_ReferencingNamed ()
     {
-      var referencedEntity = new SqlEntityDefinitionExpression (
+      var referencedEntity = new SqlEntityDefinitionExpression(
           typeof (Cook),
           "c",
           "Cook",
           e => e,
           new[]
           {
-              new SqlColumnDefinitionExpression (typeof (string), "t", "Name", false),
-              new SqlColumnDefinitionExpression (typeof (string), "t", "City", false)
+              new SqlColumnDefinitionExpression(typeof (string), "t", "Name", false),
+              new SqlColumnDefinitionExpression(typeof (string), "t", "City", false)
           });
-      var entityExpression = new SqlEntityReferenceExpression (typeof (Cook), "c", null, referencedEntity);
+      var entityExpression = new SqlEntityReferenceExpression(typeof (Cook), "c", null, referencedEntity);
 
-      SqlGeneratingSelectExpressionVisitor.GenerateSql (entityExpression, _commandBuilder, _stageMock.Object);
+      SqlGeneratingSelectExpressionVisitor.GenerateSql(entityExpression, _commandBuilder, _stageMock.Object);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("[c].[Cook_Name] AS [Name],[c].[Cook_City] AS [City]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[c].[Cook_Name] AS [Name],[c].[Cook_City] AS [City]"));
     }
 
     [Test]
     public void GenerateSql_VisitSqlEntityExpression_UnnamedEntity_ReferencingUnnamed ()
     {
-      var referencedEntity = new SqlEntityDefinitionExpression (
+      var referencedEntity = new SqlEntityDefinitionExpression(
           typeof (Cook),
           "c",
           null,
           e => e,
           new[]
           {
-              new SqlColumnDefinitionExpression (typeof (string), "t", "Name", false),
-              new SqlColumnDefinitionExpression (typeof (string), "t", "City", false)
+              new SqlColumnDefinitionExpression(typeof (string), "t", "Name", false),
+              new SqlColumnDefinitionExpression(typeof (string), "t", "City", false)
           });
-      var entityExpression = new SqlEntityReferenceExpression (typeof (Cook), "c", null, referencedEntity);
+      var entityExpression = new SqlEntityReferenceExpression(typeof (Cook), "c", null, referencedEntity);
 
-      SqlGeneratingSelectExpressionVisitor.GenerateSql (entityExpression, _commandBuilder, _stageMock.Object);
+      SqlGeneratingSelectExpressionVisitor.GenerateSql(entityExpression, _commandBuilder, _stageMock.Object);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("[c].[Name],[c].[City]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[c].[Name],[c].[City]"));
     }
 
     [Test]
     public void GenerateSql_VisitSqlEntityExpression_NamedEntity_ReferencingNamed ()
     {
-      var referencedEntity = new SqlEntityDefinitionExpression (
+      var referencedEntity = new SqlEntityDefinitionExpression(
           typeof (Cook),
           "c",
           "Cook",
           e => e,
           new[]
           {
-              new SqlColumnDefinitionExpression (typeof (string), "t", "Name", false),
-              new SqlColumnDefinitionExpression (typeof (string), "t", "City", false)
+              new SqlColumnDefinitionExpression(typeof (string), "t", "Name", false),
+              new SqlColumnDefinitionExpression(typeof (string), "t", "City", false)
           });
-      var entityExpression = new SqlEntityReferenceExpression (typeof (Cook), "c", "ref", referencedEntity);
+      var entityExpression = new SqlEntityReferenceExpression(typeof (Cook), "c", "ref", referencedEntity);
 
-      SqlGeneratingSelectExpressionVisitor.GenerateSql (entityExpression, _commandBuilder, _stageMock.Object);
+      SqlGeneratingSelectExpressionVisitor.GenerateSql(entityExpression, _commandBuilder, _stageMock.Object);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("[c].[Cook_Name] AS [ref_Name],[c].[Cook_City] AS [ref_City]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[c].[Cook_Name] AS [ref_Name],[c].[Cook_City] AS [ref_City]"));
     }
 
     [Test]
     public void VisitSqlGroupingSelectExpression_WithoutAggregationExpressions ()
     {
-      var groupingExpression = new SqlGroupingSelectExpression (Expression.Constant ("keyExpression"), Expression.Constant ("elementExpression"));
+      var groupingExpression = new SqlGroupingSelectExpression(Expression.Constant("keyExpression"), Expression.Constant("elementExpression"));
 
-      SqlGeneratingSelectExpressionVisitor.GenerateSql (groupingExpression, _commandBuilder, _stageMock.Object);
+      SqlGeneratingSelectExpressionVisitor.GenerateSql(groupingExpression, _commandBuilder, _stageMock.Object);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("@1"));
-      Assert.That (_commandBuilder.GetCommandParameters ()[0].Value, Is.EqualTo ("keyExpression"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("@1"));
+      Assert.That(_commandBuilder.GetCommandParameters()[0].Value, Is.EqualTo("keyExpression"));
     }
 
     [Test]
     public void VisitSqlGroupingSelectExpression_WithAggregationExpressions_AndNames ()
     {
-      var groupingExpression = SqlGroupingSelectExpression.CreateWithNames (Expression.Constant ("keyExpression"), Expression.Constant ("elementExpression"));
-      groupingExpression.AddAggregationExpressionWithName (Expression.Constant ("aggregation1"));
-      groupingExpression.AddAggregationExpressionWithName (Expression.Constant ("aggregation2"));
+      var groupingExpression = SqlGroupingSelectExpression.CreateWithNames(Expression.Constant("keyExpression"), Expression.Constant("elementExpression"));
+      groupingExpression.AddAggregationExpressionWithName(Expression.Constant("aggregation1"));
+      groupingExpression.AddAggregationExpressionWithName(Expression.Constant("aggregation2"));
 
-      SqlGeneratingSelectExpressionVisitor.GenerateSql (groupingExpression, _commandBuilder, _stageMock.Object);
+      SqlGeneratingSelectExpressionVisitor.GenerateSql(groupingExpression, _commandBuilder, _stageMock.Object);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("@1 AS [key], @2 AS [a0], @3 AS [a1]"));
-      Assert.That (_commandBuilder.GetCommandParameters ()[0].Value, Is.EqualTo ("keyExpression"));
-      Assert.That (_commandBuilder.GetCommandParameters ()[1].Value, Is.EqualTo ("aggregation1"));
-      Assert.That (_commandBuilder.GetCommandParameters ()[2].Value, Is.EqualTo ("aggregation2"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("@1 AS [key], @2 AS [a0], @3 AS [a1]"));
+      Assert.That(_commandBuilder.GetCommandParameters()[0].Value, Is.EqualTo("keyExpression"));
+      Assert.That(_commandBuilder.GetCommandParameters()[1].Value, Is.EqualTo("aggregation1"));
+      Assert.That(_commandBuilder.GetCommandParameters()[2].Value, Is.EqualTo("aggregation2"));
     }
   }
 }

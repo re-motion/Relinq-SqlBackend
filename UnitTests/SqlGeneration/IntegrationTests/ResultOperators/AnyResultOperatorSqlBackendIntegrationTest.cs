@@ -28,38 +28,38 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void Any_OnTopLevel_WithoutPredicate ()
     {
-      CheckQuery (
+      CheckQuery(
           () => Cooks.Any(),
           "SELECT CONVERT(BIT, CASE WHEN EXISTS((SELECT [t0].[ID] FROM [CookTable] AS [t0])) THEN 1 ELSE 0 END) AS [value]",
-          row => (object) row.GetValue<bool> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<bool>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void Any_OnTopLevel_WithPredicate ()
     {
-      CheckQuery (
-          () => Cooks.Any (c => c.FirstName == "Hugo"),
+      CheckQuery(
+          () => Cooks.Any(c => c.FirstName == "Hugo"),
           "SELECT CONVERT(BIT, CASE WHEN EXISTS((SELECT [t0].[ID] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] = @1))) "
           + "THEN 1 ELSE 0 END) AS [value]",
-          row => (object) row.GetValue<bool> (new ColumnID ("value", 0)),
+          row => (object) row.GetValue<bool>(new ColumnID("value", 0)),
           new CommandParameter("@1", "Hugo"));
     }
 
     [Test]
     public void Any_InSubquery ()
     {
-      CheckQuery (
-          from s in Cooks where (from s2 in Cooks select s2).Any () select s.FirstName,
+      CheckQuery(
+          from s in Cooks where (from s2 in Cooks select s2).Any() select s.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE EXISTS((SELECT [t1].[ID] FROM [CookTable] AS [t1]))");
     }
 
     [Test]
     public void Any_OrderingsRemoved ()
     {
-      CheckQuery (
-          () => Cooks.OrderBy (c => c.FirstName).Any(),
+      CheckQuery(
+          () => Cooks.OrderBy(c => c.FirstName).Any(),
           "SELECT CONVERT(BIT, CASE WHEN EXISTS((SELECT [t0].[ID] FROM [CookTable] AS [t0])) THEN 1 ELSE 0 END) AS [value]",
-          row => (object) row.GetValue<bool> (new ColumnID ("value", 0))
+          row => (object) row.GetValue<bool>(new ColumnID("value", 0))
           );
     }
   }

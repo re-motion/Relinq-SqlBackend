@@ -36,13 +36,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [SetUp]
     public void SetUp ()
     {
-      _sqlStatement = new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatement_Resolved (typeof (Cook)))
+      _sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook)))
       {
-        SelectProjection = new NamedExpression ("test", Expression.Constant (5)),
-        DataInfo = new StreamedSequenceInfo (typeof (int[]), Expression.Constant (0))
-      }.GetSqlStatement ();
+        SelectProjection = new NamedExpression("test", Expression.Constant(5)),
+        DataInfo = new StreamedSequenceInfo(typeof (int[]), Expression.Constant(0))
+      }.GetSqlStatement();
 
-      _tableInfo = new ResolvedJoinedGroupingTableInfo (
+      _tableInfo = new ResolvedJoinedGroupingTableInfo(
           "q0",
           _sqlStatement,
           SqlStatementModelObjectMother.CreateSqlGroupingSelectExpression(),
@@ -52,16 +52,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [Test]
     public void To_String ()
     {
-      Assert.That (_tableInfo.ToString(), Is.EqualTo ("JOINED-GROUPING([q1], (" + _tableInfo.SqlStatement + ") [q0])"));
+      Assert.That(_tableInfo.ToString(), Is.EqualTo("JOINED-GROUPING([q1], (" + _tableInfo.SqlStatement + ") [q0])"));
     }
 
     [Test]
     public void Accept ()
     {
       var tableInfoVisitorMock = new Mock<ITableInfoVisitor>();
-      tableInfoVisitorMock.Setup (mock => mock.VisitJoinedGroupingTableInfo (_tableInfo)).Verifiable();
+      tableInfoVisitorMock.Setup(mock => mock.VisitJoinedGroupingTableInfo(_tableInfo)).Verifiable();
 
-      _tableInfo.Accept (tableInfoVisitorMock.Object);
+      _tableInfo.Accept(tableInfoVisitorMock.Object);
 
       tableInfoVisitorMock.Verify();
     }
@@ -71,24 +71,24 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var result = _tableInfo.GetResolvedTableInfo();
 
-      Assert.That (result, Is.SameAs (_tableInfo));
+      Assert.That(result, Is.SameAs(_tableInfo));
     }
 
     [Test]
     public void ResolveReference ()
     {
-      var sqlTable = new SqlTable (_tableInfo, JoinSemantics.Inner);
+      var sqlTable = new SqlTable(_tableInfo, JoinSemantics.Inner);
       
-      var generator = new UniqueIdentifierGenerator ();
-      var resolverMock = new Mock<IMappingResolver> (MockBehavior.Strict);
-      var mappingResolutionContext = new MappingResolutionContext ();
+      var generator = new UniqueIdentifierGenerator();
+      var resolverMock = new Mock<IMappingResolver>(MockBehavior.Strict);
+      var mappingResolutionContext = new MappingResolutionContext();
 
-      var result = _tableInfo.ResolveReference (sqlTable, resolverMock.Object, mappingResolutionContext, generator);
+      var result = _tableInfo.ResolveReference(sqlTable, resolverMock.Object, mappingResolutionContext, generator);
 
-      Assert.That (result, Is.TypeOf (typeof (SqlColumnDefinitionExpression)));
-      Assert.That (((SqlColumnDefinitionExpression) result).ColumnName, Is.EqualTo ("test"));
-      Assert.That (((SqlColumnDefinitionExpression) result).OwningTableAlias, Is.EqualTo (_tableInfo.TableAlias));
-      Assert.That (result.Type, Is.EqualTo (typeof (int)));
+      Assert.That(result, Is.TypeOf(typeof (SqlColumnDefinitionExpression)));
+      Assert.That(((SqlColumnDefinitionExpression) result).ColumnName, Is.EqualTo("test"));
+      Assert.That(((SqlColumnDefinitionExpression) result).OwningTableAlias, Is.EqualTo(_tableInfo.TableAlias));
+      Assert.That(result.Type, Is.EqualTo(typeof (int)));
     }
   }
 }

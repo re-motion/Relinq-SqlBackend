@@ -46,11 +46,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     public void Union_TopLevel ()
     {
       var query =
-          DB.Contacts.OfType<CustomerContact>().Select (c => c.ContactID)
-              .Union (DB.Contacts.OfType<ShipperContact>().Select (c => c.ContactID))
-              .Union (DB.Contacts.OfType<ShipperContact>().Select (c => c.ContactID));
+          DB.Contacts.OfType<CustomerContact>().Select(c => c.ContactID)
+              .Union(DB.Contacts.OfType<ShipperContact>().Select(c => c.ContactID))
+              .Union(DB.Contacts.OfType<ShipperContact>().Select(c => c.ContactID));
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -58,64 +58,64 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from p in DB.Products
-          where p.SupplierID != null && (DB.Suppliers.Where (s => s.Country == "UK").Select (s => s.SupplierID)
-              .Union (DB.Suppliers.Where (s => s.Country == "USA").Select (s => s.SupplierID))).Contains ((int) p.SupplierID)
+          where p.SupplierID != null && (DB.Suppliers.Where(s => s.Country == "UK").Select(s => s.SupplierID)
+              .Union(DB.Suppliers.Where(s => s.Country == "USA").Select(s => s.SupplierID))).Contains((int) p.SupplierID)
           orderby p.ProductID
           select p;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void Union_WithDiscardedOrderBy ()
     {
       var query =
-          DB.Contacts.OfType<CustomerContact>().Select (c => c.ContactID).OrderByDescending (c => c)
-              .Union (DB.Contacts.OfType<ShipperContact>().Select (c => c.ContactID).OrderByDescending (c => c));
+          DB.Contacts.OfType<CustomerContact>().Select(c => c.ContactID).OrderByDescending(c => c)
+              .Union(DB.Contacts.OfType<ShipperContact>().Select(c => c.ContactID).OrderByDescending(c => c));
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void Union_WithNonDiscardedOrderBy ()
     {
       var query =
-          DB.Contacts.OfType<CustomerContact>().Select (c => c.ContactID)
-              .Union (DB.Contacts.OfType<ShipperContact>().Select (c => c.ContactID))
-              .OrderByDescending (c => c);
+          DB.Contacts.OfType<CustomerContact>().Select(c => c.ContactID)
+              .Union(DB.Contacts.OfType<ShipperContact>().Select(c => c.ContactID))
+              .OrderByDescending(c => c);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void Union_WithNonDiscardedOrderByWithTake ()
     {
       var query =
-          DB.Contacts.OfType<CustomerContact>().Select (c => c.ContactID).OrderByDescending (c => c).Take (3)
-              .Union (DB.Contacts.OfType<ShipperContact>().Select (c => c.ContactID).OrderByDescending (c => c)).Take (3);
+          DB.Contacts.OfType<CustomerContact>().Select(c => c.ContactID).OrderByDescending(c => c).Take(3)
+              .Union(DB.Contacts.OfType<ShipperContact>().Select(c => c.ContactID).OrderByDescending(c => c)).Take(3);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void Union_WithSelectedDiscriminator ()
     {
       var query =
-          DB.Contacts.OfType<CustomerContact>().Select (c => new { c.ContactID, Key = "Customer" })
-              .Union (DB.Contacts.OfType<ShipperContact>().Select (c => new { c.ContactID, Key = "Shipper" }));
+          DB.Contacts.OfType<CustomerContact>().Select(c => new { c.ContactID, Key = "Customer" })
+              .Union(DB.Contacts.OfType<ShipperContact>().Select(c => new { c.ContactID, Key = "Shipper" }));
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void Concat_TopLevel ()
     {
       var query =
-          DB.Contacts.OfType<CustomerContact>().Select (c => c.ContactID)
-              .Concat (DB.Contacts.OfType<ShipperContact>().Select (c => c.ContactID))
-              .Concat (DB.Contacts.OfType<ShipperContact>().Select (c => c.ContactID));
+          DB.Contacts.OfType<CustomerContact>().Select(c => c.ContactID)
+              .Concat(DB.Contacts.OfType<ShipperContact>().Select(c => c.ContactID))
+              .Concat(DB.Contacts.OfType<ShipperContact>().Select(c => c.ContactID));
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -123,53 +123,53 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from p in DB.Products
-          where p.SupplierID != null && (DB.Suppliers.Where (s => s.Country == "UK").Select (s => s.SupplierID)
-              .Concat (DB.Suppliers.Where (s => s.Country == "USA").Select (s => s.SupplierID))).Contains ((int) p.SupplierID)
+          where p.SupplierID != null && (DB.Suppliers.Where(s => s.Country == "UK").Select(s => s.SupplierID)
+              .Concat(DB.Suppliers.Where(s => s.Country == "USA").Select(s => s.SupplierID))).Contains((int) p.SupplierID)
           orderby p.ProductID
           select p;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void Concat_WithDiscardedOrderBy ()
     {
       var query =
-          DB.Contacts.OfType<CustomerContact>().Select (c => c.ContactID).OrderByDescending (c => c)
-              .Concat (DB.Contacts.OfType<ShipperContact>().Select (c => c.ContactID).OrderByDescending (c => c));
+          DB.Contacts.OfType<CustomerContact>().Select(c => c.ContactID).OrderByDescending(c => c)
+              .Concat(DB.Contacts.OfType<ShipperContact>().Select(c => c.ContactID).OrderByDescending(c => c));
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void Concat_WithNonDiscardedOrderBy ()
     {
       var query =
-          DB.Contacts.OfType<CustomerContact>().Select (c => c.ContactID)
-              .Concat (DB.Contacts.OfType<ShipperContact>().Select (c => c.ContactID))
-              .OrderByDescending (c => c);
+          DB.Contacts.OfType<CustomerContact>().Select(c => c.ContactID)
+              .Concat(DB.Contacts.OfType<ShipperContact>().Select(c => c.ContactID))
+              .OrderByDescending(c => c);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void Concat_WithNonDiscardedOrderByWithTake ()
     {
       var query =
-          DB.Contacts.OfType<CustomerContact>().Select (c => c.ContactID).OrderByDescending (c => c).Take (3)
-              .Concat (DB.Contacts.OfType<ShipperContact>().Select (c => c.ContactID).OrderByDescending (c => c)).Take (3);
+          DB.Contacts.OfType<CustomerContact>().Select(c => c.ContactID).OrderByDescending(c => c).Take(3)
+              .Concat(DB.Contacts.OfType<ShipperContact>().Select(c => c.ContactID).OrderByDescending(c => c)).Take(3);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void Concat_WithSelectedDiscriminator ()
     {
       var query =
-          DB.Contacts.OfType<CustomerContact>().Select (c => new { c.ContactID, Key = "Customer" })
-              .Concat (DB.Contacts.OfType<ShipperContact>().Select (c => new { c.ContactID, Key = "Shipper" }));
+          DB.Contacts.OfType<CustomerContact>().Select(c => new { c.ContactID, Key = "Customer" })
+              .Concat(DB.Contacts.OfType<ShipperContact>().Select(c => new { c.ContactID, Key = "Shipper" }));
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

@@ -44,23 +44,23 @@ namespace Remotion.Linq.IntegrationTests.CSharp.MiscTests
     [Test]
     public void Distinct_BeforeSkip ()
     {
-      var query = DB.Orders.Select (o => o.Customer).Distinct().Skip (2).Select (c => c.CustomerID);
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      var query = DB.Orders.Select(o => o.Customer).Distinct().Skip(2).Select(c => c.CustomerID);
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void Distinct_BeforeTake ()
     {
-      var query = DB.Orders.Select (o => o.Customer).Distinct().Take (2).Select (c => c.CustomerID);
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      var query = DB.Orders.Select(o => o.Customer).Distinct().Take(2).Select(c => c.CustomerID);
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Ignore ("RM-6195")]
     [Test]
     public void Distinct_BeforeSkipTake ()
     {
-      var query = DB.Orders.Select (o => o.Customer).Distinct().Skip (5).Take (2).Select (c => c.CustomerID);
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      var query = DB.Orders.Select(o => o.Customer).Distinct().Skip(5).Take(2).Select(c => c.CustomerID);
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

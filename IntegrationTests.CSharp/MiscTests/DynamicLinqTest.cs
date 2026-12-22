@@ -45,10 +45,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.MiscTests
     public void GroupByAndSelect_WithSimpleProjection ()
     {
       var query = DB.Products
-          .GroupBy ("it.CategoryID", "it")
-          .Select ("Key");
+          .GroupBy("it.CategoryID", "it")
+          .Select("Key");
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -59,18 +59,18 @@ namespace Remotion.Linq.IntegrationTests.CSharp.MiscTests
           .GroupBy("new (it.CategoryID)", "it")
           .Select("new (Key as KeyGroup, Sum(UnitPrice) as MaxPrice)");
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void UntypedQuery ()
     {
       var query = DB.ProductsUntyped
-          .Where ("it.CategoryID == 1")
-          .OrderBy ("UnitPrice")
-          .Select ("UnitPrice");
+          .Where("it.CategoryID == 1")
+          .OrderBy("UnitPrice")
+          .Select("UnitPrice");
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

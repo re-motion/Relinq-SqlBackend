@@ -31,27 +31,27 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
   {
     public IMethodCallTransformer GetTransformer (MethodCallExpression methodCallExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodCallExpression), methodCallExpression);
+      ArgumentUtility.CheckNotNull(nameof(methodCallExpression), methodCallExpression);
 
       var key = methodCallExpression.Method;
 
-      return GetItem (key);
+      return GetItem(key);
     }
     
     public override IMethodCallTransformer GetItem (MethodInfo key)
     {
-      ArgumentUtility.CheckNotNull (nameof(key), key);
+      ArgumentUtility.CheckNotNull(nameof(key), key);
 
-      var transformer = GetItemExact (key);
+      var transformer = GetItemExact(key);
       if (transformer != null)
         return transformer;
 
       if (key.IsGenericMethod && !key.IsGenericMethodDefinition)
-        return GetItem (key.GetGenericMethodDefinition ());
+        return GetItem(key.GetGenericMethodDefinition());
 
-      var baseMethod = key.GetBaseDefinition ();
+      var baseMethod = key.GetBaseDefinition();
       if (baseMethod != key)
-        return GetItem (baseMethod);
+        return GetItem(baseMethod);
 
       return null;
     }
@@ -59,12 +59,12 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
     protected override void RegisterForTypes (IEnumerable<Type> itemTypes)
     {
       var supportedMethodsForTypes = from t in itemTypes
-                                     let supportedMethodsField = t.GetField ("SupportedMethods", BindingFlags.Static | BindingFlags.Public)
+                                     let supportedMethodsField = t.GetField("SupportedMethods", BindingFlags.Static | BindingFlags.Public)
                                      where supportedMethodsField != null
-                                     select new { Generator = t, Methods = (IEnumerable<MethodInfo>) supportedMethodsField.GetValue (null) };
+                                     select new { Generator = t, Methods = (IEnumerable<MethodInfo>) supportedMethodsField.GetValue(null) };
 
       foreach (var supportedMethodsForType in supportedMethodsForTypes)
-        Register (supportedMethodsForType.Methods, (IMethodCallTransformer) Activator.CreateInstance (supportedMethodsForType.Generator));
+        Register(supportedMethodsForType.Methods, (IMethodCallTransformer) Activator.CreateInstance(supportedMethodsForType.Generator));
     }
 
     

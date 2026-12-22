@@ -49,151 +49,151 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       _stageMock = new Mock<IMappingResolutionStage>();
       _resolverMock = new Mock<IMappingResolver>();
-      _unresolvedTableInfo = SqlStatementModelObjectMother.CreateUnresolvedTableInfo (typeof (Cook));
-      _resolvedTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo (typeof (Cook));
+      _unresolvedTableInfo = SqlStatementModelObjectMother.CreateUnresolvedTableInfo(typeof (Cook));
+      _resolvedTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo(typeof (Cook));
       _generator = new UniqueIdentifierGenerator();
-      _sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved (typeof (Cook));
+      _sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook));
       _mappingResolutionContext = new MappingResolutionContext();
     }
 
     [Test]
     public void ResolveTableInfo_Unresolved ()
     {
-      var resolvedTableInfo = new ResolvedSimpleTableInfo (typeof (int), "Table", "t");
-      _resolverMock.Setup (mock => mock.ResolveTableInfo (_unresolvedTableInfo, _generator)).Returns (resolvedTableInfo).Verifiable();
+      var resolvedTableInfo = new ResolvedSimpleTableInfo(typeof (int), "Table", "t");
+      _resolverMock.Setup(mock => mock.ResolveTableInfo(_unresolvedTableInfo, _generator)).Returns(resolvedTableInfo).Verifiable();
 
-      var result = ResolvingTableInfoVisitor.ResolveTableInfo (resolvedTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
+      var result = ResolvingTableInfoVisitor.ResolveTableInfo(resolvedTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
 
-      Assert.That (result, Is.SameAs (resolvedTableInfo));
+      Assert.That(result, Is.SameAs(resolvedTableInfo));
     }
 
    [Test]
     public void ResolveTableInfo_Unresolved_RevisitsResult_OnlyIfDifferent ()
     {
       _resolverMock
-          .Setup (mock => mock.ResolveTableInfo (_unresolvedTableInfo, _generator))
-          .Returns (_resolvedTableInfo)
+          .Setup(mock => mock.ResolveTableInfo(_unresolvedTableInfo, _generator))
+          .Returns(_resolvedTableInfo)
           .Verifiable();
 
-      var result = ResolvingTableInfoVisitor.ResolveTableInfo (_unresolvedTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
+      var result = ResolvingTableInfoVisitor.ResolveTableInfo(_unresolvedTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
 
-      Assert.That (result, Is.SameAs (_resolvedTableInfo));
+      Assert.That(result, Is.SameAs(_resolvedTableInfo));
       _resolverMock.Verify();
     }
 
     [Test]
     public void ResolveTableInfo_SubStatementTableInfo_SubStatementUnmodified ()
     {
-      var sqlSubStatementTableInfo = new ResolvedSubStatementTableInfo ("c", _sqlStatement);
+      var sqlSubStatementTableInfo = new ResolvedSubStatementTableInfo("c", _sqlStatement);
 
       _stageMock
-          .Setup (mock => mock.ResolveSqlStatement (_sqlStatement, _mappingResolutionContext))
-          .Returns (_sqlStatement)
+          .Setup(mock => mock.ResolveSqlStatement(_sqlStatement, _mappingResolutionContext))
+          .Returns(_sqlStatement)
           .Verifiable();
 
-      var result = (ResolvedSubStatementTableInfo) ResolvingTableInfoVisitor.ResolveTableInfo (sqlSubStatementTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
+      var result = (ResolvedSubStatementTableInfo) ResolvingTableInfoVisitor.ResolveTableInfo(sqlSubStatementTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
-      Assert.That (result, Is.SameAs (sqlSubStatementTableInfo));
+      Assert.That(result, Is.SameAs(sqlSubStatementTableInfo));
     }
 
     [Test]
     public void ResolveTableInfo_SubStatementTableInfo_SubStatementModified ()
     {
-      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatementWithCook ();
+      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatementWithCook();
 
-      var sqlSubStatementTableInfo = new ResolvedSubStatementTableInfo ("c", sqlStatement);
+      var sqlSubStatementTableInfo = new ResolvedSubStatementTableInfo("c", sqlStatement);
 
       _stageMock
-          .Setup (mock => mock.ResolveSqlStatement (sqlStatement, _mappingResolutionContext))
-          .Returns (_sqlStatement)
+          .Setup(mock => mock.ResolveSqlStatement(sqlStatement, _mappingResolutionContext))
+          .Returns(_sqlStatement)
           .Verifiable();
 
-      var result = (ResolvedSubStatementTableInfo) ResolvingTableInfoVisitor.ResolveTableInfo (sqlSubStatementTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
+      var result = (ResolvedSubStatementTableInfo) ResolvingTableInfoVisitor.ResolveTableInfo(sqlSubStatementTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
-      Assert.That (result, Is.Not.SameAs (sqlSubStatementTableInfo));
-      Assert.That (result.SqlStatement, Is.SameAs (_sqlStatement));
-      Assert.That (result.TableAlias, Is.EqualTo (sqlSubStatementTableInfo.TableAlias));
+      Assert.That(result, Is.Not.SameAs(sqlSubStatementTableInfo));
+      Assert.That(result.SqlStatement, Is.SameAs(_sqlStatement));
+      Assert.That(result.TableAlias, Is.EqualTo(sqlSubStatementTableInfo.TableAlias));
     }
 
     [Test]
     public void ResolveTableInfo_JoinedGroupingTableInfo_SubStatementUnmodified ()
     {
-      var sqlJoinedGroupingTableInfo = SqlStatementModelObjectMother.CreateResolvedJoinedGroupingTableInfo (_sqlStatement);
+      var sqlJoinedGroupingTableInfo = SqlStatementModelObjectMother.CreateResolvedJoinedGroupingTableInfo(_sqlStatement);
 
       _stageMock
-          .Setup (mock => mock.ResolveSqlStatement (_sqlStatement, _mappingResolutionContext))
-          .Returns (_sqlStatement)
+          .Setup(mock => mock.ResolveSqlStatement(_sqlStatement, _mappingResolutionContext))
+          .Returns(_sqlStatement)
           .Verifiable();
 
-      var result = (ResolvedJoinedGroupingTableInfo) ResolvingTableInfoVisitor.ResolveTableInfo (sqlJoinedGroupingTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
+      var result = (ResolvedJoinedGroupingTableInfo) ResolvingTableInfoVisitor.ResolveTableInfo(sqlJoinedGroupingTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
-      Assert.That (result, Is.SameAs (sqlJoinedGroupingTableInfo));
+      Assert.That(result, Is.SameAs(sqlJoinedGroupingTableInfo));
     }
 
     [Test]
     public void ResolveTableInfo_JoinedGroupingTableInfo_SubStatementModified ()
     {
-      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatementWithCook ();
+      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatementWithCook();
 
-      var sqlJoinedGroupingTableInfo = SqlStatementModelObjectMother.CreateResolvedJoinedGroupingTableInfo (sqlStatement);
+      var sqlJoinedGroupingTableInfo = SqlStatementModelObjectMother.CreateResolvedJoinedGroupingTableInfo(sqlStatement);
 
       _stageMock
-          .Setup (mock => mock.ResolveSqlStatement (sqlStatement, _mappingResolutionContext))
-          .Returns (_sqlStatement)
+          .Setup(mock => mock.ResolveSqlStatement(sqlStatement, _mappingResolutionContext))
+          .Returns(_sqlStatement)
           .Verifiable();
 
-      var result = (ResolvedJoinedGroupingTableInfo) ResolvingTableInfoVisitor.ResolveTableInfo (sqlJoinedGroupingTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
+      var result = (ResolvedJoinedGroupingTableInfo) ResolvingTableInfoVisitor.ResolveTableInfo(sqlJoinedGroupingTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
-      Assert.That (result, Is.Not.SameAs (sqlJoinedGroupingTableInfo));
-      Assert.That (result.SqlStatement, Is.SameAs (_sqlStatement));
-      Assert.That (result.TableAlias, Is.EqualTo (sqlJoinedGroupingTableInfo.TableAlias));
-      Assert.That (result.AssociatedGroupingSelectExpression, Is.SameAs (sqlJoinedGroupingTableInfo.AssociatedGroupingSelectExpression));
-      Assert.That (result.GroupSourceTableAlias, Is.EqualTo (sqlJoinedGroupingTableInfo.GroupSourceTableAlias));
+      Assert.That(result, Is.Not.SameAs(sqlJoinedGroupingTableInfo));
+      Assert.That(result.SqlStatement, Is.SameAs(_sqlStatement));
+      Assert.That(result.TableAlias, Is.EqualTo(sqlJoinedGroupingTableInfo.TableAlias));
+      Assert.That(result.AssociatedGroupingSelectExpression, Is.SameAs(sqlJoinedGroupingTableInfo.AssociatedGroupingSelectExpression));
+      Assert.That(result.GroupSourceTableAlias, Is.EqualTo(sqlJoinedGroupingTableInfo.GroupSourceTableAlias));
     }
 
     [Test]
     public void ResolveTableInfo_SimpleTableInfo ()
     {
-      var simpleTableInfo = new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c");
+      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c");
 
-      var result = ResolvingTableInfoVisitor.ResolveTableInfo (simpleTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
+      var result = ResolvingTableInfoVisitor.ResolveTableInfo(simpleTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
-      Assert.That (result, Is.SameAs (simpleTableInfo));
+      Assert.That(result, Is.SameAs(simpleTableInfo));
     }
 
     [Test]
     public void ResolveTableInfo_SqlJoinedTable ()
     {
       var joinInfo = SqlStatementModelObjectMother.CreateResolvedJoinInfo();
-      var sqlJoinedTable = new SqlJoinedTable (joinInfo, JoinSemantics.Left);
+      var sqlJoinedTable = new SqlJoinedTable(joinInfo, JoinSemantics.Left);
 
       _stageMock
-          .Setup (mock => mock.ResolveJoinInfo(joinInfo, _mappingResolutionContext))
+          .Setup(mock => mock.ResolveJoinInfo(joinInfo, _mappingResolutionContext))
           .Returns(joinInfo)
           .Verifiable();
 
-      var result = ResolvingTableInfoVisitor.ResolveTableInfo (sqlJoinedTable, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
+      var result = ResolvingTableInfoVisitor.ResolveTableInfo(sqlJoinedTable, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
-      Assert.That (result, Is.SameAs (joinInfo.ForeignTableInfo));
+      Assert.That(result, Is.SameAs(joinInfo.ForeignTableInfo));
     }
 
     [Test]
     public void ResolveTableInfo_GroupReferenceTableInfo ()
     {
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable (typeof (Cook));
-      var groupingSelect = new SqlGroupingSelectExpression (
-          Expression.MakeMemberAccess (new SqlTableReferenceExpression (sqlTable), typeof (Cook).GetProperty ("Name")),
-          Expression.MakeMemberAccess (new SqlTableReferenceExpression (sqlTable), typeof (Cook).GetProperty ("ID")));
-      var dataInfo = new StreamedSequenceInfo (
-          typeof (IEnumerable<>).MakeGenericType (groupingSelect.Type), 
-          Expression.Constant (null, groupingSelect.Type));
-      var whereCondition = Expression.Constant (false);
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook));
+      var groupingSelect = new SqlGroupingSelectExpression(
+          Expression.MakeMemberAccess(new SqlTableReferenceExpression(sqlTable), typeof (Cook).GetProperty("Name")),
+          Expression.MakeMemberAccess(new SqlTableReferenceExpression(sqlTable), typeof (Cook).GetProperty("ID")));
+      var dataInfo = new StreamedSequenceInfo(
+          typeof (IEnumerable<>).MakeGenericType(groupingSelect.Type), 
+          Expression.Constant(null, groupingSelect.Type));
+      var whereCondition = Expression.Constant(false);
       var groupByExpression = groupingSelect.KeyExpression;
       var groupingSubStatement = new SqlStatementBuilder
                                  {
@@ -203,69 +203,69 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
                                      WhereCondition = whereCondition,
                                      GroupByExpression = groupByExpression
                                  }.GetSqlStatement();
-      var groupSource = SqlStatementModelObjectMother.CreateSqlTable (new ResolvedSubStatementTableInfo ("q0", groupingSubStatement));
-      var tableInfo = new UnresolvedGroupReferenceTableInfo (groupSource);
+      var groupSource = SqlStatementModelObjectMother.CreateSqlTable(new ResolvedSubStatementTableInfo("q0", groupingSubStatement));
+      var tableInfo = new UnresolvedGroupReferenceTableInfo(groupSource);
 
-      var expectedKeyViaElement = Expression.MakeMemberAccess (new SqlTableReferenceExpression (sqlTable), typeof (Cook).GetProperty ("Name"));
-      var expectedKeyViaGroupSource = Expression.MakeMemberAccess (new SqlTableReferenceExpression (groupSource), groupSource.ItemType.GetProperty ("Key"));
+      var expectedKeyViaElement = Expression.MakeMemberAccess(new SqlTableReferenceExpression(sqlTable), typeof (Cook).GetProperty("Name"));
+      var expectedKeyViaGroupSource = Expression.MakeMemberAccess(new SqlTableReferenceExpression(groupSource), groupSource.ItemType.GetProperty("Key"));
       
       var expectedResultWhereCondition =
-          Expression.OrElse (
-              Expression.AndAlso (new SqlIsNullExpression (expectedKeyViaElement), new SqlIsNullExpression (expectedKeyViaGroupSource)),
-              Expression.AndAlso (
-                  Expression.AndAlso (new SqlIsNotNullExpression (expectedKeyViaElement), new SqlIsNotNullExpression (expectedKeyViaGroupSource)),
-                  Expression.Equal (expectedKeyViaElement, expectedKeyViaGroupSource)));
+          Expression.OrElse(
+              Expression.AndAlso(new SqlIsNullExpression(expectedKeyViaElement), new SqlIsNullExpression(expectedKeyViaGroupSource)),
+              Expression.AndAlso(
+                  Expression.AndAlso(new SqlIsNotNullExpression(expectedKeyViaElement), new SqlIsNotNullExpression(expectedKeyViaGroupSource)),
+                  Expression.Equal(expectedKeyViaElement, expectedKeyViaGroupSource)));
       
-      var fakeWhereCondition = Expression.Constant (false);
+      var fakeWhereCondition = Expression.Constant(false);
       _stageMock
-          .Setup (mock => mock.ResolveWhereExpression (It.IsAny<Expression>(), _mappingResolutionContext))
-          .Callback ((Expression expression, IMappingResolutionContext context) => SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResultWhereCondition, expression))
-          .Returns (fakeWhereCondition)
+          .Setup(mock => mock.ResolveWhereExpression(It.IsAny<Expression>(), _mappingResolutionContext))
+          .Callback((Expression expression, IMappingResolutionContext context) => SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResultWhereCondition, expression))
+          .Returns(fakeWhereCondition)
           .Verifiable();
 
-      var result = ResolvingTableInfoVisitor.ResolveTableInfo (tableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
+      var result = ResolvingTableInfoVisitor.ResolveTableInfo(tableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
 
-      Assert.That (result, Is.TypeOf (typeof (ResolvedJoinedGroupingTableInfo)));
+      Assert.That(result, Is.TypeOf(typeof (ResolvedJoinedGroupingTableInfo)));
 
       var castResult = ((ResolvedJoinedGroupingTableInfo) result);
       
       var resultGroupingSelector = castResult.AssociatedGroupingSelectExpression;
-      Assert.That (resultGroupingSelector, Is.SameAs (groupingSelect));
+      Assert.That(resultGroupingSelector, Is.SameAs(groupingSelect));
 
-      Assert.That (castResult.GroupSourceTableAlias, Is.EqualTo ("q0"));
+      Assert.That(castResult.GroupSourceTableAlias, Is.EqualTo("q0"));
       
       var resultSqlStatement = castResult.SqlStatement;
 
-      Assert.That (resultSqlStatement.SqlTables, Is.EqualTo (groupingSubStatement.SqlTables));
-      Assert.That (resultSqlStatement.Orderings, Is.Empty);
-      Assert.That (resultSqlStatement.GroupByExpression, Is.Null);
+      Assert.That(resultSqlStatement.SqlTables, Is.EqualTo(groupingSubStatement.SqlTables));
+      Assert.That(resultSqlStatement.Orderings, Is.Empty);
+      Assert.That(resultSqlStatement.GroupByExpression, Is.Null);
       
-      SqlExpressionTreeComparer.CheckAreEqualTrees (
-          Expression.AndAlso (groupingSubStatement.WhereCondition, fakeWhereCondition), 
+      SqlExpressionTreeComparer.CheckAreEqualTrees(
+          Expression.AndAlso(groupingSubStatement.WhereCondition, fakeWhereCondition), 
           resultSqlStatement.WhereCondition);
 
       var expectedResultSelectProjection =
-          Expression.MakeMemberAccess (new SqlTableReferenceExpression (resultSqlStatement.SqlTables[0]), typeof (Cook).GetProperty ("ID"));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResultSelectProjection, resultSqlStatement.SelectProjection);
+          Expression.MakeMemberAccess(new SqlTableReferenceExpression(resultSqlStatement.SqlTables[0]), typeof (Cook).GetProperty("ID"));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResultSelectProjection, resultSqlStatement.SelectProjection);
 
-      Assert.That (resultSqlStatement.DataInfo, Is.TypeOf (typeof (StreamedSequenceInfo)));
-      Assert.That (resultSqlStatement.DataInfo.DataType, Is.SameAs (typeof (IQueryable<int>)));
+      Assert.That(resultSqlStatement.DataInfo, Is.TypeOf(typeof (StreamedSequenceInfo)));
+      Assert.That(resultSqlStatement.DataInfo.DataType, Is.SameAs(typeof (IQueryable<int>)));
 
       var expectedItemExpression = resultSqlStatement.SelectProjection;
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedItemExpression, ((StreamedSequenceInfo) resultSqlStatement.DataInfo).ItemExpression);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedItemExpression, ((StreamedSequenceInfo) resultSqlStatement.DataInfo).ItemExpression);
     }
 
     [Test]
     public void ResolveTableInfo_GroupReferenceTableInfo_NoSubStatement ()
     {
-      var groupSource = SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo (typeof (IEnumerable<Cook>));
-      var tableInfo = new UnresolvedGroupReferenceTableInfo (groupSource);
-      Assert.That (
-          () => ResolvingTableInfoVisitor.ResolveTableInfo (tableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext),
+      var groupSource = SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo(typeof (IEnumerable<Cook>));
+      var tableInfo = new UnresolvedGroupReferenceTableInfo(groupSource);
+      Assert.That(
+          () => ResolvingTableInfoVisitor.ResolveTableInfo(tableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext),
           Throws.InstanceOf<NotSupportedException>()
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "This SQL generator only supports sequences in from expressions if they are members of an entity or if they come from a GroupBy operator. "
                   + "Sequence: 'GROUP-REF-TABLE(TABLE-REF(t))'"));
     }
@@ -273,13 +273,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveTableInfo_GroupReferenceTableInfo_NoGorupingSubStatement ()
     {
-      var subStatement = SqlStatementModelObjectMother.CreateSqlStatement (Expression.Constant (new int[0]));
-      var groupSource = SqlStatementModelObjectMother.CreateSqlTable (new ResolvedSubStatementTableInfo ("q0", subStatement));
-      var tableInfo = new UnresolvedGroupReferenceTableInfo (groupSource);
-      Assert.That (
-          () => ResolvingTableInfoVisitor.ResolveTableInfo (tableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext),
+      var subStatement = SqlStatementModelObjectMother.CreateSqlStatement(Expression.Constant(new int[0]));
+      var groupSource = SqlStatementModelObjectMother.CreateSqlTable(new ResolvedSubStatementTableInfo("q0", subStatement));
+      var tableInfo = new UnresolvedGroupReferenceTableInfo(groupSource);
+      Assert.That(
+          () => ResolvingTableInfoVisitor.ResolveTableInfo(tableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext),
           Throws.InstanceOf<NotSupportedException>()
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "When a sequence retrieved by a subquery is used in a from expression, the subquery must end with a GroupBy operator."));
     }
   }

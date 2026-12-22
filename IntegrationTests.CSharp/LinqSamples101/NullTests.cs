@@ -19,7 +19,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           where e.ReportsToEmployee == null
           select e;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -33,7 +33,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           where !e.ReportsTo.HasValue
           select e;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -48,7 +48,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           where e.ReportsTo.HasValue
           select new {e.FirstName, e.LastName, ReportsTo = e.ReportsTo.Value};
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
   }
 }

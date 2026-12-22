@@ -49,7 +49,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where c.ContactName.Trim() == "Maria Anders"
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -57,10 +57,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from c in DB.Customers
-          where c.City.Insert (1, "Test") == "BTesterlin"
+          where c.City.Insert(1, "Test") == "BTesterlin"
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -69,10 +69,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from c in DB.Customers
-          where c.City.Insert (4, "Test") == "BernTest"
+          where c.City.Insert(4, "Test") == "BernTest"
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

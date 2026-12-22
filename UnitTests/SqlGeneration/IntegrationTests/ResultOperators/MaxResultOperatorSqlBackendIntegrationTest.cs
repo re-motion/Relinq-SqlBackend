@@ -28,16 +28,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void Max_OnTopLevel ()
     {
-      CheckQuery (
+      CheckQuery(
           () => (from c in Cooks select c.ID).Max(),
           "SELECT MAX([t0].[ID]) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<int>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void Max_InSubquery ()
     {
-      CheckQuery (
+      CheckQuery(
            from s in Cooks where (from s2 in Cooks select s2.ID).Max() > 5 select s.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ((SELECT MAX([t1].[ID]) AS [value] FROM [CookTable] AS [t1]) > @1)",
           new CommandParameter("@1", 5));

@@ -33,119 +33,119 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     [SetUp]
     public void SetUp ()
     {
-      _convertExpresion = new SqlConvertExpression (typeof (int), Expression.Constant ("1"));
+      _convertExpresion = new SqlConvertExpression(typeof (int), Expression.Constant("1"));
     }
 
     [Test]
     public void GetSqlTypeName_ForType ()
     {
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (string)), Is.EqualTo ("NVARCHAR(MAX)"));
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (int)), Is.EqualTo ("INT"));
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (int?)), Is.EqualTo ("INT"));
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (bool)), Is.EqualTo ("BIT"));
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (bool?)), Is.EqualTo ("BIT"));
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (long)), Is.EqualTo ("BIGINT"));
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (long?)), Is.EqualTo ("BIGINT"));
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (DateTime)), Is.EqualTo ("DATETIME"));
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (DateTime?)), Is.EqualTo ("DATETIME"));
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (decimal)), Is.EqualTo ("DECIMAL"));
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (decimal?)), Is.EqualTo ("DECIMAL"));
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (double)), Is.EqualTo ("FLOAT"));
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (double?)), Is.EqualTo ("FLOAT"));
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (short)), Is.EqualTo ("SMALLINT"));
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (short?)), Is.EqualTo ("SMALLINT"));
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (Guid)), Is.EqualTo ("UNIQUEIDENTIFIER"));
-      Assert.That (SqlConvertExpression.GetSqlTypeName (typeof (Guid?)), Is.EqualTo ("UNIQUEIDENTIFIER"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (string)), Is.EqualTo("NVARCHAR(MAX)"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (int)), Is.EqualTo("INT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (int?)), Is.EqualTo("INT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (bool)), Is.EqualTo("BIT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (bool?)), Is.EqualTo("BIT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (long)), Is.EqualTo("BIGINT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (long?)), Is.EqualTo("BIGINT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (DateTime)), Is.EqualTo("DATETIME"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (DateTime?)), Is.EqualTo("DATETIME"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (decimal)), Is.EqualTo("DECIMAL"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (decimal?)), Is.EqualTo("DECIMAL"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (double)), Is.EqualTo("FLOAT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (double?)), Is.EqualTo("FLOAT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (short)), Is.EqualTo("SMALLINT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (short?)), Is.EqualTo("SMALLINT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (Guid)), Is.EqualTo("UNIQUEIDENTIFIER"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (Guid?)), Is.EqualTo("UNIQUEIDENTIFIER"));
     }
 
     [Test]
     public void GetSqlTypeName ()
     {
       var result = _convertExpresion.GetSqlTypeName();
-      Assert.That (result, Is.EqualTo ("INT"));
+      Assert.That(result, Is.EqualTo("INT"));
     }
 
     [Test]
     public void GetSqlTypeName_NullableValueType ()
     {
-      var convertExpresion = new SqlConvertExpression (typeof (int?), Expression.Constant ("1"));
-      var result = convertExpresion.GetSqlTypeName ();
-      Assert.That (result, Is.EqualTo ("INT"));
+      var convertExpresion = new SqlConvertExpression(typeof (int?), Expression.Constant("1"));
+      var result = convertExpresion.GetSqlTypeName();
+      Assert.That(result, Is.EqualTo("INT"));
     }
 
     [Test]
     public void GetSqlTypeName_KeyNotFound_ThrowsException ()
     {
-      var convertExpression = new SqlConvertExpression (typeof (Cook), Expression.Constant ("1"));
+      var convertExpression = new SqlConvertExpression(typeof (Cook), Expression.Constant("1"));
 
-      Assert.That (
-          () => convertExpression.GetSqlTypeName (),
+      Assert.That(
+          () => convertExpression.GetSqlTypeName(),
           Throws.InstanceOf<NotSupportedException>()
-              .With.Message.EqualTo ("Cannot obtain a SQL type for type 'Cook'. Expression being converted: '\"1\"'"));
+              .With.Message.EqualTo("Cannot obtain a SQL type for type 'Cook'. Expression being converted: '\"1\"'"));
     }
 
     [Test]
     public void GetSqlTypeName_AllMappedTypes ()
     {
-      CheckSqlTypeName (typeof (string), "NVARCHAR(MAX)");
-      CheckSqlTypeName (typeof (int), "INT");
-      CheckSqlTypeName (typeof (bool), "BIT");
-      CheckSqlTypeName (typeof (long), "BIGINT");
-      CheckSqlTypeName (typeof (char), "CHAR");
-      CheckSqlTypeName (typeof (DateTime), "DATETIME");
-      CheckSqlTypeName (typeof (decimal), "DECIMAL");
-      CheckSqlTypeName (typeof (double), "FLOAT");
-      CheckSqlTypeName (typeof (short), "SMALLINT");
-      CheckSqlTypeName (typeof (Guid), "UNIQUEIDENTIFIER");
+      CheckSqlTypeName(typeof (string), "NVARCHAR(MAX)");
+      CheckSqlTypeName(typeof (int), "INT");
+      CheckSqlTypeName(typeof (bool), "BIT");
+      CheckSqlTypeName(typeof (long), "BIGINT");
+      CheckSqlTypeName(typeof (char), "CHAR");
+      CheckSqlTypeName(typeof (DateTime), "DATETIME");
+      CheckSqlTypeName(typeof (decimal), "DECIMAL");
+      CheckSqlTypeName(typeof (double), "FLOAT");
+      CheckSqlTypeName(typeof (short), "SMALLINT");
+      CheckSqlTypeName(typeof (Guid), "UNIQUEIDENTIFIER");
     }
 
     [Test]
     public void VisitChildren_NewSource ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
-      var newPrefix = Expression.Constant (3);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
+      var newPrefix = Expression.Constant(3);
 
       visitorMock
-          .Setup (mock => mock.Visit (_convertExpresion.Source))
-          .Returns (newPrefix)
+          .Setup(mock => mock.Visit(_convertExpresion.Source))
+          .Returns(newPrefix)
           .Verifiable();
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_convertExpresion, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_convertExpresion, visitorMock.Object);
 
       visitorMock.Verify();
 
-      Assert.That (result, Is.Not.SameAs (_convertExpresion));
+      Assert.That(result, Is.Not.SameAs(_convertExpresion));
     }
 
     [Test]
     public void VisitChildren_SameSource ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
 
       visitorMock
-          .Setup (mock => mock.Visit (_convertExpresion.Source))
-          .Returns (_convertExpresion.Source)
+          .Setup(mock => mock.Visit(_convertExpresion.Source))
+          .Returns(_convertExpresion.Source)
           .Verifiable();
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_convertExpresion, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_convertExpresion, visitorMock.Object);
 
       visitorMock.Verify();
 
-      Assert.That (result, Is.SameAs (_convertExpresion));
+      Assert.That(result, Is.SameAs(_convertExpresion));
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlConvertExpression, ISqlSpecificExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlConvertExpression, ISqlSpecificExpressionVisitor>(
           _convertExpresion,
-          mock => mock.VisitSqlConvert (_convertExpresion));
+          mock => mock.VisitSqlConvert(_convertExpresion));
     }
 
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_convertExpresion);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_convertExpresion);
     }
 
     [Test]
@@ -153,13 +153,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     {
       var result = _convertExpresion.ToString();
 
-      Assert.That (result, Is.EqualTo ("CONVERT(INT, \"1\")"));
+      Assert.That(result, Is.EqualTo("CONVERT(INT, \"1\")"));
     }
  
     private void CheckSqlTypeName (Type type, string expectedSqlTypeName)
     {
-      var result = new SqlConvertExpression (type, new CustomExpression (type));
-      Assert.That (result.GetSqlTypeName(), Is.EqualTo (expectedSqlTypeName));
+      var result = new SqlConvertExpression(type, new CustomExpression(type));
+      Assert.That(result.GetSqlTypeName(), Is.EqualTo(expectedSqlTypeName));
     }
   }
 }

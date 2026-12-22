@@ -45,9 +45,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     public void GroupBy_WithAggregateFunction ()
     {
       var query =
-          DB.OrderDetails.GroupBy (o => o.OrderID).Count();
+          DB.OrderDetails.GroupBy(o => o.OrderID).Count();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -62,32 +62,31 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
               {
                   OrderID = orderDetailsByOrderID.Key,
                   Count = orderDetailsByOrderID.Count(),
-                  Sum = orderDetailsByOrderID.Sum (o => o.Quantity),
-                  Min = orderDetailsByOrderID.Min (o => o.Quantity)
+                  Sum = orderDetailsByOrderID.Sum(o => o.Quantity),
+                  Min = orderDetailsByOrderID.Min(o => o.Quantity)
               };
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void GroupBy_TopLevel ()
     {
       var query =
-          DB.Orders.GroupBy (o => o.OrderID);
+          DB.Orders.GroupBy(o => o.OrderID);
 
       MethodBase currentMethod = MethodBase.GetCurrentMethod();
 
       if (IsLinqToSqlActive)
       {
-        TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+        TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
       }
       else if (IsRelinqSqlBackendActive)
       {
-        Assert.That
-            (
-                () => { TestExecutor.Execute (query, currentMethod); },
+        Assert.That(
+                () => { TestExecutor.Execute(query, currentMethod); },
                 Throws.TypeOf<NotSupportedException>()
-                    .With.Message.EqualTo (
+                    .With.Message.EqualTo(
                         "This SQL generator does not support queries returning groupings that result from a GroupBy operator because SQL is not suited to "
                         + "efficiently return "
                         + "LINQ groupings. Use 'group into' and either return the items of the groupings by feeding them into an additional from clause, or perform "
@@ -109,11 +108,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     public void GroupBy_WithinSubqueryInFromClause ()
     {
       var query =
-          from ordersByCustomer in DB.Orders.GroupBy (o => o.Customer)
-          where ordersByCustomer.Key.ContactTitle.StartsWith ("Sales")
+          from ordersByCustomer in DB.Orders.GroupBy(o => o.Customer)
+          where ordersByCustomer.Key.ContactTitle.StartsWith("Sales")
           select new { ordersByCustomer.Key.ContactTitle, Count = ordersByCustomer.Count() };
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -126,7 +125,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           from id in orderByCustomerID
           select new { orderByCustomerID.Key, OrderID = id };
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -140,7 +139,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where o != null
           select new { orderByOrderId.Key, Order = o };
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -156,7 +155,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
                   select so).Distinct()
           select new { orderByOrderID.Key, Order = o };
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -164,9 +163,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           DB.Orders
-              .GroupBy (o => o.CustomerID, (key, group) => key);
+              .GroupBy(o => o.CustomerID, (key, group) => key);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -174,17 +173,17 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           (from o in DB.Orders
-            group o by DB.OrderDetails.Where (od => od.Order == o).Select (od => od.Product).Count()).Select (g => g.Key);
+            group o by DB.OrderDetails.Where(od => od.Order == o).Select(od => od.Product).Count()).Select(g => g.Key);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void GroupBy_WithConstantKey ()
     {
-      var query = DB.Orders.GroupBy (o => 0).Select (c => c.Key);
+      var query = DB.Orders.GroupBy(o => 0).Select(c => c.Key);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -199,9 +198,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           select c;
 
       //Make query stable because of ordering
-      var stableResult = query.AsEnumerable().OrderBy (t => t.CustomerID).ThenBy (t => t.PostalCode).ThenBy (t => t.ContactTitle);
+      var stableResult = query.AsEnumerable().OrderBy(t => t.CustomerID).ThenBy(t => t.PostalCode).ThenBy(t => t.ContactTitle);
 
-      TestExecutor.Execute (stableResult, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(stableResult, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -214,7 +213,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where ordersByCustomer.Key != null
             select ordersByCustomer.Key.ContactName;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -227,7 +226,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           into ordersyByCustomer
           select ordersyByCustomer.Key;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -241,9 +240,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             from order in orderDetailsByOrder
             select new { orderDetailsByOrder.Key.Quantity, OrderID = order };
 
-      var stableResult = query.AsEnumerable ().OrderBy (t => t.OrderID).ThenBy (t => t.Quantity);
+      var stableResult = query.AsEnumerable().OrderBy(t => t.OrderID).ThenBy(t => t.Quantity);
 
-      TestExecutor.Execute (stableResult, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(stableResult, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -262,7 +261,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where customerName == 25
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

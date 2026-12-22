@@ -49,10 +49,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from o in DB.Orders
-          where (from c in DB.Customers select c).Contains (o.Customer)
+          where (from c in DB.Customers select c).Contains(o.Customer)
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -63,20 +63,20 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where (from p in DB.Products where od.Product == p select p.Discontinued).FirstOrDefault() != true
             select od;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void QueryWithSubQueryInWhere_AccessingOuterVariable_InMainFromClause ()
     {
-      var orders = DB.Orders.Single (x => x.OrderID == 10248);
+      var orders = DB.Orders.Single(x => x.OrderID == 10248);
 
       var query =
           from c in DB.Customers
-          where (from o in c.Orders select o).Contains (orders)
+          where (from o in c.Orders select o).Contains(orders)
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -84,23 +84,23 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from o in DB.Orders
-          where (from od in DB.OrderDetails select od.Order).Contains (o)
+          where (from od in DB.OrderDetails select od.Order).Contains(o)
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void QueryWithSubQueryAndJoinInWhere_WithOuterVariable ()
     {
-      var outerCustomer = DB.Orders.Single (x => x.OrderID == 10248);
+      var outerCustomer = DB.Orders.Single(x => x.OrderID == 10248);
 
       var query =
           from customer in DB.Customers
-          where (from order in DB.Orders where order.Customer == customer select order).Contains (outerCustomer)
+          where (from order in DB.Orders where order.Customer == customer select order).Contains(outerCustomer)
           select customer;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -113,7 +113,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
               )
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -122,10 +122,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       var query =
           from c in (from or in DB.Orders
             orderby or.OrderID
-            select or).Take (1)
+            select or).Take(1)
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -137,7 +137,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
               (from od in DB.OrderDetails where od.Order == o select od)
           select od;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -151,9 +151,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             select od).Distinct();
 
       //Make query stable because of ordering
-      var stableResult = query.AsEnumerable().OrderBy (o => o.OrderID).ThenBy (o => o.ProductID);
+      var stableResult = query.AsEnumerable().OrderBy(o => o.OrderID).ThenBy(o => o.ProductID);
 
-      TestExecutor.Execute (stableResult, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(stableResult, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -169,14 +169,14 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
 
       if (IsLinqToSqlActive)
       {
-        TestExecutor.Execute (query, currentMethod);
+        TestExecutor.Execute(query, currentMethod);
       }
       else if (IsRelinqSqlBackendActive)
       {
-        Assert.That (
-            () => TestExecutor.Execute (query, currentMethod),
+        Assert.That(
+            () => TestExecutor.Execute(query, currentMethod),
             Throws.TypeOf<NotSupportedException>()
-                .With.Message.EqualTo (
+                .With.Message.EqualTo(
                     "Queries selecting collections are not supported because SQL is not well-suited to returning collections. You can use "
                     + "SelectMany or an additional 'from' clause to return the elements of the collection, grouping them in-memory."
                     + Environment.NewLine
@@ -200,7 +200,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where o.OrderID == 10248
           select od;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -209,12 +209,12 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       var query =
           from c in DB.Customers
           where c.Orders.FirstOrDefault() != null
-          select c.Orders.OrderBy (od => od.OrderID).FirstOrDefault();
+          select c.Orders.OrderBy(od => od.OrderID).FirstOrDefault();
 
       //Make query stable because of ordering
-      var stableResult = query.AsEnumerable().OrderBy (t => t.OrderDate).ThenBy (t => t.Freight).ThenBy (t => t.OrderID);
+      var stableResult = query.AsEnumerable().OrderBy(t => t.OrderDate).ThenBy(t => t.Freight).ThenBy(t => t.OrderID);
 
-      TestExecutor.Execute (stableResult, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(stableResult, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -228,7 +228,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
               select od.Order).Distinct()
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -237,10 +237,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       var query =
           from o in (from o in DB.Orders
             orderby o.OrderID
-            select o).Take (2)
+            select o).Take(2)
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -252,7 +252,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           from o in (from o in c.Orders orderby o.OrderID ascending select o)
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -265,7 +265,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where o.OrderID < 10249
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -278,7 +278,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
               orderby od.OrderID
               select od).First().Product).Single();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -291,7 +291,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
               orderby od.OrderID
               select od.Order.CustomerID).First().Length).Single();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -299,11 +299,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     public void SecondquerySource_WithCastToGenericIEnumerable ()
     {
       //This Pattern occurs in VBNet when using orderby in Subquery
-      var queryResult = DB.Orders.SelectMany (
-          o => (IEnumerable<Customer>) DB.Customers.OrderBy (c => c.City),
+      var queryResult = DB.Orders.SelectMany(
+          o => (IEnumerable<Customer>) DB.Customers.OrderBy(c => c.City),
           (o, i) => i);
 
-      queryResult.ToArray ();
+      queryResult.ToArray();
     }
 
     [Test]
@@ -311,11 +311,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     public void SecondQuerySource_WithExpressionCastToGeneric ()
     {
       var query =
-          DB.Products.Where (
+          DB.Products.Where(
               (p =>
                   0
-                  != DB.Suppliers.Select ((s => s.SupplierID))
-                      .Concat (DB.Suppliers.Select ((Expression<Func<Supplier, int>>) (s => s.SupplierID)))
+                  != DB.Suppliers.Select((s => s.SupplierID))
+                      .Concat(DB.Suppliers.Select((Expression<Func<Supplier, int>>) (s => s.SupplierID)))
                       .Count()));
       
       query.ToArray();
@@ -326,14 +326,14 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     public void SecondQuerySource_WithExpressionCastToIEnumerable ()
     {
       var query =
-          DB.Products.Where (
+          DB.Products.Where(
               (p =>
                   0
-                  != DB.Suppliers.Select ((s => s.SupplierID))
-                      .Concat ((IEnumerable<int>) DB.Suppliers.Select ((s => s.SupplierID)))
-                      .Count ()));
+                  != DB.Suppliers.Select((s => s.SupplierID))
+                      .Concat((IEnumerable<int>) DB.Suppliers.Select((s => s.SupplierID)))
+                      .Count()));
 
-      query.ToArray ();
+      query.ToArray();
     }
   }
 }

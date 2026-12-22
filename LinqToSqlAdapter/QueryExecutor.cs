@@ -45,10 +45,10 @@ namespace Remotion.Linq.LinqToSqlAdapter
         CompoundMethodCallTransformerProvider methodCallTransformerProvider,
         bool showQuery)
     {
-      ArgumentUtility.CheckNotNull (nameof(mappingResolver), mappingResolver);
-      ArgumentUtility.CheckNotNull (nameof(resultRetriever), resultRetriever);
-      ArgumentUtility.CheckNotNull (nameof(resultOperatorHandlerRegistry), resultOperatorHandlerRegistry);
-      ArgumentUtility.CheckNotNull (nameof(methodCallTransformerProvider), methodCallTransformerProvider);
+      ArgumentUtility.CheckNotNull(nameof(mappingResolver), mappingResolver);
+      ArgumentUtility.CheckNotNull(nameof(resultRetriever), resultRetriever);
+      ArgumentUtility.CheckNotNull(nameof(resultOperatorHandlerRegistry), resultOperatorHandlerRegistry);
+      ArgumentUtility.CheckNotNull(nameof(methodCallTransformerProvider), methodCallTransformerProvider);
 
       _mappingResolver = mappingResolver;
       _resultRetriever = resultRetriever;
@@ -61,56 +61,56 @@ namespace Remotion.Linq.LinqToSqlAdapter
 
     public T ExecuteScalar<T> (QueryModel queryModel)
     {
-      ArgumentUtility.CheckNotNull (nameof(queryModel), queryModel);
+      ArgumentUtility.CheckNotNull(nameof(queryModel), queryModel);
 
-      SqlCommandData commandData = GenerateSqlCommand (queryModel);
-      var projection = commandData.GetInMemoryProjection<T> ().Compile ();
-      return _resultRetriever.GetScalar (projection, commandData.CommandText, commandData.Parameters);
+      SqlCommandData commandData = GenerateSqlCommand(queryModel);
+      var projection = commandData.GetInMemoryProjection<T>().Compile();
+      return _resultRetriever.GetScalar(projection, commandData.CommandText, commandData.Parameters);
     }
 
     public T ExecuteSingle<T> (QueryModel queryModel, bool returnDefaultWhenEmpty)
     {
-      ArgumentUtility.CheckNotNull (nameof(queryModel), queryModel);
+      ArgumentUtility.CheckNotNull(nameof(queryModel), queryModel);
 
-      var sequence = ExecuteCollection<T> (queryModel);
+      var sequence = ExecuteCollection<T>(queryModel);
 
       if (returnDefaultWhenEmpty)
-        return sequence.SingleOrDefault ();
+        return sequence.SingleOrDefault();
       else
-        return sequence.Single ();
+        return sequence.Single();
     }
 
     public IEnumerable<T> ExecuteCollection<T> (QueryModel queryModel)
     {
-      ArgumentUtility.CheckNotNull (nameof(queryModel), queryModel);
+      ArgumentUtility.CheckNotNull(nameof(queryModel), queryModel);
 
-      SqlCommandData commandData = GenerateSqlCommand (queryModel);
-      var projection = commandData.GetInMemoryProjection<T> ().Compile ();
-      return _resultRetriever.GetResults (projection, commandData.CommandText, commandData.Parameters);
+      SqlCommandData commandData = GenerateSqlCommand(queryModel);
+      var projection = commandData.GetInMemoryProjection<T>().Compile();
+      return _resultRetriever.GetResults(projection, commandData.CommandText, commandData.Parameters);
     }
 
     private SqlCommandData GenerateSqlCommand (QueryModel queryModel)
     {
-      ISqlPreparationContext preparationContext = new SqlPreparationContext (new SqlStatementBuilder());
-      IMappingResolutionContext mappingResolutionContext = new MappingResolutionContext ();
+      ISqlPreparationContext preparationContext = new SqlPreparationContext(new SqlStatementBuilder());
+      IMappingResolutionContext mappingResolutionContext = new MappingResolutionContext();
 
-      var generator = new UniqueIdentifierGenerator ();
-      var preparationStage = new DefaultSqlPreparationStage (_methodCallTransformerProvider, _resultOperatorHandlerRegistry, generator);
-      var preparedStatement = preparationStage.PrepareSqlStatement (queryModel, preparationContext);
+      var generator = new UniqueIdentifierGenerator();
+      var preparationStage = new DefaultSqlPreparationStage(_methodCallTransformerProvider, _resultOperatorHandlerRegistry, generator);
+      var preparedStatement = preparationStage.PrepareSqlStatement(queryModel, preparationContext);
 
-      var resolutionStage = new DefaultMappingResolutionStage (_mappingResolver, generator);
-      var resolvedStatement = resolutionStage.ResolveSqlStatement (preparedStatement, mappingResolutionContext);
+      var resolutionStage = new DefaultMappingResolutionStage(_mappingResolver, generator);
+      var resolvedStatement = resolutionStage.ResolveSqlStatement(preparedStatement, mappingResolutionContext);
 
-      var builder = new SqlCommandBuilder ();
-      var generationStage = new DefaultSqlGenerationStage ();
-      generationStage.GenerateTextForOuterSqlStatement (builder, resolvedStatement);
+      var builder = new SqlCommandBuilder();
+      var generationStage = new DefaultSqlGenerationStage();
+      generationStage.GenerateTextForOuterSqlStatement(builder, resolvedStatement);
 
-      var command = builder.GetCommand ();
+      var command = builder.GetCommand();
       if (_showQuery)
       {
-        Console.WriteLine (command.CommandText);
-        Console.WriteLine (string.Join (", ", command.Parameters.Select (p => p.Name + "=" + p.Value)));
-        Console.WriteLine (command.GetInMemoryProjection<object>());
+        Console.WriteLine(command.CommandText);
+        Console.WriteLine(string.Join(", ", command.Parameters.Select(p => p.Name + "=" + p.Value)));
+        Console.WriteLine(command.GetInMemoryProjection<object>());
       }
       return command;
     }

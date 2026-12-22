@@ -27,7 +27,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Meth
     [Test]
     public new void ToString ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks select c.ID.ToString(),
           "SELECT CONVERT(NVARCHAR(MAX), [t0].[ID]) AS [value] FROM [CookTable] AS [t0]"
           );
@@ -36,13 +36,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Meth
     [Test]
     public void Convert ()
     {
-      CheckQuery (
-          from c in Cooks select System.Convert.ToInt32 (c.FirstName),
+      CheckQuery(
+          from c in Cooks select System.Convert.ToInt32(c.FirstName),
           "SELECT CONVERT(INT, [t0].[FirstName]) AS [value] FROM [CookTable] AS [t0]"
           );
 
-      CheckQuery (
-          from c in Cooks select System.Convert.ToString (c.ID),
+      CheckQuery(
+          from c in Cooks select System.Convert.ToString(c.ID),
           "SELECT CONVERT(NVARCHAR(MAX), [t0].[ID]) AS [value] FROM [CookTable] AS [t0]"
           );
     }

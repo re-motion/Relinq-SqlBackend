@@ -43,29 +43,29 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     public void SetUp ()
     {
       _stageMock = new Mock<ISqlPreparationStage>();
-      _generator = new UniqueIdentifierGenerator ();
-      _handler = new CastResultOperatorHandler ();
-      _sqlStatementBuilder = new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatement ())
+      _generator = new UniqueIdentifierGenerator();
+      _handler = new CastResultOperatorHandler();
+      _sqlStatementBuilder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement())
       {
-        DataInfo = new StreamedSequenceInfo (typeof (Cook[]), Expression.Constant (new Cook ()))
+        DataInfo = new StreamedSequenceInfo(typeof (Cook[]), Expression.Constant(new Cook()))
       };
-      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext ();
+      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
     }
 
     [Test]
     public void VisitResultOperator_WithCast ()
     {
-      var constantExpression = Expression.Constant (new Cook());
+      var constantExpression = Expression.Constant(new Cook());
       _sqlStatementBuilder.SelectProjection = constantExpression;
-      var castResultOperator = new CastResultOperator (typeof (Chef));
+      var castResultOperator = new CastResultOperator(typeof (Chef));
 
-      _handler.HandleResultOperator (castResultOperator, _sqlStatementBuilder, _generator, _stageMock.Object, _context);
+      _handler.HandleResultOperator(castResultOperator, _sqlStatementBuilder, _generator, _stageMock.Object, _context);
 
-      Assert.That (_sqlStatementBuilder.SelectProjection, Is.TypeOf (typeof (UnaryExpression)));
-      Assert.That (_sqlStatementBuilder.SelectProjection.NodeType, Is.EqualTo(ExpressionType.Convert));
-      Assert.That (((UnaryExpression) _sqlStatementBuilder.SelectProjection).Operand, Is.SameAs(constantExpression));
-      Assert.That (_sqlStatementBuilder.DataInfo, Is.TypeOf (typeof (StreamedSequenceInfo)));
-      Assert.That (((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo (typeof (IQueryable<>).MakeGenericType (typeof (Chef))));
+      Assert.That(_sqlStatementBuilder.SelectProjection, Is.TypeOf(typeof (UnaryExpression)));
+      Assert.That(_sqlStatementBuilder.SelectProjection.NodeType, Is.EqualTo(ExpressionType.Convert));
+      Assert.That(((UnaryExpression) _sqlStatementBuilder.SelectProjection).Operand, Is.SameAs(constantExpression));
+      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof (StreamedSequenceInfo)));
+      Assert.That(((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof (IQueryable<>).MakeGenericType(typeof (Chef))));
     }
   }
 }

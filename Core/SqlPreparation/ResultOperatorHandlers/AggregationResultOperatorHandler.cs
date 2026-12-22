@@ -38,21 +38,21 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
         ISqlPreparationStage stage,
         ISqlPreparationContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(resultOperator), resultOperator);
-      ArgumentUtility.CheckNotNull (nameof(sqlStatementBuilder), sqlStatementBuilder);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(resultOperator), resultOperator);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatementBuilder), sqlStatementBuilder);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      EnsureNoTopExpression (sqlStatementBuilder, generator, stage, context);
-      EnsureNoGroupExpression (sqlStatementBuilder, generator, stage, context);
-      EnsureNoDistinctQuery (sqlStatementBuilder, generator, stage, context);
-      EnsureNoSetOperations (sqlStatementBuilder, generator, stage, context);
-      UpdateDataInfo (resultOperator, sqlStatementBuilder, sqlStatementBuilder.DataInfo);
+      EnsureNoTopExpression(sqlStatementBuilder, generator, stage, context);
+      EnsureNoGroupExpression(sqlStatementBuilder, generator, stage, context);
+      EnsureNoDistinctQuery(sqlStatementBuilder, generator, stage, context);
+      EnsureNoSetOperations(sqlStatementBuilder, generator, stage, context);
+      UpdateDataInfo(resultOperator, sqlStatementBuilder, sqlStatementBuilder.DataInfo);
 
-      sqlStatementBuilder.Orderings.Clear ();
+      sqlStatementBuilder.Orderings.Clear();
 
-      sqlStatementBuilder.SelectProjection = new AggregationExpression (
+      sqlStatementBuilder.SelectProjection = new AggregationExpression(
           sqlStatementBuilder.DataInfo.DataType, 
           sqlStatementBuilder.SelectProjection, 
           AggregationModifier);

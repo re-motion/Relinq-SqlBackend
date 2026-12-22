@@ -46,22 +46,22 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
         ISqlPreparationStage stage,
         IMethodCallTransformerProvider provider)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(provider), provider);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(provider), provider);
 
-      var visitor = new SqlPreparationExpressionVisitor (context, stage, provider);
-      var result = visitor.Visit (expression);
+      var visitor = new SqlPreparationExpressionVisitor(context, stage, provider);
+      var result = visitor.Visit(expression);
       return result;
     }
 
     protected SqlPreparationExpressionVisitor (
         ISqlPreparationContext context, ISqlPreparationStage stage, IMethodCallTransformerProvider provider)
     {
-      ArgumentUtility.CheckNotNull (nameof(context), context);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(provider), provider);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(provider), provider);
 
       _context = context;
       _stage = stage;
@@ -87,98 +87,98 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
     {
       if (expression != null)
       {
-        var replacementExpression = _context.GetExpressionMapping (expression);
+        var replacementExpression = _context.GetExpressionMapping(expression);
         if (replacementExpression != null)
           expression = replacementExpression;
       }
 
-      return base.Visit (expression);
+      return base.Visit(expression);
     }
 
     protected override Expression VisitQuerySourceReference (QuerySourceReferenceExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       if (expression.ReferencedQuerySource is GroupJoinClause)
       {
-        var message = string.Format (
+        var message = string.Format(
             "The results of a GroupJoin ('{0}') can only be used as a query source, for example, in a from expression.",
             expression.ReferencedQuerySource.ItemName);
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
       else
       {
-        var message = string.Format (
+        var message = string.Format(
             "The expression declaring identifier '{0}' could not be found in the list of processed expressions. Probably, the feature declaring '{0}' "
             + "isn't supported yet.",
             expression.ReferencedQuerySource.ItemName);
-        throw new KeyNotFoundException (message);
+        throw new KeyNotFoundException(message);
       }
     }
 
     protected override Expression VisitSubQuery (SubQueryExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var newExpression = _stage.PrepareSqlStatement (expression.QueryModel, _context).CreateExpression();
+      var newExpression = _stage.PrepareSqlStatement(expression.QueryModel, _context).CreateExpression();
 
-      return Visit (newExpression);
+      return Visit(newExpression);
     }
 
     public virtual Expression VisitSqlSubStatement (SqlSubStatementExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       if (expression.SqlStatement.Orderings.Count > 0 && expression.SqlStatement.TopExpression == null)
       {
-        var builder = new SqlStatementBuilder (expression.SqlStatement);
+        var builder = new SqlStatementBuilder(expression.SqlStatement);
         builder.Orderings.Clear();
-        return new SqlSubStatementExpression (builder.GetSqlStatement());
+        return new SqlSubStatementExpression(builder.GetSqlStatement());
       }
       return expression;
     }
 
     protected override Expression VisitMember (MemberExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var newInnerExpression = Visit (expression.Expression);
+      var newInnerExpression = Visit(expression.Expression);
 
       var innerExpressionAsSqlCaseExpression = newInnerExpression as SqlCaseExpression;
       if (innerExpressionAsSqlCaseExpression != null)
       {
         var originalCases = innerExpressionAsSqlCaseExpression.Cases;
         var originalElseCase = innerExpressionAsSqlCaseExpression.ElseCase;
-        var newCases = originalCases.Select (c => new SqlCaseExpression.CaseWhenPair (c.When, Expression.MakeMemberAccess (c.Then, expression.Member)));
-        var newElseCase = originalElseCase != null ? Expression.MakeMemberAccess (originalElseCase, expression.Member) : null;
+        var newCases = originalCases.Select(c => new SqlCaseExpression.CaseWhenPair(c.When, Expression.MakeMemberAccess(c.Then, expression.Member)));
+        var newElseCase = originalElseCase != null ? Expression.MakeMemberAccess(originalElseCase, expression.Member) : null;
         // If there is no else case, ensure that the resulting type is nullable
         var caseExpressionType =
-            newElseCase == null && expression.Type.IsValueType && Nullable.GetUnderlyingType (expression.Type) == null
-                ? typeof (Nullable<>).MakeGenericType (expression.Type)
+            newElseCase == null && expression.Type.IsValueType && Nullable.GetUnderlyingType(expression.Type) == null
+                ? typeof (Nullable<>).MakeGenericType(expression.Type)
                 : expression.Type;
-        var newSqlCaseExpression = new SqlCaseExpression (caseExpressionType, newCases, newElseCase);
-        return Visit (newSqlCaseExpression);
+        var newSqlCaseExpression = new SqlCaseExpression(caseExpressionType, newCases, newElseCase);
+        return Visit(newSqlCaseExpression);
       }
 
       if (newInnerExpression.NodeType == ExpressionType.Coalesce)
       {
         var innerExpressionAsBinaryExpression = (BinaryExpression) newInnerExpression;
-        var newConditionalExpression = Expression.Condition (
-            new SqlIsNotNullExpression (innerExpressionAsBinaryExpression.Left), 
-            Expression.MakeMemberAccess (innerExpressionAsBinaryExpression.Left, expression.Member), 
-            Expression.MakeMemberAccess (innerExpressionAsBinaryExpression.Right, expression.Member));
-        return Visit (newConditionalExpression);
+        var newConditionalExpression = Expression.Condition(
+            new SqlIsNotNullExpression(innerExpressionAsBinaryExpression.Left), 
+            Expression.MakeMemberAccess(innerExpressionAsBinaryExpression.Left, expression.Member), 
+            Expression.MakeMemberAccess(innerExpressionAsBinaryExpression.Right, expression.Member));
+        return Visit(newConditionalExpression);
       }
 
       var innerExpressionAsSqlSubStatementExpression = newInnerExpression as SqlSubStatementExpression;
       if (innerExpressionAsSqlSubStatementExpression != null)
       {
-        var sqlStatementBuilder = new SqlStatementBuilder (innerExpressionAsSqlSubStatementExpression.SqlStatement);
+        var sqlStatementBuilder = new SqlStatementBuilder(innerExpressionAsSqlSubStatementExpression.SqlStatement);
         var namedExpression = (NamedExpression) sqlStatementBuilder.SelectProjection;
-        sqlStatementBuilder.SelectProjection = new NamedExpression (
-            namedExpression.Name, Visit (Expression.MakeMemberAccess (namedExpression.Expression, expression.Member)));
-        sqlStatementBuilder.RecalculateDataInfo (innerExpressionAsSqlSubStatementExpression.SqlStatement.SelectProjection);
-        return new SqlSubStatementExpression (sqlStatementBuilder.GetSqlStatement());
+        sqlStatementBuilder.SelectProjection = new NamedExpression(
+            namedExpression.Name, Visit(Expression.MakeMemberAccess(namedExpression.Expression, expression.Member)));
+        sqlStatementBuilder.RecalculateDataInfo(innerExpressionAsSqlSubStatementExpression.SqlStatement.SelectProjection);
+        return new SqlSubStatementExpression(sqlStatementBuilder.GetSqlStatement());
       }
 
       var memberAsPropertyInfo = expression.Member as PropertyInfo;
@@ -187,96 +187,96 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
         var methodInfo = memberAsPropertyInfo.GetGetMethod();
         if (methodInfo != null)
         {
-          var methodCallExpression = Expression.Call (expression.Expression, methodInfo);
+          var methodCallExpression = Expression.Call(expression.Expression, methodInfo);
           var tranformer = _methodCallTransformerProvider.GetTransformer(methodCallExpression);
           if (tranformer != null)
           {
-            var tranformedExpression = tranformer.Transform (methodCallExpression);
-            return Visit (tranformedExpression);
+            var tranformedExpression = tranformer.Transform(methodCallExpression);
+            return Visit(tranformedExpression);
           }
         }
       }
-      return base.VisitMember (expression);
+      return base.VisitMember(expression);
     }
 
     protected override Expression VisitBinary (BinaryExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      if (IsNullConstant (expression.Left))
+      if (IsNullConstant(expression.Left))
       {
         if (expression.NodeType == ExpressionType.Equal)
-          return Visit (new SqlIsNullExpression (expression.Right));
+          return Visit(new SqlIsNullExpression(expression.Right));
         else if (expression.NodeType == ExpressionType.NotEqual)
-          return Visit (new SqlIsNotNullExpression (expression.Right));
+          return Visit(new SqlIsNotNullExpression(expression.Right));
         else
-          return base.VisitBinary (expression);
+          return base.VisitBinary(expression);
       }
-      else if (IsNullConstant (expression.Right))
+      else if (IsNullConstant(expression.Right))
       {
         if (expression.NodeType == ExpressionType.Equal)
-          return Visit (new SqlIsNullExpression (expression.Left));
+          return Visit(new SqlIsNullExpression(expression.Left));
         else if (expression.NodeType == ExpressionType.NotEqual)
-          return Visit (new SqlIsNotNullExpression (expression.Left));
+          return Visit(new SqlIsNotNullExpression(expression.Left));
         else
-          return base.VisitBinary (expression);
+          return base.VisitBinary(expression);
       }
       else
-        return base.VisitBinary (expression);
+        return base.VisitBinary(expression);
     }
 
     protected override Expression VisitMethodCall (MethodCallExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       var transformer = _methodCallTransformerProvider.GetTransformer(expression);
       if (transformer != null)
       {
-        var transformedExpression = transformer.Transform (expression);
-        return Visit (transformedExpression);
+        var transformedExpression = transformer.Transform(expression);
+        return Visit(transformedExpression);
       }
 
-      var namedInstance = expression.Object != null ? NamedExpression.CreateFromMemberName ("Object", Visit (expression.Object)) : null;
-      var namedArguments = expression.Arguments.Select ((a, i) => (Expression) NamedExpression.CreateFromMemberName ("Arg" + i, Visit (a)));
-      return Expression.Call (namedInstance, expression.Method, namedArguments);
+      var namedInstance = expression.Object != null ? NamedExpression.CreateFromMemberName("Object", Visit(expression.Object)) : null;
+      var namedArguments = expression.Arguments.Select((a, i) => (Expression) NamedExpression.CreateFromMemberName("Arg" + i, Visit(a)));
+      return Expression.Call(namedInstance, expression.Method, namedArguments);
     }
 
     protected override Expression VisitConditional (ConditionalExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      return SqlCaseExpression.CreateIfThenElse (
-          expression.Type, Visit (expression.Test), Visit (expression.IfTrue), Visit (expression.IfFalse));
+      return SqlCaseExpression.CreateIfThenElse(
+          expression.Type, Visit(expression.Test), Visit(expression.IfTrue), Visit(expression.IfFalse));
     }
 
     protected override Expression VisitNew (NewExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      return NamedExpression.CreateNewExpressionWithNamedArguments (expression, expression.Arguments.Select (Visit));
+      return NamedExpression.CreateNewExpressionWithNamedArguments(expression, expression.Arguments.Select(Visit));
     }
 
     public virtual Expression VisitPartialEvaluationException (PartialEvaluationExceptionExpression partialEvaluationExceptionExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(partialEvaluationExceptionExpression), partialEvaluationExceptionExpression);
+      ArgumentUtility.CheckNotNull(nameof(partialEvaluationExceptionExpression), partialEvaluationExceptionExpression);
       
-      return Visit (partialEvaluationExceptionExpression.EvaluatedExpression);
+      return Visit(partialEvaluationExceptionExpression.EvaluatedExpression);
     }
 
     protected override Expression VisitConstant (ConstantExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       if (IsSingleValue(expression.Value))
-        return base.VisitConstant (expression);
+        return base.VisitConstant(expression);
 
       if (expression.Value is ICollection || IsGenericCollection(expression.Value))
       {
-        return new ConstantCollectionExpression ((IEnumerable)expression.Value);
+        return new ConstantCollectionExpression((IEnumerable)expression.Value);
       }
 
       // expression.Value is an unevaluated IEnumerable
-      throw new NotSupportedException (
+      throw new NotSupportedException(
           "Only collection can be used as a parameter. "
           + "Use an object that implements the ICollection, ICollection<T>, or IReadOnlyCollection<T> interface "
           + "instead of a sequence based on IEnumerable.");
@@ -291,8 +291,8 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
         return value
             .GetType()
             .GetInterfaces()
-            .Select (i => i.IsGenericType ? i.GetGenericTypeDefinition() : null)
-            .Any (t => t == typeof (IReadOnlyCollection<>) || t == typeof (ICollection<>));
+            .Select(i => i.IsGenericType ? i.GetGenericTypeDefinition() : null)
+            .Any(t => t == typeof (IReadOnlyCollection<>) || t == typeof (ICollection<>));
       }
     }
 

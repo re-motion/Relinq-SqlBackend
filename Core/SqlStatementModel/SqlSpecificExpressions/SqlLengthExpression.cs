@@ -29,11 +29,11 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     public SqlLengthExpression (Expression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       if (expression.Type != typeof (string) && expression.Type != typeof (char))
       {
-        throw new ArgumentException (
+        throw new ArgumentException(
             "SqlLengthExpression can only be used on values of type 'System.String' or 'System.Char', not on '" + expression.Type
             + "'. (Add a conversion if you need to get the string length of a non-string value.)",
             nameof(expression));
@@ -59,30 +59,30 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
-      var newExpression = visitor.Visit (_expression);
+      var newExpression = visitor.Visit(_expression);
 
       if (newExpression != _expression)
-        return new SqlLengthExpression (newExpression);
+        return new SqlLengthExpression(newExpression);
       else
         return this;
     }
 
     protected override Expression Accept (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
       var specificVisitor = visitor as ISqlSpecificExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlLength (this);
+        return specificVisitor.VisitSqlLength(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
     {
-      return string.Format ("LEN({0})", _expression);
+      return string.Format("LEN({0})", _expression);
     }
   }
 }

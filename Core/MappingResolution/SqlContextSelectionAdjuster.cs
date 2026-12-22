@@ -31,18 +31,18 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public static SqlStatement ApplyContext (SqlStatement sqlStatement, SqlExpressionContext expressionContext, IMappingResolutionStage stage, IMappingResolutionContext mappingresolutionContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlStatement), sqlStatement);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(mappingresolutionContext), mappingresolutionContext);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatement), sqlStatement);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(mappingresolutionContext), mappingresolutionContext);
 
-      var visitor = new SqlContextSelectionAdjuster (stage, mappingresolutionContext);
-      return visitor.VisitSqlStatement (sqlStatement, expressionContext);
+      var visitor = new SqlContextSelectionAdjuster(stage, mappingresolutionContext);
+      return visitor.VisitSqlStatement(sqlStatement, expressionContext);
     }
 
     private SqlContextSelectionAdjuster (IMappingResolutionStage stage, IMappingResolutionContext mappingresolutionContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(mappingresolutionContext), mappingresolutionContext);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(mappingresolutionContext), mappingresolutionContext);
 
       _stage = stage;
       _mappingResolutionContext = mappingresolutionContext;
@@ -50,19 +50,19 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     
     public SqlStatement VisitSqlStatement (SqlStatement sqlStatement, SqlExpressionContext expressionContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlStatement), sqlStatement);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatement), sqlStatement);
 
       if (expressionContext == SqlExpressionContext.PredicateRequired)
-        throw new InvalidOperationException ("A SqlStatement cannot be used as a predicate.");
+        throw new InvalidOperationException("A SqlStatement cannot be used as a predicate.");
 
-      var statementBuilder = new SqlStatementBuilder (sqlStatement);
+      var statementBuilder = new SqlStatementBuilder(sqlStatement);
 
-      var newSelectProjection = _stage.ApplyContext (sqlStatement.SelectProjection, expressionContext, _mappingResolutionContext);
+      var newSelectProjection = _stage.ApplyContext(sqlStatement.SelectProjection, expressionContext, _mappingResolutionContext);
       statementBuilder.SelectProjection = newSelectProjection;
-      statementBuilder.RecalculateDataInfo (sqlStatement.SelectProjection);
+      statementBuilder.RecalculateDataInfo(sqlStatement.SelectProjection);
 
       var newSqlStatement = statementBuilder.GetSqlStatement();
-      return newSqlStatement.Equals (sqlStatement) ? sqlStatement : newSqlStatement;
+      return newSqlStatement.Equals(sqlStatement) ? sqlStatement : newSqlStatement;
     }
    
   }

@@ -70,14 +70,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests
 
     public static int CompareString (string s1, string s2, bool textCompare)
     {
-      return s1.CompareTo (s2);
+      return s1.CompareTo(s2);
     }
 
     public static ConstructorInfo GetConstructor (params Type[] parameterTypes)
     {
-      var constructorInfo = typeof (TypeForNewExpression).GetConstructor (parameterTypes);
+      var constructorInfo = typeof (TypeForNewExpression).GetConstructor(parameterTypes);
       if (constructorInfo == null)
-        throw new ArgumentException ("Ctor not found.", nameof(parameterTypes));
+        throw new ArgumentException("Ctor not found.", nameof(parameterTypes));
       return constructorInfo;
     }
   }

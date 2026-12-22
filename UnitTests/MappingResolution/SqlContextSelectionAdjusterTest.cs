@@ -50,56 +50,56 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatementWithCook();
 
       _stageMock
-          .Setup (mock => mock.ApplyContext (sqlStatement.SelectProjection, SqlExpressionContext.ValueRequired, _mappingResolutionContext))
-          .Returns (sqlStatement.SelectProjection)
+          .Setup(mock => mock.ApplyContext(sqlStatement.SelectProjection, SqlExpressionContext.ValueRequired, _mappingResolutionContext))
+          .Returns(sqlStatement.SelectProjection)
           .Verifiable();
 
-      var result = SqlContextSelectionAdjuster.ApplyContext (sqlStatement, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
+      var result = SqlContextSelectionAdjuster.ApplyContext(sqlStatement, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
-      Assert.That (result.SelectProjection, Is.TypeOf(typeof(SqlTableReferenceExpression)));
-      Assert.That (result.DataInfo, Is.SameAs (sqlStatement.DataInfo));
+      Assert.That(result.SelectProjection, Is.TypeOf(typeof(SqlTableReferenceExpression)));
+      Assert.That(result.DataInfo, Is.SameAs(sqlStatement.DataInfo));
     }
 
     [Test]
     public void VisitSqlStatement_ExpressionsAndStreamedSequenceDataTypeChanged ()
     {
-      var builder = new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatementWithCook());
-      builder.DataInfo = new StreamedSequenceInfo (typeof (IQueryable<>).MakeGenericType (builder.SelectProjection.Type), builder.SelectProjection);
+      var builder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatementWithCook());
+      builder.DataInfo = new StreamedSequenceInfo(typeof (IQueryable<>).MakeGenericType(builder.SelectProjection.Type), builder.SelectProjection);
       var sqlStatement = builder.GetSqlStatement();
 
-      var fakeResult = Expression.Constant ("test");
+      var fakeResult = Expression.Constant("test");
       
       _stageMock
-          .Setup (mock => mock.ApplyContext (sqlStatement.SelectProjection, SqlExpressionContext.ValueRequired, _mappingResolutionContext))
-          .Returns (fakeResult)
+          .Setup(mock => mock.ApplyContext(sqlStatement.SelectProjection, SqlExpressionContext.ValueRequired, _mappingResolutionContext))
+          .Returns(fakeResult)
           .Verifiable();
 
-      var result = SqlContextSelectionAdjuster.ApplyContext (sqlStatement, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
+      var result = SqlContextSelectionAdjuster.ApplyContext(sqlStatement, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
-      Assert.That (result, Is.Not.SameAs (sqlStatement));
-      Assert.That (result.SelectProjection, Is.SameAs (fakeResult));
-      Assert.That (result.DataInfo, Is.TypeOf (typeof (StreamedSequenceInfo)));
-      Assert.That (((StreamedSequenceInfo) result.DataInfo).ResultItemType, Is.EqualTo (typeof (string)));
-      Assert.That (result.DataInfo.DataType, Is.EqualTo (typeof (IQueryable<>).MakeGenericType (fakeResult.Type)));
+      Assert.That(result, Is.Not.SameAs(sqlStatement));
+      Assert.That(result.SelectProjection, Is.SameAs(fakeResult));
+      Assert.That(result.DataInfo, Is.TypeOf(typeof (StreamedSequenceInfo)));
+      Assert.That(((StreamedSequenceInfo) result.DataInfo).ResultItemType, Is.EqualTo(typeof (string)));
+      Assert.That(result.DataInfo.DataType, Is.EqualTo(typeof (IQueryable<>).MakeGenericType(fakeResult.Type)));
     }
 
     [Test]
     public void VisitSqlStatement_CopiesIsDistinctQueryFlag ()
     {
-      var builder = new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatementWithCook()) { IsDistinctQuery = true };
+      var builder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatementWithCook()) { IsDistinctQuery = true };
       var sqlStatement = builder.GetSqlStatement();
 
       _stageMock
-          .Setup (mock => mock.ApplyContext (sqlStatement.SelectProjection, SqlExpressionContext.ValueRequired, _mappingResolutionContext))
-          .Returns (sqlStatement.SelectProjection)
+          .Setup(mock => mock.ApplyContext(sqlStatement.SelectProjection, SqlExpressionContext.ValueRequired, _mappingResolutionContext))
+          .Returns(sqlStatement.SelectProjection)
           .Verifiable();
 
-      var result = SqlContextSelectionAdjuster.ApplyContext (sqlStatement, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
+      var result = SqlContextSelectionAdjuster.ApplyContext(sqlStatement, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
-      Assert.That (result.IsDistinctQuery, Is.True);
+      Assert.That(result.IsDistinctQuery, Is.True);
     }
 
     [Test]
@@ -109,7 +109,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var whereCondition = Expression.Constant(true);
       var topExpression = Expression.Constant("top");
       var dataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook()));
-      var builder = new SqlStatementBuilder () 
+      var builder = new SqlStatementBuilder() 
       {  
         SelectProjection = selectProjection,
         WhereCondition = whereCondition,
@@ -117,38 +117,38 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
         IsDistinctQuery = true,
         DataInfo = dataInfo
       };
-      var sqlTable = new SqlTable (new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
-      builder.SqlTables.Add (sqlTable);
-      var ordering = new Ordering (Expression.Constant ("order"),OrderingDirection.Asc);
-      builder.Orderings.Add (ordering);
+      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
+      builder.SqlTables.Add(sqlTable);
+      var ordering = new Ordering(Expression.Constant("order"),OrderingDirection.Asc);
+      builder.Orderings.Add(ordering);
       var sqlStatement = builder.GetSqlStatement();
-      var fakeResult = Expression.Constant ("fake");
+      var fakeResult = Expression.Constant("fake");
 
       _stageMock
-          .Setup (mock => mock.ApplyContext (sqlStatement.SelectProjection, SqlExpressionContext.ValueRequired, _mappingResolutionContext))
-          .Returns (fakeResult)
+          .Setup(mock => mock.ApplyContext(sqlStatement.SelectProjection, SqlExpressionContext.ValueRequired, _mappingResolutionContext))
+          .Returns(fakeResult)
           .Verifiable();
 
-      var result = SqlContextSelectionAdjuster.ApplyContext (sqlStatement, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
+      var result = SqlContextSelectionAdjuster.ApplyContext(sqlStatement, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
-      Assert.That (result.SelectProjection, Is.SameAs (fakeResult));
-      Assert.That (result.DataInfo, Is.SameAs (dataInfo));
-      Assert.That (result.WhereCondition, Is.SameAs (whereCondition));
-      Assert.That (result.TopExpression, Is.SameAs (topExpression));
-      Assert.That (result.SqlTables[0], Is.SameAs (sqlTable));
-      Assert.That (result.Orderings[0], Is.SameAs (ordering));
-      Assert.That (result.IsDistinctQuery, Is.True);
+      Assert.That(result.SelectProjection, Is.SameAs(fakeResult));
+      Assert.That(result.DataInfo, Is.SameAs(dataInfo));
+      Assert.That(result.WhereCondition, Is.SameAs(whereCondition));
+      Assert.That(result.TopExpression, Is.SameAs(topExpression));
+      Assert.That(result.SqlTables[0], Is.SameAs(sqlTable));
+      Assert.That(result.Orderings[0], Is.SameAs(ordering));
+      Assert.That(result.IsDistinctQuery, Is.True);
     }
 
     [Test]
     public void VisitSqlStatement_PrdicateRequired_ThrowsException ()
     {
       var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatementWithCook();
-      Assert.That (
-          () => SqlContextSelectionAdjuster.ApplyContext (sqlStatement, SqlExpressionContext.PredicateRequired, _stageMock.Object, _mappingResolutionContext),
+      Assert.That(
+          () => SqlContextSelectionAdjuster.ApplyContext(sqlStatement, SqlExpressionContext.PredicateRequired, _stageMock.Object, _mappingResolutionContext),
           Throws.InvalidOperationException
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "A SqlStatement cannot be used as a predicate."));
     }
   }

@@ -38,10 +38,10 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
         ParameterExpression inMemoryProjectionParameter, 
         Expression inMemoryProjectionBody)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(commandText), commandText);
-      ArgumentUtility.CheckNotNull (nameof(parameters), parameters);
-      ArgumentUtility.CheckNotNull (nameof(inMemoryProjectionParameter), inMemoryProjectionParameter);
-      ArgumentUtility.CheckNotNull (nameof(inMemoryProjectionBody), inMemoryProjectionBody);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(commandText), commandText);
+      ArgumentUtility.CheckNotNull(nameof(parameters), parameters);
+      ArgumentUtility.CheckNotNull(nameof(inMemoryProjectionParameter), inMemoryProjectionParameter);
+      ArgumentUtility.CheckNotNull(nameof(inMemoryProjectionBody), inMemoryProjectionBody);
       
       _commandText = commandText;
       _parameters = parameters;
@@ -83,8 +83,8 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     /// </returns>
     public Expression<Func<IDatabaseResultRow, T>> GetInMemoryProjection<T> ()
     {
-      var body = typeof (T) == _inMemoryProjectionBody.Type ? _inMemoryProjectionBody : Expression.Convert (_inMemoryProjectionBody, typeof (T));
-      return Expression.Lambda<Func<IDatabaseResultRow, T>> (body, _inMemoryProjectionParameter);
+      var body = typeof (T) == _inMemoryProjectionBody.Type ? _inMemoryProjectionBody : Expression.Convert(_inMemoryProjectionBody, typeof (T));
+      return Expression.Lambda<Func<IDatabaseResultRow, T>>(body, _inMemoryProjectionParameter);
     }
   }
 }

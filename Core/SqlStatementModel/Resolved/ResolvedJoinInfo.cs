@@ -31,11 +31,11 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public ResolvedJoinInfo (IResolvedTableInfo foreignTableInfo, Expression joinCondition)
     {
-      ArgumentUtility.CheckNotNull (nameof(foreignTableInfo), foreignTableInfo);
-      ArgumentUtility.CheckNotNull (nameof(joinCondition), joinCondition);
+      ArgumentUtility.CheckNotNull(nameof(foreignTableInfo), foreignTableInfo);
+      ArgumentUtility.CheckNotNull(nameof(joinCondition), joinCondition);
 
-      if (!BooleanUtility.IsBooleanType (joinCondition.Type))
-        throw new ArgumentException ("The join condition must have boolean (or nullable boolean) type.", nameof(joinCondition));
+      if (!BooleanUtility.IsBooleanType(joinCondition.Type))
+        throw new ArgumentException("The join condition must have boolean (or nullable boolean) type.", nameof(joinCondition));
       
       _foreignTableInfo = foreignTableInfo;
       _joinCondition = joinCondition;
@@ -58,8 +58,8 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public virtual IJoinInfo Accept (IJoinInfoVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
-      return visitor.VisitResolvedJoinInfo (this);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
+      return visitor.VisitResolvedJoinInfo(this);
     }
 
     public ResolvedJoinInfo GetResolvedJoinInfo ()
@@ -69,7 +69,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public override string ToString ()
     {
-      return string.Format ("{0} ON {1}", ForeignTableInfo, JoinCondition);
+      return string.Format("{0} ON {1}", ForeignTableInfo, JoinCondition);
     }
   }
 }

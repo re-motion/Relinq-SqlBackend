@@ -31,50 +31,50 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void SupportedMethods ()
     {
-      Assert.That (SubstringMethodCallTransformer.SupportedMethods.Contains (typeof (string).GetMethod("Substring", new[] { typeof (int) })), Is.True);
-      Assert.That (SubstringMethodCallTransformer.SupportedMethods.Contains (typeof (string).GetMethod("Substring", new[] { typeof (int), typeof (int)})), Is.True);
+      Assert.That(SubstringMethodCallTransformer.SupportedMethods.Contains(typeof (string).GetMethod("Substring", new[] { typeof (int) })), Is.True);
+      Assert.That(SubstringMethodCallTransformer.SupportedMethods.Contains(typeof (string).GetMethod("Substring", new[] { typeof (int), typeof (int)})), Is.True);
     }
 
     [Test]
     public void Transform_WithOneArgument ()
     {
-      var method = typeof (string).GetMethod ("Substring", new[] { typeof (int) });
-      var objectExpression = Expression.Constant ("Test");
-      var expression = Expression.Call (objectExpression, method, Expression.Constant (1));
+      var method = typeof (string).GetMethod("Substring", new[] { typeof (int) });
+      var objectExpression = Expression.Constant("Test");
+      var expression = Expression.Call(objectExpression, method, Expression.Constant(1));
 
       var transformer = new SubstringMethodCallTransformer();
-      var result = transformer.Transform (expression);
+      var result = transformer.Transform(expression);
 
-      var expectedResult = new SqlFunctionExpression (
+      var expectedResult = new SqlFunctionExpression(
           expression.Type,
           "SUBSTRING",
           objectExpression,
-          Expression.Add (Expression.Constant (1), new SqlLiteralExpression (1)),
-          new SqlLengthExpression (objectExpression)
+          Expression.Add(Expression.Constant(1), new SqlLiteralExpression(1)),
+          new SqlLengthExpression(objectExpression)
           );
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
     [Test]
     public void Transform_WithTwoArgument ()
     {
-      var method = typeof (string).GetMethod ("Substring", new[] { typeof (int), typeof (int) });
-      var objectExpression = Expression.Constant ("Test");
-      var expression = Expression.Call (objectExpression, method, Expression.Constant (1), Expression.Constant (3));
+      var method = typeof (string).GetMethod("Substring", new[] { typeof (int), typeof (int) });
+      var objectExpression = Expression.Constant("Test");
+      var expression = Expression.Call(objectExpression, method, Expression.Constant(1), Expression.Constant(3));
 
       var transformer = new SubstringMethodCallTransformer();
-      var result = transformer.Transform (expression);
+      var result = transformer.Transform(expression);
 
-      var expectedResult = new SqlFunctionExpression (
+      var expectedResult = new SqlFunctionExpression(
           expression.Type,
           "SUBSTRING",
           objectExpression,
-          Expression.Add (Expression.Constant (1), new SqlLiteralExpression (1)),
-          Expression.Constant (3)
+          Expression.Add(Expression.Constant(1), new SqlLiteralExpression(1)),
+          Expression.Constant(3)
           );
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
   }

@@ -37,13 +37,13 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
         UniqueIdentifierGenerator generator,
         ResultOperatorHandlerRegistry resultOperatorHandlerRegistry)
     {
-      ArgumentUtility.CheckNotNull (nameof(queryModel), queryModel);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(resultOperatorHandlerRegistry), resultOperatorHandlerRegistry);
+      ArgumentUtility.CheckNotNull(nameof(queryModel), queryModel);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(resultOperatorHandlerRegistry), resultOperatorHandlerRegistry);
 
-      var visitor = new SqlPreparationQueryModelVisitor (parentPreparationContext, stage, generator, resultOperatorHandlerRegistry);
-      queryModel.Accept (visitor);
+      var visitor = new SqlPreparationQueryModelVisitor(parentPreparationContext, stage, generator, resultOperatorHandlerRegistry);
+      queryModel.Accept(visitor);
 
       return visitor.GetSqlStatement();
     }
@@ -61,16 +61,16 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
         UniqueIdentifierGenerator generator,
         ResultOperatorHandlerRegistry resultOperatorHandlerRegistry)
     {
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(resultOperatorHandlerRegistry), resultOperatorHandlerRegistry);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(resultOperatorHandlerRegistry), resultOperatorHandlerRegistry);
 
       _stage = stage;
       _generator = generator;
       _resultOperatorHandlerRegistry = resultOperatorHandlerRegistry;
 
       _sqlStatementBuilder = new SqlStatementBuilder();
-      _context = new SqlPreparationContext (parentContext, _sqlStatementBuilder);
+      _context = new SqlPreparationContext(parentContext, _sqlStatementBuilder);
     }
 
     public ISqlPreparationContext Context
@@ -95,64 +95,64 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
 
     public override void VisitQueryModel (QueryModel queryModel)
     {
-      var constantCollection = GetConstantCollectionValue (queryModel);
+      var constantCollection = GetConstantCollectionValue(queryModel);
       if (constantCollection != null)
       {
         // If the query is a constant collection, transform it to a trivial SqlStatement with only a select projection. In the SQL generation, this
         // will become something like (1, 2, 3, 4) - used primarily for IN expressions.
         // In this specific case, the select projection is not named because such a list of values cannot be named in SQL.
-        SqlStatementBuilder.SelectProjection = Expression.Constant (constantCollection);
-        SqlStatementBuilder.DataInfo = queryModel.SelectClause.GetOutputDataInfo ();
-        VisitResultOperators (queryModel.ResultOperators, queryModel);
+        SqlStatementBuilder.SelectProjection = Expression.Constant(constantCollection);
+        SqlStatementBuilder.DataInfo = queryModel.SelectClause.GetOutputDataInfo();
+        VisitResultOperators(queryModel.ResultOperators, queryModel);
       }
       else
       {
-        base.VisitQueryModel (queryModel);
+        base.VisitQueryModel(queryModel);
       }
 
       // Always name the select projection - null indicates the default name that will later be removed if the inner expression already has a name.
       // The name is required to be able to access the result from the executed SQL afterwards. The resolution stage will consolidate names around
       // NewExpressions, entities, more than one name, etc.
-      SqlStatementBuilder.SelectProjection = new NamedExpression (null, SqlStatementBuilder.SelectProjection);
+      SqlStatementBuilder.SelectProjection = new NamedExpression(null, SqlStatementBuilder.SelectProjection);
 
       // We get the DataInfo incrementally when we handle the SelectClause and ResultOperators, so we need to manually adjust the data type if 
       // required. (We can't simply call queryModel.GetOutputDataInfo() because some of the result operator handlers might have changed the 
       // SqlStatementBuilder.DataInfo.)
       if (queryModel.ResultTypeOverride != null)
-        SqlStatementBuilder.DataInfo = SqlStatementBuilder.DataInfo.AdjustDataType (queryModel.ResultTypeOverride);
+        SqlStatementBuilder.DataInfo = SqlStatementBuilder.DataInfo.AdjustDataType(queryModel.ResultTypeOverride);
     }
 
     public override void VisitMainFromClause (MainFromClause fromClause, QueryModel queryModel)
     {
-      ArgumentUtility.CheckNotNull (nameof(fromClause), fromClause);
-      ArgumentUtility.CheckNotNull (nameof(queryModel), queryModel);
+      ArgumentUtility.CheckNotNull(nameof(fromClause), fromClause);
+      ArgumentUtility.CheckNotNull(nameof(queryModel), queryModel);
 
-      AddQuerySource (fromClause, fromClause.FromExpression);
+      AddQuerySource(fromClause, fromClause.FromExpression);
     }
 
     public override void VisitAdditionalFromClause (AdditionalFromClause fromClause, QueryModel queryModel, int index)
     {
-      ArgumentUtility.CheckNotNull (nameof(fromClause), fromClause);
-      ArgumentUtility.CheckNotNull (nameof(queryModel), queryModel);
+      ArgumentUtility.CheckNotNull(nameof(fromClause), fromClause);
+      ArgumentUtility.CheckNotNull(nameof(queryModel), queryModel);
 
-      AddQuerySource (fromClause, fromClause.FromExpression);
+      AddQuerySource(fromClause, fromClause.FromExpression);
     }
 
     public override void VisitWhereClause (WhereClause whereClause, QueryModel queryModel, int index)
     {
-      ArgumentUtility.CheckNotNull (nameof(whereClause), whereClause);
-      ArgumentUtility.CheckNotNull (nameof(queryModel), queryModel);
+      ArgumentUtility.CheckNotNull(nameof(whereClause), whereClause);
+      ArgumentUtility.CheckNotNull(nameof(queryModel), queryModel);
 
-      var translatedExpression = _stage.PrepareWhereExpression (whereClause.Predicate, _context);
-      SqlStatementBuilder.AddWhereCondition (translatedExpression);
+      var translatedExpression = _stage.PrepareWhereExpression(whereClause.Predicate, _context);
+      SqlStatementBuilder.AddWhereCondition(translatedExpression);
     }
 
     public override void VisitSelectClause (SelectClause selectClause, QueryModel queryModel)
     {
-      ArgumentUtility.CheckNotNull (nameof(selectClause), selectClause);
-      ArgumentUtility.CheckNotNull (nameof(queryModel), queryModel);
+      ArgumentUtility.CheckNotNull(nameof(selectClause), selectClause);
+      ArgumentUtility.CheckNotNull(nameof(queryModel), queryModel);
 
-      var preparedExpression = _stage.PrepareSelectExpression (selectClause.Selector, _context);
+      var preparedExpression = _stage.PrepareSelectExpression(selectClause.Selector, _context);
 
       SqlStatementBuilder.SelectProjection = preparedExpression;
       SqlStatementBuilder.DataInfo = selectClause.GetOutputDataInfo();
@@ -160,31 +160,31 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
 
     public override void VisitOrderByClause (OrderByClause orderByClause, QueryModel queryModel, int index)
     {
-      ArgumentUtility.CheckNotNull (nameof(orderByClause), orderByClause);
-      ArgumentUtility.CheckNotNull (nameof(queryModel), queryModel);
+      ArgumentUtility.CheckNotNull(nameof(orderByClause), orderByClause);
+      ArgumentUtility.CheckNotNull(nameof(queryModel), queryModel);
 
       var orderings = from ordering in orderByClause.Orderings
-                      let orderByExpression = _stage.PrepareOrderByExpression (ordering.Expression, _context)
-                      select new Ordering (orderByExpression, ordering.OrderingDirection);
-      SqlStatementBuilder.Orderings.InsertRange (0, orderings);
+                      let orderByExpression = _stage.PrepareOrderByExpression(ordering.Expression, _context)
+                      select new Ordering(orderByExpression, ordering.OrderingDirection);
+      SqlStatementBuilder.Orderings.InsertRange(0, orderings);
     }
 
     public override void VisitJoinClause (JoinClause joinClause, QueryModel queryModel, int index)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinClause), joinClause);
-      ArgumentUtility.CheckNotNull (nameof(queryModel), queryModel);
+      ArgumentUtility.CheckNotNull(nameof(joinClause), joinClause);
+      ArgumentUtility.CheckNotNull(nameof(queryModel), queryModel);
 
-      AddJoinClause (joinClause);
+      AddJoinClause(joinClause);
     }
 
     public SqlTableBase AddJoinClause (JoinClause joinClause)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinClause), joinClause);
+      ArgumentUtility.CheckNotNull(nameof(joinClause), joinClause);
 
-      var table = AddQuerySource (joinClause, joinClause.InnerSequence);
+      var table = AddQuerySource(joinClause, joinClause.InnerSequence);
 
-      var whereCondition = Expression.Equal (joinClause.OuterKeySelector, joinClause.InnerKeySelector);
-      SqlStatementBuilder.AddWhereCondition (_stage.PrepareWhereExpression (whereCondition, _context));
+      var whereCondition = Expression.Equal(joinClause.OuterKeySelector, joinClause.InnerKeySelector);
+      SqlStatementBuilder.AddWhereCondition(_stage.PrepareWhereExpression(whereCondition, _context));
 
       return table;
     }
@@ -196,56 +196,56 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
 
     public override void VisitResultOperator (ResultOperatorBase resultOperator, QueryModel queryModel, int index)
     {
-      ArgumentUtility.CheckNotNull (nameof(resultOperator), resultOperator);
-      ArgumentUtility.CheckNotNull (nameof(queryModel), queryModel);
+      ArgumentUtility.CheckNotNull(nameof(resultOperator), resultOperator);
+      ArgumentUtility.CheckNotNull(nameof(queryModel), queryModel);
 
       var operatorType = resultOperator.GetType();
       
-      var resultOperatorHandler = _resultOperatorHandlerRegistry.GetItem (operatorType);
+      var resultOperatorHandler = _resultOperatorHandlerRegistry.GetItem(operatorType);
       if (resultOperatorHandler == null)
       {
-        string message = string.Format (
+        string message = string.Format(
             "The result operator '{0}' is not supported and no custom handler has been registered.",
             operatorType.Name);
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
 
-      resultOperatorHandler.HandleResultOperator (resultOperator, _sqlStatementBuilder, _generator, _stage, _context);
+      resultOperatorHandler.HandleResultOperator(resultOperator, _sqlStatementBuilder, _generator, _stage, _context);
     }
 
     public SqlTableBase AddQuerySource (IQuerySource source, Expression fromExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(source), source);
-      ArgumentUtility.CheckNotNull (nameof(fromExpression), fromExpression);
+      ArgumentUtility.CheckNotNull(nameof(source), source);
+      ArgumentUtility.CheckNotNull(nameof(fromExpression), fromExpression);
 
-      var fromExpressionInfo = _stage.PrepareFromExpression (
+      var fromExpressionInfo = _stage.PrepareFromExpression(
           fromExpression,
           _context,
-          info => new SqlTable (info, JoinSemantics.Inner),
+          info => new SqlTable(info, JoinSemantics.Inner),
           OrderingExtractionPolicy.ExtractOrderingsIntoProjection);
-      AddPreparedFromExpression (fromExpressionInfo);  
+      AddPreparedFromExpression(fromExpressionInfo);  
       
-      _context.AddExpressionMapping (new QuerySourceReferenceExpression (source), fromExpressionInfo.ItemSelector);
+      _context.AddExpressionMapping(new QuerySourceReferenceExpression(source), fromExpressionInfo.ItemSelector);
       return fromExpressionInfo.SqlTable;
     }
 
     public void AddPreparedFromExpression (FromExpressionInfo fromExpressionInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(fromExpressionInfo), fromExpressionInfo);
+      ArgumentUtility.CheckNotNull(nameof(fromExpressionInfo), fromExpressionInfo);
 
       if (fromExpressionInfo.WhereCondition != null)
-        SqlStatementBuilder.AddWhereCondition (fromExpressionInfo.WhereCondition);
+        SqlStatementBuilder.AddWhereCondition(fromExpressionInfo.WhereCondition);
 
       foreach (var ordering in fromExpressionInfo.ExtractedOrderings)
-        SqlStatementBuilder.Orderings.Add (ordering);
+        SqlStatementBuilder.Orderings.Add(ordering);
 
-      SqlStatementBuilder.SqlTables.Add (fromExpressionInfo.SqlTable);
+      SqlStatementBuilder.SqlTables.Add(fromExpressionInfo.SqlTable);
     }
 
     private IEnumerable GetConstantCollectionValue (QueryModel queryModel)
     {
       var fromExpressionAsConstant = queryModel.MainFromClause.FromExpression as ConstantExpression;
-      if (queryModel.IsIdentityQuery () && fromExpressionAsConstant != null)
+      if (queryModel.IsIdentityQuery() && fromExpressionAsConstant != null)
       {
         if (fromExpressionAsConstant.Value is string or char[] or byte[])
           return null;
@@ -254,7 +254,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
           return enumerable;
         
         if (fromExpressionAsConstant.Value == null)
-          throw new NotSupportedException ("Data sources cannot be null.");
+          throw new NotSupportedException("Data sources cannot be null.");
       }
 
       return null;

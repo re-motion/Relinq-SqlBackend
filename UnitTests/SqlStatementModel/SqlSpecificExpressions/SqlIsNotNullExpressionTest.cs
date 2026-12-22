@@ -38,51 +38,51 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     [Test]
     public void VisitChildren ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
-      var expression = Expression.Constant (3);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
+      var expression = Expression.Constant(3);
       
       visitorMock
-          .Setup (mock => mock.Visit (_sqlIsNotNullExpression.Expression))
-          .Returns (expression)
+          .Setup(mock => mock.Visit(_sqlIsNotNullExpression.Expression))
+          .Returns(expression)
           .Verifiable();
       
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_sqlIsNotNullExpression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_sqlIsNotNullExpression, visitorMock.Object);
 
       visitorMock.Verify();
-      Assert.That (result, Is.Not.SameAs (_sqlIsNotNullExpression));
-      Assert.That (((SqlIsNotNullExpression) result).Expression, Is.SameAs (expression));
+      Assert.That(result, Is.Not.SameAs(_sqlIsNotNullExpression));
+      Assert.That(((SqlIsNotNullExpression) result).Expression, Is.SameAs(expression));
     }
 
     [Test]
     public void VisitChildren_ReturnsSame ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
-      var expression = Expression.Constant (3);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
+      var expression = Expression.Constant(3);
 
       visitorMock
-          .Setup (mock => mock.Visit (_sqlIsNotNullExpression.Expression))
-          .Returns (_sqlIsNotNullExpression.Expression)
+          .Setup(mock => mock.Visit(_sqlIsNotNullExpression.Expression))
+          .Returns(_sqlIsNotNullExpression.Expression)
           .Verifiable();
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_sqlIsNotNullExpression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_sqlIsNotNullExpression, visitorMock.Object);
 
       visitorMock.Verify();
 
-      Assert.That (result, Is.SameAs (_sqlIsNotNullExpression));
+      Assert.That(result, Is.SameAs(_sqlIsNotNullExpression));
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlIsNotNullExpression, ISqlNullCheckExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlIsNotNullExpression, ISqlNullCheckExpressionVisitor>(
           _sqlIsNotNullExpression,
-          mock => mock.VisitSqlIsNotNull (_sqlIsNotNullExpression));
+          mock => mock.VisitSqlIsNotNull(_sqlIsNotNullExpression));
     }
 
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_sqlIsNotNullExpression);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_sqlIsNotNullExpression);
     }
 
     [Test]
@@ -90,7 +90,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     {
       var result = _sqlIsNotNullExpression.ToString();
 
-      Assert.That (result, Is.EqualTo ("2 IS NOT NULL"));
+      Assert.That(result, Is.EqualTo("2 IS NOT NULL"));
     }
   }
 }

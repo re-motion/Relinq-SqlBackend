@@ -33,18 +33,18 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public static SqlStatement ResolveExpressions (IMappingResolutionStage stage, SqlStatement statement, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(statement), statement);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(statement), statement);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
       
-      var resolver = new SqlStatementResolver (stage, context);
-      return resolver.ResolveSqlStatement (statement);
+      var resolver = new SqlStatementResolver(stage, context);
+      return resolver.ResolveSqlStatement(statement);
     }
 
     protected SqlStatementResolver (IMappingResolutionStage stage, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
       
       _stage = stage;
       _context = context;
@@ -52,69 +52,69 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     protected virtual Expression ResolveSelectProjection (Expression selectProjection, SqlStatementBuilder sqlStatementBuilder) 
     {
-      ArgumentUtility.CheckNotNull (nameof(selectProjection), selectProjection);
+      ArgumentUtility.CheckNotNull(nameof(selectProjection), selectProjection);
 
-      return _stage.ResolveSelectExpression (selectProjection, sqlStatementBuilder, _context);
+      return _stage.ResolveSelectExpression(selectProjection, sqlStatementBuilder, _context);
     }
 
     protected virtual void ResolveSqlTable (SqlTable sqlTable)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlTable), sqlTable);
+      ArgumentUtility.CheckNotNull(nameof(sqlTable), sqlTable);
       
-      sqlTable.TableInfo = _stage.ResolveTableInfo (sqlTable.TableInfo, _context);
-      ResolveJoins (sqlTable);
+      sqlTable.TableInfo = _stage.ResolveTableInfo(sqlTable.TableInfo, _context);
+      ResolveJoins(sqlTable);
     }
 
     protected virtual void ResolveJoinedTable (SqlJoinedTable joinedTable)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinedTable), joinedTable);
+      ArgumentUtility.CheckNotNull(nameof(joinedTable), joinedTable);
 
-      joinedTable.JoinInfo = _stage.ResolveJoinInfo (joinedTable.JoinInfo, _context);
+      joinedTable.JoinInfo = _stage.ResolveJoinInfo(joinedTable.JoinInfo, _context);
 
       foreach (var table in joinedTable.JoinedTables)
-        ResolveJoinedTable (table);
+        ResolveJoinedTable(table);
     }
 
     protected virtual Expression ResolveWhereCondition (Expression whereCondition)
     {
-      ArgumentUtility.CheckNotNull (nameof(whereCondition), whereCondition);
+      ArgumentUtility.CheckNotNull(nameof(whereCondition), whereCondition);
 
-      return _stage.ResolveWhereExpression (whereCondition, _context);
+      return _stage.ResolveWhereExpression(whereCondition, _context);
     }
 
     protected virtual Expression ResolveGroupByExpression (Expression groupByExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(groupByExpression), groupByExpression);
+      ArgumentUtility.CheckNotNull(nameof(groupByExpression), groupByExpression);
 
-      return _stage.ResolveGroupByExpression (groupByExpression, _context);
+      return _stage.ResolveGroupByExpression(groupByExpression, _context);
     }
     
     protected virtual Expression ResolveOrderingExpression (Expression orderByExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(orderByExpression), orderByExpression);
+      ArgumentUtility.CheckNotNull(nameof(orderByExpression), orderByExpression);
 
-      return _stage.ResolveOrderingExpression (orderByExpression, _context);
+      return _stage.ResolveOrderingExpression(orderByExpression, _context);
     }
 
     protected virtual Expression ResolveTopExpression (Expression topExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(topExpression), topExpression);
+      ArgumentUtility.CheckNotNull(nameof(topExpression), topExpression);
 
-      return _stage.ResolveTopExpression (topExpression, _context);
+      return _stage.ResolveTopExpression(topExpression, _context);
     }
 
     protected virtual SqlStatement ResolveSqlStatement (SqlStatement sqlStatement)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlStatement), sqlStatement);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatement), sqlStatement);
 
       foreach (var sqlTable in sqlStatement.SqlTables)
-        sqlTable.Accept (this);
+        sqlTable.Accept(this);
 
       var sqlStatementBuilder = new SqlStatementBuilder(sqlStatement);
 
       var previousSelectProjection = sqlStatementBuilder.SelectProjection;
       sqlStatementBuilder.SelectProjection = ResolveSelectProjection(sqlStatementBuilder.SelectProjection, sqlStatementBuilder);
-      sqlStatementBuilder.RecalculateDataInfo (previousSelectProjection);
+      sqlStatementBuilder.RecalculateDataInfo(previousSelectProjection);
 
       if (sqlStatementBuilder.GroupByExpression != null)
         sqlStatementBuilder.GroupByExpression = ResolveGroupByExpression(sqlStatementBuilder.GroupByExpression);
@@ -129,19 +129,19 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       {
         for (int i = 0; i < sqlStatementBuilder.Orderings.Count; ++i)
         {
-          var resolvedOrderingExpression = _stage.ResolveOrderingExpression (sqlStatementBuilder.Orderings[i].Expression, _context);
+          var resolvedOrderingExpression = _stage.ResolveOrderingExpression(sqlStatementBuilder.Orderings[i].Expression, _context);
           if (resolvedOrderingExpression != sqlStatementBuilder.Orderings[i].Expression)
-            sqlStatementBuilder.Orderings[i] = new Ordering (resolvedOrderingExpression, sqlStatementBuilder.Orderings[i].OrderingDirection);
+            sqlStatementBuilder.Orderings[i] = new Ordering(resolvedOrderingExpression, sqlStatementBuilder.Orderings[i].OrderingDirection);
         }
       }
 
       for (int i = 0; i < sqlStatement.SetOperationCombinedStatements.Count; i++)
       {
         var combinedStatement = sqlStatement.SetOperationCombinedStatements[i];
-        var resolvedSqlStatement = _stage.ResolveSqlStatement (combinedStatement.SqlStatement, _context);
-        if (!Equals (resolvedSqlStatement, combinedStatement.SqlStatement))
+        var resolvedSqlStatement = _stage.ResolveSqlStatement(combinedStatement.SqlStatement, _context);
+        if (!Equals(resolvedSqlStatement, combinedStatement.SqlStatement))
         {
-          sqlStatementBuilder.SetOperationCombinedStatements[i] = new SetOperationCombinedStatement (
+          sqlStatementBuilder.SetOperationCombinedStatements[i] = new SetOperationCombinedStatement(
               resolvedSqlStatement,
               combinedStatement.SetOperation);
         }
@@ -154,10 +154,10 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         for (var i = 0; i < sqlStatementBuilder.SetOperationCombinedStatements.Count; i++)
           projectionExpressions[i + 1] = sqlStatementBuilder.SetOperationCombinedStatements[i].SqlStatement.SelectProjection;
 
-        var reconciliationContext = _stage.ResolveSetOperationReconciliationContext (projectionExpressions);
+        var reconciliationContext = _stage.ResolveSetOperationReconciliationContext(projectionExpressions);
         if (reconciliationContext != null)
         {
-          sqlStatementBuilder.SelectProjection = SetOperationReconciliationVisitor.ApplyReconciliation (
+          sqlStatementBuilder.SelectProjection = SetOperationReconciliationVisitor.ApplyReconciliation(
               sqlStatementBuilder.SelectProjection,
               reconciliationContext,
               _stage);
@@ -166,13 +166,13 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
           {
             var setOperationCombinedStatement = sqlStatementBuilder.SetOperationCombinedStatements[i];
 
-            var setOperationStatementBuilder = new SqlStatementBuilder (setOperationCombinedStatement.SqlStatement);
-            setOperationStatementBuilder.SelectProjection = SetOperationReconciliationVisitor.ApplyReconciliation (
+            var setOperationStatementBuilder = new SqlStatementBuilder(setOperationCombinedStatement.SqlStatement);
+            setOperationStatementBuilder.SelectProjection = SetOperationReconciliationVisitor.ApplyReconciliation(
                 setOperationCombinedStatement.SqlStatement.SelectProjection,
                 reconciliationContext,
                 _stage);
 
-            sqlStatementBuilder.SetOperationCombinedStatements[i] = new SetOperationCombinedStatement (
+            sqlStatementBuilder.SetOperationCombinedStatements[i] = new SetOperationCombinedStatement(
                 setOperationStatementBuilder.GetSqlStatement(),
                 setOperationCombinedStatement.SetOperation);
           }
@@ -184,19 +184,19 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     void ISqlTableBaseVisitor.VisitSqlTable (SqlTable sqlTable)
     {
-      ResolveSqlTable (sqlTable);
+      ResolveSqlTable(sqlTable);
     }
 
     void ISqlTableBaseVisitor.VisitSqlJoinedTable (SqlJoinedTable joinedTable)
     {
-      ResolveJoinedTable (joinedTable);
+      ResolveJoinedTable(joinedTable);
     }
 
     private void ResolveJoins (SqlTableBase sqlTable)
     {
       foreach (var joinedTable in sqlTable.JoinedTables)
       {
-        ResolveJoinedTable (joinedTable);
+        ResolveJoinedTable(joinedTable);
       }
     }
   }

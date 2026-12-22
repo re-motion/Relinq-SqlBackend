@@ -19,7 +19,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           orderby e.HireDate
           select e;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -34,7 +34,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           orderby o.Freight
           select o;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -48,7 +48,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           orderby p.UnitPrice descending
           select p;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -62,7 +62,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           orderby c.City , c.ContactName
           select c;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -77,7 +77,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           orderby o.ShipCountry , o.Freight descending
           select o;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -98,11 +98,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
                        g.Key,
                        MostExpensiveProducts =
               from p2 in g
-              where p2.UnitPrice == g.Max (p3 => p3.UnitPrice)
+              where p2.UnitPrice == g.Max(p3 => p3.UnitPrice)
               select p2
                    };
 
-      TestExecutor.Execute (categories, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(categories, MethodBase.GetCurrentMethod());
     }
   }
 }

@@ -36,27 +36,27 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public CompositeSetOperationReconciliationContext (IEnumerable<ISetOperationReconciliationContext> reconciliationContexts)
     {
-      ArgumentUtility.CheckNotNull (nameof(reconciliationContexts), reconciliationContexts);
+      ArgumentUtility.CheckNotNull(nameof(reconciliationContexts), reconciliationContexts);
 
       _reconciliationContexts = reconciliationContexts.ToList().AsReadOnly();
     }
 
     public bool IsReconciliationRequired (SqlEntityExpression entityExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(entityExpression), entityExpression);
+      ArgumentUtility.CheckNotNull(nameof(entityExpression), entityExpression);
 
-      return GetResponsibleReconciliationContext (entityExpression) != null;
+      return GetResponsibleReconciliationContext(entityExpression) != null;
     }
 
     public SqlColumnExpression[] GetReconciledColumns (SqlEntityExpression entityExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(entityExpression), entityExpression);
+      ArgumentUtility.CheckNotNull(nameof(entityExpression), entityExpression);
 
-      var reconciliationContext = GetResponsibleReconciliationContext (entityExpression);
+      var reconciliationContext = GetResponsibleReconciliationContext(entityExpression);
       if (reconciliationContext == null)
-        throw new InvalidOperationException ($"The specified entity '{entityExpression}' is not supported.");
+        throw new InvalidOperationException($"The specified entity '{entityExpression}' is not supported.");
 
-      return reconciliationContext.GetReconciledColumns (entityExpression);
+      return reconciliationContext.GetReconciledColumns(entityExpression);
     }
 
     [CanBeNull]
@@ -64,7 +64,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     {
       // We do a linear search here as we expect a low amount of inner contexts
       // and creating a dict would keep instances alive and bring concurrency concerns
-      return _reconciliationContexts.FirstOrDefault (reconciliationContext => reconciliationContext.IsReconciliationRequired (entityExpression));
+      return _reconciliationContexts.FirstOrDefault(reconciliationContext => reconciliationContext.IsReconciliationRequired(entityExpression));
     }
   }
 }

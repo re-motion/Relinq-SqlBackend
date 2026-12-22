@@ -35,123 +35,123 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [SetUp]
     public void SetUp ()
     {
-      _innerExpression = Expression.Constant (1);
-      _sqlConvertedBooleanExpression = new SqlConvertedBooleanExpression (_innerExpression);
+      _innerExpression = Expression.Constant(1);
+      _sqlConvertedBooleanExpression = new SqlConvertedBooleanExpression(_innerExpression);
     }
 
     [Test]
     public void Initialization_Boolean ()
     {
-      var innerExpression = Expression.Constant (1);
-      var convertedExpression = new SqlConvertedBooleanExpression (innerExpression);
-      Assert.That (convertedExpression.Type, Is.SameAs (typeof (bool)));
-      Assert.That (convertedExpression.Expression, Is.SameAs (innerExpression));
+      var innerExpression = Expression.Constant(1);
+      var convertedExpression = new SqlConvertedBooleanExpression(innerExpression);
+      Assert.That(convertedExpression.Type, Is.SameAs(typeof (bool)));
+      Assert.That(convertedExpression.Expression, Is.SameAs(innerExpression));
     }
 
     [Test]
     public void Initialization_NullableBoolean ()
     {
-      var innerExpression = Expression.Constant (1, typeof (int?));
-      var convertedExpression = new SqlConvertedBooleanExpression (innerExpression);
-      Assert.That (convertedExpression.Type, Is.SameAs (typeof (bool?)));
-      Assert.That (convertedExpression.Expression, Is.SameAs (innerExpression));
+      var innerExpression = Expression.Constant(1, typeof (int?));
+      var convertedExpression = new SqlConvertedBooleanExpression(innerExpression);
+      Assert.That(convertedExpression.Type, Is.SameAs(typeof (bool?)));
+      Assert.That(convertedExpression.Expression, Is.SameAs(innerExpression));
     }
 
     [Test]
     public void Initialization_InnerTypeMustBeInt32 ()
     {
-      var innerExpression = Expression.Constant ("1");
-      Assert.That (
-          () => new SqlConvertedBooleanExpression (innerExpression),
+      var innerExpression = Expression.Constant("1");
+      Assert.That(
+          () => new SqlConvertedBooleanExpression(innerExpression),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo ("The inner expression must be an expression of type Int32 or Nullable<Int32>.", "expression"));
+              .With.ArgumentExceptionMessageEqualTo("The inner expression must be an expression of type Int32 or Nullable<Int32>.", "expression"));
     }
 
     [Test]
     public void VisitChildren_ReturnsSameExpression ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
 
       visitorMock
-          .Setup (mock => mock.Visit (_innerExpression))
-          .Returns (_innerExpression)
+          .Setup(mock => mock.Visit(_innerExpression))
+          .Returns(_innerExpression)
           .Verifiable();
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_sqlConvertedBooleanExpression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_sqlConvertedBooleanExpression, visitorMock.Object);
 
       visitorMock.Verify();
-      Assert.That (result, Is.SameAs (_sqlConvertedBooleanExpression));
+      Assert.That(result, Is.SameAs(_sqlConvertedBooleanExpression));
     }
 
     [Test]
     public void VisitChildren_ReturnsNewExpression ()
     {
-      var newExpression = Expression.Constant (5);
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
+      var newExpression = Expression.Constant(5);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
 
       visitorMock
-          .Setup (mock => mock.Visit (_innerExpression))
-          .Returns (newExpression)
+          .Setup(mock => mock.Visit(_innerExpression))
+          .Returns(newExpression)
           .Verifiable();
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_sqlConvertedBooleanExpression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_sqlConvertedBooleanExpression, visitorMock.Object);
 
       visitorMock.Verify();
-      Assert.That (result, Is.Not.SameAs (_sqlConvertedBooleanExpression));
-      Assert.That (((SqlConvertedBooleanExpression) result).Expression, Is.SameAs (newExpression));
+      Assert.That(result, Is.Not.SameAs(_sqlConvertedBooleanExpression));
+      Assert.That(((SqlConvertedBooleanExpression) result).Expression, Is.SameAs(newExpression));
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlConvertedBooleanExpression, ISqlConvertedBooleanExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlConvertedBooleanExpression, ISqlConvertedBooleanExpressionVisitor>(
           _sqlConvertedBooleanExpression,
-          mock => mock.VisitSqlConvertedBoolean (_sqlConvertedBooleanExpression));
+          mock => mock.VisitSqlConvertedBoolean(_sqlConvertedBooleanExpression));
     }
 
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_sqlConvertedBooleanExpression);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_sqlConvertedBooleanExpression);
     }
 
     [Test]
     public void CanReduce ()
     {
-      Assert.That (_sqlConvertedBooleanExpression.CanReduce, Is.True);
+      Assert.That(_sqlConvertedBooleanExpression.CanReduce, Is.True);
     }
 
     [Test]
     public void Reduce_NonNullable ()
     {
-      var innerExpression = Expression.Constant (1);
-      var convertedExpression = new SqlConvertedBooleanExpression (innerExpression);
+      var innerExpression = Expression.Constant(1);
+      var convertedExpression = new SqlConvertedBooleanExpression(innerExpression);
 
       var result = convertedExpression.Reduce();
 
-      var expectedResult = Expression.Convert (innerExpression, typeof (bool), typeof (Convert).GetMethod ("ToBoolean", new[] { typeof (int) }));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
+      var expectedResult = Expression.Convert(innerExpression, typeof (bool), typeof (Convert).GetMethod("ToBoolean", new[] { typeof (int) }));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
     [Test]
     public void Reduce_Nullable ()
     {
-      var innerExpression = Expression.Constant (1, typeof (int?));
-      var convertedExpression = new SqlConvertedBooleanExpression (innerExpression);
+      var innerExpression = Expression.Constant(1, typeof (int?));
+      var convertedExpression = new SqlConvertedBooleanExpression(innerExpression);
 
-      var result = convertedExpression.Reduce ();
+      var result = convertedExpression.Reduce();
 
-      var expectedResult = Expression.Convert (
-          innerExpression, typeof (bool?), typeof (BooleanUtility).GetMethod ("ConvertNullableIntToNullableBool", new[] { typeof (int?) }));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
+      var expectedResult = Expression.Convert(
+          innerExpression, typeof (bool?), typeof (BooleanUtility).GetMethod("ConvertNullableIntToNullableBool", new[] { typeof (int?) }));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
     [Test]
     public void To_String ()
     {
-      var result = _sqlConvertedBooleanExpression.ToString ();
+      var result = _sqlConvertedBooleanExpression.ToString();
 
-      Assert.That (result, Is.EqualTo ("ConvertedBoolean(1)"));
+      Assert.That(result, Is.EqualTo("ConvertedBoolean(1)"));
     }
   }
 }

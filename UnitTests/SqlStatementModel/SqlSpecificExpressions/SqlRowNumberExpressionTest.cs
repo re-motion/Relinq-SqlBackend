@@ -35,76 +35,76 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     [SetUp]
     public void SetUp ()
     {
-      _orderingExpression1 = Expression.Constant ("order1");
-      _orderingExpression2 = Expression.Constant ("order2");
+      _orderingExpression1 = Expression.Constant("order1");
+      _orderingExpression2 = Expression.Constant("order2");
       _sqlRowNumberExpression =
-          new SqlRowNumberExpression (
+          new SqlRowNumberExpression(
               new[]
               {
-                  new Ordering (_orderingExpression1, OrderingDirection.Asc),
-                  new Ordering (_orderingExpression2, OrderingDirection.Desc)
+                  new Ordering(_orderingExpression1, OrderingDirection.Asc),
+                  new Ordering(_orderingExpression2, OrderingDirection.Desc)
               });
     }
 
     [Test]
     public void VisitChildren_SameOrderingExpressions ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
 
       visitorMock
-          .Setup (mock => mock.Visit (_orderingExpression1))
-          .Returns (_orderingExpression1)
+          .Setup(mock => mock.Visit(_orderingExpression1))
+          .Returns(_orderingExpression1)
           .Verifiable();
       visitorMock
-          .Setup (mock => mock.Visit (_orderingExpression2))
-          .Returns (_orderingExpression2)
+          .Setup(mock => mock.Visit(_orderingExpression2))
+          .Returns(_orderingExpression2)
           .Verifiable();
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_sqlRowNumberExpression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_sqlRowNumberExpression, visitorMock.Object);
 
       visitorMock.Verify();
 
-      Assert.That (result, Is.SameAs (_sqlRowNumberExpression));
+      Assert.That(result, Is.SameAs(_sqlRowNumberExpression));
     }
 
     [Test]
     public void VisitChildren_NewOrderingExpressions ()
     {
       var visitorMock = new Mock<ExpressionVisitor>();
-      var fakeResult = Expression.Constant (3);
+      var fakeResult = Expression.Constant(3);
 
       visitorMock
-          .Setup (mock => mock.Visit (_orderingExpression1))
-          .Returns (fakeResult)
+          .Setup(mock => mock.Visit(_orderingExpression1))
+          .Returns(fakeResult)
           .Verifiable();
       visitorMock
-          .Setup (mock => mock.Visit (_orderingExpression2))
-          .Returns (_orderingExpression2)
+          .Setup(mock => mock.Visit(_orderingExpression2))
+          .Returns(_orderingExpression2)
           .Verifiable();
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_sqlRowNumberExpression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_sqlRowNumberExpression, visitorMock.Object);
 
       visitorMock.Verify();
 
-      Assert.That (result, Is.Not.SameAs (_sqlRowNumberExpression));
-      Assert.That (((SqlRowNumberExpression) result).Orderings[0].Expression, Is.SameAs (fakeResult));
-      Assert.That (((SqlRowNumberExpression) result).Orderings[0].OrderingDirection, Is.EqualTo(OrderingDirection.Asc));
-      Assert.That (((SqlRowNumberExpression) result).Orderings[1].Expression, Is.SameAs (_orderingExpression2));
-      Assert.That (((SqlRowNumberExpression) result).Orderings[1].OrderingDirection, Is.EqualTo (OrderingDirection.Desc));
+      Assert.That(result, Is.Not.SameAs(_sqlRowNumberExpression));
+      Assert.That(((SqlRowNumberExpression) result).Orderings[0].Expression, Is.SameAs(fakeResult));
+      Assert.That(((SqlRowNumberExpression) result).Orderings[0].OrderingDirection, Is.EqualTo(OrderingDirection.Asc));
+      Assert.That(((SqlRowNumberExpression) result).Orderings[1].Expression, Is.SameAs(_orderingExpression2));
+      Assert.That(((SqlRowNumberExpression) result).Orderings[1].OrderingDirection, Is.EqualTo(OrderingDirection.Desc));
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlRowNumberExpression, ISqlSpecificExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlRowNumberExpression, ISqlSpecificExpressionVisitor>(
           _sqlRowNumberExpression,
-          mock => mock.VisitSqlRowNumber (_sqlRowNumberExpression));
+          mock => mock.VisitSqlRowNumber(_sqlRowNumberExpression));
     }
 
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_sqlRowNumberExpression);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_sqlRowNumberExpression);
     }
 
     [Test]
@@ -112,7 +112,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     {
       var result = _sqlRowNumberExpression.ToString();
 
-      Assert.That (result, Is.EqualTo ("ROW_NUMBER() OVER (ORDER BY \"order1\" asc,\"order2\" desc)"));
+      Assert.That(result, Is.EqualTo("ROW_NUMBER() OVER (ORDER BY \"order1\" asc,\"order2\" desc)"));
     }
   }
 }

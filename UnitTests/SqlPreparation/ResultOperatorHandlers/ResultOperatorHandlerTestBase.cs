@@ -17,23 +17,23 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     [SetUp]
     public virtual void SetUp ()
     {
-      _uniqueIdentifierGenerator = new UniqueIdentifierGenerator ();
+      _uniqueIdentifierGenerator = new UniqueIdentifierGenerator();
     }
 
     protected void AssertStatementWasMovedToSubStatement (SqlStatementBuilder sqlStatementBuilder)
     {
-      AssertStatementWasMovedToSubStatement (sqlStatementBuilder.GetSqlStatement());
+      AssertStatementWasMovedToSubStatement(sqlStatementBuilder.GetSqlStatement());
     }
 
     protected void AssertStatementWasMovedToSubStatement (SqlStatement sqlStatement)
     {
-      Assert.That (sqlStatement.SqlTables.Count, Is.EqualTo (1));
-      Assert.That (sqlStatement.SqlTables[0].TableInfo, Is.TypeOf (typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(sqlStatement.SqlTables.Count, Is.EqualTo(1));
+      Assert.That(sqlStatement.SqlTables[0].TableInfo, Is.TypeOf(typeof (ResolvedSubStatementTableInfo)));
     }
 
     protected DefaultSqlPreparationStage CreateDefaultSqlPreparationStage ()
     {
-      return new DefaultSqlPreparationStage (
+      return new DefaultSqlPreparationStage(
           CompoundMethodCallTransformerProvider.CreateDefault(),
           ResultOperatorHandlerRegistry.CreateDefault(),
           UniqueIdentifierGenerator);

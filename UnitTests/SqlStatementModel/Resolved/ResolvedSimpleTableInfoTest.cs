@@ -33,16 +33,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [SetUp]
     public void SetUp ()
     {
-      _tableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo ();
+      _tableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo();
     }
 
     [Test]
     public void Accept ()
     {
       var tableInfoVisitorMock = new Mock<ITableInfoVisitor>();
-      tableInfoVisitorMock.Setup (mock => mock.VisitSimpleTableInfo (_tableInfo)).Verifiable();
+      tableInfoVisitorMock.Setup(mock => mock.VisitSimpleTableInfo(_tableInfo)).Verifiable();
 
-      _tableInfo.Accept (tableInfoVisitorMock.Object);
+      _tableInfo.Accept(tableInfoVisitorMock.Object);
 
       tableInfoVisitorMock.Verify();
     }
@@ -52,38 +52,38 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var result = _tableInfo.GetResolvedTableInfo();
 
-      Assert.That (result, Is.SameAs (_tableInfo));
+      Assert.That(result, Is.SameAs(_tableInfo));
     }
 
     [Test]
     public void ResolveReference ()
     {
-      var sqlTable = new SqlTable (_tableInfo, JoinSemantics.Inner);
-      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Cook));
+      var sqlTable = new SqlTable(_tableInfo, JoinSemantics.Inner);
+      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
 
       var generator = new UniqueIdentifierGenerator();
-      var resolverMock = new Mock<IMappingResolver> (MockBehavior.Strict);
+      var resolverMock = new Mock<IMappingResolver>(MockBehavior.Strict);
       var mappingResolutionContext = new MappingResolutionContext();
 
       resolverMock
-          .Setup (mock => mock.ResolveSimpleTableInfo (_tableInfo, generator))
-          .Returns (fakeResult)
+          .Setup(mock => mock.ResolveSimpleTableInfo(_tableInfo, generator))
+          .Returns(fakeResult)
           .Verifiable();
 
-      var result = _tableInfo.ResolveReference (sqlTable, resolverMock.Object, mappingResolutionContext, generator);
+      var result = _tableInfo.ResolveReference(sqlTable, resolverMock.Object, mappingResolutionContext, generator);
 
       resolverMock.Verify();
-      Assert.That (result, Is.SameAs (fakeResult));
-      Assert.That (mappingResolutionContext.GetSqlTableForEntityExpression ((SqlEntityExpression) result), Is.SameAs (sqlTable));
+      Assert.That(result, Is.SameAs(fakeResult));
+      Assert.That(mappingResolutionContext.GetSqlTableForEntityExpression((SqlEntityExpression) result), Is.SameAs(sqlTable));
     }
 
     [Test]
     public new void ToString ()
     {
-      var tableInfo = new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "t0");
-      var result = tableInfo.ToString ();
+      var tableInfo = new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "t0");
+      var result = tableInfo.ToString();
       
-      Assert.That (result, Is.EqualTo ("[CookTable] [t0]"));
+      Assert.That(result, Is.EqualTo("[CookTable] [t0]"));
     }
   }
 }

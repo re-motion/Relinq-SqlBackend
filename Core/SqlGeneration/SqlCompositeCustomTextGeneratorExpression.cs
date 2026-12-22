@@ -32,7 +32,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     public SqlCompositeCustomTextGeneratorExpression (Type expressionType, params Expression[] expressions)
         : base (expressionType)
     {
-      _expressions = Array.AsReadOnly (expressions);
+      _expressions = Array.AsReadOnly(expressions);
     }
 
     public ReadOnlyCollection<Expression> Expressions
@@ -42,25 +42,25 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     public override void Generate (ISqlCommandBuilder commandBuilder, ExpressionVisitor textGeneratingExpressionVisitor, ISqlGenerationStage stage)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(textGeneratingExpressionVisitor), textGeneratingExpressionVisitor);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(textGeneratingExpressionVisitor), textGeneratingExpressionVisitor);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
 
-      ExpressionVisitor.Visit (_expressions, textGeneratingExpressionVisitor.Visit);
+      ExpressionVisitor.Visit(_expressions, textGeneratingExpressionVisitor.Visit);
     }
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
       var newExpressions = visitor.VisitAndConvert(_expressions, "VisitChildren");
       if (newExpressions != Expressions)
-        return new SqlCompositeCustomTextGeneratorExpression (Type, newExpressions.ToArray());
+        return new SqlCompositeCustomTextGeneratorExpression(Type, newExpressions.ToArray());
       else
         return this;
     }
 
     public override string ToString ()
     {
-      return string.Join (" ", _expressions.Select (expr => expr.ToString()).ToArray());
+      return string.Join(" ", _expressions.Select(expr => expr.ToString()).ToArray());
     }
 
   }

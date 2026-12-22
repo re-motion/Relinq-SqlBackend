@@ -44,59 +44,59 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [SetUp]
     public void SetUp ()
     {
-      _stageMock = new Mock<IMappingResolutionStage> (MockBehavior.Strict);
+      _stageMock = new Mock<IMappingResolutionStage>(MockBehavior.Strict);
       _resolverMock = new Mock<IMappingResolver>();
       _mappingResolutionContext = new MappingResolutionContext();
       _generator = new UniqueIdentifierGenerator();
-      _groupAggregateSimplifier = new Mock<IGroupAggregateSimplifier> (MockBehavior.Strict);
+      _groupAggregateSimplifier = new Mock<IGroupAggregateSimplifier>(MockBehavior.Strict);
     }
 
     [Test]
     public void VisitSqlSubStatementExpression_LeavesSqlSubStatementExpression_ForStreamedSequenceInfo ()
     {
-      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement (Expression.Constant (new Cook()));
-      var expression = new SqlSubStatementExpression (sqlStatement);
+      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement(Expression.Constant(new Cook()));
+      var expression = new SqlSubStatementExpression(sqlStatement);
 
       _stageMock
-          .Setup (mock => mock.ResolveSqlStatement (sqlStatement, _mappingResolutionContext))
-          .Returns (sqlStatement)
+          .Setup(mock => mock.ResolveSqlStatement(sqlStatement, _mappingResolutionContext))
+          .Returns(sqlStatement)
           .Verifiable();
       _groupAggregateSimplifier
-          .Setup (mock => mock.SimplifyIfPossible (expression, sqlStatement.SelectProjection))
-          .Returns (expression)
+          .Setup(mock => mock.SimplifyIfPossible(expression, sqlStatement.SelectProjection))
+          .Returns(expression)
           .Verifiable();
 
-      var visitor = CreateVisitor (new SqlStatementBuilder (sqlStatement));
-      var result = visitor.Visit (expression);
+      var visitor = CreateVisitor(new SqlStatementBuilder(sqlStatement));
+      var result = visitor.Visit(expression);
 
       _stageMock.Verify();
       _groupAggregateSimplifier.Verify();
-      Assert.That (result, Is.TypeOf (typeof (SqlSubStatementExpression)));
-      Assert.That (((SqlSubStatementExpression) result).SqlStatement, Is.SameAs (sqlStatement));
+      Assert.That(result, Is.TypeOf(typeof (SqlSubStatementExpression)));
+      Assert.That(((SqlSubStatementExpression) result).SqlStatement, Is.SameAs(sqlStatement));
     }
 
     [Test]
     public void VisitSqlSubStatementExpression_LeavesSqlSubStatementExpression_ForStreamedScalarInfo ()
     {
       var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Scalar();
-      var expression = new SqlSubStatementExpression (sqlStatement);
+      var expression = new SqlSubStatementExpression(sqlStatement);
 
       _stageMock
-          .Setup (mock => mock.ResolveSqlStatement (sqlStatement, _mappingResolutionContext))
-          .Returns (sqlStatement)
+          .Setup(mock => mock.ResolveSqlStatement(sqlStatement, _mappingResolutionContext))
+          .Returns(sqlStatement)
           .Verifiable();
       _groupAggregateSimplifier
-          .Setup (mock => mock.SimplifyIfPossible (expression, sqlStatement.SelectProjection))
-          .Returns (expression)
+          .Setup(mock => mock.SimplifyIfPossible(expression, sqlStatement.SelectProjection))
+          .Returns(expression)
           .Verifiable();
 
-      var visitor = CreateVisitor (new SqlStatementBuilder (sqlStatement));
-      var result = visitor.Visit (expression);
+      var visitor = CreateVisitor(new SqlStatementBuilder(sqlStatement));
+      var result = visitor.Visit(expression);
 
       _stageMock.Verify();
       _groupAggregateSimplifier.Verify();
-      Assert.That (result, Is.TypeOf (typeof (SqlSubStatementExpression)));
-      Assert.That (((SqlSubStatementExpression) result).SqlStatement, Is.SameAs (sqlStatement));
+      Assert.That(result, Is.TypeOf(typeof (SqlSubStatementExpression)));
+      Assert.That(((SqlSubStatementExpression) result).SqlStatement, Is.SameAs(sqlStatement));
     }
 
     [Test]
@@ -104,109 +104,109 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Single();
       var fakeResolvedSqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Single();
-      var sqlSubStatementExpression = new SqlSubStatementExpression (sqlStatement);
+      var sqlSubStatementExpression = new SqlSubStatementExpression(sqlStatement);
 
-      var resolvedReference = Expression.Constant ("fake");
+      var resolvedReference = Expression.Constant("fake");
       SqlTable sqlTable = null;
 
       _stageMock
-          .Setup (mock => mock.ResolveSqlStatement (sqlStatement, _mappingResolutionContext))
-          .Returns (fakeResolvedSqlStatement)
+          .Setup(mock => mock.ResolveSqlStatement(sqlStatement, _mappingResolutionContext))
+          .Returns(fakeResolvedSqlStatement)
           .Verifiable();
       _groupAggregateSimplifier
-          .Setup (mock => mock.SimplifyIfPossible (It.Is<SqlSubStatementExpression> (e => e.SqlStatement == fakeResolvedSqlStatement), sqlStatement.SelectProjection))
-          .Returns ((SqlSubStatementExpression subStatementExpression, Expression unresolvedSelectProjection) => subStatementExpression)
+          .Setup(mock => mock.SimplifyIfPossible(It.Is<SqlSubStatementExpression>(e => e.SqlStatement == fakeResolvedSqlStatement), sqlStatement.SelectProjection))
+          .Returns((SqlSubStatementExpression subStatementExpression, Expression unresolvedSelectProjection) => subStatementExpression)
           .Verifiable();
       _stageMock
-          .Setup (mock => mock.ResolveTableReferenceExpression (It.IsAny<SqlTableReferenceExpression>(), _mappingResolutionContext))
-          .Callback (
+          .Setup(mock => mock.ResolveTableReferenceExpression(It.IsAny<SqlTableReferenceExpression>(), _mappingResolutionContext))
+          .Callback(
               (SqlTableReferenceExpression expression, IMappingResolutionContext context) =>
               {
                 var expectedStatement =
-                    new SqlStatementBuilder (fakeResolvedSqlStatement)
-                    { DataInfo = new StreamedSequenceInfo (typeof (IEnumerable<int>), fakeResolvedSqlStatement.SelectProjection) }.GetSqlStatement();
+                    new SqlStatementBuilder(fakeResolvedSqlStatement)
+                    { DataInfo = new StreamedSequenceInfo(typeof (IEnumerable<int>), fakeResolvedSqlStatement.SelectProjection) }.GetSqlStatement();
                 sqlTable = (SqlTable) expression.SqlTable;
-                Assert.That (((ResolvedSubStatementTableInfo) sqlTable.TableInfo).SqlStatement, Is.EqualTo (expectedStatement));
+                Assert.That(((ResolvedSubStatementTableInfo) sqlTable.TableInfo).SqlStatement, Is.EqualTo(expectedStatement));
               })
-          .Returns (resolvedReference)
+          .Returns(resolvedReference)
           .Verifiable();
 
-      _resolverMock.Setup (mock => mock.ResolveConstantExpression (resolvedReference)).Returns (resolvedReference).Verifiable();
+      _resolverMock.Setup(mock => mock.ResolveConstantExpression(resolvedReference)).Returns(resolvedReference).Verifiable();
 
-      var sqlStatementBuilder = new SqlStatementBuilder (sqlStatement);
-      var visitor = CreateVisitor (sqlStatementBuilder);
+      var sqlStatementBuilder = new SqlStatementBuilder(sqlStatement);
+      var visitor = CreateVisitor(sqlStatementBuilder);
 
-      Assert.That (sqlStatementBuilder.SqlTables.Count, Is.EqualTo (0));
+      Assert.That(sqlStatementBuilder.SqlTables.Count, Is.EqualTo(0));
 
-      var result = visitor.Visit (sqlSubStatementExpression);
+      var result = visitor.Visit(sqlSubStatementExpression);
 
       _stageMock.Verify();
       _groupAggregateSimplifier.Verify();
       _resolverMock.Verify();
 
-      Assert.That (result, Is.SameAs (resolvedReference));
-      Assert.That (sqlStatementBuilder.SqlTables.Count, Is.EqualTo (1));
-      Assert.That (sqlStatementBuilder.SqlTables[0], Is.EqualTo (sqlTable));
+      Assert.That(result, Is.SameAs(resolvedReference));
+      Assert.That(sqlStatementBuilder.SqlTables.Count, Is.EqualTo(1));
+      Assert.That(sqlStatementBuilder.SqlTables[0], Is.EqualTo(sqlTable));
     }
 
     [Test]
     public void ResolveExpression_OptimizesEntityRefMemberComparisons ()
     {
       // This test proves that the first stage (without resolving SqlEntityRefMemberExpressions) is executed.
-      var memberInfo = typeof (Kitchen).GetProperty ("Cook");
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Kitchen));
-      var fakeOptimizedRefIdentity = new SqlColumnDefinitionExpression (typeof (int), "c", "KitchenID", false);
-      var entityRefMemberExpression = new SqlEntityRefMemberExpression (entityExpression, memberInfo);
+      var memberInfo = typeof (Kitchen).GetProperty("Cook");
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Kitchen));
+      var fakeOptimizedRefIdentity = new SqlColumnDefinitionExpression(typeof (int), "c", "KitchenID", false);
+      var entityRefMemberExpression = new SqlEntityRefMemberExpression(entityExpression, memberInfo);
       _resolverMock
-          .Setup (stub => stub.TryResolveOptimizedIdentity (entityRefMemberExpression))
-          .Returns (fakeOptimizedRefIdentity);
+          .Setup(stub => stub.TryResolveOptimizedIdentity(entityRefMemberExpression))
+          .Returns(fakeOptimizedRefIdentity);
 
-      var entity = CreateEntityExpressionWithIdentity (typeof (Cook), typeof (int));
-      var binary = Expression.Equal (entityRefMemberExpression, entity);
-      var sqlStatementBuilder = new SqlStatementBuilder ();
+      var entity = CreateEntityExpressionWithIdentity(typeof (Cook), typeof (int));
+      var binary = Expression.Equal(entityRefMemberExpression, entity);
+      var sqlStatementBuilder = new SqlStatementBuilder();
 
-      var result = ResolvingSelectExpressionVisitor.ResolveExpression (
+      var result = ResolvingSelectExpressionVisitor.ResolveExpression(
           binary, _resolverMock.Object, _stageMock.Object, _mappingResolutionContext, _generator, sqlStatementBuilder);
 
-      var expected = Expression.Equal (fakeOptimizedRefIdentity, entity.GetIdentityExpression ());
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expected, result);
+      var expected = Expression.Equal(fakeOptimizedRefIdentity, entity.GetIdentityExpression());
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expected, result);
     }
 
     [Test]
     public void ResolveExpression_ResolvesSqlEntityRefMemberExpressions ()
     {
       // This test proves that the second stage (resolving SqlEntityRefMemberExpressions) is executed.
-      var memberInfo = typeof (Cook).GetProperty ("Kitchen");
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Cook));
-      var entityRefMemberExpression = new SqlEntityRefMemberExpression (entityExpression, memberInfo);
+      var memberInfo = typeof (Cook).GetProperty("Kitchen");
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var entityRefMemberExpression = new SqlEntityRefMemberExpression(entityExpression, memberInfo);
       var sqlStatementBuilder = new SqlStatementBuilder();
 
-      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Kitchen));
+      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Kitchen));
       _stageMock
-          .Setup (
-              mock => mock.ResolveEntityRefMemberExpression (
+          .Setup(
+              mock => mock.ResolveEntityRefMemberExpression(
                   entityRefMemberExpression,
-                  It.Is<UnresolvedJoinInfo> (
+                  It.Is<UnresolvedJoinInfo>(
                       i => i.OriginatingEntity == entityExpression && i.MemberInfo == memberInfo && i.Cardinality == JoinCardinality.One),
                   _mappingResolutionContext))
-          .Returns (fakeResult)
+          .Returns(fakeResult)
           .Verifiable();
 
-      var result = ResolvingSelectExpressionVisitor.ResolveExpression (
+      var result = ResolvingSelectExpressionVisitor.ResolveExpression(
           entityRefMemberExpression, _resolverMock.Object, _stageMock.Object, _mappingResolutionContext, _generator, sqlStatementBuilder);
 
-      Assert.That (result, Is.SameAs (fakeResult));
+      Assert.That(result, Is.SameAs(fakeResult));
     }
 
     private SqlEntityExpression CreateEntityExpressionWithIdentity (Type entityType, Type identityType)
     {
-      return SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (entityType, null, "t0", identityType);
+      return SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(entityType, null, "t0", identityType);
     }
 
     private ResolvingSelectExpressionVisitor CreateVisitor (SqlStatementBuilder statementBuilder)
     {
       return (ResolvingSelectExpressionVisitor)
-             Activator.CreateInstance (
+             Activator.CreateInstance(
                  typeof (ResolvingSelectExpressionVisitor),
                  BindingFlags.Instance | BindingFlags.NonPublic,
                  null,

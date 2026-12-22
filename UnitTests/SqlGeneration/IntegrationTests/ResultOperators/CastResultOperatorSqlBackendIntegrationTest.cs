@@ -29,28 +29,28 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void Cast_TopLevel_OnEntity ()
     {
-      CheckQuery (
-          (from s in Cooks select s).Cast<Chef> (),
+      CheckQuery(
+          (from s in Cooks select s).Cast<Chef>(),
           "SELECT [t0].[ID],[t0].[FirstName],[t0].[Name],[t0].[IsStarredCook],[t0].[IsFullTimeCook],[t0].[SubstitutedID],[t0].[KitchenID],"
           + "[t0].[KnifeID],[t0].[KnifeClassID],[t0].[CookRating] "
           + "FROM [CookTable] AS [t0]",
-           row => (object) (Chef) row.GetEntity<Cook> (
-              new ColumnID ("ID", 0),
-              new ColumnID ("FirstName", 1),
-              new ColumnID ("Name", 2),
-              new ColumnID ("IsStarredCook", 3),
-              new ColumnID ("IsFullTimeCook", 4),
-              new ColumnID ("SubstitutedID", 5),
-              new ColumnID ("KitchenID", 6),
-              new ColumnID ("KnifeID", 7),
-              new ColumnID ("KnifeClassID", 8),
-              new ColumnID ("CookRating", 9)));
+           row => (object) (Chef) row.GetEntity<Cook>(
+              new ColumnID("ID", 0),
+              new ColumnID("FirstName", 1),
+              new ColumnID("Name", 2),
+              new ColumnID("IsStarredCook", 3),
+              new ColumnID("IsFullTimeCook", 4),
+              new ColumnID("SubstitutedID", 5),
+              new ColumnID("KitchenID", 6),
+              new ColumnID("KnifeID", 7),
+              new ColumnID("KnifeClassID", 8),
+              new ColumnID("CookRating", 9)));
     }
 
     [Test]
     public void Cast_SubQuery ()
     {
-      CheckQuery (
+      CheckQuery(
           (from r in (from c in Cooks select c.FirstName).Cast<object>() select r),
           "SELECT [q0].[value] AS [value] FROM (SELECT [t1].[FirstName] AS [value] FROM [CookTable] AS [t1]) AS [q0]");
     }

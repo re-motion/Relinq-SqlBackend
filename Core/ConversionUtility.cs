@@ -35,23 +35,23 @@ namespace Remotion.Linq.SqlBackend
         bool isLiftedToNull, 
         MethodInfo methodInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(left), left);
-      ArgumentUtility.CheckNotNull (nameof(right), right);
+      ArgumentUtility.CheckNotNull(nameof(left), left);
+      ArgumentUtility.CheckNotNull(nameof(right), right);
 
-      if (NeedsConversion (expressionType, left, right))
+      if (NeedsConversion(expressionType, left, right))
       {
-        if (left.Type.IsAssignableFrom (right.Type))
-          right = Expression.Convert (right, left.Type);
-        else if (right.Type.IsAssignableFrom (left.Type))
-          left = Expression.Convert (left, right.Type);
+        if (left.Type.IsAssignableFrom(right.Type))
+          right = Expression.Convert(right, left.Type);
+        else if (right.Type.IsAssignableFrom(left.Type))
+          left = Expression.Convert(left, right.Type);
         else
         {
-          left = Expression.Convert (left, typeof (object));
-          right = Expression.Convert (right, typeof (object));
+          left = Expression.Convert(left, typeof (object));
+          right = Expression.Convert(right, typeof (object));
         }
       }
 
-      return Expression.MakeBinary (expressionType, left, right, isLiftedToNull, methodInfo);
+      return Expression.MakeBinary(expressionType, left, right, isLiftedToNull, methodInfo);
     }
 
     private static bool NeedsConversion (ExpressionType expressionType, Expression left, Expression right)

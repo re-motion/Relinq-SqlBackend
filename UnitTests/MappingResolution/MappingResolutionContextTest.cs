@@ -38,153 +38,153 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void SetUp ()
     {
       _context = new MappingResolutionContext();
-      _entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Cook), null, "c");
-      _groupingSelectExpression = new SqlGroupingSelectExpression (Expression.Constant ("key"), Expression.Constant ("element"));
-      _sqlTable = new SqlTable (new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
+      _entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), null, "c");
+      _groupingSelectExpression = new SqlGroupingSelectExpression(Expression.Constant("key"), Expression.Constant("element"));
+      _sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
     }
 
     [Test]
     public void AddMapping_KeyExists ()
     {
-      _context.AddSqlEntityMapping (_entityExpression, _sqlTable);
-      _context.AddGroupReferenceMapping (_groupingSelectExpression, _sqlTable);
+      _context.AddSqlEntityMapping(_entityExpression, _sqlTable);
+      _context.AddGroupReferenceMapping(_groupingSelectExpression, _sqlTable);
 
-      Assert.That (_context.GetSqlTableForEntityExpression (_entityExpression), Is.SameAs (_sqlTable));
-      Assert.That (_context.GetReferencedGroupSource (_groupingSelectExpression), Is.SameAs (_sqlTable));
+      Assert.That(_context.GetSqlTableForEntityExpression(_entityExpression), Is.SameAs(_sqlTable));
+      Assert.That(_context.GetReferencedGroupSource(_groupingSelectExpression), Is.SameAs(_sqlTable));
     }
 
     [Test]
     public void GetSqlTableForEntityExpression_EntityDoesNotExist ()
     {
-      Assert.That (
-          () => _context.GetSqlTableForEntityExpression (_entityExpression),
+      Assert.That(
+          () => _context.GetSqlTableForEntityExpression(_entityExpression),
           Throws.InvalidOperationException
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "No associated table found for entity '[c]'."));
     }
 
     [Test]
     public void GetReferencedGroupSource_GroupingSelectExpressionDoesNotExist ()
     {
-      Assert.That (
-          () => _context.GetReferencedGroupSource (_groupingSelectExpression),
+      Assert.That(
+          () => _context.GetReferencedGroupSource(_groupingSelectExpression),
           Throws.InvalidOperationException
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "No associated table found for grouping select expression 'GROUPING (KEY: \"key\", ELEMENT: \"element\", AGGREGATIONS: ())'."));
     }
 
     [Test]
     public void UpdateEntityAndAddMapping ()
     {
-      var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Cook));
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable (typeof (Cook));
-      _context.AddSqlEntityMapping (entity, sqlTable);
+      var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook));
+      _context.AddSqlEntityMapping(entity, sqlTable);
 
-      var result = (SqlEntityDefinitionExpression) _context.UpdateEntityAndAddMapping (entity, entity.Type, "newAlias", "newName");
+      var result = (SqlEntityDefinitionExpression) _context.UpdateEntityAndAddMapping(entity, entity.Type, "newAlias", "newName");
 
-      Assert.That (result.TableAlias, Is.EqualTo ("newAlias"));
-      Assert.That (result.Name, Is.EqualTo ("newName"));
-      Assert.That (_context.GetSqlTableForEntityExpression (result), Is.SameAs (sqlTable));
+      Assert.That(result.TableAlias, Is.EqualTo("newAlias"));
+      Assert.That(result.Name, Is.EqualTo("newName"));
+      Assert.That(_context.GetSqlTableForEntityExpression(result), Is.SameAs(sqlTable));
     }
 
     [Test]
     public void UpdateGroupingSelectAndAddMapping ()
     {
-      var newKeyExpression = Expression.Constant ("newKey");
-      var newElementExpression = Expression.Constant ("newElement");
-      var newAggregationExpression1 = Expression.Constant ("agg1");
-      var newAggregationExpression2 = Expression.Constant ("agg2");
+      var newKeyExpression = Expression.Constant("newKey");
+      var newElementExpression = Expression.Constant("newElement");
+      var newAggregationExpression1 = Expression.Constant("agg1");
+      var newAggregationExpression2 = Expression.Constant("agg2");
 
-      _context.AddGroupReferenceMapping (_groupingSelectExpression, _sqlTable);
+      _context.AddGroupReferenceMapping(_groupingSelectExpression, _sqlTable);
 
-      var result = _context.UpdateGroupingSelectAndAddMapping (
+      var result = _context.UpdateGroupingSelectAndAddMapping(
           _groupingSelectExpression, newKeyExpression, newElementExpression, new[] {newAggregationExpression1, newAggregationExpression2});
 
-      Assert.That (result.KeyExpression, Is.SameAs (newKeyExpression));
-      Assert.That (result.ElementExpression, Is.SameAs (newElementExpression));
-      Assert.That (result.AggregationExpressions[0], Is.SameAs (newAggregationExpression1));
-      Assert.That (result.AggregationExpressions[1], Is.SameAs (newAggregationExpression2));
-      Assert.That (_context.GetReferencedGroupSource (result), Is.SameAs (_sqlTable));
+      Assert.That(result.KeyExpression, Is.SameAs(newKeyExpression));
+      Assert.That(result.ElementExpression, Is.SameAs(newElementExpression));
+      Assert.That(result.AggregationExpressions[0], Is.SameAs(newAggregationExpression1));
+      Assert.That(result.AggregationExpressions[1], Is.SameAs(newAggregationExpression2));
+      Assert.That(_context.GetReferencedGroupSource(result), Is.SameAs(_sqlTable));
     }
 
     [Test]
     public void UpdateGroupingSelectAndAddMapping_MappingDoesNotExist ()
     {
-      var newKeyExpression = Expression.Constant ("newKey");
-      var newElementExpression = Expression.Constant ("newElement");
-      var newAggregationExpression1 = Expression.Constant ("agg1");
-      var newAggregationExpression2 = Expression.Constant ("agg2");
+      var newKeyExpression = Expression.Constant("newKey");
+      var newElementExpression = Expression.Constant("newElement");
+      var newAggregationExpression1 = Expression.Constant("agg1");
+      var newAggregationExpression2 = Expression.Constant("agg2");
 
-      var result = _context.UpdateGroupingSelectAndAddMapping (
+      var result = _context.UpdateGroupingSelectAndAddMapping(
           _groupingSelectExpression, newKeyExpression, newElementExpression, new[] { newAggregationExpression1, newAggregationExpression2 });
 
-      Assert.That (result.KeyExpression, Is.SameAs (newKeyExpression));
-      Assert.That (result.ElementExpression, Is.SameAs (newElementExpression));
-      Assert.That (result.AggregationExpressions[0], Is.SameAs (newAggregationExpression1));
-      Assert.That (result.AggregationExpressions[1], Is.SameAs (newAggregationExpression2));
+      Assert.That(result.KeyExpression, Is.SameAs(newKeyExpression));
+      Assert.That(result.ElementExpression, Is.SameAs(newElementExpression));
+      Assert.That(result.AggregationExpressions[0], Is.SameAs(newAggregationExpression1));
+      Assert.That(result.AggregationExpressions[1], Is.SameAs(newAggregationExpression2));
     }
 
     [Test]
     public void RemoveNamesAndUpdateMapping_Unnamed ()
     {
-      var wrappedExpression = Expression.Constant (0);
+      var wrappedExpression = Expression.Constant(0);
 
-      var result = _context.RemoveNamesAndUpdateMapping (wrappedExpression);
+      var result = _context.RemoveNamesAndUpdateMapping(wrappedExpression);
 
-      Assert.That (result, Is.SameAs (wrappedExpression));
+      Assert.That(result, Is.SameAs(wrappedExpression));
     }
 
     [Test]
     public void RemoveNamesAndUpdateMapping_Named ()
     {
-      var wrappedExpression = Expression.Constant (0);
-      var namedExpression = new NamedExpression ("X", wrappedExpression);
+      var wrappedExpression = Expression.Constant(0);
+      var namedExpression = new NamedExpression("X", wrappedExpression);
 
-      var result = _context.RemoveNamesAndUpdateMapping (namedExpression);
+      var result = _context.RemoveNamesAndUpdateMapping(namedExpression);
 
-      Assert.That (result, Is.SameAs (wrappedExpression));
+      Assert.That(result, Is.SameAs(wrappedExpression));
     }
 
     [Test]
     public void RemoveNamesAndUpdateMapping_DoubleNamed ()
     {
-      var wrappedExpression = Expression.Constant (0);
-      var namedExpression = new NamedExpression ("X", wrappedExpression);
-      var namedNamedExpression = new NamedExpression ("Y", namedExpression);
+      var wrappedExpression = Expression.Constant(0);
+      var namedExpression = new NamedExpression("X", wrappedExpression);
+      var namedNamedExpression = new NamedExpression("Y", namedExpression);
 
-      var result = _context.RemoveNamesAndUpdateMapping (new NamedExpression ("outer", namedNamedExpression));
-      Assert.That (result, Is.SameAs (wrappedExpression));
+      var result = _context.RemoveNamesAndUpdateMapping(new NamedExpression("outer", namedNamedExpression));
+      Assert.That(result, Is.SameAs(wrappedExpression));
     }
 
     [Test]
     public void RemoveNamesAndUpdateMapping_Entity ()
     {
-      var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (name: "X");
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable (typeof (Cook));
-      _context.AddSqlEntityMapping (entity, sqlTable);
+      var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(name: "X");
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook));
+      _context.AddSqlEntityMapping(entity, sqlTable);
 
-      var result = _context.RemoveNamesAndUpdateMapping (entity);
+      var result = _context.RemoveNamesAndUpdateMapping(entity);
 
-      Assert.That (result, Is.TypeOf (entity.GetType ()));
-      Assert.That (result.Type, Is.SameAs (entity.Type));
-      Assert.That (((SqlEntityExpression) result).TableAlias, Is.EqualTo (entity.TableAlias));
-      Assert.That (((SqlEntityExpression) result).Name, Is.Null);
+      Assert.That(result, Is.TypeOf(entity.GetType()));
+      Assert.That(result.Type, Is.SameAs(entity.Type));
+      Assert.That(((SqlEntityExpression) result).TableAlias, Is.EqualTo(entity.TableAlias));
+      Assert.That(((SqlEntityExpression) result).Name, Is.Null);
 
-      Assert.That (_context.GetSqlTableForEntityExpression ((SqlEntityExpression) result), Is.SameAs (sqlTable));
+      Assert.That(_context.GetSqlTableForEntityExpression((SqlEntityExpression) result), Is.SameAs(sqlTable));
     }
 
     [Test]
     public void RemoveNamesAndUpdateMapping_NameAroundEntity ()
     {
-      var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (name: "X");
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable (typeof (Cook));
-      _context.AddSqlEntityMapping (entity, sqlTable);
+      var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(name: "X");
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook));
+      _context.AddSqlEntityMapping(entity, sqlTable);
 
-      var result = _context.RemoveNamesAndUpdateMapping (new NamedExpression ("X", entity));
+      var result = _context.RemoveNamesAndUpdateMapping(new NamedExpression("X", entity));
 
-      Assert.That (result, Is.TypeOf (entity.GetType ()));
-      Assert.That (((SqlEntityExpression) result).Name, Is.Null);
-      Assert.That (_context.GetSqlTableForEntityExpression ((SqlEntityExpression) result), Is.SameAs (sqlTable));
+      Assert.That(result, Is.TypeOf(entity.GetType()));
+      Assert.That(((SqlEntityExpression) result).Name, Is.Null);
+      Assert.That(_context.GetSqlTableForEntityExpression((SqlEntityExpression) result), Is.SameAs(sqlTable));
     }
   }
 }

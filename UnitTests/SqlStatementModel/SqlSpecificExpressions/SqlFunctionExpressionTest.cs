@@ -31,57 +31,57 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     [SetUp]
     public void SetUp ()
     {
-      Expression[] args = { Expression.Constant ("test"), Expression.Constant (1), Expression.Constant (2) };
-      _sqlFunctionExpression = new SqlFunctionExpression (typeof (string), "Test", args);
+      Expression[] args = { Expression.Constant("test"), Expression.Constant(1), Expression.Constant(2) };
+      _sqlFunctionExpression = new SqlFunctionExpression(typeof (string), "Test", args);
     }
 
     [Test]
     public void VisitChildren_NewArgs ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
-      var newArgs = new[] { Expression.Constant (1), Expression.Constant (8), Expression.Constant (9) };
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
+      var newArgs = new[] { Expression.Constant(1), Expression.Constant(8), Expression.Constant(9) };
       
-      visitorMock.Setup (mock => mock.Visit (_sqlFunctionExpression.Args[0])).Returns (newArgs[0]).Verifiable();
-      visitorMock.Setup (mock => mock.Visit (_sqlFunctionExpression.Args[1])).Returns (newArgs[1]).Verifiable();
-      visitorMock.Setup (mock => mock.Visit (_sqlFunctionExpression.Args[2])).Returns (newArgs[2]).Verifiable();
+      visitorMock.Setup(mock => mock.Visit(_sqlFunctionExpression.Args[0])).Returns(newArgs[0]).Verifiable();
+      visitorMock.Setup(mock => mock.Visit(_sqlFunctionExpression.Args[1])).Returns(newArgs[1]).Verifiable();
+      visitorMock.Setup(mock => mock.Visit(_sqlFunctionExpression.Args[2])).Returns(newArgs[2]).Verifiable();
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_sqlFunctionExpression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_sqlFunctionExpression, visitorMock.Object);
 
       visitorMock.Verify();
 
-      Assert.That (result, Is.Not.SameAs (_sqlFunctionExpression));
-      Assert.That (((SqlFunctionExpression) result).Args, Is.EqualTo (newArgs));
-      Assert.That (((SqlFunctionExpression) result).SqlFunctioName, Is.EqualTo ("Test"));
+      Assert.That(result, Is.Not.SameAs(_sqlFunctionExpression));
+      Assert.That(((SqlFunctionExpression) result).Args, Is.EqualTo(newArgs));
+      Assert.That(((SqlFunctionExpression) result).SqlFunctioName, Is.EqualTo("Test"));
     }
 
     [Test]
     public void VisitChildren_SameSqlFunctionExpression ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
       
-      visitorMock.Setup (mock => mock.Visit (_sqlFunctionExpression.Args[0])).Returns (_sqlFunctionExpression.Args[0]).Verifiable();
-      visitorMock.Setup (mock => mock.Visit (_sqlFunctionExpression.Args[1])).Returns (_sqlFunctionExpression.Args[1]).Verifiable();
-      visitorMock.Setup (mock => mock.Visit (_sqlFunctionExpression.Args[2])).Returns (_sqlFunctionExpression.Args[2]).Verifiable();
+      visitorMock.Setup(mock => mock.Visit(_sqlFunctionExpression.Args[0])).Returns(_sqlFunctionExpression.Args[0]).Verifiable();
+      visitorMock.Setup(mock => mock.Visit(_sqlFunctionExpression.Args[1])).Returns(_sqlFunctionExpression.Args[1]).Verifiable();
+      visitorMock.Setup(mock => mock.Visit(_sqlFunctionExpression.Args[2])).Returns(_sqlFunctionExpression.Args[2]).Verifiable();
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_sqlFunctionExpression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_sqlFunctionExpression, visitorMock.Object);
 
       visitorMock.Verify();
 
-      Assert.That (result, Is.SameAs (_sqlFunctionExpression));
+      Assert.That(result, Is.SameAs(_sqlFunctionExpression));
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlFunctionExpression, ISqlSpecificExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlFunctionExpression, ISqlSpecificExpressionVisitor>(
           _sqlFunctionExpression,
-          mock => mock.VisitSqlFunction (_sqlFunctionExpression));
+          mock => mock.VisitSqlFunction(_sqlFunctionExpression));
     }
 
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_sqlFunctionExpression);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_sqlFunctionExpression);
     }
 
     [Test]
@@ -89,7 +89,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     {
       var result = _sqlFunctionExpression.ToString();
 
-      Assert.That (result, Is.EqualTo ("Test(\"test\",1,2)"));
+      Assert.That(result, Is.EqualTo("Test(\"test\",1,2)"));
     }
   }
 }

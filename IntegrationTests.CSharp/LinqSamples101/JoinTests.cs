@@ -53,7 +53,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           where c.City == "London"
           select o;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -67,7 +67,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           where p.Supplier.Country == "USA" && p.UnitsInStock == 0
           select p;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -82,7 +82,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           where e.City == "Seattle"
           select new { e.FirstName, e.LastName, et.Territory.TerritoryDescription };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -104,7 +104,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
             e1.City
           };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -116,9 +116,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       var q =
           from c in DB.Customers
           join o in DB.Orders on c.CustomerID equals o.CustomerID into orders
-          select new { c.ContactName, OrderCount = orders.Count () };
+          select new { c.ContactName, OrderCount = orders.Count() };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -131,9 +131,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           from c in DB.Customers
           join o in DB.Orders on c.CustomerID equals o.CustomerID into ords
           join e in DB.Employees on c.City equals e.City into emps
-          select new { c.ContactName, ords = ords.Count (), emps = emps.Count () };
+          select new { c.ContactName, ords = ords.Count(), emps = emps.Count() };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -145,10 +145,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       var q =
           from e in DB.Employees
           join o in DB.Orders on e equals o.Employee into ords
-          from o in ords.DefaultIfEmpty ()
+          from o in ords.DefaultIfEmpty()
           select new { e.FirstName, e.LastName, Order = o };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -164,7 +164,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           from o in ords
           select new { c.ContactName, o.OrderID, z };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -182,7 +182,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           from d in details
           select new { o.OrderID, p.ProductID, d.UnitPrice };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -198,7 +198,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           from e in emps
           select new { o.OrderID, e.FirstName };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
   }

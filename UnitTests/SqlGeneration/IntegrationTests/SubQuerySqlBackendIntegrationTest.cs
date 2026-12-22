@@ -29,32 +29,32 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void InWhereCondition_First ()
     {
-      CheckQuery (
-          from c in Cooks where c.Name == (from a in Cooks select a.FirstName).First () select c.Name,
+      CheckQuery(
+          from c in Cooks where c.Name == (from a in Cooks select a.FirstName).First() select c.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[Name] = (SELECT TOP (1) [t1].[FirstName] AS [value] FROM [CookTable] AS [t1]))");
     }
 
     [Test]
     public void InWhereCondition_Single ()
     {
-      CheckQuery (
-          from c in Cooks where c.Name == (from k in Kitchens select k.Name).Single () select c.Name,
+      CheckQuery(
+          from c in Cooks where c.Name == (from k in Kitchens select k.Name).Single() select c.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[Name] = (SELECT TOP (2) [t1].[Name] AS [value] FROM [KitchenTable] AS [t1]))");
     }
 
     [Test]
     public void InWhereCondition_Count ()
     {
-      CheckQuery (
-          from c in Cooks where c.ID == (from k in Kitchens select k).Count () select c.Name,
+      CheckQuery(
+          from c in Cooks where c.ID == (from k in Kitchens select k).Count() select c.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[ID] = (SELECT COUNT(*) AS [value] FROM [KitchenTable] AS [t1]))");
     }
 
     [Test]
     public void SubQueryInMainFromClause ()
     {
-      CheckQuery (
-          from s in (from s2 in Cooks select s2).Take (1) select s,
+      CheckQuery(
+          from s in (from s2 in Cooks select s2).Take(1) select s,
           "SELECT [q0].[ID],[q0].[FirstName],[q0].[Name],[q0].[IsStarredCook],[q0].[IsFullTimeCook],[q0].[SubstitutedID],[q0].[KitchenID],"
           + "[q0].[KnifeID],[q0].[KnifeClassID],[q0].[CookRating] "
           + "FROM "
@@ -66,7 +66,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void SubQueryInAdditionalFromClause ()
     {
-      CheckQuery (
+      CheckQuery(
           from s in Cooks from s2 in (from s3 in Cooks select s3) select s.FirstName,
           "SELECT [t1].[FirstName] AS [value] FROM [CookTable] AS [t1] CROSS APPLY "
           + "(SELECT [t2].[ID],[t2].[FirstName],[t2].[Name],[t2].[IsStarredCook],[t2].[IsFullTimeCook],[t2].[SubstitutedID],[t2].[KitchenID],"
@@ -77,7 +77,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void SubQuery_SelectingEntityMember_InAdditionalFromClause ()
     {
-      CheckQuery (
+      CheckQuery(
           from s in Cooks from s2 in (from s3 in Cooks select s3.Substitution) from s4 in s2.Assistants select s.FirstName,
           "SELECT [t1].[FirstName] AS [value] FROM [CookTable] AS [t1] "
           + "CROSS APPLY ("
@@ -90,20 +90,20 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void ComplexSubQueryInAdditionalFromClause ()
     {
-      CheckQuery (
+      CheckQuery(
           from s in Cooks from s2 in (from s3 in Cooks where s3.ID == s.ID && s3.ID > 3 select s3) select s2.FirstName,
           "SELECT [q0].[FirstName] AS [value] FROM [CookTable] AS [t1] CROSS APPLY "
           + "(SELECT [t2].[ID],[t2].[FirstName],[t2].[Name],[t2].[IsStarredCook],[t2].[IsFullTimeCook],[t2].[SubstitutedID],[t2].[KitchenID],"
           + "[t2].[KnifeID],[t2].[KnifeClassID],[t2].[CookRating] "
           + "FROM [CookTable] AS [t2] "
           + "WHERE (([t2].[ID] = [t1].[ID]) AND ([t2].[ID] > @1))) AS [q0]",
-          new CommandParameter ("@1", 3));
+          new CommandParameter("@1", 3));
     }
 
     [Test]
     public void ComplexSubQuery_WithEntityComparison_InAdditionalFromClause ()
     {
-      CheckQuery (
+      CheckQuery(
           from s in Cooks from s2 in (from s3 in Cooks where s3 == s select s3) select s2.FirstName,
           "SELECT [q0].[FirstName] AS [value] FROM [CookTable] AS [t1] CROSS APPLY "
           + "(SELECT [t2].[ID],[t2].[FirstName],[t2].[Name],[t2].[IsStarredCook],[t2].[IsFullTimeCook],[t2].[SubstitutedID],[t2].[KitchenID],"
@@ -115,25 +115,25 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void SubQueryInFromClause_SelectingColumn ()
     {
-      CheckQuery (
-          from s in (from s2 in Cooks select s2.FirstName).Take (1) select s,
+      CheckQuery(
+          from s in (from s2 in Cooks select s2.FirstName).Take(1) select s,
           "SELECT [q0].[value] AS [value] FROM (SELECT TOP (1) [t1].[FirstName] AS [value] FROM [CookTable] AS [t1]) AS [q0]");
     }
 
     [Test]
     public void SubQueryInFromClause_SelectingSingleValue ()
     {
-      CheckQuery (
-          from s in (from s2 in Cooks select s2.ID + s2.ID).Take (1) select s,
+      CheckQuery(
+          from s in (from s2 in Cooks select s2.ID + s2.ID).Take(1) select s,
           "SELECT [q0].[value] AS [value] FROM (SELECT TOP (1) ([t1].[ID] + [t1].[ID]) AS [value] FROM [CookTable] AS [t1]) AS [q0]");
     }
 
     [Test]
     public void ResolveNonEntity ()
     {
-      CheckQuery (
+      CheckQuery(
           (from r in Restaurants
-           from name in r.Cooks.Select (n => n.FirstName)
+           from name in r.Cooks.Select(n => n.FirstName)
            select name),
           "SELECT [q0].[value] AS [value] FROM [RestaurantTable] AS [t1] CROSS APPLY "
           + "(SELECT [t2].[FirstName] AS [value] FROM [CookTable] AS [t2] WHERE ([t1].[ID] = [t2].[RestaurantID])) AS [q0]");
@@ -142,16 +142,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void InOrderByClause ()
     {
-      CheckQuery (
-          from c in Cooks orderby (from k in Kitchens select k).Count () select c.Name,
+      CheckQuery(
+          from c in Cooks orderby (from k in Kitchens select k).Count() select c.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] ORDER BY (SELECT COUNT(*) AS [value] FROM [KitchenTable] AS [t1]) ASC");
     }
 
     [Test]
     public void SubQueryInSubQuery ()
     {
-      CheckQuery (
-          from c in Cooks where c.ID == (from k in Kitchens where k.ID == (from r in Restaurants select r).Count () select k).Count () select c.Name,
+      CheckQuery(
+          from c in Cooks where c.ID == (from k in Kitchens where k.ID == (from r in Restaurants select r).Count() select k).Count() select c.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] "
           + "WHERE ([t0].[ID] = (SELECT COUNT(*) AS [value] FROM [KitchenTable] AS [t1] "
           + "WHERE ([t1].[ID] = (SELECT COUNT(*) AS [value] FROM [RestaurantTable] AS [t2]))))");
@@ -160,8 +160,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void DependentSubQueryInSubQuery ()
     {
-      CheckQuery (
-          from r in Restaurants where r.ID == (from c in r.Cooks where c.ID == (from a in c.Assistants select a).Count () select c).Count () select r.ID,
+      CheckQuery(
+          from r in Restaurants where r.ID == (from c in r.Cooks where c.ID == (from a in c.Assistants select a).Count() select c).Count() select r.ID,
           "SELECT [t0].[ID] AS [value] "
           + "FROM [RestaurantTable] AS [t0] "
           + "WHERE ([t0].[ID] = "
@@ -175,8 +175,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void Contains ()
     {
-      CheckQuery (
-          from c in Cooks where (from k in Cooks select k.Substitution).Contains (c) select c.FirstName,
+      CheckQuery(
+          from c in Cooks where (from k in Cooks select k.Substitution).Contains(c) select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] "
           + "WHERE [t0].[ID] IN (SELECT [t2].[ID] FROM [CookTable] AS [t1] LEFT OUTER JOIN [CookTable] AS [t2] ON ([t1].[ID] = [t2].[SubstitutedID]))");
     }
@@ -184,21 +184,21 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void OrderingsInSubQuery_WithDistinct ()
     {
-      CheckQuery (
-        from s in (from s2 in Cooks orderby s2.Name select s2.ID).Distinct () select s,
+      CheckQuery(
+        from s in (from s2 in Cooks orderby s2.Name select s2.ID).Distinct() select s,
           "SELECT [q0].[value] AS [value] FROM (SELECT DISTINCT [t1].[ID] AS [value] FROM [CookTable] AS [t1]) AS [q0]");
     }
 
     [Test]
     public void OrderingsInSubQuery_WithoutDistinct ()
     {
-      CheckQuery (
+      CheckQuery(
         // => from s in Cooks from s2 in (from s2 in Cooks select new { Key = s2.ID, Value = new { Key = s2.Name, Value = null } }) orderby s.Value.Key select s.Key  
         from s in Cooks from s2 in (from s2 in Cooks orderby s2.Name select s2.ID) select s2,
           "SELECT [q0].[Key] AS [value] FROM [CookTable] AS [t1] CROSS APPLY (SELECT [t2].[ID] AS [Key],[t2].[Name] AS [Value] " +
           "FROM [CookTable] AS [t2]) AS [q0] ORDER BY [q0].[Value] ASC");
 
-      CheckQuery (
+      CheckQuery(
         // => from s in Cooks from s2 in (from s2 in Cooks select new { Key = s2, Value = new { Key = s2.Name, Value = null } }) orderby s.Value.Key select s.Key  
         from s in Cooks from s2 in (from s2 in Cooks orderby s2.Name select s2) select s.FirstName,
           "SELECT [t1].[FirstName] AS [value] FROM [CookTable] AS [t1] CROSS APPLY (SELECT [t2].[ID] AS [Key_ID]," 
@@ -214,8 +214,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void OrderingsInSubQuery_WithTopExpression ()
     {
-      CheckQuery (
-        from s in Cooks from s2 in (from s2 in Cooks orderby s2.Name select s2.ID).Take (10) select s2,
+      CheckQuery(
+        from s in Cooks from s2 in (from s2 in Cooks orderby s2.Name select s2.ID).Take(10) select s2,
           "SELECT [q0].[Key] AS [value] FROM [CookTable] AS [t1] CROSS APPLY ("
           + "SELECT TOP (10) [t2].[ID] AS [Key],[t2].[Name] AS [Value] FROM [CookTable] AS [t2] "
           + "ORDER BY [t2].[Name] ASC) AS [q0] "
@@ -225,84 +225,84 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void InSelectProjection_Count ()
     {
-      CheckQuery (
-          from c in Cooks select (from k in Kitchens select k.Name).Count (),
+      CheckQuery(
+          from c in Cooks select (from k in Kitchens select k.Name).Count(),
           "SELECT (SELECT COUNT(*) AS [value] FROM [KitchenTable] AS [t1]) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<int>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void InSelectProjection_Entity ()
     {
-      CheckQuery (from c in Cooks select (from c2 in Cooks select c2).First (),
+      CheckQuery(from c in Cooks select (from c2 in Cooks select c2).First(),
         "SELECT [q2].[ID],[q2].[FirstName],[q2].[Name],[q2].[IsStarredCook],[q2].[IsFullTimeCook],[q2].[SubstitutedID],[q2].[KitchenID],"
           + "[q2].[KnifeID],[q2].[KnifeClassID],[q2].[CookRating] " 
           + "FROM [CookTable] AS [t0] CROSS APPLY (SELECT TOP (1) [t1].[ID],[t1].[FirstName],[t1].[Name],[t1].[IsStarredCook],[t1].[IsFullTimeCook],"
           + "[t1].[SubstitutedID],[t1].[KitchenID],[t1].[KnifeID],[t1].[KnifeClassID],[t1].[CookRating] "
           + "FROM [CookTable] AS [t1]) AS [q2]",
-        row => (object) row.GetEntity<Cook> (
-            new ColumnID ("ID", 0),
-            new ColumnID ("FirstName", 1),
-            new ColumnID ("Name", 2),
-            new ColumnID ("IsStarredCook", 3),
-            new ColumnID ("IsFullTimeCook", 4),
-            new ColumnID ("SubstitutedID", 5),
-            new ColumnID ("KitchenID", 6),
-            new ColumnID ("KnifeID", 7),
-            new ColumnID ("KnifeClassID", 8),
-            new ColumnID ("CookRating", 9)));
+        row => (object) row.GetEntity<Cook>(
+            new ColumnID("ID", 0),
+            new ColumnID("FirstName", 1),
+            new ColumnID("Name", 2),
+            new ColumnID("IsStarredCook", 3),
+            new ColumnID("IsFullTimeCook", 4),
+            new ColumnID("SubstitutedID", 5),
+            new ColumnID("KitchenID", 6),
+            new ColumnID("KnifeID", 7),
+            new ColumnID("KnifeClassID", 8),
+            new ColumnID("CookRating", 9)));
 
-      CheckQuery (from c in Cooks select (from c2 in Cooks select c2).Single (),
+      CheckQuery(from c in Cooks select (from c2 in Cooks select c2).Single(),
         "SELECT [q2].[ID],[q2].[FirstName],[q2].[Name],[q2].[IsStarredCook],[q2].[IsFullTimeCook],[q2].[SubstitutedID],[q2].[KitchenID],"
           + "[q2].[KnifeID],[q2].[KnifeClassID],[q2].[CookRating] " 
           + "FROM [CookTable] AS [t0] CROSS APPLY (SELECT TOP (1) [t1].[ID],[t1].[FirstName],[t1].[Name],[t1].[IsStarredCook],[t1].[IsFullTimeCook],"
           + "[t1].[SubstitutedID],[t1].[KitchenID],[t1].[KnifeID],[t1].[KnifeClassID],[t1].[CookRating] FROM [CookTable] AS [t1]) AS [q2]",
-        row => (object) row.GetEntity<Cook> (
-            new ColumnID ("ID", 0),
-            new ColumnID ("FirstName", 1),
-            new ColumnID ("Name", 2),
-            new ColumnID ("IsStarredCook", 3),
-            new ColumnID ("IsFullTimeCook", 4),
-            new ColumnID ("SubstitutedID", 5),
-            new ColumnID ("KitchenID", 6),
-            new ColumnID ("KnifeID", 7),
-            new ColumnID ("KnifeClassID", 8),
-            new ColumnID ("CookRating", 9)));
+        row => (object) row.GetEntity<Cook>(
+            new ColumnID("ID", 0),
+            new ColumnID("FirstName", 1),
+            new ColumnID("Name", 2),
+            new ColumnID("IsStarredCook", 3),
+            new ColumnID("IsFullTimeCook", 4),
+            new ColumnID("SubstitutedID", 5),
+            new ColumnID("KitchenID", 6),
+            new ColumnID("KnifeID", 7),
+            new ColumnID("KnifeClassID", 8),
+            new ColumnID("CookRating", 9)));
     }
 
     [Test]
     public void InSelectProjection_Column ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks select (from k in Kitchens select k.Name).First(),
           "SELECT [q2].[value] AS [value] FROM [CookTable] AS [t0] CROSS APPLY (SELECT TOP (1) [t1].[Name] AS [value] FROM [KitchenTable] AS [t1]) AS [q2]",
-          row => (object) row.GetValue<string> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
 
-      CheckQuery (
-          from c in Cooks select (from k in Kitchens select k.Name).Single (),
+      CheckQuery(
+          from c in Cooks select (from k in Kitchens select k.Name).Single(),
           "SELECT [q2].[value] AS [value] FROM [CookTable] AS [t0] CROSS APPLY (SELECT TOP (1) [t1].[Name] AS [value] FROM [KitchenTable] AS [t1]) AS [q2]",
-          row => (object) row.GetValue<string> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void InSelectProjection_NewExpression ()
     {
-      CheckQuery (
-          from c in Cooks select (from k in Kitchens select new { k.Name, N2 = k.Name }).First (),
+      CheckQuery(
+          from c in Cooks select (from k in Kitchens select new { k.Name, N2 = k.Name }).First(),
           "SELECT [q2].[Name] AS [Name],[q2].[N2] AS [N2] FROM [CookTable] AS [t0] "
           + "CROSS APPLY (SELECT TOP (1) [t1].[Name] AS [Name],[t1].[Name] AS [N2] FROM [KitchenTable] AS [t1]) AS [q2]",
-          row => (object) new { Name = row.GetValue<string> (new ColumnID ("Name", 0)), N2 = row.GetValue<string> (new ColumnID ("N2", 1)) });
+          row => (object) new { Name = row.GetValue<string>(new ColumnID("Name", 0)), N2 = row.GetValue<string>(new ColumnID("N2", 1)) });
 
-      CheckQuery (
-        from c in Cooks select (from k in Kitchens select new { k.Name }).Single (),
+      CheckQuery(
+        from c in Cooks select (from k in Kitchens select new { k.Name }).Single(),
         "SELECT [q2].[Name] AS [Name] FROM [CookTable] AS [t0] CROSS APPLY (SELECT TOP (1) [t1].[Name] AS [Name] FROM [KitchenTable] AS [t1]) AS [q2]",
-          row => (object) new { Name = row.GetValue<string> (new ColumnID ("Name", 0)) });
+          row => (object) new { Name = row.GetValue<string>(new ColumnID("Name", 0)) });
     }
 
     [Test]
     public void InSelectProjection_Single_Top1IsUsedInsteadOfTop2 ()
     {
-      CheckQuery (from c in Cooks select c.Assistants.Single (),
+      CheckQuery(from c in Cooks select c.Assistants.Single(),
         "SELECT [q2].[ID],[q2].[FirstName],[q2].[Name],[q2].[IsStarredCook],[q2].[IsFullTimeCook],[q2].[SubstitutedID],[q2].[KitchenID],"
           + "[q2].[KnifeID],[q2].[KnifeClassID],[q2].[CookRating] " 
           + "FROM [CookTable] AS [t0] CROSS APPLY (SELECT TOP (1) [t1].[ID],[t1].[FirstName],[t1].[Name],[t1].[IsStarredCook],"
@@ -314,7 +314,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void InSelectProjection_SingleOrDefault ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks select c.Assistants.SingleOrDefault(),
           "SELECT [q2].[ID],[q2].[FirstName],[q2].[Name],[q2].[IsStarredCook],[q2].[IsFullTimeCook],[q2].[SubstitutedID],[q2].[KitchenID],"
           + "[q2].[KnifeID],[q2].[KnifeClassID],[q2].[CookRating] "
@@ -328,7 +328,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Ignore ("TODO 3265")]
     public void InNewExpression ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Restaurants select new { Substituted = from c2 in c.Cooks select c.ID },
           "?");
     }
@@ -336,10 +336,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void InFromClause_WithBooleanItems ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks
           from isFTC in
-            (from a in c.Assistants select a.IsFullTimeCook).Take (10)
+            (from a in c.Assistants select a.IsFullTimeCook).Take(10)
           where isFTC
           select isFTC,
           "SELECT [q0].[value] AS [value] "
@@ -351,10 +351,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void InFromClause_WithConversion ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks
           from chefsAssistant in
-            (from a in c.Assistants select (Chef) a).Take (10)
+            (from a in c.Assistants select (Chef) a).Take(10)
           where chefsAssistant.LetterOfRecommendation != null
           select chefsAssistant.ID,
           "SELECT [q0].[ID] AS [value] "
@@ -369,36 +369,36 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void ConstantReferenceToOtherQuery ()
     {
       var query1 = from c in Cooks where "1" == 1.ToString() select c.ID;
-      var query2 = from k in Kitchens where query1.Contains (k.Cook.ID) select k.ID;
+      var query2 = from k in Kitchens where query1.Contains(k.Cook.ID) select k.ID;
 
       // Handle this as if someone had written: from k in Kitchens where (from c in Cooks select c).Contains (k.Cook) select k.ID;
 
-      CheckQuery (
+      CheckQuery(
           query2,
           "SELECT [t0].[ID] AS [value] "
           + "FROM [KitchenTable] AS [t0] LEFT OUTER JOIN [CookTable] AS [t1] ON ([t0].[ID] = [t1].[KitchenID]) "
           + "WHERE [t1].[ID] IN (SELECT [t2].[ID] FROM [CookTable] AS [t2] WHERE (@1 = 1))",
-          new CommandParameter ("@1", 1));
+          new CommandParameter("@1", 1));
     }
 
     [Test]
     public void SubQuery_SelectingEntityConstant ()
     {
       var cook = new Cook { ID = 1 };
-      CheckQuery (
+      CheckQuery(
           from c in Cooks where (from k in Kitchens select cook).First() == c select c.ID,
           "SELECT [t0].[ID] AS [value] "
           + "FROM [CookTable] AS [t0] "
           + "WHERE ((SELECT TOP (1) @1 AS [value] FROM [KitchenTable] AS [t1]) = [t0].[ID])",
-          new CommandParameter ("@1", 1));
+          new CommandParameter("@1", 1));
     }
 
     [Test]
     public void SubQuery_SelectingEntityConstant_FromAdditionalFromClause ()
     {
       var cook = new Cook { ID = 1 };
-      Assert.That (
-          () => CheckQuery (
+      Assert.That(
+          () => CheckQuery(
               from c in Cooks
               from x in (from k in Kitchens select cook)
               where x == c select c.ID,
@@ -406,9 +406,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
               + "FROM [CookTable] AS [t0] "
               + "CROSS JOIN (SELECT @1 AS [value] FROM [KitchenTable] AS [t2]) AS [q1] "
               + "WHERE ([q1].[value] = [c].[ID])",
-              new CommandParameter ("@1", 1)),
+              new CommandParameter("@1", 1)),
           Throws.InstanceOf<NotSupportedException>()
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "It is not supported to use a constant entity object in any other context than to compare it with another entity. "
                   + "Expression: ENTITY(1) (of type: 'Remotion.Linq.SqlBackend.UnitTests.TestDomain.Cook')."));
     }

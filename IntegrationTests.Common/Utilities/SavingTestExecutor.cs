@@ -37,15 +37,15 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
 
     public void Execute (object queryResult, MethodBase executingMethod)
     {
-      var resourceName = _resourceFileNameGenerator (executingMethod);
-      if (!Directory.Exists (_directory))
-        Directory.CreateDirectory (_directory);
+      var resourceName = _resourceFileNameGenerator(executingMethod);
+      if (!Directory.Exists(_directory))
+        Directory.CreateDirectory(_directory);
 
-      var fileName = Path.Combine (_directory, resourceName);
+      var fileName = Path.Combine(_directory, resourceName);
       using (var writer = File.CreateText(fileName))
       {
-        var serializer = new TestResultSerializer (writer, info => !info.IsDefined (typeof (System.Data.Linq.Mapping.AssociationAttribute), false));
-        serializer.Serialize (queryResult);
+        var serializer = new TestResultSerializer(writer, info => !info.IsDefined(typeof (System.Data.Linq.Mapping.AssociationAttribute), false));
+        serializer.Serialize(queryResult);
       }
     }
   }

@@ -44,7 +44,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     {
 #if NETFRAMEWORK 
       _state = new UnmappedItemExceptionState();
-      SerializeObjectState += (exception, eventArgs) => eventArgs.AddSerializedState (_state);
+      SerializeObjectState += (exception, eventArgs) => eventArgs.AddSerializedState(_state);
 #endif
     }
 

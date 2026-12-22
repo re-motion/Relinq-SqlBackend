@@ -28,17 +28,17 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void Average_OnTopLevel ()
     {
-      CheckQuery (
-          () => Cooks.Average (c => c.Weight),
+      CheckQuery(
+          () => Cooks.Average(c => c.Weight),
           "SELECT AVG([t0].[Weight]) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<double> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<double>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void Average_InSubquery ()
     {
-      CheckQuery (
-           from s in Cooks where (from s2 in Cooks select s2).Average (c => c.Weight) > 5 select s.Name,
+      CheckQuery(
+           from s in Cooks where (from s2 in Cooks select s2).Average(c => c.Weight) > 5 select s.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ((SELECT AVG([t1].[Weight]) AS [value] FROM [CookTable] AS [t1]) > @1)",
           new CommandParameter("@1", 5.0));
     }
@@ -46,19 +46,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void Average_WithIntValue ()
     {
-      CheckQuery (
-          () => Kitchens.Average (k => k.RoomNumber),
+      CheckQuery(
+          () => Kitchens.Average(k => k.RoomNumber),
           "SELECT AVG(CONVERT(FLOAT, [t0].[RoomNumber])) AS [value] FROM [KitchenTable] AS [t0]",
-          row => (object) row.GetValue<double> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<double>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void Average_WithNullableIntValue ()
     {
-      CheckQuery (
-          () => Kitchens.Average (k => k.LastInspectionScore),
+      CheckQuery(
+          () => Kitchens.Average(k => k.LastInspectionScore),
           "SELECT AVG(CONVERT(FLOAT, [t0].[LastInspectionScore])) AS [value] FROM [KitchenTable] AS [t0]",
-          row => (object) row.GetValue<double?> (new ColumnID ("value", 0)));
+          row => (object) row.GetValue<double?>(new ColumnID("value", 0)));
     }
   }
 }

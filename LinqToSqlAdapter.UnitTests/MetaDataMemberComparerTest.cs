@@ -31,14 +31,14 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
       const string name = "equal";
 
       var metaDataMember1 = new Mock<MetaDataMember>();
-      metaDataMember1.Setup (dataMember => dataMember.MappedName).Returns (name);
+      metaDataMember1.Setup(dataMember => dataMember.MappedName).Returns(name);
 
       var metaDataMember2 = new Mock<MetaDataMember>();
-      metaDataMember2.Setup (dataMember => dataMember.MappedName).Returns (name);
+      metaDataMember2.Setup(dataMember => dataMember.MappedName).Returns(name);
 
       var comparer = new MetaDataMemberComparer();
 
-      Assert.That (comparer.Equals (metaDataMember1.Object, metaDataMember2.Object), Is.True);
+      Assert.That(comparer.Equals(metaDataMember1.Object, metaDataMember2.Object), Is.True);
     }
 
     [Test]
@@ -48,14 +48,14 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
       const string otherName = "notequal";
 
       var metaDataMember1 = new Mock<MetaDataMember>();
-      metaDataMember1.Setup (dataMember => dataMember.MappedName).Returns (name);
+      metaDataMember1.Setup(dataMember => dataMember.MappedName).Returns(name);
 
       var metaDataMember2 = new Mock<MetaDataMember>();
-      metaDataMember2.Setup (dataMember => dataMember.MappedName).Returns (otherName);
+      metaDataMember2.Setup(dataMember => dataMember.MappedName).Returns(otherName);
 
       var comparer = new MetaDataMemberComparer();
 
-      Assert.That (comparer.Equals (metaDataMember1.Object, metaDataMember2.Object), Is.False);
+      Assert.That(comparer.Equals(metaDataMember1.Object, metaDataMember2.Object), Is.False);
     }
   }
 }

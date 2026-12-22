@@ -55,81 +55,81 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       base.SetUp();
 
       _stageMock = new Mock<ISqlPreparationStage>();
-      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext ();
+      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
 
-      _handler = new SkipResultOperatorHandler ();
+      _handler = new SkipResultOperatorHandler();
       
-      _sqlTable = new SqlTable (new UnresolvedTableInfo (typeof (Cook)), JoinSemantics.Inner);
-      _selectProjection = new SqlTableReferenceExpression (_sqlTable);
+      _sqlTable = new SqlTable(new UnresolvedTableInfo(typeof (Cook)), JoinSemantics.Inner);
+      _selectProjection = new SqlTableReferenceExpression(_sqlTable);
 
-      _ordering = new Ordering (Expression.Constant (7), OrderingDirection.Asc);
+      _ordering = new Ordering(Expression.Constant(7), OrderingDirection.Asc);
       _sqlStatementBuilder = new SqlStatementBuilder
       {
         SelectProjection = _selectProjection,
-        DataInfo = new StreamedSequenceInfo (typeof (Cook[]), Expression.Constant (new Cook ())),
+        DataInfo = new StreamedSequenceInfo(typeof (Cook[]), Expression.Constant(new Cook())),
         SqlTables = { _sqlTable },
       };
 
-      _tupleCtor = _tupleCtor = typeof (KeyValuePair<Cook, int>).GetConstructor (new[] { typeof (Cook), typeof (int) });
+      _tupleCtor = _tupleCtor = typeof (KeyValuePair<Cook, int>).GetConstructor(new[] { typeof (Cook), typeof (int) });
     }
 
     [Test]
     public void HandleResultOperator_CreatesAndPreparesSubStatementWithNewProjection ()
     {
-      var resultOperator = new SkipResultOperator (Expression.Constant (0));
+      var resultOperator = new SkipResultOperator(Expression.Constant(0));
 
-      _sqlStatementBuilder.Orderings.Add (_ordering);
+      _sqlStatementBuilder.Orderings.Add(_ordering);
 
-      var expectedNewProjection = Expression.New (
+      var expectedNewProjection = Expression.New(
           _tupleCtor, 
-          new Expression[] { _selectProjection, new SqlRowNumberExpression (new[] { _ordering }) }, 
-          new MemberInfo[] { GetTupleMethod ("get_Key"), GetTupleMethod ("get_Value") });
+          new Expression[] { _selectProjection, new SqlRowNumberExpression(new[] { _ordering }) }, 
+          new MemberInfo[] { GetTupleMethod("get_Key"), GetTupleMethod("get_Value") });
 
       var fakePreparedProjection = GetFakePreparedProjection();
 
       _stageMock
-          .Setup (mock => mock.PrepareSelectExpression (It.IsAny<Expression>(), _context))
-          .Callback ((Expression expression, ISqlPreparationContext context) => SqlExpressionTreeComparer.CheckAreEqualTrees (expectedNewProjection, expression))
-          .Returns (fakePreparedProjection)
+          .Setup(mock => mock.PrepareSelectExpression(It.IsAny<Expression>(), _context))
+          .Callback((Expression expression, ISqlPreparationContext context) => SqlExpressionTreeComparer.CheckAreEqualTrees(expectedNewProjection, expression))
+          .Returns(fakePreparedProjection)
           .Verifiable();
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
 
       _stageMock.Verify();
 
-      Assert.That (_sqlStatementBuilder.SqlTables.Count, Is.EqualTo (1));
+      Assert.That(_sqlStatementBuilder.SqlTables.Count, Is.EqualTo(1));
       var sqlTable = _sqlStatementBuilder.SqlTables[0];
-      Assert.That (sqlTable.TableInfo, Is.TypeOf (typeof (ResolvedSubStatementTableInfo)));
-      Assert.That (sqlTable.JoinSemantics, Is.EqualTo (JoinSemantics.Inner));
+      Assert.That(sqlTable.TableInfo, Is.TypeOf(typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(sqlTable.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
 
       var subStatementTableInfo = ((ResolvedSubStatementTableInfo) sqlTable.TableInfo);
-      Assert.That (subStatementTableInfo.SqlStatement.SelectProjection, Is.SameAs (fakePreparedProjection));
-      Assert.That (subStatementTableInfo.TableAlias, Is.EqualTo ("q0"));
+      Assert.That(subStatementTableInfo.SqlStatement.SelectProjection, Is.SameAs(fakePreparedProjection));
+      Assert.That(subStatementTableInfo.TableAlias, Is.EqualTo("q0"));
     }
 
     [Test]
     public void HandleResultOperator_CreatesAndPreparesSubStatementWithNewProjection_WithoutOrderings ()
     {
-      var resultOperator = new SkipResultOperator (Expression.Constant (0));
+      var resultOperator = new SkipResultOperator(Expression.Constant(0));
 
-      Assert.That (_sqlStatementBuilder.Orderings, Is.Empty);
+      Assert.That(_sqlStatementBuilder.Orderings, Is.Empty);
 
       var fakePreparedProjection = GetFakePreparedProjection();
 
       _stageMock
-          .Setup (mock => mock.PrepareSelectExpression (It.IsAny<Expression>(), _context))
-          .Callback (
+          .Setup(mock => mock.PrepareSelectExpression(It.IsAny<Expression>(), _context))
+          .Callback(
               (Expression expression, ISqlPreparationContext context) =>
               {
                 var selectProjection = (NewExpression) expression;
                 var rowNumberExpression = (SqlRowNumberExpression) selectProjection.Arguments[1];
                 var ordering = rowNumberExpression.Orderings[0];
-                SqlExpressionTreeComparer.CheckAreEqualTrees (ordering.Expression, Expression.Constant (1));
+                SqlExpressionTreeComparer.CheckAreEqualTrees(ordering.Expression, Expression.Constant(1));
               })
-          .Returns (fakePreparedProjection)
+          .Returns(fakePreparedProjection)
           .Verifiable();
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
 
       _stageMock.Verify();
     }
@@ -137,105 +137,105 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     [Test]
     public void HandleResultOperator_RemovesOrderingsFromSubStatement_IfNoTopExpression ()
     {
-      var resultOperator = new SkipResultOperator (Expression.Constant (0));
+      var resultOperator = new SkipResultOperator(Expression.Constant(0));
 
-      _sqlStatementBuilder.Orderings.Add (_ordering);
-      Assert.That (_sqlStatementBuilder.TopExpression, Is.Null);
+      _sqlStatementBuilder.Orderings.Add(_ordering);
+      Assert.That(_sqlStatementBuilder.TopExpression, Is.Null);
       StubStageMock_PrepareSelectExpression();
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
 
       var subStatement = GetSubStatement(_sqlStatementBuilder.SqlTables[0]);
-      Assert.That (subStatement.Orderings, Is.Empty);
+      Assert.That(subStatement.Orderings, Is.Empty);
     }
 
     [Test]
     public void HandleResultOperator_LeavesOrderingsInSubStatement_IfTopExpression ()
     {
-      var resultOperator = new SkipResultOperator (Expression.Constant (0));
+      var resultOperator = new SkipResultOperator(Expression.Constant(0));
 
-      _sqlStatementBuilder.Orderings.Add (_ordering);
-      _sqlStatementBuilder.TopExpression = Expression.Constant (20);
-      StubStageMock_PrepareSelectExpression ();
+      _sqlStatementBuilder.Orderings.Add(_ordering);
+      _sqlStatementBuilder.TopExpression = Expression.Constant(20);
+      StubStageMock_PrepareSelectExpression();
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
 
-      var subStatement = GetSubStatement (_sqlStatementBuilder.SqlTables[0]);
-      Assert.That (subStatement.Orderings, Is.Not.Empty);
-      Assert.That (subStatement.Orderings, Is.EqualTo (new[] { _ordering }));
+      var subStatement = GetSubStatement(_sqlStatementBuilder.SqlTables[0]);
+      Assert.That(subStatement.Orderings, Is.Not.Empty);
+      Assert.That(subStatement.Orderings, Is.EqualTo(new[] { _ordering }));
     }
 
     [Test]
     public void HandleResultOperator_CalculatesDataInfo ()
     {
-      var resultOperator = new SkipResultOperator (Expression.Constant (0));
-      StubStageMock_PrepareSelectExpression ();
+      var resultOperator = new SkipResultOperator(Expression.Constant(0));
+      StubStageMock_PrepareSelectExpression();
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
 
-      var subStatement = GetSubStatement (_sqlStatementBuilder.SqlTables[0]);
-      Assert.That (subStatement.DataInfo, Is.InstanceOf (typeof (StreamedSequenceInfo)));
-      Assert.That (subStatement.DataInfo.DataType, Is.EqualTo(typeof (IQueryable<KeyValuePair<Cook, int>>)));
+      var subStatement = GetSubStatement(_sqlStatementBuilder.SqlTables[0]);
+      Assert.That(subStatement.DataInfo, Is.InstanceOf(typeof (StreamedSequenceInfo)));
+      Assert.That(subStatement.DataInfo.DataType, Is.EqualTo(typeof (IQueryable<KeyValuePair<Cook, int>>)));
     }
 
     [Test]
     public void HandleResultOperator_SkipAfterSetOperations_MovesStatementToSubStatement ()
     {
-      _sqlStatementBuilder.SetOperationCombinedStatements.Add (SqlStatementModelObjectMother.CreateSetOperationCombinedStatement());
+      _sqlStatementBuilder.SetOperationCombinedStatements.Add(SqlStatementModelObjectMother.CreateSetOperationCombinedStatement());
 
-      var resultOperator = new SkipResultOperator (Expression.Constant (0));
+      var resultOperator = new SkipResultOperator(Expression.Constant(0));
 
       var stage = CreateDefaultSqlPreparationStage();
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, stage, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, stage, _context);
 
-      AssertStatementWasMovedToSubStatement (GetSubStatement (_sqlStatementBuilder.SqlTables[0]));
+      AssertStatementWasMovedToSubStatement(GetSubStatement(_sqlStatementBuilder.SqlTables[0]));
     }
 
     [Test]
     public void HandleResultOperator_SetsOuterSelect_ToOriginalProjectionSelector ()
     {
-      var resultOperator = new SkipResultOperator (Expression.Constant (0));
-      StubStageMock_PrepareSelectExpression ();
+      var resultOperator = new SkipResultOperator(Expression.Constant(0));
+      StubStageMock_PrepareSelectExpression();
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
 
-      var expectedSelectProjection = Expression.MakeMemberAccess (
-          new SqlTableReferenceExpression (_sqlStatementBuilder.SqlTables[0]), GetTupleProperty ("Key"));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedSelectProjection, _sqlStatementBuilder.SelectProjection);
+      var expectedSelectProjection = Expression.MakeMemberAccess(
+          new SqlTableReferenceExpression(_sqlStatementBuilder.SqlTables[0]), GetTupleProperty("Key"));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedSelectProjection, _sqlStatementBuilder.SelectProjection);
     }
 
     [Test]
     public void HandleResultOperator_SetsOuterWhereCondition ()
     {
-      var resultOperator = new SkipResultOperator (Expression.Constant (10));
-      StubStageMock_PrepareSelectExpression ();
+      var resultOperator = new SkipResultOperator(Expression.Constant(10));
+      StubStageMock_PrepareSelectExpression();
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
 
-      var expectedRowNumberSelector = Expression.MakeMemberAccess (
-          new SqlTableReferenceExpression (_sqlStatementBuilder.SqlTables[0]), 
-          GetTupleProperty ("Value"));
-      var expectedWhereCondition = Expression.GreaterThan (expectedRowNumberSelector, resultOperator.Count);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedWhereCondition, _sqlStatementBuilder.WhereCondition);
+      var expectedRowNumberSelector = Expression.MakeMemberAccess(
+          new SqlTableReferenceExpression(_sqlStatementBuilder.SqlTables[0]), 
+          GetTupleProperty("Value"));
+      var expectedWhereCondition = Expression.GreaterThan(expectedRowNumberSelector, resultOperator.Count);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedWhereCondition, _sqlStatementBuilder.WhereCondition);
     }
 
     [Test]
     public void HandleResultOperator_SetsOuterOrdering ()
     {
-      var resultOperator = new SkipResultOperator (Expression.Constant (10));
-      StubStageMock_PrepareSelectExpression ();
+      var resultOperator = new SkipResultOperator(Expression.Constant(10));
+      StubStageMock_PrepareSelectExpression();
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
 
-      var expectedRowNumberSelector = Expression.MakeMemberAccess (
-          new SqlTableReferenceExpression (_sqlStatementBuilder.SqlTables[0]),
-          GetTupleProperty ("Value"));
+      var expectedRowNumberSelector = Expression.MakeMemberAccess(
+          new SqlTableReferenceExpression(_sqlStatementBuilder.SqlTables[0]),
+          GetTupleProperty("Value"));
 
-      Assert.That (_sqlStatementBuilder.Orderings.Count, Is.EqualTo (1));
-      Assert.That (_sqlStatementBuilder.Orderings[0].OrderingDirection, Is.EqualTo (OrderingDirection.Asc));
+      Assert.That(_sqlStatementBuilder.Orderings.Count, Is.EqualTo(1));
+      Assert.That(_sqlStatementBuilder.Orderings[0].OrderingDirection, Is.EqualTo(OrderingDirection.Asc));
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedRowNumberSelector, _sqlStatementBuilder.Orderings[0].Expression);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedRowNumberSelector, _sqlStatementBuilder.Orderings[0].Expression);
     }
 
     [Test]
@@ -243,37 +243,37 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     {
       var originalDataInfo = _sqlStatementBuilder.DataInfo;
 
-      var resultOperator = new SkipResultOperator (Expression.Constant (10));
-      StubStageMock_PrepareSelectExpression ();
+      var resultOperator = new SkipResultOperator(Expression.Constant(10));
+      StubStageMock_PrepareSelectExpression();
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
 
-      Assert.That (_sqlStatementBuilder.DataInfo, Is.SameAs (originalDataInfo));
+      Assert.That(_sqlStatementBuilder.DataInfo, Is.SameAs(originalDataInfo));
     }
 
     [Test]
     public void HandleResultOperator_SetsRowNumberSelector ()
     {
-      var resultOperator = new SkipResultOperator (Expression.Constant (10));
-      StubStageMock_PrepareSelectExpression ();
+      var resultOperator = new SkipResultOperator(Expression.Constant(10));
+      StubStageMock_PrepareSelectExpression();
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
 
-      var expectedRowNumberSelector = Expression.MakeMemberAccess (
-          new SqlTableReferenceExpression (_sqlStatementBuilder.SqlTables[0]),
-          GetTupleProperty ("Value"));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedRowNumberSelector, _sqlStatementBuilder.RowNumberSelector);
+      var expectedRowNumberSelector = Expression.MakeMemberAccess(
+          new SqlTableReferenceExpression(_sqlStatementBuilder.SqlTables[0]),
+          GetTupleProperty("Value"));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedRowNumberSelector, _sqlStatementBuilder.RowNumberSelector);
     }
 
     [Test]
     public void HandleResultOperator_SetsCurrentRowNumberOffset ()
     {
-      var resultOperator = new SkipResultOperator (Expression.Constant (10));
-      StubStageMock_PrepareSelectExpression ();
+      var resultOperator = new SkipResultOperator(Expression.Constant(10));
+      StubStageMock_PrepareSelectExpression();
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
 
-      Assert.That (_sqlStatementBuilder.CurrentRowNumberOffset, Is.SameAs (resultOperator.Count));
+      Assert.That(_sqlStatementBuilder.CurrentRowNumberOffset, Is.SameAs(resultOperator.Count));
     }
 
     [Test]
@@ -281,28 +281,28 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     {
       var originalItemExpression = ((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).ItemExpression;
 
-      var resultOperator = new SkipResultOperator (Expression.Constant (10));
-      StubStageMock_PrepareSelectExpression ();
+      var resultOperator = new SkipResultOperator(Expression.Constant(10));
+      StubStageMock_PrepareSelectExpression();
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
 
-      Assert.That (_context.GetExpressionMapping (originalItemExpression), Is.EqualTo (_sqlStatementBuilder.SelectProjection));
+      Assert.That(_context.GetExpressionMapping(originalItemExpression), Is.EqualTo(_sqlStatementBuilder.SelectProjection));
     }
 
     private void StubStageMock_PrepareSelectExpression ()
     {
-      var fakePreparedProjection = GetFakePreparedProjection ();
+      var fakePreparedProjection = GetFakePreparedProjection();
       _stageMock
-          .Setup (mock => mock.PrepareSelectExpression (It.IsAny<Expression>(), _context))
-          .Returns (fakePreparedProjection);
+          .Setup(mock => mock.PrepareSelectExpression(It.IsAny<Expression>(), _context))
+          .Returns(fakePreparedProjection);
     }
 
     private NewExpression GetFakePreparedProjection ()
     {
-      return Expression.New (
+      return Expression.New(
           _tupleCtor,
-          new Expression[] { _selectProjection, new SqlRowNumberExpression (new[] { _ordering }) },
-          new MemberInfo[] { GetTupleMethod ("get_Key"), GetTupleMethod ("get_Value") });
+          new Expression[] { _selectProjection, new SqlRowNumberExpression(new[] { _ordering }) },
+          new MemberInfo[] { GetTupleMethod("get_Key"), GetTupleMethod("get_Value") });
     }
 
     private SqlStatement GetSubStatement (SqlTableBase sqlTableBase)
@@ -312,13 +312,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
     private MethodInfo GetTupleMethod (string name)
     {
-      Debug.Assert (_tupleCtor.DeclaringType != null);
+      Debug.Assert(_tupleCtor.DeclaringType != null);
       return _tupleCtor.DeclaringType.GetMethod(name);
     }
 
     private PropertyInfo GetTupleProperty (string name)
     {
-      Debug.Assert (_tupleCtor.DeclaringType != null);
+      Debug.Assert(_tupleCtor.DeclaringType != null);
       return _tupleCtor.DeclaringType.GetProperty(name);
     }
   }
