@@ -30,20 +30,20 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
   {
     public static void GenerateSql (SqlTable sqlTable, ISqlCommandBuilder commandBuilder, ISqlGenerationStage stage, bool isFirstTable)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlTable), sqlTable);
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(sqlTable), sqlTable);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
 
-      GenerateTextForSqlTable (new SqlTableAndJoinTextGenerator (commandBuilder, stage), sqlTable, commandBuilder, isFirstTable);
-      GenerateSqlForJoins (sqlTable, commandBuilder, new SqlTableAndJoinTextGenerator (commandBuilder, stage));
+      GenerateTextForSqlTable(new SqlTableAndJoinTextGenerator(commandBuilder, stage), sqlTable, commandBuilder, isFirstTable);
+      GenerateSqlForJoins(sqlTable, commandBuilder, new SqlTableAndJoinTextGenerator(commandBuilder, stage));
     }
 
     private static void GenerateSqlForJoins (SqlTableBase sqlTable, ISqlCommandBuilder commandBuilder, IJoinInfoVisitor visitor)
     {
       foreach (var joinedTable in sqlTable.JoinedTables)
       {
-        GenerateTextForSqlJoinedTable (visitor, joinedTable, commandBuilder);
-        GenerateSqlForJoins (joinedTable, commandBuilder, visitor);
+        GenerateTextForSqlJoinedTable(visitor, joinedTable, commandBuilder);
+        GenerateSqlForJoins(joinedTable, commandBuilder, visitor);
       }
     }
 
@@ -52,35 +52,35 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
       if (sqlTable.JoinSemantics == JoinSemantics.Left)
       {
         if (isFirstTable)
-          commandBuilder.Append ("(SELECT NULL AS [Empty]) AS [Empty]");
-        commandBuilder.Append (" OUTER APPLY ");
+          commandBuilder.Append("(SELECT NULL AS [Empty]) AS [Empty]");
+        commandBuilder.Append(" OUTER APPLY ");
       }
       else
       {
         if (!isFirstTable)
         {
-          commandBuilder.Append (" CROSS ");
+          commandBuilder.Append(" CROSS ");
           if (sqlTable.TableInfo is ResolvedSimpleTableInfo)
-            commandBuilder.Append ("JOIN ");
+            commandBuilder.Append("JOIN ");
           else
-            commandBuilder.Append ("APPLY ");
+            commandBuilder.Append("APPLY ");
         }
       }
 
-      sqlTable.TableInfo.Accept (visitor);
+      sqlTable.TableInfo.Accept(visitor);
     }
 
     private static void GenerateTextForSqlJoinedTable (IJoinInfoVisitor visitor, SqlJoinedTable joinedTable, ISqlCommandBuilder commandBuilder)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinedTable), joinedTable);
+      ArgumentUtility.CheckNotNull(nameof(joinedTable), joinedTable);
 
       // TODO RMLNQSQL-4: This check can be removed.
       if (joinedTable.JoinSemantics == JoinSemantics.Inner)
-        throw new NotSupportedException ("SqlJoinedTables with INNER JoinSemantics are currently not supported. (RMLNQSQL-4)");
+        throw new NotSupportedException("SqlJoinedTables with INNER JoinSemantics are currently not supported. (RMLNQSQL-4)");
 
-      commandBuilder.Append (" LEFT OUTER JOIN ");
+      commandBuilder.Append(" LEFT OUTER JOIN ");
 
-      joinedTable.JoinInfo.Accept (visitor);
+      joinedTable.JoinInfo.Accept(visitor);
     }
 
     private readonly ISqlCommandBuilder _commandBuilder;
@@ -88,8 +88,8 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     protected SqlTableAndJoinTextGenerator (ISqlCommandBuilder commandBuilder, ISqlGenerationStage stage)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
 
       _commandBuilder = commandBuilder;
       _stage = stage;
@@ -107,50 +107,50 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     ITableInfo ITableInfoVisitor.VisitUnresolvedGroupReferenceTableInfo (UnresolvedGroupReferenceTableInfo tableInfo)
     {
-      throw new InvalidOperationException ("UnresolvedGroupReferenceTableInfo is not valid at this point.");
+      throw new InvalidOperationException("UnresolvedGroupReferenceTableInfo is not valid at this point.");
     }
 
     public ITableInfo VisitSimpleTableInfo (ResolvedSimpleTableInfo tableInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
 
-      string[] identifiers = tableInfo.TableName.Split ('.');
-      var newTableName = string.Join(".", identifiers.Select (idf => "[" + idf + "]").ToArray());
-      
-      _commandBuilder.Append (newTableName);
-      _commandBuilder.Append (" AS ");
-      _commandBuilder.AppendIdentifier (tableInfo.TableAlias);
+      string[] identifiers = tableInfo.TableName.Split('.');
+      var newTableName = string.Join(".", identifiers.Select(idf => "[" + idf + "]").ToArray());
+
+      _commandBuilder.Append(newTableName);
+      _commandBuilder.Append(" AS ");
+      _commandBuilder.AppendIdentifier(tableInfo.TableAlias);
 
       return tableInfo;
     }
 
     public ITableInfo VisitSubStatementTableInfo (ResolvedSubStatementTableInfo tableInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
 
-      _commandBuilder.Append ("(");
-      _stage.GenerateTextForSqlStatement (_commandBuilder, tableInfo.SqlStatement);
-      _commandBuilder.Append (")");
-      _commandBuilder.Append (" AS ");
-      _commandBuilder.AppendIdentifier (tableInfo.TableAlias);
+      _commandBuilder.Append("(");
+      _stage.GenerateTextForSqlStatement(_commandBuilder, tableInfo.SqlStatement);
+      _commandBuilder.Append(")");
+      _commandBuilder.Append(" AS ");
+      _commandBuilder.AppendIdentifier(tableInfo.TableAlias);
 
       return tableInfo;
     }
 
     public ITableInfo VisitJoinedGroupingTableInfo (ResolvedJoinedGroupingTableInfo tableInfo)
     {
-      return VisitSubStatementTableInfo (tableInfo);
+      return VisitSubStatementTableInfo(tableInfo);
     }
 
     public IJoinInfo VisitResolvedJoinInfo (ResolvedJoinInfo joinInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinInfo), joinInfo);
+      ArgumentUtility.CheckNotNull(nameof(joinInfo), joinInfo);
 
-      joinInfo.ForeignTableInfo.Accept (this);
+      joinInfo.ForeignTableInfo.Accept(this);
 
-      _commandBuilder.Append (" ON ");
+      _commandBuilder.Append(" ON ");
 
-      _stage.GenerateTextForJoinCondition (_commandBuilder, joinInfo.JoinCondition);
+      _stage.GenerateTextForJoinCondition(_commandBuilder, joinInfo.JoinCondition);
 
       return joinInfo;
     }
@@ -158,22 +158,22 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     // TODO RMLNQSQL-4: This method can be removed.
     ITableInfo ITableInfoVisitor.VisitSqlJoinedTable (SqlJoinedTable joinedTable)
     {
-      throw new InvalidOperationException ("SqlJoinedTable as TableInfo is not valid at this point.");
+      throw new InvalidOperationException("SqlJoinedTable as TableInfo is not valid at this point.");
     }
 
     ITableInfo ITableInfoVisitor.VisitUnresolvedTableInfo (UnresolvedTableInfo tableInfo)
     {
-      throw new InvalidOperationException ("UnresolvedTableInfo is not valid at this point.");
+      throw new InvalidOperationException("UnresolvedTableInfo is not valid at this point.");
     }
 
     IJoinInfo IJoinInfoVisitor.VisitUnresolvedJoinInfo (UnresolvedJoinInfo tableSource)
     {
-      throw new InvalidOperationException ("UnresolvedJoinInfo is not valid at this point.");
+      throw new InvalidOperationException("UnresolvedJoinInfo is not valid at this point.");
     }
 
     IJoinInfo IJoinInfoVisitor.VisitUnresolvedCollectionJoinInfo (UnresolvedCollectionJoinInfo joinInfo)
     {
-      throw new InvalidOperationException ("UnresolvedCollectionJoinInfo is not valid at this point.");
+      throw new InvalidOperationException("UnresolvedCollectionJoinInfo is not valid at this point.");
     }
   }
 }

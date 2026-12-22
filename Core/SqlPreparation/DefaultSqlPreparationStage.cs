@@ -35,9 +35,9 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
         ResultOperatorHandlerRegistry resultOperatorHandlerRegistry,
         UniqueIdentifierGenerator uniqueIdentifierGenerator)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodCallTransformerProvider), methodCallTransformerProvider);
-      ArgumentUtility.CheckNotNull (nameof(resultOperatorHandlerRegistry), resultOperatorHandlerRegistry);
-      ArgumentUtility.CheckNotNull (nameof(uniqueIdentifierGenerator), uniqueIdentifierGenerator);
+      ArgumentUtility.CheckNotNull(nameof(methodCallTransformerProvider), methodCallTransformerProvider);
+      ArgumentUtility.CheckNotNull(nameof(resultOperatorHandlerRegistry), resultOperatorHandlerRegistry);
+      ArgumentUtility.CheckNotNull(nameof(uniqueIdentifierGenerator), uniqueIdentifierGenerator);
 
       _methodCallTransformerProvider = methodCallTransformerProvider;
       _resultOperatorHandlerRegistry = resultOperatorHandlerRegistry;
@@ -61,27 +61,27 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
 
     public virtual Expression PrepareSelectExpression (Expression expression, ISqlPreparationContext context)
     {
-      return PrepareExpression (expression, context);
+      return PrepareExpression(expression, context);
     }
 
     public virtual Expression PrepareWhereExpression (Expression expression, ISqlPreparationContext context)
     {
-      return PrepareExpression (expression, context);
+      return PrepareExpression(expression, context);
     }
 
     public virtual Expression PrepareTopExpression (Expression expression, ISqlPreparationContext context)
     {
-      return PrepareExpression (expression, context);
+      return PrepareExpression(expression, context);
     }
 
     public virtual Expression PrepareOrderByExpression (Expression expression, ISqlPreparationContext context)
     {
-      return PrepareExpression (expression, context);
+      return PrepareExpression(expression, context);
     }
 
     public virtual Expression PrepareResultOperatorItemExpression (Expression expression, ISqlPreparationContext context)
     {
-      return PrepareExpression (expression, context);
+      return PrepareExpression(expression, context);
     }
 
     public virtual FromExpressionInfo PrepareFromExpression (
@@ -90,21 +90,21 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
         Func<ITableInfo, SqlTable> tableGenerator,
         OrderingExtractionPolicy orderingExtractionPolicy)
     {
-      return SqlPreparationFromExpressionVisitor.AnalyzeFromExpression (
-          fromExpression, this, _uniqueIdentifierGenerator, _methodCallTransformerProvider, context, tableGenerator, 
+      return SqlPreparationFromExpressionVisitor.AnalyzeFromExpression(
+          fromExpression, this, _uniqueIdentifierGenerator, _methodCallTransformerProvider, context, tableGenerator,
           orderingExtractionPolicy);
     }
 
     public virtual SqlStatement PrepareSqlStatement (QueryModel queryModel, ISqlPreparationContext parentContext)
     {
-      return SqlPreparationQueryModelVisitor.TransformQueryModel (queryModel, parentContext, this, _uniqueIdentifierGenerator, _resultOperatorHandlerRegistry);
+      return SqlPreparationQueryModelVisitor.TransformQueryModel(queryModel, parentContext, this, _uniqueIdentifierGenerator, _resultOperatorHandlerRegistry);
     }
 
     protected virtual Expression PrepareExpression (Expression expression, ISqlPreparationContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      return SqlPreparationExpressionVisitor.TranslateExpression (expression, context, this, _methodCallTransformerProvider);
+      return SqlPreparationExpressionVisitor.TranslateExpression(expression, context, this, _methodCallTransformerProvider);
     }
   }
 }

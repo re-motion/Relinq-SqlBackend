@@ -45,35 +45,35 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     {
       _stageMock = new Mock<ISqlPreparationStage>();
       _generator = new UniqueIdentifierGenerator();
-      _handler = new ContainsResultOperatorHandler ();
-      _sqlStatementBuilder = new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatement ())
+      _handler = new ContainsResultOperatorHandler();
+      _sqlStatementBuilder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement())
       {
         DataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook()))
       };
-      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext ();
+      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
     }
 
     [Test]
     public void HandleResultOperator ()
     {
-      var itemExpression = Expression.Constant (new Cook ());
-      var resultOperator = new ContainsResultOperator (itemExpression);
-      var sqlStatement = _sqlStatementBuilder.GetSqlStatement ();
+      var itemExpression = Expression.Constant(new Cook());
+      var resultOperator = new ContainsResultOperator(itemExpression);
+      var sqlStatement = _sqlStatementBuilder.GetSqlStatement();
 
-      var preparedExpression = Expression.Constant (new Cook (), typeof (Cook));
-      _stageMock.Setup (mock => mock.PrepareResultOperatorItemExpression (itemExpression, _context)).Returns (preparedExpression).Verifiable();
-      
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, _generator, _stageMock.Object, _context);
+      var preparedExpression = Expression.Constant(new Cook(), typeof(Cook));
+      _stageMock.Setup(mock => mock.PrepareResultOperatorItemExpression(itemExpression, _context)).Returns(preparedExpression).Verifiable();
+
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, _generator, _stageMock.Object, _context);
 
       _stageMock.Verify();
-      
-      Assert.That (_sqlStatementBuilder.DataInfo, Is.TypeOf (typeof (StreamedScalarValueInfo)));
-      Assert.That (((StreamedScalarValueInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo (typeof (Boolean)));
-      
-      var expectedExpression = new SqlInExpression (preparedExpression, new SqlSubStatementExpression (sqlStatement));
-      
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedExpression, _sqlStatementBuilder.SelectProjection);
+
+      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedScalarValueInfo)));
+      Assert.That(((StreamedScalarValueInfo)_sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(Boolean)));
+
+      var expectedExpression = new SqlInExpression(preparedExpression, new SqlSubStatementExpression(sqlStatement));
+
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, _sqlStatementBuilder.SelectProjection);
     }
-    
+
   }
 }

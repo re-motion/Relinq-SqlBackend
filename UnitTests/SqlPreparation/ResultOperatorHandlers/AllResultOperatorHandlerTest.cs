@@ -44,68 +44,68 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       base.SetUp();
 
       _stageMock = new Mock<ISqlPreparationStage>();
-      _handler = new AllResultOperatorHandler ();
-      _sqlStatementBuilder = new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatement ())
+      _handler = new AllResultOperatorHandler();
+      _sqlStatementBuilder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement())
       {
-        DataInfo = new StreamedSequenceInfo (typeof (Cook[]), Expression.Constant (new Cook ()))
+        DataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook()))
       };
-      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext ();
+      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
     }
 
     [Test]
     public void HandleResultOperator ()
     {
-      var predicate = Expression.Constant (true);
-      var preparedPredicate = Expression.Constant (false);
+      var predicate = Expression.Constant(true);
+      var preparedPredicate = Expression.Constant(false);
       var resultOperator = new AllResultOperator(predicate);
       var sqlStatement = _sqlStatementBuilder.GetSqlStatement();
 
-      var fakePreparedSelectProjection = Expression.Constant (false);
+      var fakePreparedSelectProjection = Expression.Constant(false);
 
       _stageMock
-          .Setup (mock => mock.PrepareWhereExpression (
-              It.Is<Expression> (e => e.NodeType == ExpressionType.Not && (((UnaryExpression) e).Operand == predicate)), 
-              It.Is<ISqlPreparationContext> (c=>c==_context)))
-          .Returns (preparedPredicate)
+          .Setup(mock => mock.PrepareWhereExpression(
+              It.Is<Expression>(e => e.NodeType == ExpressionType.Not && (((UnaryExpression)e).Operand == predicate)),
+              It.Is<ISqlPreparationContext>(c=>c==_context)))
+          .Returns(preparedPredicate)
           .Verifiable();
       _stageMock
-          .Setup (mock => mock.PrepareSelectExpression (It.Is<Expression> (e => e.NodeType == ExpressionType.Not), _context))
-          .Callback (
+          .Setup(mock => mock.PrepareSelectExpression(It.Is<Expression>(e => e.NodeType == ExpressionType.Not), _context))
+          .Callback(
               (Expression expression, ISqlPreparationContext context) =>
               {
-                var expectedSubStatement = new SqlStatementBuilder (sqlStatement) { WhereCondition = preparedPredicate }.GetSqlStatement();
-                var expectedExistsExpression = new SqlExistsExpression (new SqlSubStatementExpression (expectedSubStatement));
-                var expectedExpression = Expression.Not (expectedExistsExpression);
+                var expectedSubStatement = new SqlStatementBuilder(sqlStatement) { WhereCondition = preparedPredicate }.GetSqlStatement();
+                var expectedExistsExpression = new SqlExistsExpression(new SqlSubStatementExpression(expectedSubStatement));
+                var expectedExpression = Expression.Not(expectedExistsExpression);
 
-                SqlExpressionTreeComparer.CheckAreEqualTrees (expectedExpression, expression);
+                SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, expression);
               })
-          .Returns (fakePreparedSelectProjection)
+          .Returns(fakePreparedSelectProjection)
           .Verifiable();
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
 
       _stageMock.Verify();
 
-      Assert.That (_sqlStatementBuilder.DataInfo, Is.TypeOf (typeof (StreamedScalarValueInfo)));
-      Assert.That (((StreamedScalarValueInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo (typeof (Boolean)));
+      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedScalarValueInfo)));
+      Assert.That(((StreamedScalarValueInfo)_sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(Boolean)));
 
-      Assert.That (_sqlStatementBuilder.SelectProjection, Is.SameAs (fakePreparedSelectProjection));
+      Assert.That(_sqlStatementBuilder.SelectProjection, Is.SameAs(fakePreparedSelectProjection));
     }
 
     [Test]
     public void HandleResultOperator_AllAfterGroupExpression ()
     {
-      _sqlStatementBuilder.GroupByExpression = Expression.Constant ("group");
+      _sqlStatementBuilder.GroupByExpression = Expression.Constant("group");
 
       var stage = CreateDefaultSqlPreparationStage();
-      
-      var predicate = Expression.Constant (true);
-      var resultOperator = new AllResultOperator (predicate);
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, stage, _context);
+      var predicate = Expression.Constant(true);
+      var resultOperator = new AllResultOperator(predicate);
+
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, stage, _context);
 
       var innerStatementOfExistsExpression = GetInnerStatementAfterExistsTransformation(_sqlStatementBuilder);
-      AssertStatementWasMovedToSubStatement (innerStatementOfExistsExpression);
+      AssertStatementWasMovedToSubStatement(innerStatementOfExistsExpression);
     }
 
     [Test]
@@ -114,21 +114,21 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _sqlStatementBuilder.SetOperationCombinedStatements.Add(SqlStatementModelObjectMother.CreateSetOperationCombinedStatement());
 
       var stage = CreateDefaultSqlPreparationStage();
-      
-      var predicate = Expression.Constant (true);
-      var resultOperator = new AllResultOperator (predicate);
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, stage, _context);
+      var predicate = Expression.Constant(true);
+      var resultOperator = new AllResultOperator(predicate);
+
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, stage, _context);
 
       var innerStatementOfExistsExpression = GetInnerStatementAfterExistsTransformation(_sqlStatementBuilder);
-      AssertStatementWasMovedToSubStatement (innerStatementOfExistsExpression);
+      AssertStatementWasMovedToSubStatement(innerStatementOfExistsExpression);
     }
 
     private SqlStatement GetInnerStatementAfterExistsTransformation (SqlStatementBuilder sqlStatementBuilder)
     {
-      var notExpression = (UnaryExpression) sqlStatementBuilder.SelectProjection;
-      var existsExpression = (SqlExistsExpression) notExpression.Operand;
-      var innerStatementOfExistsExpression = ((SqlSubStatementExpression) existsExpression.Expression).SqlStatement;
+      var notExpression = (UnaryExpression)sqlStatementBuilder.SelectProjection;
+      var existsExpression = (SqlExistsExpression)notExpression.Operand;
+      var innerStatementOfExistsExpression = ((SqlSubStatementExpression)existsExpression.Expression).SqlStatement;
       return innerStatementOfExistsExpression;
     }
   }

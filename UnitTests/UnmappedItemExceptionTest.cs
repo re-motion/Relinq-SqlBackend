@@ -29,13 +29,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests
     [Test]
     public void Serialization ()
     {
-      var exception = new UnmappedItemException ("message", new Exception ("inner"));
+      var exception = new UnmappedItemException("message", new Exception("inner"));
 
-      var deserializedException = Serializer.SerializeAndDeserialize (exception);
+      var deserializedException = Serializer.SerializeAndDeserialize(exception);
 
-      Assert.That (deserializedException.Message, Is.EqualTo ("message"));
-      Assert.That (deserializedException.InnerException, Is.InstanceOf (typeof (Exception)));
-      Assert.That (deserializedException.InnerException.Message, Is.EqualTo ("inner"));
+      Assert.That(deserializedException.Message, Is.EqualTo("message"));
+      Assert.That(deserializedException.InnerException, Is.InstanceOf(typeof(Exception)));
+      Assert.That(deserializedException.InnerException.Message, Is.EqualTo("inner"));
     }
   }
 #endif

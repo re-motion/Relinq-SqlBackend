@@ -34,18 +34,18 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Unresolved
 
     public UnresolvedJoinInfo (SqlEntityExpression originatingEntity, MemberInfo memberInfo, JoinCardinality cardinality)
     {
-      ArgumentUtility.CheckNotNull (nameof(originatingEntity), originatingEntity);
-      ArgumentUtility.CheckNotNull (nameof(memberInfo), memberInfo);
+      ArgumentUtility.CheckNotNull(nameof(originatingEntity), originatingEntity);
+      ArgumentUtility.CheckNotNull(nameof(memberInfo), memberInfo);
 
       _originatingEntity = originatingEntity;
       _memberInfo = memberInfo;
       _cardinality = cardinality;
 
-      var memberReturnType = ReflectionUtility.GetMemberReturnType (memberInfo);
+      var memberReturnType = ReflectionUtility.GetMemberReturnType(memberInfo);
       if (Cardinality == JoinCardinality.One)
         _itemType = memberReturnType;
       else
-        _itemType = ReflectionUtility.GetItemTypeOfClosedGenericIEnumerable (memberReturnType, "memberInfo");
+        _itemType = ReflectionUtility.GetItemTypeOfClosedGenericIEnumerable(memberReturnType, "memberInfo");
     }
 
     public SqlEntityExpression OriginatingEntity
@@ -70,18 +70,18 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Unresolved
 
     public virtual IJoinInfo Accept (IJoinInfoVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
-      return visitor.VisitUnresolvedJoinInfo (this);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
+      return visitor.VisitUnresolvedJoinInfo(this);
     }
 
     public ResolvedJoinInfo GetResolvedJoinInfo ()
     {
-      throw new InvalidOperationException ("This join has not yet been resolved; call the resolution step first.");
+      throw new InvalidOperationException("This join has not yet been resolved; call the resolution step first.");
     }
 
     public override string ToString ()
     {
-      return string.Format ("{0}.{1}", MemberInfo.DeclaringType.Name, MemberInfo.Name);
+      return string.Format("{0}.{1}", MemberInfo.DeclaringType.Name, MemberInfo.Name);
     }
   }
 }

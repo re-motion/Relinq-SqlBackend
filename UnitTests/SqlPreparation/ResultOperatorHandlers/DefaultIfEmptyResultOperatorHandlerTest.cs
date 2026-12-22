@@ -43,30 +43,30 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     [SetUp]
     public void SetUp ()
     {
-      _generator = new UniqueIdentifierGenerator ();
-      _stage = new DefaultSqlPreparationStage (
+      _generator = new UniqueIdentifierGenerator();
+      _stage = new DefaultSqlPreparationStage(
           CompoundMethodCallTransformerProvider.CreateDefault(), ResultOperatorHandlerRegistry.CreateDefault(), _generator);
       _handler = new DefaultIfEmptyResultOperatorHandler();
-      _sqlStatementBuilder = new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatement())
+      _sqlStatementBuilder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement())
                              {
-                                 DataInfo = new StreamedSequenceInfo (typeof (Cook[]), Expression.Constant (new Cook()))
+                                 DataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook()))
                              };
-      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext ();
+      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
     }
 
     [Test]
     public void HandleResultOperator ()
     {
-      var resultOperator = new DefaultIfEmptyResultOperator (Expression.Constant (null));
+      var resultOperator = new DefaultIfEmptyResultOperator(Expression.Constant(null));
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, _generator, _stage, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, _generator, _stage, _context);
 
-      Assert.That (_sqlStatementBuilder.SqlTables.Count, Is.EqualTo (1));
-      Assert.That (_sqlStatementBuilder.SqlTables[0].JoinSemantics, Is.EqualTo (JoinSemantics.Left));
-      
+      Assert.That(_sqlStatementBuilder.SqlTables.Count, Is.EqualTo(1));
+      Assert.That(_sqlStatementBuilder.SqlTables[0].JoinSemantics, Is.EqualTo(JoinSemantics.Left));
+
       var tableInfo = _sqlStatementBuilder.SqlTables[0].TableInfo;
-      Assert.That (tableInfo, Is.TypeOf (typeof (ResolvedSubStatementTableInfo)));
-      Assert.That (_context.GetExpressionMapping (((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).ItemExpression), Is.Not.Null);
+      Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
+      Assert.That(_context.GetExpressionMapping(((StreamedSequenceInfo)_sqlStatementBuilder.DataInfo).ItemExpression), Is.Not.Null);
     }
   }
 }

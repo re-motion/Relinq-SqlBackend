@@ -39,19 +39,19 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         UniqueIdentifierGenerator generator,
         SqlStatementBuilder sqlStatementBuilder)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(resolver), resolver);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(sqlStatementBuilder), sqlStatementBuilder);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(resolver), resolver);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatementBuilder), sqlStatementBuilder);
 
-      var entityIdentityResolver = new EntityIdentityResolver (stage, resolver, context);
-      var comparisonSplitter = new CompoundExpressionComparisonSplitter ();
-      var namedExpressionCombiner = new NamedExpressionCombiner (context);
-      var groupAggregateSimplifier = new GroupAggregateSimplifier (stage, context);
+      var entityIdentityResolver = new EntityIdentityResolver(stage, resolver, context);
+      var comparisonSplitter = new CompoundExpressionComparisonSplitter();
+      var namedExpressionCombiner = new NamedExpressionCombiner(context);
+      var groupAggregateSimplifier = new GroupAggregateSimplifier(stage, context);
 
-      var visitor1 = new ResolvingSelectExpressionVisitor (
+      var visitor1 = new ResolvingSelectExpressionVisitor(
           resolver,
           stage,
           context,
@@ -62,9 +62,9 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
           groupAggregateSimplifier,
           false,
           sqlStatementBuilder);
-      var result1 = visitor1.Visit (expression);
+      var result1 = visitor1.Visit(expression);
 
-      var visitor2 = new ResolvingSelectExpressionVisitor (
+      var visitor2 = new ResolvingSelectExpressionVisitor(
           resolver,
           stage,
           context,
@@ -75,7 +75,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
           groupAggregateSimplifier,
           true,
           sqlStatementBuilder);
-      var result2 = visitor2.Visit (result1);
+      var result2 = visitor2.Visit(result1);
 
       return result2;
     }
@@ -84,14 +84,14 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         IMappingResolver resolver,
         IMappingResolutionStage stage,
         IMappingResolutionContext context,
-        UniqueIdentifierGenerator generator, 
+        UniqueIdentifierGenerator generator,
         IEntityIdentityResolver entityIdentityResolver,
         ICompoundExpressionComparisonSplitter comparisonSplitter,
         INamedExpressionCombiner namedExpressionCombiner,
         IGroupAggregateSimplifier groupAggregateSimplifier,
         bool resolveEntityRefMemberExpressions,
         SqlStatementBuilder sqlStatementBuilder)
-        : base (
+        : base(
             resolver,
             stage,
             context,
@@ -107,7 +107,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public override Expression VisitSqlSubStatement (SqlSubStatementExpression expression)
     {
-      var newExpression = base.VisitSqlSubStatement (expression);
+      var newExpression = base.VisitSqlSubStatement(expression);
       var newExpressionAsSqlSubStatementExpression = newExpression as SqlSubStatementExpression;
 
       // Substatements returning a single value need to be moved to the FROM part of the SQL statement because they might return more than one column.
@@ -116,11 +116,11 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       if (newExpressionAsSqlSubStatementExpression != null
           && newExpressionAsSqlSubStatementExpression.SqlStatement.DataInfo is StreamedSingleValueInfo)
       {
-        var sqlTable = newExpressionAsSqlSubStatementExpression.ConvertToSqlTable (Generator.GetUniqueIdentifier ("q"));
-        var sqlTableReferenceExpression = new SqlTableReferenceExpression (sqlTable);
+        var sqlTable = newExpressionAsSqlSubStatementExpression.ConvertToSqlTable(Generator.GetUniqueIdentifier("q"));
+        var sqlTableReferenceExpression = new SqlTableReferenceExpression(sqlTable);
 
-        Context.AddSqlTable (sqlTable, _sqlStatementBuilder);
-        return Visit (sqlTableReferenceExpression);
+        Context.AddSqlTable(sqlTable, _sqlStatementBuilder);
+        return Visit(sqlTableReferenceExpression);
       }
       return newExpression;
     }

@@ -26,12 +26,12 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
   {
     public static ITableInfo ApplyContext (ITableInfo tableInfo, SqlExpressionContext expressionContext, IMappingResolutionStage stage, IMappingResolutionContext mappingResolutionContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(mappingResolutionContext), mappingResolutionContext);
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(mappingResolutionContext), mappingResolutionContext);
 
-      var visitor = new SqlContextTableInfoVisitor (stage, expressionContext, mappingResolutionContext);
-      return tableInfo.Accept (visitor);
+      var visitor = new SqlContextTableInfoVisitor(stage, expressionContext, mappingResolutionContext);
+      return tableInfo.Accept(visitor);
     }
 
     private readonly IMappingResolutionStage _stage;
@@ -40,8 +40,8 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     protected SqlContextTableInfoVisitor (IMappingResolutionStage stage, SqlExpressionContext expressionContext, IMappingResolutionContext mappingResolutionContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(mappingResolutionContext), mappingResolutionContext);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(mappingResolutionContext), mappingResolutionContext);
 
       _stage = stage;
       _expressionContext = expressionContext;
@@ -50,38 +50,38 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public ITableInfo VisitSimpleTableInfo (ResolvedSimpleTableInfo tableInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
 
       return tableInfo;
     }
 
     public ITableInfo VisitSubStatementTableInfo (ResolvedSubStatementTableInfo tableInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
 
-      var newStatement = _stage.ApplySelectionContext (tableInfo.SqlStatement, _expressionContext, _mappingResolutionContext);
+      var newStatement = _stage.ApplySelectionContext(tableInfo.SqlStatement, _expressionContext, _mappingResolutionContext);
       if (newStatement != tableInfo.SqlStatement)
-        return new ResolvedSubStatementTableInfo (tableInfo.TableAlias, newStatement);
+        return new ResolvedSubStatementTableInfo(tableInfo.TableAlias, newStatement);
       return tableInfo;
     }
 
     public ITableInfo VisitJoinedGroupingTableInfo (ResolvedJoinedGroupingTableInfo tableInfo)
     {
-      var newStatement = _stage.ApplySelectionContext (tableInfo.SqlStatement, _expressionContext, _mappingResolutionContext);
+      var newStatement = _stage.ApplySelectionContext(tableInfo.SqlStatement, _expressionContext, _mappingResolutionContext);
       if (newStatement != tableInfo.SqlStatement)
-        return new ResolvedJoinedGroupingTableInfo (
-            tableInfo.TableAlias, 
-            newStatement, 
-            tableInfo.AssociatedGroupingSelectExpression, 
+        return new ResolvedJoinedGroupingTableInfo(
+            tableInfo.TableAlias,
+            newStatement,
+            tableInfo.AssociatedGroupingSelectExpression,
             tableInfo.GroupSourceTableAlias);
       return tableInfo;
     }
 
     public ITableInfo VisitSqlJoinedTable (SqlJoinedTable joinedTable)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinedTable), joinedTable);
+      ArgumentUtility.CheckNotNull(nameof(joinedTable), joinedTable);
 
-      var newJoinInfo = _stage.ApplyContext (joinedTable.JoinInfo, _expressionContext, _mappingResolutionContext); 
+      var newJoinInfo = _stage.ApplyContext(joinedTable.JoinInfo, _expressionContext, _mappingResolutionContext);
       joinedTable.JoinInfo = newJoinInfo;
 
       return joinedTable;
@@ -89,14 +89,14 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public ITableInfo VisitUnresolvedTableInfo (UnresolvedTableInfo tableInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
 
       return tableInfo;
     }
 
     public ITableInfo VisitUnresolvedGroupReferenceTableInfo (UnresolvedGroupReferenceTableInfo tableInfo)
     {
-      throw new InvalidOperationException ("UnresolvedGroupReferenceTableInfo is not valid at this point.");
+      throw new InvalidOperationException("UnresolvedGroupReferenceTableInfo is not valid at this point.");
     }
   }
 }

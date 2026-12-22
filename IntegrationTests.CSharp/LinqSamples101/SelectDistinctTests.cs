@@ -52,7 +52,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           from c in DB.Customers
           select c.ContactName;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -65,7 +65,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           from c in DB.Customers
           select new { c.ContactName, c.Phone };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -80,7 +80,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           from e in DB.Employees
           select new { Name = e.FirstName + " " + e.LastName, Phone = e.HomePhone };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -93,7 +93,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       var q =
           from p in DB.Products
           select new { p.ProductID, HalfPrice = p.UnitPrice / 2 };
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -106,21 +106,21 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           from p in DB.Products
           select new { p.ProductName, Availability = p.UnitsInStock - p.UnitsOnOrder < 0 ? "Out Of Stock" : "In Stock" };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
     /// This sample uses SELECT and a known type to return a sequence of employees' names.
     /// </summary>
     [Test]
-    [Ignore ("RM-3306: Support for MemberInitExpressions")]
+    [Ignore("RM-3306: Support for MemberInitExpressions")]
     public void LinqToSqlSelect06 ()
     {
       var q =
           from e in DB.Employees
           select new Name { FirstName = e.FirstName, LastName = e.LastName };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -134,7 +134,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           where c.City == "London"
           select c.ContactName;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -152,7 +152,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
             ContactInfo = new { c.ContactName, c.ContactTitle }
           };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -160,7 +160,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// a subsequence of the items in the order where there is a discount, and the money saved if shipping is not included.
     /// </summary>
     [Test]
-    [Ignore ("RM-3265: Support collections to be selected at the top level of a query")]
+    [Ignore("RM-3265: Support collections to be selected at the top level of a query")]
     public void LinqToSqlSelect09 ()
     {
       var q =
@@ -175,7 +175,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
             FreeShippingDiscount = o.Freight
           };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -187,9 +187,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       var q = (
           from c in DB.Customers
           select c.City)
-          .Distinct ();
+          .Distinct();
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -198,7 +198,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// </summary>
     public string PhoneNumberConverter (string Country, string Phone)
     {
-      Phone = Phone.Replace (" ", "").Replace (")", ")-");
+      Phone = Phone.Replace(" ", "").Replace(")", ")-");
       switch (Country)
       {
         case "USA":
@@ -218,28 +218,28 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q = from c in DB.Customers
               where c.Country == "UK" || c.Country == "USA"
-              select new { c.CustomerID, c.CompanyName, Phone = c.Phone, InternationalPhone = PhoneNumberConverter (c.Country, c.Phone) };
+              select new { c.CustomerID, c.CompanyName, Phone = c.Phone, InternationalPhone = PhoneNumberConverter(c.Country, c.Phone) };
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
     /// This sample uses a Local Method Call to convert phone numbers to an international format and create XDocument.
     /// </summary>
     [Test]
-    [Ignore ("RM-5348: Support for NewArrayExpression")]
+    [Ignore("RM-5348: Support for NewArrayExpression")]
     public void LinqToSqlLocalMethodCall02 ()
     {
-      var doc = new XDocument (
-          new XElement ("Customers", from c in DB.Customers
+      var doc = new XDocument(
+          new XElement("Customers", from c in DB.Customers
                                      where c.Country == "UK" || c.Country == "USA"
-                                     select (new XElement ("Customer",
-                                         new XAttribute ("CustomerID", c.CustomerID),
-                                         new XAttribute ("CompanyName", c.CompanyName),
-                                         new XAttribute ("InternationalPhone", PhoneNumberConverter (c.Country, c.Phone))
+                                     select (new XElement("Customer",
+                                         new XAttribute("CustomerID", c.CustomerID),
+                                         new XAttribute("CompanyName", c.CompanyName),
+                                         new XAttribute("InternationalPhone", PhoneNumberConverter(c.Country, c.Phone))
                                          ))));
 
-      TestExecutor.Execute (doc, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(doc, MethodBase.GetCurrentMethod());
     }
   }
 }

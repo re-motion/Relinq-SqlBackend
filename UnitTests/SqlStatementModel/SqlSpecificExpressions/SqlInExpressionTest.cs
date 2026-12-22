@@ -30,50 +30,50 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     private SqlInExpression _expression;
     private ConstantExpression _leftExpression;
     private ConstantExpression _rightExpression;
-    
+
     [SetUp]
     public void SetUp ()
     {
-      _leftExpression = Expression.Constant (1);
-      _rightExpression = Expression.Constant (2);
+      _leftExpression = Expression.Constant(1);
+      _rightExpression = Expression.Constant(2);
 
-      _expression = new SqlInExpression (_leftExpression, _rightExpression);
+      _expression = new SqlInExpression(_leftExpression, _rightExpression);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_expression.Type, Is.EqualTo (typeof (bool)));
+      Assert.That(_expression.Type, Is.EqualTo(typeof(bool)));
     }
 
     [Test]
     public void VisitChildren_ReturnsNewSqlInExpression ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
-      var newLeftExpression = Expression.Constant (3);
-      var newRightExpression = Expression.Constant (4);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
+      var newLeftExpression = Expression.Constant(3);
+      var newRightExpression = Expression.Constant(4);
 
       visitorMock
-          .Setup (mock => mock.Visit (_leftExpression))
-          .Returns (newLeftExpression)
+          .Setup(mock => mock.Visit(_leftExpression))
+          .Returns(newLeftExpression)
           .Verifiable();
       visitorMock
-          .Setup (mock => mock.Visit (_rightExpression))
-          .Returns (newRightExpression)
+          .Setup(mock => mock.Visit(_rightExpression))
+          .Returns(newRightExpression)
           .Verifiable();
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_expression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_expression, visitorMock.Object);
 
       visitorMock.Verify();
-      Assert.That (result, Is.Not.SameAs (_expression));
-      Assert.That (((SqlInExpression) result).LeftExpression, Is.SameAs (newLeftExpression));
-      Assert.That (((SqlInExpression) result).RightExpression, Is.SameAs (newRightExpression));
+      Assert.That(result, Is.Not.SameAs(_expression));
+      Assert.That(((SqlInExpression)result).LeftExpression, Is.SameAs(newLeftExpression));
+      Assert.That(((SqlInExpression)result).RightExpression, Is.SameAs(newRightExpression));
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlInExpression, ISqlInExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlInExpression, ISqlInExpressionVisitor>(
           _expression,
           mock => mock.VisitSqlIn(_expression));
     }
@@ -81,7 +81,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_expression);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_expression);
     }
 
     [Test]
@@ -89,7 +89,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     {
       var result = _expression.ToString();
 
-      Assert.That (result, Is.EqualTo ("1 IN 2"));
+      Assert.That(result, Is.EqualTo("1 IN 2"));
     }
   }
 }

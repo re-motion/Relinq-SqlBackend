@@ -33,10 +33,10 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     private readonly List<CommandParameter> _parameters = new List<CommandParameter>();
     private readonly Dictionary<ConstantExpression, CommandParameter> _parameterMap = new Dictionary<ConstantExpression, CommandParameter>();
 
-    private readonly ParameterExpression _inMemoryProjectionRowParameter = Expression.Parameter (typeof (IDatabaseResultRow), "row");
+    private readonly ParameterExpression _inMemoryProjectionRowParameter = Expression.Parameter(typeof(IDatabaseResultRow), "row");
 
     private Expression _inMemoryProjectionBody = null;
-    
+
     public ParameterExpression InMemoryProjectionRowParameter
     {
       get { return _inMemoryProjectionRowParameter; }
@@ -44,21 +44,21 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     public CommandParameter CreateParameter (object value)
     {
-      var parameter = new CommandParameter ("@" + (_parameters.Count + 1), value);
-      _parameters.Add (parameter);
+      var parameter = new CommandParameter("@" + (_parameters.Count + 1), value);
+      _parameters.Add(parameter);
 
       return parameter;
     }
 
     public CommandParameter GetOrCreateParameter (ConstantExpression constantExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(constantExpression), constantExpression);
+      ArgumentUtility.CheckNotNull(nameof(constantExpression), constantExpression);
 
       CommandParameter result;
-      if (!_parameterMap.TryGetValue (constantExpression, out result))
+      if (!_parameterMap.TryGetValue(constantExpression, out result))
       {
-        result = CreateParameter (constantExpression.Value);
-        _parameterMap.Add (constantExpression, result);
+        result = CreateParameter(constantExpression.Value);
+        _parameterMap.Add(constantExpression, result);
       }
 
       return result;
@@ -66,52 +66,52 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     public void Append (string stringToAppend)
     {
-      ArgumentUtility.CheckNotNull (nameof(stringToAppend), stringToAppend);
-      _stringBuilder.Append (stringToAppend);
+      ArgumentUtility.CheckNotNull(nameof(stringToAppend), stringToAppend);
+      _stringBuilder.Append(stringToAppend);
     }
 
     public void AppendSeparated<T> (string separator, IEnumerable<T> values, Action<ISqlCommandBuilder, T> appender)
     {
-      ArgumentUtility.CheckNotNull (nameof(separator), separator);
-      ArgumentUtility.CheckNotNull (nameof(values), values);
-      ArgumentUtility.CheckNotNull (nameof(appender), appender);
+      ArgumentUtility.CheckNotNull(nameof(separator), separator);
+      ArgumentUtility.CheckNotNull(nameof(values), values);
+      ArgumentUtility.CheckNotNull(nameof(appender), appender);
 
       bool first = true;
       foreach (T value in values)
       {
         if (!first)
-          _stringBuilder.Append (separator);
+          _stringBuilder.Append(separator);
         first = false;
-        appender (this, value);
+        appender(this, value);
       }
     }
 
     public void AppendIdentifier (string identifier)
     {
-      AppendFormat ("[{0}]", identifier);
+      AppendFormat("[{0}]", identifier);
     }
 
     public void AppendStringLiteral (string value)
     {
-      Append ("'");
-      Append (value.Replace ("'", "''"));
-      Append ("'");
+      Append("'");
+      Append(value.Replace("'", "''"));
+      Append("'");
     }
 
     public void AppendFormat (string stringToAppend, params object[] parameters)
     {
-      ArgumentUtility.CheckNotNull (nameof(stringToAppend), stringToAppend);
+      ArgumentUtility.CheckNotNull(nameof(stringToAppend), stringToAppend);
 
-      _stringBuilder.AppendFormat (stringToAppend, parameters);
+      _stringBuilder.AppendFormat(stringToAppend, parameters);
     }
 
     public void AppendCollection (ConstantCollectionExpression collectionExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(collectionExpression), collectionExpression);
+      ArgumentUtility.CheckNotNull(nameof(collectionExpression), collectionExpression);
 
       if (collectionExpression.IsEmptyCollection)
       {
-        Append ("SELECT NULL WHERE 1 = 0");
+        Append("SELECT NULL WHERE 1 = 0");
       }
       else
       {
@@ -121,13 +121,13 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     protected virtual void AppendNonEmptyCollection (ConstantCollectionExpression collectionExpression)
     {
-      AppendSeparated (", ", collectionExpression.GetItems(), (builder, item) => builder.AppendParameter (item));
+      AppendSeparated(", ", collectionExpression.GetItems(), (builder, item) => builder.AppendParameter(item));
     }
 
     public CommandParameter AppendParameter (object value)
     {
-      var parameter = CreateParameter (value);
-      Append (parameter.Name);
+      var parameter = CreateParameter(value);
+      Append(parameter.Name);
       return parameter;
     }
 
@@ -141,7 +141,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
       return _inMemoryProjectionBody;
     }
 
- 
+
     public string GetCommandText ()
     {
       return _stringBuilder.ToString();
@@ -158,13 +158,13 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
       var commandParameters = GetCommandParameters();
       var inMemoryProjectionBody = GetInMemoryProjectionBody();
 
-      if (string.IsNullOrEmpty (commandText))
-        throw new InvalidOperationException ("Command text must be appended before a command can be created.");
+      if (string.IsNullOrEmpty(commandText))
+        throw new InvalidOperationException("Command text must be appended before a command can be created.");
 
       if (inMemoryProjectionBody == null)
-        throw new InvalidOperationException ("An in-memory projection body must be appended before a command can be created.");
+        throw new InvalidOperationException("An in-memory projection body must be appended before a command can be created.");
 
-      return new SqlCommandData (commandText, commandParameters, InMemoryProjectionRowParameter, inMemoryProjectionBody);
+      return new SqlCommandData(commandText, commandParameters, InMemoryProjectionRowParameter, inMemoryProjectionBody);
     }
   }
 }

@@ -31,18 +31,18 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
   {
     public virtual void GenerateTextForFromTable (ISqlCommandBuilder commandBuilder, SqlTable table, bool isFirstTable)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(table), table);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(table), table);
 
-      SqlTableAndJoinTextGenerator.GenerateSql (table, commandBuilder, this, isFirstTable);
+      SqlTableAndJoinTextGenerator.GenerateSql(table, commandBuilder, this, isFirstTable);
     }
 
     public virtual void GenerateTextForSelectExpression (ISqlCommandBuilder commandBuilder, Expression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      SqlGeneratingSelectExpressionVisitor.GenerateSql (expression, commandBuilder, this);
+      SqlGeneratingSelectExpressionVisitor.GenerateSql(expression, commandBuilder, this);
     }
 
     public virtual void GenerateTextForOuterSelectExpression (
@@ -50,93 +50,93 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
         Expression expression,
         SetOperationsMode setOperationsMode)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      SqlGeneratingOuterSelectExpressionVisitor.GenerateSql (expression, commandBuilder, this, setOperationsMode);
+      SqlGeneratingOuterSelectExpressionVisitor.GenerateSql(expression, commandBuilder, this, setOperationsMode);
     }
 
     public virtual void GenerateTextForWhereExpression (ISqlCommandBuilder commandBuilder, Expression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      GenerateTextForNonSelectExpression (commandBuilder, expression);
+      GenerateTextForNonSelectExpression(commandBuilder, expression);
     }
 
     public virtual void GenerateTextForOrderByExpression (ISqlCommandBuilder commandBuilder, Expression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      GenerateTextForNonSelectExpression (commandBuilder, expression);
+      GenerateTextForNonSelectExpression(commandBuilder, expression);
     }
 
     public virtual void GenerateTextForTopExpression (ISqlCommandBuilder commandBuilder, Expression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      GenerateTextForNonSelectExpression (commandBuilder, expression);
+      GenerateTextForNonSelectExpression(commandBuilder, expression);
     }
 
     public virtual void GenerateTextForJoinCondition (ISqlCommandBuilder commandBuilder, Expression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      GenerateTextForNonSelectExpression (commandBuilder, expression);
+      GenerateTextForNonSelectExpression(commandBuilder, expression);
     }
 
     public void GenerateTextForGroupByExpression (ISqlCommandBuilder commandBuilder, Expression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      GenerateTextForNonSelectExpression (commandBuilder, expression);
+      GenerateTextForNonSelectExpression(commandBuilder, expression);
     }
 
     public void GenerateTextForOrdering (ISqlCommandBuilder commandBuilder, Ordering ordering)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(ordering), ordering);
-      
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(ordering), ordering);
+
       if (ordering.Expression.NodeType == ExpressionType.Constant || ordering.Expression is SqlLiteralExpression)
       {
-        commandBuilder.Append ("(SELECT ");
-        GenerateTextForOrderByExpression (commandBuilder, ordering.Expression);
-        commandBuilder.Append (")");
+        commandBuilder.Append("(SELECT ");
+        GenerateTextForOrderByExpression(commandBuilder, ordering.Expression);
+        commandBuilder.Append(")");
       }
       else
-        GenerateTextForOrderByExpression (commandBuilder, ordering.Expression);
+        GenerateTextForOrderByExpression(commandBuilder, ordering.Expression);
 
-      commandBuilder.AppendFormat (string.Format (" {0}", ordering.OrderingDirection.ToString ().ToUpper ()));
+      commandBuilder.AppendFormat(string.Format(" {0}", ordering.OrderingDirection.ToString().ToUpper()));
     }
 
     public virtual void GenerateTextForSqlStatement (ISqlCommandBuilder commandBuilder, SqlStatement sqlStatement)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(sqlStatement), sqlStatement);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatement), sqlStatement);
 
-      var sqlStatementTextGenerator = new SqlStatementTextGenerator (this);
-      sqlStatementTextGenerator.Build (sqlStatement, commandBuilder, false);
+      var sqlStatementTextGenerator = new SqlStatementTextGenerator(this);
+      sqlStatementTextGenerator.Build(sqlStatement, commandBuilder, false);
     }
 
     public virtual void GenerateTextForOuterSqlStatement (ISqlCommandBuilder commandBuilder, SqlStatement sqlStatement)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(sqlStatement), sqlStatement);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatement), sqlStatement);
 
-      var sqlStatementTextGenerator = new SqlStatementTextGenerator (this);
-      sqlStatementTextGenerator.Build (sqlStatement, commandBuilder, true);
+      var sqlStatementTextGenerator = new SqlStatementTextGenerator(this);
+      sqlStatementTextGenerator.Build(sqlStatement, commandBuilder, true);
     }
 
     protected virtual void GenerateTextForNonSelectExpression (ISqlCommandBuilder commandBuilder, Expression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      SqlGeneratingExpressionVisitor.GenerateSql (expression, commandBuilder, this);
+      SqlGeneratingExpressionVisitor.GenerateSql(expression, commandBuilder, this);
     }
   }
 }

@@ -31,23 +31,23 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
     private readonly ReadOnlyCollection<SqlColumnExpression> _columns;
 
     public SqlEntityDefinitionExpression (
-        Type entityType, 
-        string tableAlias, 
-        string entityName, 
-        Func<SqlEntityExpression, Expression> identityExpressionGenerator, 
+        Type entityType,
+        string tableAlias,
+        string entityName,
+        Func<SqlEntityExpression, Expression> identityExpressionGenerator,
         params SqlColumnExpression[] projectionColumns)
-      : base (entityType, tableAlias, entityName, identityExpressionGenerator)
+      : base(entityType, tableAlias, entityName, identityExpressionGenerator)
     {
-      ArgumentUtility.CheckNotNull (nameof(projectionColumns), projectionColumns);
+      ArgumentUtility.CheckNotNull(nameof(projectionColumns), projectionColumns);
 
-      _columns = Array.AsReadOnly (projectionColumns);
+      _columns = Array.AsReadOnly(projectionColumns);
     }
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      var newColumns = visitor.VisitAndConvert (Columns, "VisitChildren");
+      var newColumns = visitor.VisitAndConvert(Columns, "VisitChildren");
       if (newColumns != Columns)
-        return new SqlEntityDefinitionExpression (Type, TableAlias, null, IdentityExpressionGenerator, newColumns.ToArray ());
+        return new SqlEntityDefinitionExpression(Type, TableAlias, null, IdentityExpressionGenerator, newColumns.ToArray());
       else
         return this;
     }
@@ -59,28 +59,28 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public override SqlColumnExpression GetColumn (Type type, string columnName, bool isPrimaryKeyColumn)
     {
-      return new SqlColumnDefinitionExpression (type, TableAlias, columnName, isPrimaryKeyColumn);
+      return new SqlColumnDefinitionExpression(type, TableAlias, columnName, isPrimaryKeyColumn);
     }
 
     public override SqlEntityExpression Update (Type itemType, string tableAlias, string entityName)
     {
-      return new SqlEntityDefinitionExpression (itemType, tableAlias, entityName, IdentityExpressionGenerator, Columns.ToArray ());
+      return new SqlEntityDefinitionExpression(itemType, tableAlias, entityName, IdentityExpressionGenerator, Columns.ToArray());
     }
 
     public override SqlEntityExpression UpdateColumns (IEnumerable<SqlColumnExpression> columns)
     {
-      return new SqlEntityDefinitionExpression (Type, TableAlias, Name, IdentityExpressionGenerator, columns.ToArray());
+      return new SqlEntityDefinitionExpression(Type, TableAlias, Name, IdentityExpressionGenerator, columns.ToArray());
     }
 
     public override SqlEntityExpression CreateReference (string newTableAlias, Type newType)
     {
-      return new SqlEntityReferenceExpression (newType, newTableAlias, null, this);
+      return new SqlEntityReferenceExpression(newType, newTableAlias, null, this);
     }
 
     public override string ToString ()
     {
-      var entityName = Name != null ? string.Format (" AS [{0}]", Name) : string.Empty;
-      return string.Format ("[{0}]{1}", TableAlias, entityName);
+      var entityName = Name != null ? string.Format(" AS [{0}]", Name) : string.Empty;
+      return string.Format("[{0}]{1}", TableAlias, entityName);
     }
   }
 }

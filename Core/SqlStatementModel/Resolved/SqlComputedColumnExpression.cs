@@ -28,11 +28,11 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
   {
     public static SqlComputedColumnExpression CreateConstant (object value, Type type, string owningTableAlias, string columnName, bool isPrimaryKey)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      ArgumentUtility.CheckNotNull (nameof(owningTableAlias), owningTableAlias);
-      ArgumentUtility.CheckNotNull (nameof(columnName), columnName);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(owningTableAlias), owningTableAlias);
+      ArgumentUtility.CheckNotNull(nameof(columnName), columnName);
 
-      return new SqlComputedColumnExpression (
+      return new SqlComputedColumnExpression(
           Constant(value),
           type,
           owningTableAlias,
@@ -43,36 +43,36 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
     public Expression Value { get; }
 
     private SqlComputedColumnExpression (Expression value, Type type, string owningTableAlias, string columnName, bool isPrimaryKey)
-        : base (type, owningTableAlias, columnName, isPrimaryKey)
+        : base(type, owningTableAlias, columnName, isPrimaryKey)
     {
-      ArgumentUtility.CheckNotNull (nameof(value), value);
+      ArgumentUtility.CheckNotNull(nameof(value), value);
 
       Value = value;
     }
 
     public override SqlColumnExpression Update (Type type, string owningTableAlias, string columnName, bool isPrimaryKey)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      ArgumentUtility.CheckNotNull (nameof(owningTableAlias), owningTableAlias);
-      ArgumentUtility.CheckNotNull (nameof(columnName), columnName);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(owningTableAlias), owningTableAlias);
+      ArgumentUtility.CheckNotNull(nameof(columnName), columnName);
 
-      return new SqlComputedColumnExpression (Value, type, owningTableAlias, columnName, isPrimaryKey);
+      return new SqlComputedColumnExpression(Value, type, owningTableAlias, columnName, isPrimaryKey);
     }
 
     protected override Expression Accept (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
       var specificVisitor = visitor as ISqlColumnExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlComputedColumn (this);
+        return specificVisitor.VisitSqlComputedColumn(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
     {
-      return string.Format ("{0} AS [{1}]", Value, ColumnName);
+      return string.Format("{0} AS [{1}]", Value, ColumnName);
     }
   }
 }

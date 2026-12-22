@@ -34,14 +34,14 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Unresolved
 
     public UnresolvedCollectionJoinInfo (Expression sourceExpression, MemberInfo memberInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(sourceExpression), sourceExpression);
-      ArgumentUtility.CheckNotNull (nameof(memberInfo), memberInfo);
+      ArgumentUtility.CheckNotNull(nameof(sourceExpression), sourceExpression);
+      ArgumentUtility.CheckNotNull(nameof(memberInfo), memberInfo);
 
       _memberInfo = memberInfo;
       _sourceExpression = sourceExpression;
 
-      var memberReturnType = ReflectionUtility.GetMemberReturnType (memberInfo);
-      _itemType = ReflectionUtility.GetItemTypeOfClosedGenericIEnumerable (memberReturnType, "memberInfo");
+      var memberReturnType = ReflectionUtility.GetMemberReturnType(memberInfo);
+      _itemType = ReflectionUtility.GetItemTypeOfClosedGenericIEnumerable(memberReturnType, "memberInfo");
     }
 
     public Expression SourceExpression
@@ -61,18 +61,18 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Unresolved
 
     public IJoinInfo Accept (IJoinInfoVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
-      return visitor.VisitUnresolvedCollectionJoinInfo (this);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
+      return visitor.VisitUnresolvedCollectionJoinInfo(this);
     }
 
     public ResolvedJoinInfo GetResolvedJoinInfo ()
     {
-      throw new InvalidOperationException ("This join has not yet been resolved; call the resolution step first.");
+      throw new InvalidOperationException("This join has not yet been resolved; call the resolution step first.");
     }
 
     public override string ToString ()
     {
-      return string.Format ("{0}.{1}", MemberInfo.DeclaringType.Name, MemberInfo.Name);
+      return string.Format("{0}.{1}", MemberInfo.DeclaringType.Name, MemberInfo.Name);
     }
   }
 }

@@ -31,28 +31,28 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
   {
     public IMethodCallTransformer GetTransformer (MethodCallExpression methodCallExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodCallExpression), methodCallExpression);
+      ArgumentUtility.CheckNotNull(nameof(methodCallExpression), methodCallExpression);
 
-      return GetItem (methodCallExpression.Method.Name);
+      return GetItem(methodCallExpression.Method.Name);
     }
-    
+
     public override IMethodCallTransformer GetItem (string key)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(key), key);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(key), key);
 
-      return GetItemExact (key);
+      return GetItemExact(key);
     }
 
     protected override void RegisterForTypes (IEnumerable<Type> itemTypes)
     {
       var supportedMethodsForTypes = from t in itemTypes
-                                     let supportedMethodNamesField = t.GetField ("SupportedMethodNames", BindingFlags.Static | BindingFlags.Public)
+                                     let supportedMethodNamesField = t.GetField("SupportedMethodNames", BindingFlags.Static | BindingFlags.Public)
                                      where supportedMethodNamesField != null
-                                     select new { Generator = t, MethodNames = (IEnumerable<string>) supportedMethodNamesField.GetValue (null) };
+                                     select new { Generator = t, MethodNames = (IEnumerable<string>)supportedMethodNamesField.GetValue(null) };
 
       foreach (var supportedMethodsForType in supportedMethodsForTypes)
-        Register (supportedMethodsForType.MethodNames, (IMethodCallTransformer) Activator.CreateInstance (supportedMethodsForType.Generator));
+        Register(supportedMethodsForType.MethodNames, (IMethodCallTransformer)Activator.CreateInstance(supportedMethodsForType.Generator));
     }
-    
+
   }
 }

@@ -41,79 +41,79 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [SetUp]
     public void SetUp ()
     {
-      _stageMock = new Mock<ISqlGenerationStage> (MockBehavior.Strict);
+      _stageMock = new Mock<ISqlGenerationStage>(MockBehavior.Strict);
       _commandBuilder = new SqlCommandBuilder();
-      _generator = new TestableSqlTableAndJoinTextGenerator (_commandBuilder, _stageMock.Object);
+      _generator = new TestableSqlTableAndJoinTextGenerator(_commandBuilder, _stageMock.Object);
     }
 
     [Test]
     public void GenerateSql_ForTable ()
     {
       var sqlTable = SqlStatementModelObjectMother.CreateSqlTable_WithUnresolvedTableInfo();
-      sqlTable.TableInfo = new ResolvedSimpleTableInfo (typeof (int), "Table", "t");
-      SqlTableAndJoinTextGenerator.GenerateSql (sqlTable, _commandBuilder, _stageMock.Object, true);
+      sqlTable.TableInfo = new ResolvedSimpleTableInfo(typeof(int), "Table", "t");
+      SqlTableAndJoinTextGenerator.GenerateSql(sqlTable, _commandBuilder, _stageMock.Object, true);
 
-      Assert.That (_commandBuilder.GetCommandText(), Is.EqualTo ("[Table] AS [t]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[Table] AS [t]"));
     }
 
     [Test]
     public void GenerateSql_ForSeveralTables ()
     {
-      var sqlTable1 = SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo ("Table1", "t1");
-      var sqlTable2 = SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo ("Table2", "t2");
-      var sqlTable3 = SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo ("Table3", "t3");
-      SqlTableAndJoinTextGenerator.GenerateSql (sqlTable1, _commandBuilder, _stageMock.Object, true);
-      SqlTableAndJoinTextGenerator.GenerateSql (sqlTable2, _commandBuilder, _stageMock.Object, false);
-      SqlTableAndJoinTextGenerator.GenerateSql (sqlTable3, _commandBuilder, _stageMock.Object, false);
+      var sqlTable1 = SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo("Table1", "t1");
+      var sqlTable2 = SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo("Table2", "t2");
+      var sqlTable3 = SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo("Table3", "t3");
+      SqlTableAndJoinTextGenerator.GenerateSql(sqlTable1, _commandBuilder, _stageMock.Object, true);
+      SqlTableAndJoinTextGenerator.GenerateSql(sqlTable2, _commandBuilder, _stageMock.Object, false);
+      SqlTableAndJoinTextGenerator.GenerateSql(sqlTable3, _commandBuilder, _stageMock.Object, false);
 
-      Assert.That (_commandBuilder.GetCommandText(), Is.EqualTo ("[Table1] AS [t1] CROSS JOIN [Table2] AS [t2] CROSS JOIN [Table3] AS [t3]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[Table1] AS [t1] CROSS JOIN [Table2] AS [t2] CROSS JOIN [Table3] AS [t3]"));
     }
 
     [Test]
     public void GenerateSql_ForJoinedTable ()
     {
-      var originalTable = new SqlTable (new ResolvedSimpleTableInfo (typeof (Kitchen), "KitchenTable", "t1"), JoinSemantics.Inner);
-      var kitchenCookMember = typeof (Kitchen).GetProperty ("Cook");
-      var joinedTable = originalTable.GetOrAddLeftJoin (CreateResolvedJoinInfo (typeof (Cook), "t1", "ID", "CookTable", "t2", "FK"), kitchenCookMember);
+      var originalTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Kitchen), "KitchenTable", "t1"), JoinSemantics.Inner);
+      var kitchenCookMember = typeof(Kitchen).GetProperty("Cook");
+      var joinedTable = originalTable.GetOrAddLeftJoin(CreateResolvedJoinInfo(typeof(Cook), "t1", "ID", "CookTable", "t2", "FK"), kitchenCookMember);
 
-      joinedTable.JoinInfo = CreateResolvedJoinInfo (typeof (Cook), "t1", "ID", "CookTable", "t2", "FK");
+      joinedTable.JoinInfo = CreateResolvedJoinInfo(typeof(Cook), "t1", "ID", "CookTable", "t2", "FK");
 
       _stageMock
-          .Setup (mock => mock.GenerateTextForJoinCondition (_commandBuilder, ((ResolvedJoinInfo) joinedTable.JoinInfo).JoinCondition))
-          .Callback ((ISqlCommandBuilder commandBuilder, Expression expression) => commandBuilder.Append ("([t1].[ID] = [t2].[FK])"))
+          .Setup(mock => mock.GenerateTextForJoinCondition(_commandBuilder, ((ResolvedJoinInfo)joinedTable.JoinInfo).JoinCondition))
+          .Callback((ISqlCommandBuilder commandBuilder, Expression expression) => commandBuilder.Append("([t1].[ID] = [t2].[FK])"))
           .Verifiable();
 
-      SqlTableAndJoinTextGenerator.GenerateSql (originalTable, _commandBuilder, _stageMock.Object, true);
+      SqlTableAndJoinTextGenerator.GenerateSql(originalTable, _commandBuilder, _stageMock.Object, true);
 
       _stageMock.Verify();
-      Assert.That (
-          _commandBuilder.GetCommandText(), Is.EqualTo ("[KitchenTable] AS [t1] LEFT OUTER JOIN [CookTable] AS [t2] ON ([t1].[ID] = [t2].[FK])"));
+      Assert.That(
+          _commandBuilder.GetCommandText(), Is.EqualTo("[KitchenTable] AS [t1] LEFT OUTER JOIN [CookTable] AS [t2] ON ([t1].[ID] = [t2].[FK])"));
     }
 
     [Test]
     public void GenerateSql_ForJoinedTable_Recursive ()
     {
-      var originalTable = new SqlTable (new ResolvedSimpleTableInfo (typeof (Kitchen), "KitchenTable", "t1"), JoinSemantics.Inner);
-      var memberInfo1 = typeof (Kitchen).GetProperty ("Cook");
-      var memberInfo2 = typeof (Cook).GetProperty ("Substitution");
-      var joinedTable1 = originalTable.GetOrAddLeftJoin (CreateResolvedJoinInfo (typeof (Cook), "t1", "ID", "CookTable", "t2", "FK"), memberInfo1);
-      var joinedTable2 = joinedTable1.GetOrAddLeftJoin (CreateResolvedJoinInfo (typeof (Cook), "t2", "ID2", "CookTable2", "t3", "FK2"), memberInfo2);
+      var originalTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Kitchen), "KitchenTable", "t1"), JoinSemantics.Inner);
+      var memberInfo1 = typeof(Kitchen).GetProperty("Cook");
+      var memberInfo2 = typeof(Cook).GetProperty("Substitution");
+      var joinedTable1 = originalTable.GetOrAddLeftJoin(CreateResolvedJoinInfo(typeof(Cook), "t1", "ID", "CookTable", "t2", "FK"), memberInfo1);
+      var joinedTable2 = joinedTable1.GetOrAddLeftJoin(CreateResolvedJoinInfo(typeof(Cook), "t2", "ID2", "CookTable2", "t3", "FK2"), memberInfo2);
 
       _stageMock
-          .Setup (mock => mock.GenerateTextForJoinCondition (_commandBuilder, ((ResolvedJoinInfo) joinedTable1.JoinInfo).JoinCondition))
-          .Callback ((ISqlCommandBuilder commandBuilder, Expression expression) => commandBuilder.Append ("X"))
+          .Setup(mock => mock.GenerateTextForJoinCondition(_commandBuilder, ((ResolvedJoinInfo)joinedTable1.JoinInfo).JoinCondition))
+          .Callback((ISqlCommandBuilder commandBuilder, Expression expression) => commandBuilder.Append("X"))
           .Verifiable();
       _stageMock
-          .Setup (mock => mock.GenerateTextForJoinCondition (_commandBuilder, ((ResolvedJoinInfo) joinedTable2.JoinInfo).JoinCondition))
-          .Callback ((ISqlCommandBuilder commandBuilder, Expression expression) => commandBuilder.Append ("Y"))
+          .Setup(mock => mock.GenerateTextForJoinCondition(_commandBuilder, ((ResolvedJoinInfo)joinedTable2.JoinInfo).JoinCondition))
+          .Callback((ISqlCommandBuilder commandBuilder, Expression expression) => commandBuilder.Append("Y"))
           .Verifiable();
 
-      SqlTableAndJoinTextGenerator.GenerateSql (originalTable, _commandBuilder, _stageMock.Object, true);
+      SqlTableAndJoinTextGenerator.GenerateSql(originalTable, _commandBuilder, _stageMock.Object, true);
 
       _stageMock.Verify();
-      Assert.That (
+      Assert.That(
           _commandBuilder.GetCommandText(),
-          Is.EqualTo (
+          Is.EqualTo(
               "[KitchenTable] AS [t1] LEFT OUTER JOIN "
               + "[CookTable] AS [t2] ON X LEFT OUTER JOIN "
               + "[CookTable2] AS [t3] ON Y"));
@@ -122,210 +122,210 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateSql_InnerJoinSemantics_FirstTable ()
     {
-      var tableInfo = new ResolvedSimpleTableInfo (typeof (int), "Table", "t");
-      var sqlTable = new SqlTable (tableInfo, JoinSemantics.Inner);
+      var tableInfo = new ResolvedSimpleTableInfo(typeof(int), "Table", "t");
+      var sqlTable = new SqlTable(tableInfo, JoinSemantics.Inner);
 
-      SqlTableAndJoinTextGenerator.GenerateSql (sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: true);
-      
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("[Table] AS [t]"));
+      SqlTableAndJoinTextGenerator.GenerateSql(sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: true);
+
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[Table] AS [t]"));
     }
 
     [Test]
     public void GenerateSql_InnerJoinSemantics_NonFirstTable_SimpleTableInfo ()
     {
-      var tableInfo = new ResolvedSimpleTableInfo (typeof (int), "Table", "t");
-      var sqlTable = new SqlTable (tableInfo, JoinSemantics.Inner);
+      var tableInfo = new ResolvedSimpleTableInfo(typeof(int), "Table", "t");
+      var sqlTable = new SqlTable(tableInfo, JoinSemantics.Inner);
 
-      SqlTableAndJoinTextGenerator.GenerateSql (sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: false);
+      SqlTableAndJoinTextGenerator.GenerateSql(sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: false);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo (" CROSS JOIN [Table] AS [t]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo(" CROSS JOIN [Table] AS [t]"));
     }
 
     [Test]
     public void GenerateSql_InnerJoinSemantics_NonFirstTable_SubstatementTableInfo ()
     {
-      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved (typeof (Cook));
+      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook));
       var tableInfo = new ResolvedSubStatementTableInfo("q0", sqlStatement);
-      var sqlTable = new SqlTable (tableInfo, JoinSemantics.Inner);
+      var sqlTable = new SqlTable(tableInfo, JoinSemantics.Inner);
 
       _stageMock
-        .Setup (mock => mock.GenerateTextForSqlStatement (_commandBuilder, sqlStatement))
+        .Setup(mock => mock.GenerateTextForSqlStatement(_commandBuilder, sqlStatement))
         .Callback((ISqlCommandBuilder commandBuilder, SqlStatement _) => commandBuilder.Append("[Table] AS [t]"))
         .Verifiable();
 
-      SqlTableAndJoinTextGenerator.GenerateSql (sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: false);
+      SqlTableAndJoinTextGenerator.GenerateSql(sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: false);
 
       _stageMock.Verify();
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo (" CROSS APPLY ([Table] AS [t]) AS [q0]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo(" CROSS APPLY ([Table] AS [t]) AS [q0]"));
     }
 
     [Test]
     public void GenerateSql_LeftJoinSemantics_FirstTable ()
     {
-      var tableInfo = new ResolvedSimpleTableInfo (typeof (int), "Table", "t");
-      var sqlTable = new SqlTable (tableInfo, JoinSemantics.Left);
+      var tableInfo = new ResolvedSimpleTableInfo(typeof(int), "Table", "t");
+      var sqlTable = new SqlTable(tableInfo, JoinSemantics.Left);
 
-      SqlTableAndJoinTextGenerator.GenerateSql (sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: true);
+      SqlTableAndJoinTextGenerator.GenerateSql(sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: true);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("(SELECT NULL AS [Empty]) AS [Empty] OUTER APPLY [Table] AS [t]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("(SELECT NULL AS [Empty]) AS [Empty] OUTER APPLY [Table] AS [t]"));
     }
 
     [Test]
     public void GenerateSql_LeftJoinSemantics_NonFirstTable ()
     {
-      var tableInfo = new ResolvedSimpleTableInfo (typeof (int), "Table", "t");
-      var sqlTable = new SqlTable (tableInfo, JoinSemantics.Left);
+      var tableInfo = new ResolvedSimpleTableInfo(typeof(int), "Table", "t");
+      var sqlTable = new SqlTable(tableInfo, JoinSemantics.Left);
 
-      SqlTableAndJoinTextGenerator.GenerateSql (sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: false);
+      SqlTableAndJoinTextGenerator.GenerateSql(sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: false);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo (" OUTER APPLY [Table] AS [t]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo(" OUTER APPLY [Table] AS [t]"));
     }
 
     [Test]
     public void GenerateSql_JoinedTable_WithLeftJoinSemantics ()
     {
-      var condition = Expression.Constant (true);
-      var joinInfo = new ResolvedJoinInfo (new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c"), condition);
+      var condition = Expression.Constant(true);
+      var joinInfo = new ResolvedJoinInfo(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), condition);
 
       var sqlTable = SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo("KitchenTable", "k", JoinSemantics.Inner);
-      sqlTable.GetOrAddLeftJoin (joinInfo, ExpressionHelper.GetMember<Kitchen> (k => k.Cook));
-      
+      sqlTable.GetOrAddLeftJoin(joinInfo, ExpressionHelper.GetMember<Kitchen>(k => k.Cook));
+
       _stageMock
-        .Setup (mock => mock.GenerateTextForJoinCondition (_commandBuilder, condition))
-        .Callback ((ISqlCommandBuilder commandBuilder, Expression expression) => commandBuilder.Append ("condition"))
+        .Setup(mock => mock.GenerateTextForJoinCondition(_commandBuilder, condition))
+        .Callback((ISqlCommandBuilder commandBuilder, Expression expression) => commandBuilder.Append("condition"))
         .Verifiable();
 
-      SqlTableAndJoinTextGenerator.GenerateSql (sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: true);
-      
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("[KitchenTable] AS [k] LEFT OUTER JOIN [CookTable] AS [c] ON condition"));
+      SqlTableAndJoinTextGenerator.GenerateSql(sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: true);
+
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[KitchenTable] AS [k] LEFT OUTER JOIN [CookTable] AS [c] ON condition"));
     }
 
     [Test]
     public void VisitSimpleTableInfo ()
     {
-      var simpleTableInfo = new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c");
+      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c");
 
-      _generator.VisitSimpleTableInfo (simpleTableInfo);
+      _generator.VisitSimpleTableInfo(simpleTableInfo);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("[CookTable] AS [c]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[CookTable] AS [c]"));
     }
 
     [Test]
     public void VisitSimpleTableInfo_FullQualifiedTableNameGetsSplit ()
     {
-      var simpleTableInfo = new ResolvedSimpleTableInfo (typeof (Cook), "TestDomain.dbo.CookTable", "c");
+      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof(Cook), "TestDomain.dbo.CookTable", "c");
 
-      _generator.VisitSimpleTableInfo (simpleTableInfo);
+      _generator.VisitSimpleTableInfo(simpleTableInfo);
 
-      Assert.That (_commandBuilder.GetCommandText(), Is.EqualTo ("[TestDomain].[dbo].[CookTable] AS [c]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[TestDomain].[dbo].[CookTable] AS [c]"));
     }
 
     [Test]
     public void VisitSubStatementTableInfo ()
     {
-      var sqlStatement = new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatement_Resolved (typeof (Cook[])))
+      var sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook[])))
       {
-        DataInfo = new StreamedSequenceInfo (typeof (IQueryable<Cook>), Expression.Constant (new Cook ()))
-      }.GetSqlStatement ();
-      var resolvedSubTableInfo = new ResolvedSubStatementTableInfo ("cook", sqlStatement);
+        DataInfo = new StreamedSequenceInfo(typeof(IQueryable<Cook>), Expression.Constant(new Cook()))
+      }.GetSqlStatement();
+      var resolvedSubTableInfo = new ResolvedSubStatementTableInfo("cook", sqlStatement);
 
       _stageMock
-          .Setup (mock => mock.GenerateTextForSqlStatement (_commandBuilder, sqlStatement))
-          .Callback ((ISqlCommandBuilder commandBuilder, SqlStatement _) => commandBuilder.Append ("XXX"))
+          .Setup(mock => mock.GenerateTextForSqlStatement(_commandBuilder, sqlStatement))
+          .Callback((ISqlCommandBuilder commandBuilder, SqlStatement _) => commandBuilder.Append("XXX"))
           .Verifiable();
 
-      _generator.VisitSubStatementTableInfo (resolvedSubTableInfo);
+      _generator.VisitSubStatementTableInfo(resolvedSubTableInfo);
 
       _stageMock.Verify();
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("(XXX) AS [cook]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("(XXX) AS [cook]"));
     }
 
     [Test]
     public void VisitResolvedJoinedGroupingTableInfo ()
     {
-      var sqlStatement = new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatement_Resolved (typeof (Cook[])))
+      var sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook[])))
       {
-        DataInfo = new StreamedSequenceInfo (typeof (IQueryable<Cook>), Expression.Constant (new Cook ()))
-      }.GetSqlStatement ();
-      var resolvedSubTableInfo = SqlStatementModelObjectMother.CreateResolvedJoinedGroupingTableInfo (sqlStatement);
+        DataInfo = new StreamedSequenceInfo(typeof(IQueryable<Cook>), Expression.Constant(new Cook()))
+      }.GetSqlStatement();
+      var resolvedSubTableInfo = SqlStatementModelObjectMother.CreateResolvedJoinedGroupingTableInfo(sqlStatement);
 
       _stageMock
-          .Setup (mock => mock.GenerateTextForSqlStatement (_commandBuilder, sqlStatement))
-          .Callback ((ISqlCommandBuilder commandBuilder, SqlStatement _) => commandBuilder.Append ("XXX"))
+          .Setup(mock => mock.GenerateTextForSqlStatement(_commandBuilder, sqlStatement))
+          .Callback((ISqlCommandBuilder commandBuilder, SqlStatement _) => commandBuilder.Append("XXX"))
           .Verifiable();
 
-      _generator.VisitSubStatementTableInfo (resolvedSubTableInfo);
+      _generator.VisitSubStatementTableInfo(resolvedSubTableInfo);
 
       _stageMock.Verify();
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("(XXX) AS [cook]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("(XXX) AS [cook]"));
     }
 
     [Test]
     public void VisitResolvedJoinInfo ()
     {
-      var condition = Expression.Constant (true);
-      var resolvedJoinInfo = new ResolvedJoinInfo (new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c"), condition);
+      var condition = Expression.Constant(true);
+      var resolvedJoinInfo = new ResolvedJoinInfo(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), condition);
 
       _stageMock
-        .Setup (mock => mock.GenerateTextForJoinCondition (_commandBuilder, condition))
-        .Callback ((ISqlCommandBuilder commandBuilder, Expression expression) => commandBuilder.Append ("condition"))
+        .Setup(mock => mock.GenerateTextForJoinCondition(_commandBuilder, condition))
+        .Callback((ISqlCommandBuilder commandBuilder, Expression expression) => commandBuilder.Append("condition"))
         .Verifiable();
 
-      _generator.VisitResolvedJoinInfo (resolvedJoinInfo);
+      _generator.VisitResolvedJoinInfo(resolvedJoinInfo);
 
       _stageMock.Verify();
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("[CookTable] AS [c] ON condition"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[CookTable] AS [c] ON condition"));
     }
 
     [Test]
     public void GenerateSql_JoinedTable_WithInnerJoinSemantics ()
     {
-      var condition = Expression.Constant (true);
-      var joinInfo = new ResolvedJoinInfo (new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c"), condition);
+      var condition = Expression.Constant(true);
+      var joinInfo = new ResolvedJoinInfo(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), condition);
 
-      var sqlTable = new SqlTable (new SqlJoinedTable (joinInfo, JoinSemantics.Inner), JoinSemantics.Inner);
+      var sqlTable = new SqlTable(new SqlJoinedTable(joinInfo, JoinSemantics.Inner), JoinSemantics.Inner);
 
-      Assert.That (
-          () => SqlTableAndJoinTextGenerator.GenerateSql (sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: true),
-          Throws.TypeOf<InvalidOperationException>().With.Message.EqualTo ("SqlJoinedTable as TableInfo is not valid at this point."));
+      Assert.That(
+          () => SqlTableAndJoinTextGenerator.GenerateSql(sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: true),
+          Throws.TypeOf<InvalidOperationException>().With.Message.EqualTo("SqlJoinedTable as TableInfo is not valid at this point."));
     }
 
     [Test]
     public void GenerateSql_WithUnresolvedTableInfo_RaisesException ()
     {
       var sqlTable = SqlStatementModelObjectMother.CreateSqlTable_WithUnresolvedTableInfo();
-      Assert.That (
-          () => SqlTableAndJoinTextGenerator.GenerateSql (sqlTable, _commandBuilder, _stageMock.Object, false),
-          Throws.TypeOf<InvalidOperationException>().With.Message.EqualTo ("UnresolvedTableInfo is not valid at this point."));
+      Assert.That(
+          () => SqlTableAndJoinTextGenerator.GenerateSql(sqlTable, _commandBuilder, _stageMock.Object, false),
+          Throws.TypeOf<InvalidOperationException>().With.Message.EqualTo("UnresolvedTableInfo is not valid at this point."));
     }
 
     [Test]
     public void GenerateSql_WithUnresolvedJoinInfo ()
     {
-      var originalTable = new SqlTable (new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
-      var kitchenCookMember = typeof (Kitchen).GetProperty ("Cook");
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Kitchen));
-      var unresolvedJoinInfo = new UnresolvedJoinInfo (entityExpression, kitchenCookMember, JoinCardinality.One);
+      var originalTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner);
+      var kitchenCookMember = typeof(Kitchen).GetProperty("Cook");
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Kitchen));
+      var unresolvedJoinInfo = new UnresolvedJoinInfo(entityExpression, kitchenCookMember, JoinCardinality.One);
 
-      originalTable.GetOrAddLeftJoin (unresolvedJoinInfo, kitchenCookMember);
+      originalTable.GetOrAddLeftJoin(unresolvedJoinInfo, kitchenCookMember);
 
-      Assert.That (
-          () => SqlTableAndJoinTextGenerator.GenerateSql (originalTable, _commandBuilder, _stageMock.Object, false),
-          Throws.TypeOf<InvalidOperationException>().With.Message.EqualTo ("UnresolvedJoinInfo is not valid at this point."));
+      Assert.That(
+          () => SqlTableAndJoinTextGenerator.GenerateSql(originalTable, _commandBuilder, _stageMock.Object, false),
+          Throws.TypeOf<InvalidOperationException>().With.Message.EqualTo("UnresolvedJoinInfo is not valid at this point."));
     }
 
     [Test]
     public void GenerateSql_WithUnresolvedCollectionJoinInfo ()
     {
-      var originalTable = new SqlTable (new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
-      var memberInfo = typeof (Restaurant).GetProperty ("Cooks");
-      var collectionJoinInfo = new UnresolvedCollectionJoinInfo (Expression.Constant (new Cook[] { }), memberInfo);
+      var originalTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner);
+      var memberInfo = typeof(Restaurant).GetProperty("Cooks");
+      var collectionJoinInfo = new UnresolvedCollectionJoinInfo(Expression.Constant(new Cook[] { }), memberInfo);
 
-      originalTable.GetOrAddLeftJoin (collectionJoinInfo, memberInfo);
+      originalTable.GetOrAddLeftJoin(collectionJoinInfo, memberInfo);
 
-      Assert.That (
-          () => SqlTableAndJoinTextGenerator.GenerateSql (originalTable, _commandBuilder, _stageMock.Object, false),
-          Throws.TypeOf<InvalidOperationException>().With.Message.EqualTo ("UnresolvedCollectionJoinInfo is not valid at this point."));
+      Assert.That(
+          () => SqlTableAndJoinTextGenerator.GenerateSql(originalTable, _commandBuilder, _stageMock.Object, false),
+          Throws.TypeOf<InvalidOperationException>().With.Message.EqualTo("UnresolvedCollectionJoinInfo is not valid at this point."));
     }
 
     [Test]
@@ -333,18 +333,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     {
       var tableInfo = SqlStatementModelObjectMother.CreateUnresolvedGroupReferenceTableInfo();
 
-      Assert.That (
-          () => SqlTableAndJoinTextGenerator.GenerateSql (new SqlTable (tableInfo, JoinSemantics.Inner), _commandBuilder, _stageMock.Object, false),
-          Throws.TypeOf<InvalidOperationException>().With.Message.EqualTo ("UnresolvedGroupReferenceTableInfo is not valid at this point."));
+      Assert.That(
+          () => SqlTableAndJoinTextGenerator.GenerateSql(new SqlTable(tableInfo, JoinSemantics.Inner), _commandBuilder, _stageMock.Object, false),
+          Throws.TypeOf<InvalidOperationException>().With.Message.EqualTo("UnresolvedGroupReferenceTableInfo is not valid at this point."));
     }
 
     private ResolvedJoinInfo CreateResolvedJoinInfo (
         Type type, string originalTableAlias, string leftSideKeyName, string joinedTableName, string joinedTableAlias, string rightSideKeyName)
     {
-      var foreignTableSource = new ResolvedSimpleTableInfo (type, joinedTableName, joinedTableAlias);
-      var primaryColumn = new SqlColumnDefinitionExpression (typeof (int), originalTableAlias, leftSideKeyName, false);
-      var foreignColumn = new SqlColumnDefinitionExpression (typeof (int), joinedTableAlias, rightSideKeyName, false);
-      return new ResolvedJoinInfo (foreignTableSource, Expression.Equal (primaryColumn, foreignColumn));
+      var foreignTableSource = new ResolvedSimpleTableInfo(type, joinedTableName, joinedTableAlias);
+      var primaryColumn = new SqlColumnDefinitionExpression(typeof(int), originalTableAlias, leftSideKeyName, false);
+      var foreignColumn = new SqlColumnDefinitionExpression(typeof(int), joinedTableAlias, rightSideKeyName, false);
+      return new ResolvedJoinInfo(foreignTableSource, Expression.Equal(primaryColumn, foreignColumn));
     }
   }
 }

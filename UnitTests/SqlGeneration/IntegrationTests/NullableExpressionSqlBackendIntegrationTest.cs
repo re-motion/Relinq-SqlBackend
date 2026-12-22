@@ -27,10 +27,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void HasValue ()
     {
-      CheckQuery (
+      CheckQuery(
           from k in Kitchens select k.LastCleaningDay.HasValue,
           "SELECT CONVERT(BIT, CASE WHEN ([t0].[LastCleaningDay] IS NOT NULL) THEN 1 ELSE 0 END) AS [value] FROM [KitchenTable] AS [t0]");
-      CheckQuery (
+      CheckQuery(
           from k in Kitchens select !k.LastCleaningDay.HasValue,
           "SELECT CONVERT(BIT, CASE WHEN NOT ([t0].[LastCleaningDay] IS NOT NULL) THEN 1 ELSE 0 END) AS [value] FROM [KitchenTable] AS [t0]");
     }
@@ -38,7 +38,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void Value ()
     {
-      CheckQuery (
+      CheckQuery(
           from k in Kitchens select k.LastCleaningDay.Value,
           "SELECT [t0].[LastCleaningDay] AS [value] FROM [KitchenTable] AS [t0]");
     }

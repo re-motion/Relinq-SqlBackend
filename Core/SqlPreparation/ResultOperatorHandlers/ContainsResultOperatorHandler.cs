@@ -30,22 +30,22 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
   {
     public override void HandleResultOperator (ContainsResultOperator resultOperator, SqlStatementBuilder sqlStatementBuilder, UniqueIdentifierGenerator generator, ISqlPreparationStage stage, ISqlPreparationContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(resultOperator), resultOperator);
-      ArgumentUtility.CheckNotNull (nameof(sqlStatementBuilder), sqlStatementBuilder);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(resultOperator), resultOperator);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatementBuilder), sqlStatementBuilder);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
       var dataInfo = sqlStatementBuilder.DataInfo;
-      var preparedItemExpression = stage.PrepareResultOperatorItemExpression (resultOperator.Item, context);
+      var preparedItemExpression = stage.PrepareResultOperatorItemExpression(resultOperator.Item, context);
       // No name required for the select projection inside of an IN expression
       // (If the expression is a constant collection, a name would even be fatal.)
-      var sqlSubStatement = sqlStatementBuilder.GetStatementAndResetBuilder ();
+      var sqlSubStatement = sqlStatementBuilder.GetStatementAndResetBuilder();
       var subStatementExpression = sqlSubStatement.CreateExpression();
-      
-      sqlStatementBuilder.SelectProjection = new SqlInExpression (preparedItemExpression, subStatementExpression);
-      
-      UpdateDataInfo (resultOperator, sqlStatementBuilder, dataInfo);
+
+      sqlStatementBuilder.SelectProjection = new SqlInExpression(preparedItemExpression, subStatementExpression);
+
+      UpdateDataInfo(resultOperator, sqlStatementBuilder, dataInfo);
     }
   }
 }

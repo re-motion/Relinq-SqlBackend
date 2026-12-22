@@ -44,53 +44,53 @@ namespace Remotion.Linq.IntegrationTests.CSharp.MiscTests
     [Test]
     public void AddYears ()
     {
-      var query = DB.Orders.Select (
+      var query = DB.Orders.Select(
           o => new
             {
-              One = o.RequiredDate.Value.AddYears (1),
-              Two = o.RequiredDate.Value.AddYears (-1),
-              Three = o.RequiredDate.Value.AddYears (1501),
-              Four = o.RequiredDate.Value.AddYears (-201),
-              Five = o.RequiredDate.Value.AddYears (8000),
-              Six = o.RequiredDate.Value.AddYears (-200),
-              Seven = o.RequiredDate.Value.AddYears (o.OrderID % 1000),
+              One = o.RequiredDate.Value.AddYears(1),
+              Two = o.RequiredDate.Value.AddYears(-1),
+              Three = o.RequiredDate.Value.AddYears(1501),
+              Four = o.RequiredDate.Value.AddYears(-201),
+              Five = o.RequiredDate.Value.AddYears(8000),
+              Six = o.RequiredDate.Value.AddYears(-200),
+              Seven = o.RequiredDate.Value.AddYears(o.OrderID % 1000),
             });
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void AddMonths ()
     {
-      var query = DB.Orders.Select (
+      var query = DB.Orders.Select(
           o => new
             {
-              One = o.RequiredDate.Value.AddMonths (1),
-              Two = o.RequiredDate.Value.AddMonths (-1),
-              Three = o.RequiredDate.Value.AddMonths (1501),
-              Four = o.RequiredDate.Value.AddMonths (-1501),
-              Five = o.RequiredDate.Value.AddMonths (50073),
-              Six = o.RequiredDate.Value.AddMonths (-2073),
-              Seven = o.RequiredDate.Value.AddMonths (o.OrderID),
+              One = o.RequiredDate.Value.AddMonths(1),
+              Two = o.RequiredDate.Value.AddMonths(-1),
+              Three = o.RequiredDate.Value.AddMonths(1501),
+              Four = o.RequiredDate.Value.AddMonths(-1501),
+              Five = o.RequiredDate.Value.AddMonths(50073),
+              Six = o.RequiredDate.Value.AddMonths(-2073),
+              Seven = o.RequiredDate.Value.AddMonths(o.OrderID),
             });
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void AddDays ()
     {
-      var query = DB.Orders.Select (
+      var query = DB.Orders.Select(
           o => new
             {
-              One = o.RequiredDate.Value.AddDays (1),
-              Two = o.RequiredDate.Value.AddDays (-1),
-              Three = o.RequiredDate.Value.AddDays (1501),
-              Four = o.RequiredDate.Value.AddDays (-1501),
-              Five = o.RequiredDate.Value.AddDays (365114),
-              Six = o.RequiredDate.Value.AddDays (-65114),
-              Seven = o.RequiredDate.Value.AddDays (-365),
-              Eight = o.RequiredDate.Value.AddDays (365),
+              One = o.RequiredDate.Value.AddDays(1),
+              Two = o.RequiredDate.Value.AddDays(-1),
+              Three = o.RequiredDate.Value.AddDays(1501),
+              Four = o.RequiredDate.Value.AddDays(-1501),
+              Five = o.RequiredDate.Value.AddDays(365114),
+              Six = o.RequiredDate.Value.AddDays(-65114),
+              Seven = o.RequiredDate.Value.AddDays(-365),
+              Eight = o.RequiredDate.Value.AddDays(365),
             });
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

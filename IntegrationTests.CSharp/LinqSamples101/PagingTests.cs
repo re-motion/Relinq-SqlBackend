@@ -53,10 +53,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
                   from c in DB.Customers
                   orderby c.ContactName
                   select c)
-          .Skip (50)
-          .Take (10);
+          .Skip(50)
+          .Take(10);
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -73,9 +73,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
                   where p.ProductID > 50
                   orderby p.ProductID
                   select p)
-          .Take (10);
+          .Take(10);
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
   }
 }

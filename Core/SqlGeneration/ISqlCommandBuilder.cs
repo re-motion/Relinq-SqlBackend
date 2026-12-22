@@ -28,7 +28,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
   public interface ISqlCommandBuilder
   {
     ParameterExpression InMemoryProjectionRowParameter { get; }
-    
+
     CommandParameter CreateParameter (object value);
     CommandParameter GetOrCreateParameter (ConstantExpression constantExpression);
 
@@ -42,7 +42,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     void SetInMemoryProjectionBody (Expression body);
     Expression GetInMemoryProjectionBody ();
- 
+
     string GetCommandText ();
     CommandParameter[] GetCommandParameters ();
     SqlCommandData GetCommand ();

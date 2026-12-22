@@ -35,11 +35,11 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         ISetOperationReconciliationContext reconciliationContext,
         IMappingResolutionStage stage)
     {
-      ArgumentUtility.CheckNotNull (nameof(reconciliationContext), reconciliationContext);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(reconciliationContext), reconciliationContext);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
 
-      var visitor = new SetOperationReconciliationVisitor (reconciliationContext, stage);
-      return visitor.Visit (expression);
+      var visitor = new SetOperationReconciliationVisitor(reconciliationContext, stage);
+      return visitor.Visit(expression);
     }
 
     private readonly ISetOperationReconciliationContext _reconciliationContext;
@@ -49,8 +49,8 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         ISetOperationReconciliationContext reconciliationContext,
         IMappingResolutionStage stage)
     {
-      ArgumentUtility.CheckNotNull (nameof(reconciliationContext), reconciliationContext);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(reconciliationContext), reconciliationContext);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
 
       _reconciliationContext = reconciliationContext;
       _stage = stage;
@@ -58,23 +58,23 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public Expression VisitSqlEntity (SqlEntityExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      return _reconciliationContext.IsReconciliationRequired (expression)
-          ? _stage.ApplySetOperationReconciliationContext (expression, _reconciliationContext)
+      return _reconciliationContext.IsReconciliationRequired(expression)
+          ? _stage.ApplySetOperationReconciliationContext(expression, _reconciliationContext)
           : expression;
     }
 
     public Expression VisitSqlColumn (SqlColumnExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       return expression;
     }
 
     public Expression VisitSqlEntityConstant (SqlEntityConstantExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       return expression;
     }

@@ -30,22 +30,22 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void SupportedMethods ()
     {
-      Assert.That (LowerMethodCallTransformer.SupportedMethods.Contains (typeof (string).GetMethod("ToLower", new Type[0])), Is.True);
+      Assert.That(LowerMethodCallTransformer.SupportedMethods.Contains(typeof(string).GetMethod("ToLower", new Type[0])), Is.True);
     }
 
     [Test]
     public void Transform ()
     {
-      var method = typeof (string).GetMethod ("ToLower", new Type[] { });
-      var objectExpression = Expression.Constant ("Test");
-      var expression = Expression.Call (objectExpression, method);
+      var method = typeof(string).GetMethod("ToLower", new Type[] { });
+      var objectExpression = Expression.Constant("Test");
+      var expression = Expression.Call(objectExpression, method);
       var transformer = new LowerMethodCallTransformer();
-      var result = transformer.Transform (expression);
+      var result = transformer.Transform(expression);
 
-      Assert.That (result, Is.InstanceOf (typeof (SqlFunctionExpression)));
-      Assert.That (result.Type, Is.EqualTo (typeof (string)));
-      Assert.That (((SqlFunctionExpression) result).SqlFunctioName, Is.EqualTo ("LOWER"));
-      Assert.That (((SqlFunctionExpression) result).Args[0], Is.EqualTo (objectExpression));
+      Assert.That(result, Is.InstanceOf(typeof(SqlFunctionExpression)));
+      Assert.That(result.Type, Is.EqualTo(typeof(string)));
+      Assert.That(((SqlFunctionExpression)result).SqlFunctioName, Is.EqualTo("LOWER"));
+      Assert.That(((SqlFunctionExpression)result).Args[0], Is.EqualTo(objectExpression));
     }
   }
 }

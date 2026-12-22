@@ -21,10 +21,10 @@ using System.Data.Linq.Mapping;
 
 namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
 {
-  [Database (Name = "DATACONTEXT")]
+  [Database(Name = "DATACONTEXT")]
   internal class DataContextTestClass : DataContext
   {
-    private static readonly MappingSource mappingSource = new AttributeMappingSource ();
+    private static readonly MappingSource mappingSource = new AttributeMappingSource();
 
     #region constructors
 
@@ -33,22 +33,22 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
     }
 
     public DataContextTestClass (string connection)
-      : base (connection, mappingSource)
+      : base(connection, mappingSource)
     {
     }
 
     #endregion
 
     #region inner classes
-    
-    [Table (Name = "dbo.Customers")]
+
+    [Table(Name = "dbo.Customers")]
     public class Customer
     {
       private string _CustomerID;
       private string _CompanyName;
-      private readonly EntitySet<Order> _Orders = new EntitySet<Order> ();
+      private readonly EntitySet<Order> _Orders = new EntitySet<Order>();
 
-      [Column (Storage = "_CustomerID", DbType = "NChar(5) NOT NULL", CanBeNull = false, IsPrimaryKey = true)]
+      [Column(Storage = "_CustomerID", DbType = "NChar(5) NOT NULL", CanBeNull = false, IsPrimaryKey = true)]
       public string CustomerID
       {
         get { return _CustomerID; }
@@ -58,18 +58,18 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
         }
       }
 
-      [Column (Storage = "_CompanyName", DbType = "NVarChar(40) NOT NULL", CanBeNull = false)]
+      [Column(Storage = "_CompanyName", DbType = "NVarChar(40) NOT NULL", CanBeNull = false)]
       public string CompanyName
       {
         get { return _CompanyName; }
         set { _CompanyName = value; }
       }
 
-      [Association (Name = "Customer_Order", Storage = "_Orders", OtherKey = "CustomerID")]
+      [Association(Name = "Customer_Order", Storage = "_Orders", OtherKey = "CustomerID")]
       public EntitySet<Order> Orders
       {
         get { return _Orders; }
-        set { _Orders.Assign (value); }
+        set { _Orders.Assign(value); }
       }
 
       public override bool Equals (object obj)
@@ -77,10 +77,10 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
         if (!(obj is Customer))
           return false;
 
-        return Equals ((Customer) obj);
+        return Equals((Customer)obj);
       }
 
-      private bool Equals(Customer customer)
+      private bool Equals (Customer customer)
       {
         return customer.CompanyName == CompanyName && customer.Orders == Orders && customer.CustomerID == CustomerID;
       }
@@ -97,17 +97,17 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
       }
     }
 
-    [Table (Name = "dbo.Region")]
+    [Table(Name = "dbo.Region")]
     public class Region
     {
       private int _RegionID;
 
       private string _RegionDescription;
 
-      private readonly EntitySet<Territory> _Territories = new EntitySet<Territory> ();
+      private readonly EntitySet<Territory> _Territories = new EntitySet<Territory>();
 
 
-      [Column (Storage = "_RegionID", DbType = "Int NOT NULL", IsPrimaryKey = true)]
+      [Column(Storage = "_RegionID", DbType = "Int NOT NULL", IsPrimaryKey = true)]
       public int RegionID
       {
         get { return _RegionID; }
@@ -117,7 +117,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
         }
       }
 
-      [Column (Storage = "_RegionDescription", DbType = "NChar(50) NOT NULL", CanBeNull = false)]
+      [Column(Storage = "_RegionDescription", DbType = "NChar(50) NOT NULL", CanBeNull = false)]
       public string RegionDescription
       {
         get { return _RegionDescription; }
@@ -127,21 +127,21 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
         }
       }
 
-      [Association (Name = "Region_Territory", Storage = "_Territories", OtherKey = "RegionID")]
+      [Association(Name = "Region_Territory", Storage = "_Territories", OtherKey = "RegionID")]
       public EntitySet<Territory> Territories
       {
         get { return _Territories; }
-        set { _Territories.Assign (value); }
+        set { _Territories.Assign(value); }
       }
     }
 
-    [Table (Name = "dbo.Territories")]
+    [Table(Name = "dbo.Territories")]
     public class Territory
     {
       private int? _RegionID;
 
       // Added to test a join info involving a nullable key
-      [Column (Storage = "_RegionID", DbType = "Int NULL")]
+      [Column(Storage = "_RegionID", DbType = "Int NULL")]
       public int? RegionID
       {
         get { return _RegionID; }
@@ -149,7 +149,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
       }
     }
 
-    [Table (Name = "dbo.Orders")]
+    [Table(Name = "dbo.Orders")]
     public class Order
     {
       private int _OrderID;
@@ -157,7 +157,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
 
       private EntityRef<Customer> _Customer;
 
-      [Column (Storage = "_OrderID", AutoSync = AutoSync.OnInsert, DbType = "Int NOT NULL IDENTITY", IsPrimaryKey = true, IsDbGenerated = true)]
+      [Column(Storage = "_OrderID", AutoSync = AutoSync.OnInsert, DbType = "Int NOT NULL IDENTITY", IsPrimaryKey = true, IsDbGenerated = true)]
       public int OrderID
       {
         get { return _OrderID; }
@@ -174,7 +174,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
         }
       }
 
-      [Column (Storage = "_CustomerID", DbType = "NChar(5)")]
+      [Column(Storage = "_CustomerID", DbType = "NChar(5)")]
       public string CustomerID
       {
         get { return _CustomerID; }
@@ -195,7 +195,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
         }
       }
 
-      [Association (Name = "Customer_Order", Storage = "_Customer", ThisKey = "CustomerID", IsForeignKey = true)]
+      [Association(Name = "Customer_Order", Storage = "_Customer", ThisKey = "CustomerID", IsForeignKey = true)]
       public Customer Customer
       {
         get { return _Customer.Entity; }
@@ -209,28 +209,28 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
             if ((previousValue != null))
             {
               _Customer.Entity = null;
-              previousValue.Orders.Remove (this);
+              previousValue.Orders.Remove(this);
             }
             _Customer.Entity = value;
             if ((value != null))
             {
-              value.Orders.Add (this);
+              value.Orders.Add(this);
               _CustomerID = value.CustomerID;
             }
             else
-              _CustomerID = default (string);
+              _CustomerID = default(string);
             //this.SendPropertyChanged ("Customer");
           }
         }
       }
     }
 
-    [Table (Name = "dbo.FakeClassWithoutPrimaryKey")]
+    [Table(Name = "dbo.FakeClassWithoutPrimaryKey")]
     public class FakeClassWithoutPrimaryKey
     {
       private string _Name;
 
-      [Column (Storage = "_Name", DbType = "NVarChar(40) NOT NULL", CanBeNull = false, IsPrimaryKey = false)]
+      [Column(Storage = "_Name", DbType = "NVarChar(40) NOT NULL", CanBeNull = false, IsPrimaryKey = false)]
       public string Name
       {
         get { return _Name; }
@@ -238,12 +238,12 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
       }
     }
 
-    [Table (Name = "dbo.FakeClassWithoutInheritanceCodeBase")]
+    [Table(Name = "dbo.FakeClassWithoutInheritanceCodeBase")]
     public class FakeClassWithoutInheritanceCodeBase
     {
       private string _BaseName;
 
-      [Column (Storage = "_BaseName", DbType = "NVarChar(40) NOT NULL", CanBeNull = false, IsPrimaryKey = false)]
+      [Column(Storage = "_BaseName", DbType = "NVarChar(40) NOT NULL", CanBeNull = false, IsPrimaryKey = false)]
       public string BaseName
       {
         get { return _BaseName; }
@@ -251,12 +251,12 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
       }
     }
 
-    [Table (Name = "dbo.FakeClassWithoutInheritanceCode")]
+    [Table(Name = "dbo.FakeClassWithoutInheritanceCode")]
     public class FakeClassWithoutInheritanceCode : FakeClassWithoutInheritanceCodeBase
     {
       private string _Name;
 
-      [Column (Storage = "_Name", DbType = "NVarChar(40) NOT NULL", CanBeNull = false, IsPrimaryKey = false)]
+      [Column(Storage = "_Name", DbType = "NVarChar(40) NOT NULL", CanBeNull = false, IsPrimaryKey = false)]
       public string Name
       {
         get { return _Name; }
@@ -264,13 +264,13 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
       }
     }
 
-    [Table (Name = "dbo.ClassWithCompoundPrimaryKey")]
+    [Table(Name = "dbo.ClassWithCompoundPrimaryKey")]
     public class ClassWithCompoundPrimaryKey
     {
       private int _Key1;
       private string _Key2;
 
-      [Column (Storage = "_Key1", DbType = "Int NOT NULL", IsPrimaryKey = true)]
+      [Column(Storage = "_Key1", DbType = "Int NOT NULL", IsPrimaryKey = true)]
       public int Key1
       {
         get
@@ -280,7 +280,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
         set { _Key1 = value; }
         }
 
-      [Column (Storage = "_Key2", DbType = "NVarChar(20) NOT NULL", CanBeNull = false, IsPrimaryKey = true)]
+      [Column(Storage = "_Key2", DbType = "NVarChar(20) NOT NULL", CanBeNull = false, IsPrimaryKey = true)]
       public string Key2
       {
         get
@@ -291,14 +291,14 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
       }
     }
 
-    [Table (Name = "dbo.ClassWithOneToOneRelation_ForeignKeySide")]
+    [Table(Name = "dbo.ClassWithOneToOneRelation_ForeignKeySide")]
     public class ClassWithOneToOneRelation_ForeignKeySide
     {
       private int _ID;
       private int _VirtualSideID;
       private ClassWithOneToOneRelation_VirtualSide _VirtualSide;
 
-      [Column (Storage = "_ID", DbType = "Int NOT NULL", IsPrimaryKey = true)]
+      [Column(Storage = "_ID", DbType = "Int NOT NULL", IsPrimaryKey = true)]
       public int ID
       {
         get
@@ -308,7 +308,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
         set { _ID = value; }
       }
 
-      [Column (Storage = "_VirtualSideID", DbType = "Int")]
+      [Column(Storage = "_VirtualSideID", DbType = "Int")]
       public int VirtualSideID
       {
         get { return _VirtualSideID; }
@@ -318,7 +318,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
         }
       }
 
-      [Association (Name = "OneToOneRelation", Storage = "_VirtualSide", ThisKey = "VirtualSideID", IsForeignKey = true)]
+      [Association(Name = "OneToOneRelation", Storage = "_VirtualSide", ThisKey = "VirtualSideID", IsForeignKey = true)]
       public ClassWithOneToOneRelation_VirtualSide VirtualSide
       {
         get { return _VirtualSide; }
@@ -326,14 +326,14 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
       }
     }
 
-    [Table (Name = "dbo.ClassWithOneToOneRelation_VirtualSide")]
+    [Table(Name = "dbo.ClassWithOneToOneRelation_VirtualSide")]
     public class ClassWithOneToOneRelation_VirtualSide
     {
       private int _ID;
       private int _OtherMember;
       private ClassWithOneToOneRelation_ForeignKeySide _ForeignKeySide;
 
-      [Column (Storage = "_ID", DbType = "Int NOT NULL", IsPrimaryKey = true)]
+      [Column(Storage = "_ID", DbType = "Int NOT NULL", IsPrimaryKey = true)]
       public int ID
       {
         get
@@ -343,14 +343,14 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
         set { _ID = value; }
       }
 
-      [Association (Name = "OneToOneRelation", Storage = "_ForeignKeySide", IsForeignKey = false)]
+      [Association(Name = "OneToOneRelation", Storage = "_ForeignKeySide", IsForeignKey = false)]
       public ClassWithOneToOneRelation_ForeignKeySide ForeignKeySide
       {
         get { return _ForeignKeySide; }
         set { _ForeignKeySide = value; }
       }
 
-      [Column (Storage = "_OtherMember", DbType = "Int NOT NULL")]
+      [Column(Storage = "_OtherMember", DbType = "Int NOT NULL")]
       public int OtherMember
       {
         get

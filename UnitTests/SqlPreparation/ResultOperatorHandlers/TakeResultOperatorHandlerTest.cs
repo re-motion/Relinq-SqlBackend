@@ -45,64 +45,64 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       base.SetUp();
 
       _stage = CreateDefaultSqlPreparationStage();
-      _handler = new TakeResultOperatorHandler ();
-      _sqlStatementBuilder = new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatement ())
+      _handler = new TakeResultOperatorHandler();
+      _sqlStatementBuilder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement())
       {
-        DataInfo = new StreamedSequenceInfo (typeof (Cook[]), Expression.Constant (new Cook ()))
+        DataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook()))
       };
-      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext ();
+      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
     }
 
     [Test]
     public void HandleResultOperator_ConstantExpression ()
     {
-      var takeExpression = Expression.Constant (2);
-      var resultOperator = new TakeResultOperator (takeExpression);
+      var takeExpression = Expression.Constant(2);
+      var resultOperator = new TakeResultOperator(takeExpression);
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
 
-      Assert.That (((SqlLiteralExpression) _sqlStatementBuilder.TopExpression).Value, Is.EqualTo (2));
-      Assert.That (_sqlStatementBuilder.DataInfo, Is.TypeOf (typeof (StreamedSequenceInfo)));
-      Assert.That (((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo (typeof (IQueryable<>).MakeGenericType (typeof (Cook))));
+      Assert.That(((SqlLiteralExpression)_sqlStatementBuilder.TopExpression).Value, Is.EqualTo(2));
+      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
+      Assert.That(((StreamedSequenceInfo)_sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(Cook))));
     }
 
     [Test]
     public void HandleResultOperator_NoConstantExpression ()
     {
-      var takeExpression = new SqlColumnDefinitionExpression (typeof (int), "c", "ID", true);
-      var resultOperator = new TakeResultOperator (takeExpression);
+      var takeExpression = new SqlColumnDefinitionExpression(typeof(int), "c", "ID", true);
+      var resultOperator = new TakeResultOperator(takeExpression);
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
 
-      Assert.That ( _sqlStatementBuilder.TopExpression, Is.SameAs (takeExpression));
-      Assert.That (_sqlStatementBuilder.DataInfo, Is.TypeOf (typeof (StreamedSequenceInfo)));
-      Assert.That (((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo (typeof (IQueryable<>).MakeGenericType (typeof (Cook))));
+      Assert.That( _sqlStatementBuilder.TopExpression, Is.SameAs(takeExpression));
+      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
+      Assert.That(((StreamedSequenceInfo)_sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(Cook))));
     }
 
     [Test]
     public void HandleResultOperator_TakeAfterTopExpression ()
     {
-      _sqlStatementBuilder.TopExpression = Expression.Constant ("top");
+      _sqlStatementBuilder.TopExpression = Expression.Constant("top");
 
-      var takeExpression = Expression.Constant (2);
-      var resultOperator = new TakeResultOperator (takeExpression);
+      var takeExpression = Expression.Constant(2);
+      var resultOperator = new TakeResultOperator(takeExpression);
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
 
-      AssertStatementWasMovedToSubStatement (_sqlStatementBuilder);
+      AssertStatementWasMovedToSubStatement(_sqlStatementBuilder);
     }
 
     [Test]
     public void HandleResultOperator_TakeAfterGroupExpression ()
     {
-      _sqlStatementBuilder.TopExpression = Expression.Constant ("group");
+      _sqlStatementBuilder.TopExpression = Expression.Constant("group");
 
-      var takeExpression = Expression.Constant (2);
-      var resultOperator = new TakeResultOperator (takeExpression);
+      var takeExpression = Expression.Constant(2);
+      var resultOperator = new TakeResultOperator(takeExpression);
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
 
-      AssertStatementWasMovedToSubStatement (_sqlStatementBuilder);
+      AssertStatementWasMovedToSubStatement(_sqlStatementBuilder);
     }
 
     [Test]
@@ -110,31 +110,31 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     {
       _sqlStatementBuilder.SetOperationCombinedStatements.Add(SqlStatementModelObjectMother.CreateSetOperationCombinedStatement());
 
-      var takeExpression = Expression.Constant (2);
-      var resultOperator = new TakeResultOperator (takeExpression);
+      var takeExpression = Expression.Constant(2);
+      var resultOperator = new TakeResultOperator(takeExpression);
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
 
-      AssertStatementWasMovedToSubStatement (_sqlStatementBuilder);
+      AssertStatementWasMovedToSubStatement(_sqlStatementBuilder);
     }
 
     [Test]
     public void HandleResultOperator_TakeAfterSkipExpression ()
     {
       _sqlStatementBuilder.WhereCondition = null;
-      _sqlStatementBuilder.RowNumberSelector = Expression.Constant (5);
-      _sqlStatementBuilder.CurrentRowNumberOffset = Expression.Constant (3);
+      _sqlStatementBuilder.RowNumberSelector = Expression.Constant(5);
+      _sqlStatementBuilder.CurrentRowNumberOffset = Expression.Constant(3);
 
-      var takeExpression = Expression.Constant (2);
-      var resultOperator = new TakeResultOperator (takeExpression);
+      var takeExpression = Expression.Constant(2);
+      var resultOperator = new TakeResultOperator(takeExpression);
 
-      _handler.HandleResultOperator (resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
+      _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
 
-      var expectedWhereCondition = Expression.LessThanOrEqual (
-          _sqlStatementBuilder.RowNumberSelector, Expression.Add (_sqlStatementBuilder.CurrentRowNumberOffset, resultOperator.Count));
+      var expectedWhereCondition = Expression.LessThanOrEqual(
+          _sqlStatementBuilder.RowNumberSelector, Expression.Add(_sqlStatementBuilder.CurrentRowNumberOffset, resultOperator.Count));
 
-      Assert.That (_sqlStatementBuilder.SqlTables.Count, Is.EqualTo (1));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedWhereCondition, _sqlStatementBuilder.WhereCondition);
+      Assert.That(_sqlStatementBuilder.SqlTables.Count, Is.EqualTo(1));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedWhereCondition, _sqlStatementBuilder.WhereCondition);
     }
 
   }

@@ -31,31 +31,31 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [SetUp]
     public void SetUp ()
     {
-      _rowParameter = Expression.Parameter (typeof (IDatabaseResultRow), "row");
+      _rowParameter = Expression.Parameter(typeof(IDatabaseResultRow), "row");
     }
 
     [Test]
     public void GetInMemoryProjection_NoConversionRequired ()
     {
-      var body = Expression.Constant (0);
-      var sqlCommandData = new SqlCommandData ("T", new CommandParameter[0], _rowParameter, body);
+      var body = Expression.Constant(0);
+      var sqlCommandData = new SqlCommandData("T", new CommandParameter[0], _rowParameter, body);
 
-      var result = sqlCommandData.GetInMemoryProjection<int> ();
+      var result = sqlCommandData.GetInMemoryProjection<int>();
 
-      var expectedExpression = Expression.Lambda<Func<IDatabaseResultRow, int>> (body, _rowParameter);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedExpression, result);
+      var expectedExpression = Expression.Lambda<Func<IDatabaseResultRow, int>>(body, _rowParameter);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
 
     [Test]
     public void GetInMemoryProjection_ConversionRequired ()
     {
-      var body = Expression.Constant (0);
-      var sqlCommandData = new SqlCommandData ("T", new CommandParameter[0], _rowParameter, body);
+      var body = Expression.Constant(0);
+      var sqlCommandData = new SqlCommandData("T", new CommandParameter[0], _rowParameter, body);
 
-      var result = sqlCommandData.GetInMemoryProjection<object> ();
+      var result = sqlCommandData.GetInMemoryProjection<object>();
 
-      var expectedExpression = Expression.Lambda<Func<IDatabaseResultRow, object>> (Expression.Convert (body, typeof (object)), _rowParameter);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedExpression, result);
+      var expectedExpression = Expression.Lambda<Func<IDatabaseResultRow, object>>(Expression.Convert(body, typeof(object)), _rowParameter);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
   }
 }

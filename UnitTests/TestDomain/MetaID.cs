@@ -32,27 +32,27 @@ namespace Remotion.Linq.SqlBackend.UnitTests.TestDomain
 
     public override bool Equals (object obj)
     {
-      return base.Equals (obj);
+      return base.Equals(obj);
     }
 
     public override int GetHashCode ()
     {
-      return base.GetHashCode ();
+      return base.GetHashCode();
     }
 
     public bool Equals (MetaID other)
     {
-      return Value == other.Value && string.Equals (ClassID, other.ClassID);
+      return Value == other.Value && string.Equals(ClassID, other.ClassID);
     }
 
     public static bool operator == (MetaID left, MetaID right)
     {
-      return left.Equals (right);
+      return left.Equals(right);
     }
 
     public static bool operator != (MetaID left, MetaID right)
     {
-      return !left.Equals (right);
+      return !left.Equals(right);
     }
   }
 }

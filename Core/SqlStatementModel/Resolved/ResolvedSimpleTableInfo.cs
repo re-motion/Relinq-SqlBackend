@@ -32,9 +32,9 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public ResolvedSimpleTableInfo (Type itemType, string tableName, string tableAlias)
     {
-      ArgumentUtility.CheckNotNull (nameof(itemType), itemType);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(tableName), tableName);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(tableAlias), tableAlias);
+      ArgumentUtility.CheckNotNull(nameof(itemType), itemType);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(tableName), tableName);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(tableAlias), tableAlias);
 
       _itemType = itemType;
       _tableName = tableName;
@@ -53,13 +53,13 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public Expression ResolveReference (SqlTableBase sqlTable, IMappingResolver mappingResolver, IMappingResolutionContext context, UniqueIdentifierGenerator generator)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlTable), sqlTable);
-      ArgumentUtility.CheckNotNull (nameof(mappingResolver), mappingResolver);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(sqlTable), sqlTable);
+      ArgumentUtility.CheckNotNull(nameof(mappingResolver), mappingResolver);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
 
-      var entity = (SqlEntityExpression) mappingResolver.ResolveSimpleTableInfo (this, generator);
-      context.AddSqlEntityMapping (entity, sqlTable);
+      var entity = (SqlEntityExpression)mappingResolver.ResolveSimpleTableInfo(this, generator);
+      context.AddSqlEntityMapping(entity, sqlTable);
       return entity;
     }
 
@@ -70,8 +70,8 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public virtual ITableInfo Accept (ITableInfoVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
-      return visitor.VisitSimpleTableInfo (this);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
+      return visitor.VisitSimpleTableInfo(this);
     }
 
     public virtual IResolvedTableInfo GetResolvedTableInfo ()
@@ -81,7 +81,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public override string ToString ()
     {
-      return string.Format ("[{0}] [{1}]", TableName, TableAlias);
+      return string.Format("[{0}] [{1}]", TableName, TableAlias);
     }
   }
 }

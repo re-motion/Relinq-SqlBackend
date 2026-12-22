@@ -56,14 +56,14 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
         Expression currentRowNumberOffset,
         IEnumerable<SetOperationCombinedStatement> setOperationCombinedStatements)
     {
-      ArgumentUtility.CheckNotNull (nameof(dataInfo), dataInfo);
-      ArgumentUtility.CheckNotNull (nameof(selectProjection), selectProjection);
-      ArgumentUtility.CheckNotNull (nameof(sqlTables), sqlTables);
-      ArgumentUtility.CheckNotNull (nameof(orderings), orderings);
-      ArgumentUtility.CheckNotNull (nameof(setOperationCombinedStatements), setOperationCombinedStatements);
-      
-      if (whereCondition != null && whereCondition.Type != typeof (bool))
-        throw ArgumentUtility.CreateArgumentTypeException (nameof(whereCondition), whereCondition.Type, typeof (bool));
+      ArgumentUtility.CheckNotNull(nameof(dataInfo), dataInfo);
+      ArgumentUtility.CheckNotNull(nameof(selectProjection), selectProjection);
+      ArgumentUtility.CheckNotNull(nameof(sqlTables), sqlTables);
+      ArgumentUtility.CheckNotNull(nameof(orderings), orderings);
+      ArgumentUtility.CheckNotNull(nameof(setOperationCombinedStatements), setOperationCombinedStatements);
+
+      if (whereCondition != null && whereCondition.Type != typeof(bool))
+        throw ArgumentUtility.CreateArgumentTypeException(nameof(whereCondition), whereCondition.Type, typeof(bool));
 
       _dataInfo = dataInfo;
       _selectProjection = selectProjection;
@@ -100,7 +100,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     public ReadOnlyCollection<SqlTable> SqlTables
     {
-      get { return Array.AsReadOnly (_sqlTables); }
+      get { return Array.AsReadOnly(_sqlTables); }
     }
 
     public Expression WhereCondition
@@ -116,7 +116,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     // IDEA: When refactoring for full immutability, also change to no longer use Ordering here - it's not immutable!
     public ReadOnlyCollection<Ordering> Orderings
     {
-      get { return Array.AsReadOnly (_orderings); }
+      get { return Array.AsReadOnly(_orderings); }
     }
 
     public Expression RowNumberSelector
@@ -131,12 +131,12 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     public ReadOnlyCollection<SetOperationCombinedStatement> SetOperationCombinedStatements
     {
-      get { return Array.AsReadOnly (_setOperationCombinedStatements); }
+      get { return Array.AsReadOnly(_setOperationCombinedStatements); }
     }
 
     public Expression CreateExpression ()
     {
-      return SqlTables.Count == 0 && !IsDistinctQuery ? SelectProjection : new SqlSubStatementExpression (this);
+      return SqlTables.Count == 0 && !IsDistinctQuery ? SelectProjection : new SqlSubStatementExpression(this);
     }
 
     public override bool Equals (object obj)
@@ -145,7 +145,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
       if (statement == null)
         return false;
 
-      return (_dataInfo.Equals (statement._dataInfo))
+      return (_dataInfo.Equals(statement._dataInfo))
              && (_selectProjection == statement._selectProjection)
              && (_whereCondition == statement._whereCondition)
              && (_topExpression == statement._topExpression)
@@ -155,14 +155,14 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
              && (_groupByExpression == statement._groupByExpression)
              // Note: These items are all compared by reference, which is okay because the visitors take care to reuse the objects if their contents
              // don't change.
-             && (_sqlTables.SequenceEqual (statement._sqlTables))
-             && (_orderings.SequenceEqual (statement._orderings))
+             && (_sqlTables.SequenceEqual(statement._sqlTables))
+             && (_orderings.SequenceEqual(statement._orderings))
              && (_setOperationCombinedStatements.SequenceEqual(statement.SetOperationCombinedStatements));
     }
 
     public override int GetHashCode ()
     {
-      return EqualityUtility.GetRotatedHashCode (
+      return EqualityUtility.GetRotatedHashCode(
           _dataInfo,
           _selectProjection,
           _whereCondition,
@@ -171,14 +171,14 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
           _rowNumberSelector,
           _currentRowNumberOffset,
           _groupByExpression)
-             ^ EqualityUtility.GetRotatedHashCode (_sqlTables)
-             ^ EqualityUtility.GetRotatedHashCode (_orderings)
-             ^ EqualityUtility.GetRotatedHashCode (_setOperationCombinedStatements);
+             ^ EqualityUtility.GetRotatedHashCode(_sqlTables)
+             ^ EqualityUtility.GetRotatedHashCode(_orderings)
+             ^ EqualityUtility.GetRotatedHashCode(_setOperationCombinedStatements);
     }
 
     public override string ToString ()
     {
-      var statementBuilder = new SqlStatementBuilder (this);
+      var statementBuilder = new SqlStatementBuilder(this);
       return statementBuilder.ToString();
     }
   }

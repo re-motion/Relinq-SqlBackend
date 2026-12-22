@@ -6,7 +6,7 @@
 
     public override string GetFullName ()
     {
-      return base.GetFullName () + " (SRV)";
+      return base.GetFullName() + " (SRV)";
     }
   }
 }

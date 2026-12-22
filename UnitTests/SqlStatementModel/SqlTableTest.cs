@@ -35,24 +35,24 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [SetUp]
     public void SetUp ()
     {
-      _oldTableInfo = new ResolvedSimpleTableInfo (typeof (int), "table1", "t");
-      _newTableInfo = new ResolvedSimpleTableInfo (typeof (string), "table2", "s");
-      _sqlTable = new SqlTable (_oldTableInfo, JoinSemantics.Inner);
+      _oldTableInfo = new ResolvedSimpleTableInfo(typeof(int), "table1", "t");
+      _newTableInfo = new ResolvedSimpleTableInfo(typeof(string), "table2", "s");
+      _sqlTable = new SqlTable(_oldTableInfo, JoinSemantics.Inner);
     }
 
     [Test]
     public void SameType ()
     {
-      var newTableInfo = new ResolvedSimpleTableInfo (typeof (int), "table2", "s");
+      var newTableInfo = new ResolvedSimpleTableInfo(typeof(int), "table2", "s");
       _sqlTable.TableInfo = newTableInfo;
 
-      Assert.That (_sqlTable.TableInfo.ItemType, Is.EqualTo (newTableInfo.ItemType));
+      Assert.That(_sqlTable.TableInfo.ItemType, Is.EqualTo(newTableInfo.ItemType));
     }
 
     [Test]
     public void DifferentType ()
     {
-      Assert.That (
+      Assert.That(
           () => _sqlTable.TableInfo = _newTableInfo,
           Throws.ArgumentException);
     }
@@ -60,20 +60,20 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [Test]
     public void JoinSemantic ()
     {
-      var sqlTableWithInnerJoinSemantic = new SqlTable (_oldTableInfo, JoinSemantics.Inner);
-      var sqlTableWithLeftJoinSemantic = new SqlTable (_oldTableInfo, JoinSemantics.Left);
+      var sqlTableWithInnerJoinSemantic = new SqlTable(_oldTableInfo, JoinSemantics.Inner);
+      var sqlTableWithLeftJoinSemantic = new SqlTable(_oldTableInfo, JoinSemantics.Left);
 
-      Assert.That (sqlTableWithInnerJoinSemantic.JoinSemantics, Is.EqualTo (JoinSemantics.Inner));
-      Assert.That (sqlTableWithLeftJoinSemantic.JoinSemantics, Is.EqualTo (JoinSemantics.Left));
+      Assert.That(sqlTableWithInnerJoinSemantic.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
+      Assert.That(sqlTableWithLeftJoinSemantic.JoinSemantics, Is.EqualTo(JoinSemantics.Left));
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
       var visitorMock = new Mock<ISqlTableBaseVisitor>();
-      visitorMock.Setup (mock => mock.VisitSqlTable (_sqlTable)).Verifiable();
+      visitorMock.Setup(mock => mock.VisitSqlTable(_sqlTable)).Verifiable();
 
-      _sqlTable.Accept (visitorMock.Object);
+      _sqlTable.Accept(visitorMock.Object);
 
       visitorMock.Verify();
     }
@@ -81,19 +81,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [Test]
     public void ToString_WithoutJoins ()
     {
-      var result = _sqlTable.ToString ();
-      Assert.That (result, Is.EqualTo ("[table1] [t]"));
+      var result = _sqlTable.ToString();
+      Assert.That(result, Is.EqualTo("[table1] [t]"));
     }
 
     [Test]
     public void ToString_WithJoins ()
     {
-      var joinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook ();
-      var memberInfo = typeof (Kitchen).GetProperty ("Cook");
-      _sqlTable.GetOrAddLeftJoin (joinInfo, memberInfo);
+      var joinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook();
+      var memberInfo = typeof(Kitchen).GetProperty("Cook");
+      _sqlTable.GetOrAddLeftJoin(joinInfo, memberInfo);
 
-      var result = _sqlTable.ToString ();
-      Assert.That (result, Is.EqualTo ("[table1] [t] LEFT JOIN Kitchen.Cook"));
+      var result = _sqlTable.ToString();
+      Assert.That(result, Is.EqualTo("[table1] [t] LEFT JOIN Kitchen.Cook"));
     }
 
   }

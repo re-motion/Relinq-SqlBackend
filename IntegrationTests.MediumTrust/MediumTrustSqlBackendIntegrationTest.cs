@@ -31,21 +31,21 @@ namespace Remotion.Linq.SqlBackend.IntegrationTests.MediumTrust
     public void MediumTrust ()
     {
       var permissions = PermissionSets
-          .GetMediumTrust (AppDomain.CurrentDomain.BaseDirectory, Environment.MachineName)
-          .Concat (new[] { new ReflectionPermission (ReflectionPermissionFlag.MemberAccess) })
+          .GetMediumTrust(AppDomain.CurrentDomain.BaseDirectory, Environment.MachineName)
+          .Concat(new[] { new ReflectionPermission(ReflectionPermissionFlag.MemberAccess) })
           .ToArray();
 
-      var types = (from t in typeof (MediumTrustSqlBackendIntegrationTest).Assembly.GetTypes ()
-                   where (t.Namespace?.StartsWith (typeof (AdditionalFromClausesSqlBackendIntegrationTest).Namespace) ?? false)
+      var types = (from t in typeof(MediumTrustSqlBackendIntegrationTest).Assembly.GetTypes()
+                   where (t.Namespace?.StartsWith(typeof(AdditionalFromClausesSqlBackendIntegrationTest).Namespace) ?? false)
                        && !t.IsAbstract && t.IsDefined(typeof(TestFixtureAttribute), false)
                    select t).ToArray();
 
-      var testFixtureResults = SandboxTestRunner.RunTestFixturesInSandbox (types, permissions, null); 
-      var testResults = testFixtureResults.SelectMany (r => r.TestResults).ToArray();
+      var testFixtureResults = SandboxTestRunner.RunTestFixturesInSandbox(types, permissions, null);
+      var testResults = testFixtureResults.SelectMany(r => r.TestResults).ToArray();
 
       foreach (var testResult in testResults)
-        testResult.EnsureNotFailed ();
-      Assert.That (testResults.Count (r => r.Status == SandboxTestStatus.Succeeded), Is.GreaterThan (0));
+        testResult.EnsureNotFailed();
+      Assert.That(testResults.Count(r => r.Status == SandboxTestStatus.Succeeded), Is.GreaterThan(0));
     }
   }
 }

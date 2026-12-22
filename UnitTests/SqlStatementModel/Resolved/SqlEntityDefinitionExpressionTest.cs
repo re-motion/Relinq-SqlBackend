@@ -39,70 +39,70 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [SetUp]
     public void SetUp ()
     {
-      _columnExpression1 = new SqlColumnDefinitionExpression (typeof (int), "t", "ID", true);
-      _columnExpression2 = new SqlColumnDefinitionExpression (typeof (int), "t", "Name", false);
-      _columnExpression3 = new SqlColumnDefinitionExpression (typeof (int), "t", "City", false);
+      _columnExpression1 = new SqlColumnDefinitionExpression(typeof(int), "t", "ID", true);
+      _columnExpression2 = new SqlColumnDefinitionExpression(typeof(int), "t", "Name", false);
+      _columnExpression3 = new SqlColumnDefinitionExpression(typeof(int), "t", "City", false);
       _orginalColumns = new[] { _columnExpression1, _columnExpression2, _columnExpression3 };
-      _entityExpression = new SqlEntityDefinitionExpression (typeof (Cook), "t", null, e => e.GetColumn (typeof (int), "ID", true), _orginalColumns);
+      _entityExpression = new SqlEntityDefinitionExpression(typeof(Cook), "t", null, e => e.GetColumn(typeof(int), "ID", true), _orginalColumns);
       _originalColumnsReadonly = _entityExpression.Columns;
     }
 
     [Test]
     public void GetColumn ()
     {
-      var column = _entityExpression.GetColumn (typeof (int), "Test", false);
+      var column = _entityExpression.GetColumn(typeof(int), "Test", false);
 
-      Assert.That (column.OwningTableAlias, Is.EqualTo ("t"));
-      Assert.That (column.ColumnName, Is.EqualTo("Test"));
-      Assert.That (column.IsPrimaryKey, Is.False);
-      Assert.That (column.Type, Is.EqualTo(typeof (int)));
+      Assert.That(column.OwningTableAlias, Is.EqualTo("t"));
+      Assert.That(column.ColumnName, Is.EqualTo("Test"));
+      Assert.That(column.IsPrimaryKey, Is.False);
+      Assert.That(column.Type, Is.EqualTo(typeof(int)));
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlEntityExpression, IResolvedSqlExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlEntityExpression, IResolvedSqlExpressionVisitor>(
           _entityExpression,
-          mock => mock.VisitSqlEntity (_entityExpression));
+          mock => mock.VisitSqlEntity(_entityExpression));
     }
 
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_entityExpression);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_entityExpression);
     }
 
     [Test]
     public void VisitChildren_NoColumnChanged ()
     {
       var visitorMock = new Mock<ExpressionVisitor>();
-      visitorMock.Setup (mock => mock.Visit (_originalColumnsReadonly[0])).Returns (_originalColumnsReadonly[0]).Verifiable();
-      visitorMock.Setup (mock => mock.Visit (_originalColumnsReadonly[1])).Returns (_originalColumnsReadonly[1]).Verifiable();
-      visitorMock.Setup (mock => mock.Visit (_originalColumnsReadonly[2])).Returns (_originalColumnsReadonly[2]).Verifiable();
+      visitorMock.Setup(mock => mock.Visit(_originalColumnsReadonly[0])).Returns(_originalColumnsReadonly[0]).Verifiable();
+      visitorMock.Setup(mock => mock.Visit(_originalColumnsReadonly[1])).Returns(_originalColumnsReadonly[1]).Verifiable();
+      visitorMock.Setup(mock => mock.Visit(_originalColumnsReadonly[2])).Returns(_originalColumnsReadonly[2]).Verifiable();
 
-      var expression = ExtensionExpressionTestHelper.CallVisitChildren (_entityExpression, visitorMock.Object);
+      var expression = ExtensionExpressionTestHelper.CallVisitChildren(_entityExpression, visitorMock.Object);
 
       visitorMock.Verify();
-      Assert.That (expression, Is.SameAs (_entityExpression));
+      Assert.That(expression, Is.SameAs(_entityExpression));
     }
 
     [Test]
     public void VisitChildren_ChangeColumn ()
     {
-      var newColumnExpression = new SqlColumnDefinitionExpression (typeof (string), "o", "Test", false);
+      var newColumnExpression = new SqlColumnDefinitionExpression(typeof(string), "o", "Test", false);
 
       var visitorMock = new Mock<ExpressionVisitor>();
       var expectedColumns = new[] { _columnExpression1, newColumnExpression, _columnExpression3 };
 
-      visitorMock.Setup (mock => mock.Visit (_originalColumnsReadonly[0])).Returns (expectedColumns[0]).Verifiable();
-      visitorMock.Setup (mock => mock.Visit (_originalColumnsReadonly[1])).Returns (expectedColumns[1]).Verifiable();
-      visitorMock.Setup (mock => mock.Visit (_originalColumnsReadonly[2])).Returns (expectedColumns[2]).Verifiable();
+      visitorMock.Setup(mock => mock.Visit(_originalColumnsReadonly[0])).Returns(expectedColumns[0]).Verifiable();
+      visitorMock.Setup(mock => mock.Visit(_originalColumnsReadonly[1])).Returns(expectedColumns[1]).Verifiable();
+      visitorMock.Setup(mock => mock.Visit(_originalColumnsReadonly[2])).Returns(expectedColumns[2]).Verifiable();
 
-      var expression = (SqlEntityExpression) ExtensionExpressionTestHelper.CallVisitChildren (_entityExpression, visitorMock.Object);
+      var expression = (SqlEntityExpression)ExtensionExpressionTestHelper.CallVisitChildren(_entityExpression, visitorMock.Object);
 
-      Assert.That (expression, Is.Not.SameAs (_entityExpression));
-      Assert.That (expression.Type, Is.SameAs (_entityExpression.Type));
-      Assert.That (expression.Columns, Is.EqualTo (expectedColumns));
+      Assert.That(expression, Is.Not.SameAs(_entityExpression));
+      Assert.That(expression.Type, Is.SameAs(_entityExpression.Type));
+      Assert.That(expression.Columns, Is.EqualTo(expectedColumns));
     }
 
     [Test]
@@ -110,16 +110,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var columns = new[]
                    {
-                       new SqlColumnDefinitionExpression (typeof (string), "c", "Name", false),
-                       new SqlColumnDefinitionExpression (typeof (string), "c", "FirstName", false)
+                       new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false),
+                       new SqlColumnDefinitionExpression(typeof(string), "c", "FirstName", false)
                    };
 
-      var entityExpression = new SqlEntityDefinitionExpression (typeof (Cook), "c", null, e => e.GetColumn (typeof (int), "ID", true), columns);
+      var entityExpression = new SqlEntityDefinitionExpression(typeof(Cook), "c", null, e => e.GetColumn(typeof(int), "ID", true), columns);
 
       var result = entityExpression.CreateReference("c1", typeof(Cook));
 
-      var expectedResult = new SqlEntityReferenceExpression (typeof (Cook), "c1", null, entityExpression);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
+      var expectedResult = new SqlEntityReferenceExpression(typeof(Cook), "c1", null, entityExpression);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
     [Test]
@@ -127,16 +127,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var columns = new[]
                    {
-                       new SqlColumnDefinitionExpression (typeof (string), "c", "Name", false),
-                       new SqlColumnDefinitionExpression (typeof (string), "c", "FirstName", false)
+                       new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false),
+                       new SqlColumnDefinitionExpression(typeof(string), "c", "FirstName", false)
                    };
 
-      var entityExpression = new SqlEntityDefinitionExpression (typeof (Cook), "c", null, e => e.GetColumn (typeof (int), "ID", true), columns);
+      var entityExpression = new SqlEntityDefinitionExpression(typeof(Cook), "c", null, e => e.GetColumn(typeof(int), "ID", true), columns);
 
-      var result = entityExpression.Update (typeof (Kitchen), "f", null);
+      var result = entityExpression.Update(typeof(Kitchen), "f", null);
 
-      var expectedResult = new SqlEntityDefinitionExpression (typeof (Kitchen), "f", null, entityExpression.IdentityExpressionGenerator, columns);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
+      var expectedResult = new SqlEntityDefinitionExpression(typeof(Kitchen), "f", null, entityExpression.IdentityExpressionGenerator, columns);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
     [Test]
@@ -144,21 +144,21 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var newColumns = new[]
                        {
-                           new SqlColumnDefinitionExpression (typeof (string), "t", "NewColumn1", false),
-                           new SqlColumnDefinitionExpression (typeof (int), "t", "NewColumn2", false)
+                           new SqlColumnDefinitionExpression(typeof(string), "t", "NewColumn1", false),
+                           new SqlColumnDefinitionExpression(typeof(int), "t", "NewColumn2", false)
                        };
 
-      var result = _entityExpression.UpdateColumns (newColumns);
+      var result = _entityExpression.UpdateColumns(newColumns);
 
-      var expectedResult = new SqlEntityDefinitionExpression (
-          typeof (Cook),
+      var expectedResult = new SqlEntityDefinitionExpression(
+          typeof(Cook),
           "t",
           null,
           _entityExpression.IdentityExpressionGenerator,
           newColumns);
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
-      Assert.That (result.Columns, Is.EqualTo (newColumns));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
+      Assert.That(result.Columns, Is.EqualTo(newColumns));
     }
 
     [Test]
@@ -166,16 +166,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var result = _entityExpression.ToString();
 
-      Assert.That (result, Is.EqualTo ("[t]"));
+      Assert.That(result, Is.EqualTo("[t]"));
     }
 
     [Test]
     public void ToString_NamedEntity ()
     {
-      var namedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Cook), "e1", "t");
-      var result = namedEntity.ToString ();
+      var namedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), "e1", "t");
+      var result = namedEntity.ToString();
 
-      Assert.That (result, Is.EqualTo ("[t] AS [e1]"));
+      Assert.That(result, Is.EqualTo("[t] AS [e1]"));
     }
   }
 }

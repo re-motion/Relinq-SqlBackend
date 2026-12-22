@@ -53,7 +53,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           from od in o.OrderDetails
           select od;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -66,7 +66,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where o.OrderID == 10248
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -78,7 +78,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where o.OrderID == 10248
           select od;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

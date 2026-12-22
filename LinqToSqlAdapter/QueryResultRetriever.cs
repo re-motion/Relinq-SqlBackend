@@ -33,8 +33,8 @@ namespace Remotion.Linq.LinqToSqlAdapter
 
     public QueryResultRetriever (IConnectionManager connectionManager, IReverseMappingResolver resolver)
     {
-      ArgumentUtility.CheckNotNull (nameof(connectionManager), connectionManager);
-      ArgumentUtility.CheckNotNull (nameof(resolver), resolver);
+      ArgumentUtility.CheckNotNull(nameof(connectionManager), connectionManager);
+      ArgumentUtility.CheckNotNull(nameof(resolver), resolver);
 
       _connectionManager = connectionManager;
       _resolver = resolver;
@@ -42,21 +42,21 @@ namespace Remotion.Linq.LinqToSqlAdapter
 
     public IEnumerable<T> GetResults<T> (Func<IDatabaseResultRow, T> projection, string commandText, CommandParameter[] parameters)
     {
-      ArgumentUtility.CheckNotNull (nameof(projection), projection);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(commandText), commandText);
-      ArgumentUtility.CheckNotNull (nameof(parameters), parameters);
+      ArgumentUtility.CheckNotNull(nameof(projection), projection);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(commandText), commandText);
+      ArgumentUtility.CheckNotNull(nameof(parameters), parameters);
 
       using (var connection = _connectionManager.Open())
       {
         using (var command = connection.CreateCommand())
         {
           command.CommandText = commandText;
-          AddParametersToCommand (command, parameters);
+          AddParametersToCommand(command, parameters);
 
           using (var reader = command.ExecuteReader())
           {
             while (reader.Read())
-              yield return projection (new RowWrapper (reader, _resolver));
+              yield return projection(new RowWrapper(reader, _resolver));
           }
         }
       }
@@ -69,18 +69,18 @@ namespace Remotion.Linq.LinqToSqlAdapter
         using (var command = connection.CreateCommand())
         {
           command.CommandText = commandText;
-          AddParametersToCommand (command, parameters);
+          AddParametersToCommand(command, parameters);
 
 
           using (var reader = command.ExecuteReader())
           {
             while (reader.Read())
-              return projection (new ScalarRowWrapper (reader));
+              return projection(new ScalarRowWrapper(reader));
           }
         }
       }
 
-      return default (T);
+      return default(T);
     }
 
     private static void AddParametersToCommand (DbCommand command, IEnumerable<CommandParameter> parameters)
@@ -97,7 +97,7 @@ namespace Remotion.Linq.LinqToSqlAdapter
           dataParameter.Scale = 4;
         }
 
-        command.Parameters.Add (dataParameter);
+        command.Parameters.Add(dataParameter);
       }
     }
   }

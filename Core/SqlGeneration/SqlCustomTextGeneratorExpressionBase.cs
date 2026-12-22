@@ -29,7 +29,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     protected SqlCustomTextGeneratorExpressionBase (Type type)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
       _type = type;
     }
@@ -52,9 +52,9 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     {
       var specificVisitor = visitor as ISqlCustomTextGeneratorExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlCustomTextGenerator (this);
+        return specificVisitor.VisitSqlCustomTextGenerator(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
   }
 }

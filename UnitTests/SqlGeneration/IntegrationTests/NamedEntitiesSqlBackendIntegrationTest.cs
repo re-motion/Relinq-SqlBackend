@@ -33,23 +33,23 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void NamedEntity ()
     {
       // from c in Cooks select c [with name = "inner"]
-      var subMainFromClause = new MainFromClause ("c", typeof(Cook), Expression.Constant (Cooks));
-      var subSelectClause = new SelectClause (new NamedExpression ("inner", new QuerySourceReferenceExpression (subMainFromClause)));
-      var subQuery = new QueryModel (subMainFromClause, subSelectClause);
+      var subMainFromClause = new MainFromClause("c", typeof(Cook), Expression.Constant(Cooks));
+      var subSelectClause = new SelectClause(new NamedExpression("inner", new QuerySourceReferenceExpression(subMainFromClause)));
+      var subQuery = new QueryModel(subMainFromClause, subSelectClause);
 
       // from x in (subQuery) where x.ID == null select x
-      var outerMainFromClause = new MainFromClause ("x", typeof(Cook), new SubQueryExpression (subQuery));
-      var outerWhereClause = new WhereClause(Expression.Equal(Expression.MakeMemberAccess (new QuerySourceReferenceExpression (outerMainFromClause), typeof (Cook).GetProperty ("ID")), Expression.Constant (1)));
-      var outerSelectClause = new SelectClause (new QuerySourceReferenceExpression (outerMainFromClause));
-      var outerQuery = new QueryModel (outerMainFromClause, outerSelectClause);
-      outerQuery.BodyClauses.Add (outerWhereClause);
+      var outerMainFromClause = new MainFromClause("x", typeof(Cook), new SubQueryExpression(subQuery));
+      var outerWhereClause = new WhereClause(Expression.Equal(Expression.MakeMemberAccess(new QuerySourceReferenceExpression(outerMainFromClause), typeof(Cook).GetProperty("ID")), Expression.Constant(1)));
+      var outerSelectClause = new SelectClause(new QuerySourceReferenceExpression(outerMainFromClause));
+      var outerQuery = new QueryModel(outerMainFromClause, outerSelectClause);
+      outerQuery.BodyClauses.Add(outerWhereClause);
 
-      CheckQuery (
-          outerQuery, 
+      CheckQuery(
+          outerQuery,
           "SELECT [q0].[inner_ID] AS [ID],[q0].[inner_FirstName] AS [FirstName],[q0].[inner_Name] AS [Name],"
           + "[q0].[inner_IsStarredCook] AS [IsStarredCook],[q0].[inner_IsFullTimeCook] AS [IsFullTimeCook],"
           + "[q0].[inner_SubstitutedID] AS [SubstitutedID],[q0].[inner_KitchenID] AS [KitchenID],"
-          + "[q0].[inner_KnifeID] AS [KnifeID],[q0].[inner_KnifeClassID] AS [KnifeClassID],[q0].[inner_CookRating] AS [CookRating] " 
+          + "[q0].[inner_KnifeID] AS [KnifeID],[q0].[inner_KnifeClassID] AS [KnifeClassID],[q0].[inner_CookRating] AS [CookRating] "
           + "FROM (SELECT [t1].[ID] AS [inner_ID],"
           + "[t1].[FirstName] AS [inner_FirstName],[t1].[Name] AS [inner_Name],[t1].[IsStarredCook] AS [inner_IsStarredCook],"
           + "[t1].[IsFullTimeCook] AS [inner_IsFullTimeCook],[t1].[SubstitutedID] AS [inner_SubstitutedID],"

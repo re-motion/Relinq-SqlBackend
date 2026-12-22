@@ -41,7 +41,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp
 {
   public class TestBase : AbstractTestBase
   {
-    protected bool IsLinqToSqlActive 
+    protected bool IsLinqToSqlActive
     {
       get { return Mode == TestMode.SaveReferenceResults; }
     }
@@ -66,15 +66,15 @@ namespace Remotion.Linq.IntegrationTests.CSharp
       {
         return method =>
         {
-          var commonNamespacePrefix = typeof (TestBase).Namespace + ".";
+          var commonNamespacePrefix = typeof(TestBase).Namespace + ".";
           var namespaceName = method.DeclaringType.Namespace;
-          Assert.That (namespaceName != null);
-          var partialResourceNamespace = namespaceName.Remove (0, commonNamespacePrefix.Length) + ".Resources";
-          var resourceFolderPath = partialResourceNamespace.Replace (".", "/");
+          Assert.That(namespaceName != null);
+          var partialResourceNamespace = namespaceName.Remove(0, commonNamespacePrefix.Length) + ".Resources";
+          var resourceFolderPath = partialResourceNamespace.Replace(".", "/");
 
           var testFileName = method.DeclaringType.Name + "." + method.Name + ".result";
-          
-          return Path.Combine (resourceFolderPath, testFileName);
+
+          return Path.Combine(resourceFolderPath, testFileName);
         };
       }
     }

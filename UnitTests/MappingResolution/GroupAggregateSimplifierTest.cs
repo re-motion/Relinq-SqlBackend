@@ -52,26 +52,26 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [SetUp]
     public void SetUp ()
     {
-      _dataInfo = new StreamedScalarValueInfo (typeof (int));
+      _dataInfo = new StreamedScalarValueInfo(typeof(int));
 
-      _resolvedElementExpressionReference = new SqlColumnDefinitionExpression (typeof (string), "q0", "element", false);
-      _resolvedSelectProjection = new NamedExpression (
-          null, 
-          new AggregationExpression (typeof (int), _resolvedElementExpressionReference, AggregationModifier.Min));
+      _resolvedElementExpressionReference = new SqlColumnDefinitionExpression(typeof(string), "q0", "element", false);
+      _resolvedSelectProjection = new NamedExpression(
+          null,
+          new AggregationExpression(typeof(int), _resolvedElementExpressionReference, AggregationModifier.Min));
 
-      _associatedGroupingSelectExpression = new SqlGroupingSelectExpression (
-          new NamedExpression ("key", Expression.Constant ("k")),
-          new NamedExpression ("element", Expression.Constant ("e")));
+      _associatedGroupingSelectExpression = new SqlGroupingSelectExpression(
+          new NamedExpression("key", Expression.Constant("k")),
+          new NamedExpression("element", Expression.Constant("e")));
 
-      _resolvedJoinedGroupingSubStatement = SqlStatementModelObjectMother.CreateSqlStatement (_associatedGroupingSelectExpression);
-      _resolvedJoinedGroupingTable = new SqlTable (
-          new ResolvedJoinedGroupingTableInfo (
+      _resolvedJoinedGroupingSubStatement = SqlStatementModelObjectMother.CreateSqlStatement(_associatedGroupingSelectExpression);
+      _resolvedJoinedGroupingTable = new SqlTable(
+          new ResolvedJoinedGroupingTableInfo(
               "q1",
               _resolvedJoinedGroupingSubStatement,
               _associatedGroupingSelectExpression,
               "q0"), JoinSemantics.Inner);
 
-      _simplifiableResolvedSqlStatement = SqlStatementModelObjectMother.CreateMinimalSqlStatement (
+      _simplifiableResolvedSqlStatement = SqlStatementModelObjectMother.CreateMinimalSqlStatement(
           new SqlStatementBuilder
           {
               DataInfo = _dataInfo,
@@ -79,281 +79,281 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
               SqlTables = { _resolvedJoinedGroupingTable }
           });
 
-      _simplifiableUnresolvedProjection = new AggregationExpression (
-          typeof (int),
-          new SqlTableReferenceExpression (_resolvedJoinedGroupingTable),
+      _simplifiableUnresolvedProjection = new AggregationExpression(
+          typeof(int),
+          new SqlTableReferenceExpression(_resolvedJoinedGroupingTable),
           AggregationModifier.Count);
 
-      _stageMock = new Mock<IMappingResolutionStage> (MockBehavior.Strict);
+      _stageMock = new Mock<IMappingResolutionStage>(MockBehavior.Strict);
       _context = new MappingResolutionContext();
 
-      _groupAggregateSimplifier = new GroupAggregateSimplifier (_stageMock.Object, _context);
+      _groupAggregateSimplifier = new GroupAggregateSimplifier(_stageMock.Object, _context);
     }
 
     [Test]
     public void IsSimplifiableGroupAggregate_True_WithReferenceToJoinGroupInAggregationExpression ()
     {
-      Assert.That (_groupAggregateSimplifier.IsSimplifiableGroupAggregate (_simplifiableResolvedSqlStatement), Is.True);
+      Assert.That(_groupAggregateSimplifier.IsSimplifiableGroupAggregate(_simplifiableResolvedSqlStatement), Is.True);
     }
 
     [Test]
     public void IsSimplifiableGroupAggregate_True_WithNamedExpressionInAggregationExpression ()
     {
-      var sqlStatement = new SqlStatementBuilder (_simplifiableResolvedSqlStatement)
+      var sqlStatement = new SqlStatementBuilder(_simplifiableResolvedSqlStatement)
       {
-        SelectProjection = new AggregationExpression (
-          typeof (int), new NamedExpression ("value", _resolvedElementExpressionReference), AggregationModifier.Min)
+        SelectProjection = new AggregationExpression(
+          typeof(int), new NamedExpression("value", _resolvedElementExpressionReference), AggregationModifier.Min)
       }.GetSqlStatement();
 
-      Assert.That (_groupAggregateSimplifier.IsSimplifiableGroupAggregate (sqlStatement), Is.True);
+      Assert.That(_groupAggregateSimplifier.IsSimplifiableGroupAggregate(sqlStatement), Is.True);
     }
 
     [Test]
     public void IsSimplifiableGroupAggregate_True_WithAggregationExpressionInNamedExpression ()
     {
-      var sqlStatement = new SqlStatementBuilder (_simplifiableResolvedSqlStatement)
+      var sqlStatement = new SqlStatementBuilder(_simplifiableResolvedSqlStatement)
       {
-        SelectProjection = new NamedExpression (
-            null, 
-            new AggregationExpression (typeof (int), _resolvedElementExpressionReference, AggregationModifier.Min))
-      }.GetSqlStatement ();
+        SelectProjection = new NamedExpression(
+            null,
+            new AggregationExpression(typeof(int), _resolvedElementExpressionReference, AggregationModifier.Min))
+      }.GetSqlStatement();
 
-      Assert.That (_groupAggregateSimplifier.IsSimplifiableGroupAggregate (sqlStatement), Is.True);
+      Assert.That(_groupAggregateSimplifier.IsSimplifiableGroupAggregate(sqlStatement), Is.True);
     }
 
     [Test]
     public void IsSimplifiableGroupAggregate_True_WithNonReferenceExpressionInAggregationExpression ()
     {
-      var sqlStatement = new SqlStatementBuilder (_simplifiableResolvedSqlStatement)
+      var sqlStatement = new SqlStatementBuilder(_simplifiableResolvedSqlStatement)
       {
-        SelectProjection = new AggregationExpression (typeof (int), Expression.Constant (0), AggregationModifier.Min)
-      }.GetSqlStatement ();
+        SelectProjection = new AggregationExpression(typeof(int), Expression.Constant(0), AggregationModifier.Min)
+      }.GetSqlStatement();
 
-      Assert.That (_groupAggregateSimplifier.IsSimplifiableGroupAggregate (sqlStatement), Is.True);
+      Assert.That(_groupAggregateSimplifier.IsSimplifiableGroupAggregate(sqlStatement), Is.True);
     }
 
     [Test]
     public void IsSimplifiableGroupAggregate_False_NoAggregationExpression ()
     {
-      var sqlStatement = new SqlStatementBuilder (_simplifiableResolvedSqlStatement)
+      var sqlStatement = new SqlStatementBuilder(_simplifiableResolvedSqlStatement)
       {
         SelectProjection = _resolvedElementExpressionReference
-      }.GetSqlStatement ();
+      }.GetSqlStatement();
 
-      Assert.That (_groupAggregateSimplifier.IsSimplifiableGroupAggregate (sqlStatement), Is.False);
+      Assert.That(_groupAggregateSimplifier.IsSimplifiableGroupAggregate(sqlStatement), Is.False);
     }
 
     [Test]
     public void IsSimplifiableGroupAggregate_False_WhereExpression ()
     {
-      var sqlStatement = new SqlStatementBuilder (_simplifiableResolvedSqlStatement)
+      var sqlStatement = new SqlStatementBuilder(_simplifiableResolvedSqlStatement)
       {
-        WhereCondition = Expression.Constant (true)
-      }.GetSqlStatement ();
+        WhereCondition = Expression.Constant(true)
+      }.GetSqlStatement();
 
-      Assert.That (_groupAggregateSimplifier.IsSimplifiableGroupAggregate (sqlStatement), Is.False);
+      Assert.That(_groupAggregateSimplifier.IsSimplifiableGroupAggregate(sqlStatement), Is.False);
     }
 
     [Test]
     public void IsSimplifiableGroupAggregate_False_OrderingExpression ()
     {
-      var sqlStatement = new SqlStatementBuilder (_simplifiableResolvedSqlStatement)
+      var sqlStatement = new SqlStatementBuilder(_simplifiableResolvedSqlStatement)
       {
         Orderings = { new Ordering(Expression.Constant("order"), OrderingDirection.Asc) }
-      }.GetSqlStatement ();
+      }.GetSqlStatement();
 
-      Assert.That (_groupAggregateSimplifier.IsSimplifiableGroupAggregate (sqlStatement), Is.False);
+      Assert.That(_groupAggregateSimplifier.IsSimplifiableGroupAggregate(sqlStatement), Is.False);
     }
 
     [Test]
     public void IsSimplifiableGroupAggregate_False_GroupByExpression ()
     {
-      var sqlStatement = new SqlStatementBuilder (_simplifiableResolvedSqlStatement)
+      var sqlStatement = new SqlStatementBuilder(_simplifiableResolvedSqlStatement)
       {
         GroupByExpression = Expression.Constant(0)
-      }.GetSqlStatement ();
+      }.GetSqlStatement();
 
-      Assert.That (_groupAggregateSimplifier.IsSimplifiableGroupAggregate (sqlStatement), Is.False);
+      Assert.That(_groupAggregateSimplifier.IsSimplifiableGroupAggregate(sqlStatement), Is.False);
     }
 
     [Test]
     public void IsSimplifiableGroupAggregate_False_TooManySqlTables ()
     {
-      var sqlStatementBuilder = new SqlStatementBuilder (_simplifiableResolvedSqlStatement);
-      sqlStatementBuilder.SqlTables.Add (SqlStatementModelObjectMother.CreateSqlTable());
-      var sqlStatement = sqlStatementBuilder.GetSqlStatement ();
+      var sqlStatementBuilder = new SqlStatementBuilder(_simplifiableResolvedSqlStatement);
+      sqlStatementBuilder.SqlTables.Add(SqlStatementModelObjectMother.CreateSqlTable());
+      var sqlStatement = sqlStatementBuilder.GetSqlStatement();
 
-      Assert.That (_groupAggregateSimplifier.IsSimplifiableGroupAggregate (sqlStatement), Is.False);
+      Assert.That(_groupAggregateSimplifier.IsSimplifiableGroupAggregate(sqlStatement), Is.False);
     }
 
     [Test]
     public void IsSimplifiableGroupAggregate_False_NoResolvedJoinedGroupingTableInfo ()
     {
-      var sqlStatementBuilder = new SqlStatementBuilder (_simplifiableResolvedSqlStatement);
+      var sqlStatementBuilder = new SqlStatementBuilder(_simplifiableResolvedSqlStatement);
       sqlStatementBuilder.SqlTables.Clear();
-      sqlStatementBuilder.SqlTables.Add (SqlStatementModelObjectMother.CreateSqlTable (new ResolvedSimpleTableInfo (typeof (int), "table", "t0")));
-      var sqlStatement = sqlStatementBuilder.GetSqlStatement ();
+      sqlStatementBuilder.SqlTables.Add(SqlStatementModelObjectMother.CreateSqlTable(new ResolvedSimpleTableInfo(typeof(int), "table", "t0")));
+      var sqlStatement = sqlStatementBuilder.GetSqlStatement();
 
-      Assert.That (_groupAggregateSimplifier.IsSimplifiableGroupAggregate (sqlStatement), Is.False);
+      Assert.That(_groupAggregateSimplifier.IsSimplifiableGroupAggregate(sqlStatement), Is.False);
     }
 
     [Test]
     public void IsSimplifiableGroupAggregate_False_TopExpression ()
     {
-      var sqlStatement = new SqlStatementBuilder (_simplifiableResolvedSqlStatement)
+      var sqlStatement = new SqlStatementBuilder(_simplifiableResolvedSqlStatement)
       {
-        TopExpression = Expression.Constant (0)
-      }.GetSqlStatement ();
+        TopExpression = Expression.Constant(0)
+      }.GetSqlStatement();
 
-      Assert.That (_groupAggregateSimplifier.IsSimplifiableGroupAggregate (sqlStatement), Is.False);
+      Assert.That(_groupAggregateSimplifier.IsSimplifiableGroupAggregate(sqlStatement), Is.False);
     }
 
     [Test]
-    public void IsSimplifiableGroupAggregate_False_DistinctQuery()
+    public void IsSimplifiableGroupAggregate_False_DistinctQuery ()
     {
-      var sqlStatement = new SqlStatementBuilder (_simplifiableResolvedSqlStatement)
+      var sqlStatement = new SqlStatementBuilder(_simplifiableResolvedSqlStatement)
       {
         IsDistinctQuery = true
-      }.GetSqlStatement ();
+      }.GetSqlStatement();
 
-      Assert.That (_groupAggregateSimplifier.IsSimplifiableGroupAggregate (sqlStatement), Is.False);
+      Assert.That(_groupAggregateSimplifier.IsSimplifiableGroupAggregate(sqlStatement), Is.False);
     }
 
     [Test]
     public void SimplifyIfPossible_NonSimplifiableStatement ()
     {
-      var resolvedSqlStatement = new SqlStatementBuilder (_simplifiableResolvedSqlStatement)
+      var resolvedSqlStatement = new SqlStatementBuilder(_simplifiableResolvedSqlStatement)
       {
         IsDistinctQuery = true
-      }.GetSqlStatement ();
-      var expression = new SqlSubStatementExpression (resolvedSqlStatement);
+      }.GetSqlStatement();
+      var expression = new SqlSubStatementExpression(resolvedSqlStatement);
 
-      var result = _groupAggregateSimplifier.SimplifyIfPossible (expression, _simplifiableUnresolvedProjection);
+      var result = _groupAggregateSimplifier.SimplifyIfPossible(expression, _simplifiableUnresolvedProjection);
 
       _stageMock.Verify();
 
-      Assert.That (result, Is.SameAs (expression));
+      Assert.That(result, Is.SameAs(expression));
     }
 
     [Test]
     public void SimplifyIfPossible_SimplifiableStatement_AddsAggregationAndReturnsReference ()
     {
-      Assert.That (_associatedGroupingSelectExpression.AggregationExpressions.Count, Is.EqualTo (0));
+      Assert.That(_associatedGroupingSelectExpression.AggregationExpressions.Count, Is.EqualTo(0));
 
-      var sqlSubStatementExpression = new SqlSubStatementExpression (_simplifiableResolvedSqlStatement);
+      var sqlSubStatementExpression = new SqlSubStatementExpression(_simplifiableResolvedSqlStatement);
 
-      var preparedResolvedAggregate = new AggregationExpression (
-          typeof (int),
-          new NamedExpression ("element", Expression.Constant ("e")),
+      var preparedResolvedAggregate = new AggregationExpression(
+          typeof(int),
+          new NamedExpression("element", Expression.Constant("e")),
           AggregationModifier.Count);
       _stageMock
-          .Setup (mock => mock.ResolveAggregationExpression(It.IsAny<Expression>(), _context))
-          .Returns (preparedResolvedAggregate)
-          .Callback ((Expression expressionArgument, IMappingResolutionContext context) => {
-            var expectedReplacedAggregate = new AggregationExpression (
-                typeof (int),
-                ((NamedExpression) _associatedGroupingSelectExpression.ElementExpression).Expression,
+          .Setup(mock => mock.ResolveAggregationExpression(It.IsAny<Expression>(), _context))
+          .Returns(preparedResolvedAggregate)
+          .Callback((Expression expressionArgument, IMappingResolutionContext context) => {
+            var expectedReplacedAggregate = new AggregationExpression(
+                typeof(int),
+                ((NamedExpression)_associatedGroupingSelectExpression.ElementExpression).Expression,
                 AggregationModifier.Count);
-            SqlExpressionTreeComparer.CheckAreEqualTrees (expectedReplacedAggregate, expressionArgument);
+            SqlExpressionTreeComparer.CheckAreEqualTrees(expectedReplacedAggregate, expressionArgument);
           })
           .Verifiable();
 
-      var result = _groupAggregateSimplifier.SimplifyIfPossible (sqlSubStatementExpression, _simplifiableUnresolvedProjection);
+      var result = _groupAggregateSimplifier.SimplifyIfPossible(sqlSubStatementExpression, _simplifiableUnresolvedProjection);
 
       _stageMock.Verify();
 
-      Assert.That (_associatedGroupingSelectExpression.AggregationExpressions.Count, Is.EqualTo (1));
-      Assert.That (
-          ((NamedExpression) _associatedGroupingSelectExpression.AggregationExpressions[0]).Expression, 
-          Is.SameAs (preparedResolvedAggregate));
+      Assert.That(_associatedGroupingSelectExpression.AggregationExpressions.Count, Is.EqualTo(1));
+      Assert.That(
+          ((NamedExpression)_associatedGroupingSelectExpression.AggregationExpressions[0]).Expression,
+          Is.SameAs(preparedResolvedAggregate));
 
-      var expected = new SqlColumnDefinitionExpression (typeof (int), "q0", "a0", false);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expected, result);
+      var expected = new SqlColumnDefinitionExpression(typeof(int), "q0", "a0", false);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expected, result);
     }
 
     [Test]
     public void SimplifyIfPossible_WithNonSimplifiableProjection_ReturnsOriginalStatement ()
     {
-      Assert.That (_associatedGroupingSelectExpression.AggregationExpressions.Count, Is.EqualTo (0));
-      var expression = new SqlSubStatementExpression (_simplifiableResolvedSqlStatement);
+      Assert.That(_associatedGroupingSelectExpression.AggregationExpressions.Count, Is.EqualTo(0));
+      var expression = new SqlSubStatementExpression(_simplifiableResolvedSqlStatement);
 
-      var nonSimplifiableProjection = new AggregationExpression (
-          typeof (int), 
-          new SqlTableReferenceExpression (SqlStatementModelObjectMother.CreateSqlTable ()), AggregationModifier.Count);
-      var result = _groupAggregateSimplifier.SimplifyIfPossible (expression, nonSimplifiableProjection);
+      var nonSimplifiableProjection = new AggregationExpression(
+          typeof(int),
+          new SqlTableReferenceExpression(SqlStatementModelObjectMother.CreateSqlTable()), AggregationModifier.Count);
+      var result = _groupAggregateSimplifier.SimplifyIfPossible(expression, nonSimplifiableProjection);
 
       _stageMock.Verify();
 
-      var expected = new SqlSubStatementExpression (_simplifiableResolvedSqlStatement);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expected, result);
+      var expected = new SqlSubStatementExpression(_simplifiableResolvedSqlStatement);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expected, result);
 
-      Assert.That (_associatedGroupingSelectExpression.AggregationExpressions.Count, Is.EqualTo (0));
+      Assert.That(_associatedGroupingSelectExpression.AggregationExpressions.Count, Is.EqualTo(0));
     }
 
     [Test]
     public void SimplifyIfPossible_WithUnresolvedProjection_NotMatchingResolvedOned_NoAggregation ()
     {
-      var expression = new SqlSubStatementExpression (_simplifiableResolvedSqlStatement);
+      var expression = new SqlSubStatementExpression(_simplifiableResolvedSqlStatement);
 
-      var nonSimplifiableProjection = new SqlTableReferenceExpression (SqlStatementModelObjectMother.CreateSqlTable ());
-      Assert.That (
-          () => _groupAggregateSimplifier.SimplifyIfPossible (expression, nonSimplifiableProjection),
+      var nonSimplifiableProjection = new SqlTableReferenceExpression(SqlStatementModelObjectMother.CreateSqlTable());
+      Assert.That(
+          () => _groupAggregateSimplifier.SimplifyIfPossible(expression, nonSimplifiableProjection),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "The unresolved projection doesn't match the resolved statement: it has no aggregation.", "unresolvedSelectProjection"));
     }
 
     [Test]
     public void Visit_ReferenceToRightTable ()
     {
-      var visitor = new GroupAggregateSimplifier.SimplifyingVisitor (_resolvedJoinedGroupingTable, _associatedGroupingSelectExpression.ElementExpression);
+      var visitor = new GroupAggregateSimplifier.SimplifyingVisitor(_resolvedJoinedGroupingTable, _associatedGroupingSelectExpression.ElementExpression);
 
-      var input = new SqlTableReferenceExpression (_resolvedJoinedGroupingTable);
-      var result = visitor.Visit (input);
+      var input = new SqlTableReferenceExpression(_resolvedJoinedGroupingTable);
+      var result = visitor.Visit(input);
 
-      Assert.That (visitor.CanBeTransferredToGroupingSource, Is.True);
-      Assert.That (result, Is.SameAs (_associatedGroupingSelectExpression.ElementExpression));
+      Assert.That(visitor.CanBeTransferredToGroupingSource, Is.True);
+      Assert.That(result, Is.SameAs(_associatedGroupingSelectExpression.ElementExpression));
     }
 
     [Test]
     public void Visit_ReferenceToRightTable_Nested ()
     {
-      var visitor = new GroupAggregateSimplifier.SimplifyingVisitor (_resolvedJoinedGroupingTable, _associatedGroupingSelectExpression.ElementExpression);
+      var visitor = new GroupAggregateSimplifier.SimplifyingVisitor(_resolvedJoinedGroupingTable, _associatedGroupingSelectExpression.ElementExpression);
 
-      var input = Expression.Equal (
-          new SqlTableReferenceExpression (_resolvedJoinedGroupingTable), 
-          new SqlTableReferenceExpression (_resolvedJoinedGroupingTable));
+      var input = Expression.Equal(
+          new SqlTableReferenceExpression(_resolvedJoinedGroupingTable),
+          new SqlTableReferenceExpression(_resolvedJoinedGroupingTable));
 
-      var result = visitor.Visit (input);
+      var result = visitor.Visit(input);
 
-      Assert.That (visitor.CanBeTransferredToGroupingSource, Is.True);
-      var expectedResult = Expression.ReferenceEqual (
+      Assert.That(visitor.CanBeTransferredToGroupingSource, Is.True);
+      var expectedResult = Expression.ReferenceEqual(
           _associatedGroupingSelectExpression.ElementExpression,
           _associatedGroupingSelectExpression.ElementExpression);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
     [Test]
     public void Visit_ReferenceToOtherTable ()
     {
-      var visitor = new GroupAggregateSimplifier.SimplifyingVisitor (_resolvedJoinedGroupingTable, _associatedGroupingSelectExpression.ElementExpression);
+      var visitor = new GroupAggregateSimplifier.SimplifyingVisitor(_resolvedJoinedGroupingTable, _associatedGroupingSelectExpression.ElementExpression);
 
-      var input = new SqlTableReferenceExpression (SqlStatementModelObjectMother.CreateSqlTable());
-      visitor.Visit (input);
+      var input = new SqlTableReferenceExpression(SqlStatementModelObjectMother.CreateSqlTable());
+      visitor.Visit(input);
 
-      Assert.That (visitor.CanBeTransferredToGroupingSource, Is.False);
+      Assert.That(visitor.CanBeTransferredToGroupingSource, Is.False);
     }
 
     [Test]
     public void Visit_AnyOtherExpression ()
     {
-      var visitor = new GroupAggregateSimplifier.SimplifyingVisitor (_resolvedJoinedGroupingTable, _associatedGroupingSelectExpression.ElementExpression);
+      var visitor = new GroupAggregateSimplifier.SimplifyingVisitor(_resolvedJoinedGroupingTable, _associatedGroupingSelectExpression.ElementExpression);
 
-      var input = Expression.Constant (0);
-      var result = visitor.Visit (input);
+      var input = Expression.Constant(0);
+      var result = visitor.Visit(input);
 
-      Assert.That (visitor.CanBeTransferredToGroupingSource, Is.True);
-      Assert.That (result, Is.SameAs (input));
+      Assert.That(visitor.CanBeTransferredToGroupingSource, Is.True);
+      Assert.That(result, Is.SameAs(input));
     }
   }
 }

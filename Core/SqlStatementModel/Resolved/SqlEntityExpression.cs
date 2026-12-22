@@ -36,8 +36,8 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     protected SqlEntityExpression (Type entityType, string tableAlias, string entityName, Func<SqlEntityExpression, Expression> identityExpressionGenerator)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableAlias), tableAlias);
-      ArgumentUtility.CheckNotNull (nameof(identityExpressionGenerator), identityExpressionGenerator);
+      ArgumentUtility.CheckNotNull(nameof(tableAlias), tableAlias);
+      ArgumentUtility.CheckNotNull(nameof(identityExpressionGenerator), identityExpressionGenerator);
 
       _entityType = entityType;
       _tableAlias = tableAlias;
@@ -46,7 +46,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
     }
 
     public abstract ReadOnlyCollection<SqlColumnExpression> Columns { get; }
-    
+
 
     public override ExpressionType NodeType
     {
@@ -77,24 +77,24 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public abstract SqlColumnExpression GetColumn (Type type, string columnName, bool isPrimaryKeyColumn);
     public abstract SqlEntityExpression CreateReference (string newTableAlias, Type newType);
-    
+
     // TODO: Remove itemType parameter
     public abstract SqlEntityExpression Update (Type itemType, string tableAlias, string entityName);
 
     public abstract SqlEntityExpression UpdateColumns (IEnumerable<SqlColumnExpression> columns);
 
-    public Expression GetIdentityExpression()
+    public Expression GetIdentityExpression ()
     {
-      return _identityExpressionGenerator (this);
+      return _identityExpressionGenerator(this);
     }
 
     protected override Expression Accept (ExpressionVisitor visitor)
     {
       var specificVisitor = visitor as IResolvedSqlExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlEntity (this);
+        return specificVisitor.VisitSqlEntity(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
   }
 }

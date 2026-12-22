@@ -18,7 +18,7 @@ using System;
 
 namespace Remotion.Linq.SqlBackend.SqlPreparation
 {
-  [Obsolete ("This attribute has been replaced by AttributeEvaluatingExpressionTransformer.IMethodCallExpressionTransformerAttribute. (1.13.180.0", true)]
+  [Obsolete("This attribute has been replaced by AttributeEvaluatingExpressionTransformer.IMethodCallExpressionTransformerAttribute. (1.13.180.0", true)]
   public interface IMethodCallTransformerAttribute
   {
   }

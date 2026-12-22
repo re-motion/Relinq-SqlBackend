@@ -46,90 +46,90 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
       _source = ExpressionHelper.CreateMainFromClause<Cook>();
-      var source = new UnresolvedTableInfo (typeof (int));
-      _sqlTable = new SqlTable (source, JoinSemantics.Inner);
-      _parentContext = SqlStatementModelObjectMother.CreateSqlPreparationContext ();
+      var source = new UnresolvedTableInfo(typeof(int));
+      _sqlTable = new SqlTable(source, JoinSemantics.Inner);
+      _parentContext = SqlStatementModelObjectMother.CreateSqlPreparationContext();
       _parentSource = ExpressionHelper.CreateMainFromClause<Cook>();
-      _parentSqlTable = new SqlTable (new UnresolvedTableInfo (typeof (int)), JoinSemantics.Inner);
+      _parentSqlTable = new SqlTable(new UnresolvedTableInfo(typeof(int)), JoinSemantics.Inner);
       _sqlStatementBuilder = new SqlStatementBuilder();
-      _contextWithParent = new SqlPreparationContext (_parentContext, _sqlStatementBuilder);
+      _contextWithParent = new SqlPreparationContext(_parentContext, _sqlStatementBuilder);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_context.IsOuterMostQuery, Is.True);
-      Assert.That (_contextWithParent.IsOuterMostQuery, Is.False);
+      Assert.That(_context.IsOuterMostQuery, Is.True);
+      Assert.That(_contextWithParent.IsOuterMostQuery, Is.False);
     }
 
     [Test]
     public void AddExpressionMapping ()
     {
-      _context.AddExpressionMapping (new QuerySourceReferenceExpression (_source), new SqlTableReferenceExpression (_sqlTable));
-      Assert.That (_context.GetExpressionMapping (new QuerySourceReferenceExpression (_source)), Is.Not.Null);
+      _context.AddExpressionMapping(new QuerySourceReferenceExpression(_source), new SqlTableReferenceExpression(_sqlTable));
+      Assert.That(_context.GetExpressionMapping(new QuerySourceReferenceExpression(_source)), Is.Not.Null);
     }
 
     [Test]
     public void GetExpressionMapping ()
     {
-      var querySourceReferenceExpression = new QuerySourceReferenceExpression (_source);
-      _context.AddExpressionMapping (querySourceReferenceExpression, new SqlTableReferenceExpression (_sqlTable));
-      Assert.That (
-          ((SqlTableReferenceExpression) _context.GetExpressionMapping (querySourceReferenceExpression)).SqlTable,
-          Is.SameAs (_sqlTable));
+      var querySourceReferenceExpression = new QuerySourceReferenceExpression(_source);
+      _context.AddExpressionMapping(querySourceReferenceExpression, new SqlTableReferenceExpression(_sqlTable));
+      Assert.That(
+          ((SqlTableReferenceExpression)_context.GetExpressionMapping(querySourceReferenceExpression)).SqlTable,
+          Is.SameAs(_sqlTable));
     }
 
     [Test]
     public void TryGetExpressiontMappingFromHierarchy ()
     {
-      var querySourceReferenceExpression = new QuerySourceReferenceExpression (_source);
-      var sqlTableReferenceExpression = new SqlTableReferenceExpression (_sqlTable);
-      _context.AddExpressionMapping (querySourceReferenceExpression, sqlTableReferenceExpression);
+      var querySourceReferenceExpression = new QuerySourceReferenceExpression(_source);
+      var sqlTableReferenceExpression = new SqlTableReferenceExpression(_sqlTable);
+      _context.AddExpressionMapping(querySourceReferenceExpression, sqlTableReferenceExpression);
 
-      Expression result = _context.GetExpressionMapping (querySourceReferenceExpression);
+      Expression result = _context.GetExpressionMapping(querySourceReferenceExpression);
 
-      Assert.That (result, Is.SameAs (sqlTableReferenceExpression));
+      Assert.That(result, Is.SameAs(sqlTableReferenceExpression));
     }
 
     [Test]
     public void GetExpressionMapping_GetFromParentContext ()
     {
-      var querySourceReferenceExpression = new QuerySourceReferenceExpression (_parentSource);
-      var sqlTableReferenceExpression = new SqlTableReferenceExpression (_parentSqlTable);
-      _parentContext.AddExpressionMapping (querySourceReferenceExpression, sqlTableReferenceExpression);
-      Assert.That (_contextWithParent.GetExpressionMapping (querySourceReferenceExpression), Is.SameAs (sqlTableReferenceExpression));
+      var querySourceReferenceExpression = new QuerySourceReferenceExpression(_parentSource);
+      var sqlTableReferenceExpression = new SqlTableReferenceExpression(_parentSqlTable);
+      _parentContext.AddExpressionMapping(querySourceReferenceExpression, sqlTableReferenceExpression);
+      Assert.That(_contextWithParent.GetExpressionMapping(querySourceReferenceExpression), Is.SameAs(sqlTableReferenceExpression));
     }
 
     [Test]
     public void TryGetExpressionMappingFromHierarchy_GetFromParentContext ()
     {
-      var querySourceReferenceExpression = new QuerySourceReferenceExpression (_parentSource);
-      var sqlTableReferenceExpression = new SqlTableReferenceExpression (_parentSqlTable);
-      _parentContext.AddExpressionMapping (querySourceReferenceExpression, sqlTableReferenceExpression);
+      var querySourceReferenceExpression = new QuerySourceReferenceExpression(_parentSource);
+      var sqlTableReferenceExpression = new SqlTableReferenceExpression(_parentSqlTable);
+      _parentContext.AddExpressionMapping(querySourceReferenceExpression, sqlTableReferenceExpression);
 
-      Expression result = _contextWithParent.GetExpressionMapping (querySourceReferenceExpression);
+      Expression result = _contextWithParent.GetExpressionMapping(querySourceReferenceExpression);
 
-      Assert.That (result, Is.SameAs (sqlTableReferenceExpression));
+      Assert.That(result, Is.SameAs(sqlTableReferenceExpression));
     }
 
     [Test]
     public void TryGetExpressionMappingFromHierarchy_ReturnsNullWhenSourceNotAdded ()
     {
-      Expression result = _context.GetExpressionMapping (new QuerySourceReferenceExpression (_source));
+      Expression result = _context.GetExpressionMapping(new QuerySourceReferenceExpression(_source));
 
-      Assert.That (result, Is.Null);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void AddSqlTable ()
     {
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable ();
-      
-      _contextWithParent.AddSqlTable (sqlTable);
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable();
 
-      Assert.That (_sqlStatementBuilder.SqlTables.Count, Is.EqualTo (1));
-      Assert.That (_sqlStatementBuilder.SqlTables[0], Is.SameAs (sqlTable));
+      _contextWithParent.AddSqlTable(sqlTable);
+
+      Assert.That(_sqlStatementBuilder.SqlTables.Count, Is.EqualTo(1));
+      Assert.That(_sqlStatementBuilder.SqlTables[0], Is.SameAs(sqlTable));
     }
-    
+
   }
 }

@@ -49,7 +49,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where c.ContactName.Trim() == "Maria Anders"
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -57,22 +57,22 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from c in DB.Customers
-          where c.City.Insert (1, "Test") == "BTesterlin"
+          where c.City.Insert(1, "Test") == "BTesterlin"
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-95: When using String.Insert(), the start-index is mis-calculated for values that are placed at the end of the string")]
+    [Ignore("RMLNQSQL-95: When using String.Insert(), the start-index is mis-calculated for values that are placed at the end of the string")]
     public void Insert_AtEndOfString ()
     {
       var query =
           from c in DB.Customers
-          where c.City.Insert (4, "Test") == "BernTest"
+          where c.City.Insert(4, "Test") == "BernTest"
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

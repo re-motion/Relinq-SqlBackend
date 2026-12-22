@@ -31,16 +31,16 @@ namespace Remotion.Linq.IntegrationTests.Common.Database
     {
       ConnectionStringSettings connectionSettings = ConfigurationManager.ConnectionStrings["Master"];
       if (connectionSettings == null)
-        throw new InvalidOperationException ("Master connection configuration not found. Cannot set up database.");
+        throw new InvalidOperationException("Master connection configuration not found. Cannot set up database.");
 
       var connectionString = DatabaseConfiguration.ReplaceDataSource( connectionSettings.ConnectionString);
-      var databaseAgent = new DatabaseAgent (connectionString);
+      var databaseAgent = new DatabaseAgent(connectionString);
 
-      var commandBatch = File.ReadAllText (Path.Combine (TestContext.CurrentContext.TestDirectory, "Database/Northwnd.sql"));
-      commandBatch = commandBatch.Replace (DatabaseConfiguration.DefaultDatabaseDirectory, DatabaseConfiguration.DatabaseDirectory);
-      commandBatch = commandBatch.Replace (DatabaseConfiguration.DefaultDatabaseNamePrefix, DatabaseConfiguration.DatabaseNamePrefix);
+      var commandBatch = File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "Database/Northwnd.sql"));
+      commandBatch = commandBatch.Replace(DatabaseConfiguration.DefaultDatabaseDirectory, DatabaseConfiguration.DatabaseDirectory);
+      commandBatch = commandBatch.Replace(DatabaseConfiguration.DefaultDatabaseNamePrefix, DatabaseConfiguration.DatabaseNamePrefix);
 
-      databaseAgent.ExecuteBatchString (commandBatch, false);
+      databaseAgent.ExecuteBatchString(commandBatch, false);
     }
   }
 }

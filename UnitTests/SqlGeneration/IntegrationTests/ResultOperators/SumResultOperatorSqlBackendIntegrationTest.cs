@@ -28,17 +28,17 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void Sum_OnTopLevel ()
     {
-      CheckQuery (
-          () => Kitchens.Sum (k => k.RoomNumber),
+      CheckQuery(
+          () => Kitchens.Sum(k => k.RoomNumber),
           "SELECT SUM([t0].[RoomNumber]) AS [value] FROM [KitchenTable] AS [t0]",
-          row => (object) row.GetValue<int> (new ColumnID ("value", 0)));
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)));
     }
 
     [Test]
     public void Sum_WithOrderings ()
     {
-      CheckQuery (
-          () => Kitchens.OrderBy (k => k.Name).Sum (k => k.RoomNumber),
+      CheckQuery(
+          () => Kitchens.OrderBy(k => k.Name).Sum(k => k.RoomNumber),
           "SELECT SUM([t0].[RoomNumber]) AS [value] FROM [KitchenTable] AS [t0]"
           );
     }
@@ -46,9 +46,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void Sum_WithOrderings2 ()
     {
-      CheckQuery (
-          () => Kitchens.OrderBy (k => k.Name).Take (5).Sum (k => k.RoomNumber),
-          "SELECT SUM([q0].[Key_RoomNumber]) AS [value] FROM (SELECT TOP (5) [t1].[ID] AS [Key_ID]," 
+      CheckQuery(
+          () => Kitchens.OrderBy(k => k.Name).Take(5).Sum(k => k.RoomNumber),
+          "SELECT SUM([q0].[Key_RoomNumber]) AS [value] FROM (SELECT TOP (5) [t1].[ID] AS [Key_ID],"
           + "[t1].[Name] AS [Key_Name],[t1].[RestaurantID] AS [Key_RestaurantID],"
           + "[t1].[LastCleaningDay] AS [Key_LastCleaningDay],[t1].[PassedLastInspection] AS [Key_PassedLastInspection],"
           + "[t1].[LastInspectionScore] AS [Key_LastInspectionScore],[t1].[Name] AS [Value] "
@@ -58,10 +58,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void Sum_InSubquery ()
     {
-      CheckQuery (
-           from s in Cooks where (from s2 in Cooks select s2).Sum (c => c.ID) > 5 select s.Name,
+      CheckQuery(
+           from s in Cooks where (from s2 in Cooks select s2).Sum(c => c.ID) > 5 select s.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ((SELECT SUM([t1].[ID]) AS [value] FROM [CookTable] AS [t1]) > @1)",
-          new CommandParameter ("@1", 5));
+          new CommandParameter("@1", 5));
     }
   }
 }

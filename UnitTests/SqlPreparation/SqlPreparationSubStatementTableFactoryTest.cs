@@ -47,19 +47,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [SetUp]
     public void SetUp ()
     {
-      _stageMock = new Mock<ISqlPreparationStage> (MockBehavior.Strict);
-      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext ();
+      _stageMock = new Mock<ISqlPreparationStage>(MockBehavior.Strict);
+      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
       _generator = new UniqueIdentifierGenerator();
-      _factory = new SqlPreparationSubStatementTableFactory (_stageMock.Object, _context, _generator);
+      _factory = new SqlPreparationSubStatementTableFactory(_stageMock.Object, _context, _generator);
 
-      var builderForStatementWithOrderings = new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatementWithCook ())
+      var builderForStatementWithOrderings = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatementWithCook())
       {
         Orderings = {
-            new Ordering (Expression.Constant ("order1"), OrderingDirection.Desc),
-            new Ordering (Expression.Constant ("order2"), OrderingDirection.Asc),
+            new Ordering(Expression.Constant("order1"), OrderingDirection.Desc),
+            new Ordering(Expression.Constant("order2"), OrderingDirection.Asc),
         }
       };
-      _statementWithOrderings = builderForStatementWithOrderings.GetSqlStatement ();
+      _statementWithOrderings = builderForStatementWithOrderings.GetSqlStatement();
     }
 
     [Test]
@@ -67,134 +67,134 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       var statementWithoutOrderings = SqlStatementModelObjectMother.CreateSqlStatementWithCook();
 
-      var result = _factory.CreateSqlTableForStatement (
+      var result = _factory.CreateSqlTableForStatement(
           statementWithoutOrderings,
-          info => new SqlTable (info, JoinSemantics.Inner),
+          info => new SqlTable(info, JoinSemantics.Inner),
           OrderingExtractionPolicy.ExtractOrderingsIntoProjection);
 
       _stageMock.Verify();
 
       var tableInfo = result.SqlTable.TableInfo;
-      Assert.That (tableInfo, Is.TypeOf (typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
-      var subStatement = ((ResolvedSubStatementTableInfo) tableInfo).SqlStatement;
-      Assert.That (subStatement, Is.SameAs (statementWithoutOrderings));
+      var subStatement = ((ResolvedSubStatementTableInfo)tableInfo).SqlStatement;
+      Assert.That(subStatement, Is.SameAs(statementWithoutOrderings));
 
-      Assert.That (result.WhereCondition, Is.Null);
-      Assert.That (result.ExtractedOrderings, Is.Empty);
+      Assert.That(result.WhereCondition, Is.Null);
+      Assert.That(result.ExtractedOrderings, Is.Empty);
 
-      var expectedItemSelector = new SqlTableReferenceExpression (result.SqlTable);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedItemSelector, result.ItemSelector);
+      var expectedItemSelector = new SqlTableReferenceExpression(result.SqlTable);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedItemSelector, result.ItemSelector);
     }
 
     [Test]
     public void CreateSqlTableForSubStatement_WithOrderings_AndExtractOrderingsPolicy_ReturnsTableWithoutOrderings_WithNewProjection ()
     {
-      var fakeSelectProjection = Expression.Constant (new KeyValuePair<Cook, KeyValuePair<string, string>> ());
+      var fakeSelectProjection = Expression.Constant(new KeyValuePair<Cook, KeyValuePair<string, string>>());
       _stageMock
-          .Setup (mock => mock.PrepareSelectExpression (It.IsAny<Expression>(), _context))
-          .Returns (fakeSelectProjection)
+          .Setup(mock => mock.PrepareSelectExpression(It.IsAny<Expression>(), _context))
+          .Returns(fakeSelectProjection)
           .Verifiable();
 
-      var result = _factory.CreateSqlTableForStatement (
+      var result = _factory.CreateSqlTableForStatement(
           _statementWithOrderings,
-          info => new SqlTable (info, JoinSemantics.Inner),
+          info => new SqlTable(info, JoinSemantics.Inner),
           OrderingExtractionPolicy.ExtractOrderingsIntoProjection);
 
       _stageMock.Verify();
 
       var tableInfo = result.SqlTable.TableInfo;
-      Assert.That (tableInfo, Is.TypeOf (typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
-      var subStatement = ((ResolvedSubStatementTableInfo) tableInfo).SqlStatement;
-      Assert.That (subStatement.DataInfo, Is.TypeOf (typeof (StreamedSequenceInfo)));
-      Assert.That (((StreamedSequenceInfo) subStatement.DataInfo).ItemExpression, Is.SameAs (subStatement.SelectProjection));
-      Assert.That (((StreamedSequenceInfo) subStatement.DataInfo).DataType, 
-          Is.SameAs (typeof (IQueryable<KeyValuePair<Cook, KeyValuePair<string, string>>>)));
+      var subStatement = ((ResolvedSubStatementTableInfo)tableInfo).SqlStatement;
+      Assert.That(subStatement.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
+      Assert.That(((StreamedSequenceInfo)subStatement.DataInfo).ItemExpression, Is.SameAs(subStatement.SelectProjection));
+      Assert.That(((StreamedSequenceInfo)subStatement.DataInfo).DataType,
+          Is.SameAs(typeof(IQueryable<KeyValuePair<Cook, KeyValuePair<string, string>>>)));
 
-      var expectedSubStatementBuilder = new SqlStatementBuilder (_statementWithOrderings) 
-          { 
-            SelectProjection = fakeSelectProjection, 
+      var expectedSubStatementBuilder = new SqlStatementBuilder(_statementWithOrderings)
+          {
+            SelectProjection = fakeSelectProjection,
             DataInfo = subStatement.DataInfo
           };
       expectedSubStatementBuilder.Orderings.Clear();
-      Assert.That (subStatement, Is.EqualTo (expectedSubStatementBuilder.GetSqlStatement()));
+      Assert.That(subStatement, Is.EqualTo(expectedSubStatementBuilder.GetSqlStatement()));
 
-      Assert.That (result.WhereCondition, Is.Null);
+      Assert.That(result.WhereCondition, Is.Null);
     }
 
     [Test]
     public void CreateSqlTableForSubStatement_WithOrderings_AndExtractOrderingsPolicy_ItemSelector ()
     {
-      var fakeSelectProjection = Expression.Constant (new KeyValuePair<Cook, KeyValuePair<string, string>> ());
+      var fakeSelectProjection = Expression.Constant(new KeyValuePair<Cook, KeyValuePair<string, string>>());
       _stageMock
-          .Setup (mock => mock.PrepareSelectExpression (It.IsAny<Expression>(), _context))
-          .Returns (fakeSelectProjection)
+          .Setup(mock => mock.PrepareSelectExpression(It.IsAny<Expression>(), _context))
+          .Returns(fakeSelectProjection)
           .Verifiable();
 
-      var result = _factory.CreateSqlTableForStatement (
+      var result = _factory.CreateSqlTableForStatement(
           _statementWithOrderings,
-          info => new SqlTable (info, JoinSemantics.Inner),
+          info => new SqlTable(info, JoinSemantics.Inner),
           OrderingExtractionPolicy.ExtractOrderingsIntoProjection);
 
       _stageMock.Verify();
 
-      var expectedItemSelector = Expression.MakeMemberAccess (
-          new SqlTableReferenceExpression (result.SqlTable),
-          result.SqlTable.ItemType.GetProperty ("Key"));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedItemSelector, result.ItemSelector);
+      var expectedItemSelector = Expression.MakeMemberAccess(
+          new SqlTableReferenceExpression(result.SqlTable),
+          result.SqlTable.ItemType.GetProperty("Key"));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedItemSelector, result.ItemSelector);
     }
 
     [Test]
     public void CreateSqlTableForSubStatement_WithOrderings_AndExtractOrderingsPolicy_ExtractedOrderings ()
     {
-      var fakeSelectProjection = Expression.Constant (new KeyValuePair<Cook, KeyValuePair<string, string>> ());
+      var fakeSelectProjection = Expression.Constant(new KeyValuePair<Cook, KeyValuePair<string, string>>());
       _stageMock
-          .Setup (mock => mock.PrepareSelectExpression (It.IsAny<Expression>(), _context))
-          .Returns (fakeSelectProjection)
+          .Setup(mock => mock.PrepareSelectExpression(It.IsAny<Expression>(), _context))
+          .Returns(fakeSelectProjection)
           .Verifiable();
 
-      var result = _factory.CreateSqlTableForStatement (
+      var result = _factory.CreateSqlTableForStatement(
           _statementWithOrderings,
-          info => new SqlTable (info, JoinSemantics.Inner),
+          info => new SqlTable(info, JoinSemantics.Inner),
           OrderingExtractionPolicy.ExtractOrderingsIntoProjection);
 
       _stageMock.Verify();
 
-      Assert.That (result.ExtractedOrderings.Count, Is.EqualTo (2));
+      Assert.That(result.ExtractedOrderings.Count, Is.EqualTo(2));
 
-      var valueMemberAccess1 = Expression.MakeMemberAccess (
-          new SqlTableReferenceExpression (result.SqlTable),
-          result.SqlTable.ItemType.GetProperty ("Value"));
-      var expectedOrdering1 = Expression.MakeMemberAccess (valueMemberAccess1, valueMemberAccess1.Type.GetProperty ("Key"));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedOrdering1, result.ExtractedOrderings[0].Expression);
-      Assert.That (result.ExtractedOrderings[0].OrderingDirection, Is.EqualTo (OrderingDirection.Desc));
+      var valueMemberAccess1 = Expression.MakeMemberAccess(
+          new SqlTableReferenceExpression(result.SqlTable),
+          result.SqlTable.ItemType.GetProperty("Value"));
+      var expectedOrdering1 = Expression.MakeMemberAccess(valueMemberAccess1, valueMemberAccess1.Type.GetProperty("Key"));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedOrdering1, result.ExtractedOrderings[0].Expression);
+      Assert.That(result.ExtractedOrderings[0].OrderingDirection, Is.EqualTo(OrderingDirection.Desc));
 
-      var expectedOrdering2 = Expression.MakeMemberAccess (valueMemberAccess1, valueMemberAccess1.Type.GetProperty ("Value"));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedOrdering2, result.ExtractedOrderings[1].Expression);
-      Assert.That (result.ExtractedOrderings[1].OrderingDirection, Is.EqualTo (OrderingDirection.Asc));
+      var expectedOrdering2 = Expression.MakeMemberAccess(valueMemberAccess1, valueMemberAccess1.Type.GetProperty("Value"));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedOrdering2, result.ExtractedOrderings[1].Expression);
+      Assert.That(result.ExtractedOrderings[1].OrderingDirection, Is.EqualTo(OrderingDirection.Asc));
     }
 
     [Test]
     public void CreateSqlTableForSubStatement_WithOrderings_AndExtractOrderingsPolicy_NewProjection_ContainsOrderings ()
     {
-      var outerTupleCtor = typeof (KeyValuePair<Cook, KeyValuePair<string, string>>).GetConstructor (new[] { typeof (Cook), typeof (KeyValuePair<string, string>) });
-      Debug.Assert (outerTupleCtor != null);
-      var middleTupleCtor = typeof (KeyValuePair<string, string>).GetConstructor (new[] { typeof (string), typeof (string) });
-      Debug.Assert (middleTupleCtor != null);
+      var outerTupleCtor = typeof(KeyValuePair<Cook, KeyValuePair<string, string>>).GetConstructor(new[] { typeof(Cook), typeof(KeyValuePair<string, string>) });
+      Debug.Assert(outerTupleCtor != null);
+      var middleTupleCtor = typeof(KeyValuePair<string, string>).GetConstructor(new[] { typeof(string), typeof(string) });
+      Debug.Assert(middleTupleCtor != null);
 
-      var _middleTupleKeyGetter = GetTupleMethod (middleTupleCtor, "get_Key");
-      var _middleTupleValueGetter = GetTupleMethod (middleTupleCtor, "get_Value");
-      var _outerTupleKeyGetter = GetTupleMethod (outerTupleCtor, "get_Key");
-      var _outerTupleValueGetter = GetTupleMethod (outerTupleCtor, "get_Value");
+      var _middleTupleKeyGetter = GetTupleMethod(middleTupleCtor, "get_Key");
+      var _middleTupleValueGetter = GetTupleMethod(middleTupleCtor, "get_Value");
+      var _outerTupleKeyGetter = GetTupleMethod(outerTupleCtor, "get_Key");
+      var _outerTupleValueGetter = GetTupleMethod(outerTupleCtor, "get_Value");
 
-      var expectedSelectProjection = Expression.New (
+      var expectedSelectProjection = Expression.New(
           outerTupleCtor,
           new[] {
               _statementWithOrderings.SelectProjection,
-              Expression.New (
+              Expression.New(
                   middleTupleCtor,
-                  new[] { 
+                  new[] {
                       _statementWithOrderings.Orderings[0].Expression,
                       _statementWithOrderings.Orderings[1].Expression},
                   _middleTupleKeyGetter,
@@ -202,18 +202,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           _outerTupleKeyGetter,
           _outerTupleValueGetter);
 
-      var fakeSelectProjection = Expression.Constant (new KeyValuePair<Cook, KeyValuePair<string, string>> ());
+      var fakeSelectProjection = Expression.Constant(new KeyValuePair<Cook, KeyValuePair<string, string>>());
       _stageMock
-          .Setup (mock => mock.PrepareSelectExpression (
-              It.IsAny<Expression>(), 
+          .Setup(mock => mock.PrepareSelectExpression(
+              It.IsAny<Expression>(),
               _context))
-          .Callback ((Expression expression, ISqlPreparationContext context) => SqlExpressionTreeComparer.CheckAreEqualTrees (expectedSelectProjection, expression))
-          .Returns (fakeSelectProjection)
+          .Callback((Expression expression, ISqlPreparationContext context) => SqlExpressionTreeComparer.CheckAreEqualTrees(expectedSelectProjection, expression))
+          .Returns(fakeSelectProjection)
           .Verifiable();
 
-      _factory.CreateSqlTableForStatement (
+      _factory.CreateSqlTableForStatement(
           _statementWithOrderings,
-          info => new SqlTable (info, JoinSemantics.Inner),
+          info => new SqlTable(info, JoinSemantics.Inner),
           OrderingExtractionPolicy.ExtractOrderingsIntoProjection);
 
       _stageMock.Verify();
@@ -222,101 +222,101 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void CreateSqlTableForSubStatement_WithOrderings_AndExtractOrderingsPolicy_WithTopExpression ()
     {
-      var builder = new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatementWithCook())
+      var builder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatementWithCook())
       {
-        TopExpression = Expression.Constant ("top"),
-        Orderings = { new Ordering (Expression.Constant ("order1"), OrderingDirection.Asc) }
+        TopExpression = Expression.Constant("top"),
+        Orderings = { new Ordering(Expression.Constant("order1"), OrderingDirection.Asc) }
       };
-      var statement = builder.GetSqlStatement ();
-      var fakeSelectProjection = Expression.Constant (new KeyValuePair<Cook, string> ());
+      var statement = builder.GetSqlStatement();
+      var fakeSelectProjection = Expression.Constant(new KeyValuePair<Cook, string>());
 
       _stageMock
-          .Setup (mock => mock.PrepareSelectExpression (It.IsAny<Expression>(), It.Is<ISqlPreparationContext> (c => c == _context)))
-          .Returns (fakeSelectProjection)
+          .Setup(mock => mock.PrepareSelectExpression(It.IsAny<Expression>(), It.Is<ISqlPreparationContext>(c => c == _context)))
+          .Returns(fakeSelectProjection)
           .Verifiable();
 
-      var result = _factory.CreateSqlTableForStatement (
+      var result = _factory.CreateSqlTableForStatement(
           statement,
-          info => new SqlTable (info, JoinSemantics.Inner),
+          info => new SqlTable(info, JoinSemantics.Inner),
           OrderingExtractionPolicy.ExtractOrderingsIntoProjection);
 
       _stageMock.Verify();
 
       var sqlTable = result.SqlTable;
-      Assert.That (sqlTable.TableInfo, Is.TypeOf (typeof (ResolvedSubStatementTableInfo)));
-      Assert.That (((ResolvedSubStatementTableInfo) sqlTable.TableInfo).SqlStatement.Orderings.Count, Is.EqualTo (1));
-      Assert.That (result.ExtractedOrderings.Count, Is.EqualTo (1));
+      Assert.That(sqlTable.TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
+      Assert.That(((ResolvedSubStatementTableInfo)sqlTable.TableInfo).SqlStatement.Orderings.Count, Is.EqualTo(1));
+      Assert.That(result.ExtractedOrderings.Count, Is.EqualTo(1));
     }
 
     [Test]
     public void CreateSqlTableForSubStatement_WithOrderings_AndExtractOrderingsPolicy_InvalidPreparedExpression ()
     {
-      var fakeSelectProjection = Expression.Constant (0);
+      var fakeSelectProjection = Expression.Constant(0);
       _stageMock
-          .Setup (mock => mock.PrepareSelectExpression (It.IsAny<Expression>(), _context))
-          .Returns (fakeSelectProjection)
+          .Setup(mock => mock.PrepareSelectExpression(It.IsAny<Expression>(), _context))
+          .Returns(fakeSelectProjection)
           .Verifiable();
 
-      Assert.That (
-          () => _factory.CreateSqlTableForStatement (
+      Assert.That(
+          () => _factory.CreateSqlTableForStatement(
               _statementWithOrderings,
-              info => new SqlTable (info, JoinSemantics.Inner),
+              info => new SqlTable(info, JoinSemantics.Inner),
               OrderingExtractionPolicy.ExtractOrderingsIntoProjection),
           Throws.InvalidOperationException
-              .With.Message.EqualTo ("The SQL Preparation stage must not change the type of the select projection."));
+              .With.Message.EqualTo("The SQL Preparation stage must not change the type of the select projection."));
     }
 
     [Test]
     public void CreateSqlTableForSubStatement_WithOrderings_AndDoNotExtractOrderingsPolicy_ReturnsTableWithoutOrderings_WithOriginalProjection ()
     {
-      var result = _factory.CreateSqlTableForStatement (
+      var result = _factory.CreateSqlTableForStatement(
           _statementWithOrderings,
-          info => new SqlTable (info, JoinSemantics.Inner),
+          info => new SqlTable(info, JoinSemantics.Inner),
           OrderingExtractionPolicy.DoNotExtractOrderings);
 
       _stageMock.Verify();
 
-      Assert.That (result.ExtractedOrderings, Is.Empty);
-      
-      var tableInfo = result.SqlTable.TableInfo;
-      Assert.That (tableInfo, Is.TypeOf (typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(result.ExtractedOrderings, Is.Empty);
 
-      var subStatement = ((ResolvedSubStatementTableInfo) tableInfo).SqlStatement;
-      Assert.That (subStatement.Orderings, Is.Empty);
-      Assert.That (subStatement.SelectProjection, Is.SameAs (_statementWithOrderings.SelectProjection));
+      var tableInfo = result.SqlTable.TableInfo;
+      Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
+
+      var subStatement = ((ResolvedSubStatementTableInfo)tableInfo).SqlStatement;
+      Assert.That(subStatement.Orderings, Is.Empty);
+      Assert.That(subStatement.SelectProjection, Is.SameAs(_statementWithOrderings.SelectProjection));
     }
 
     [Test]
     public void CreateSqlTableForSubStatement_WithOrderingsAndTopExpression_AndDoNotExtractOrderingsPolicy_ReturnsTableWithOrderings_WithOriginalProjection ()
     {
-      var builder = new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatementWithCook())
+      var builder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatementWithCook())
       {
-        TopExpression = Expression.Constant ("top"),
-        Orderings = { new Ordering (Expression.Constant ("order1"), OrderingDirection.Asc) }
+        TopExpression = Expression.Constant("top"),
+        Orderings = { new Ordering(Expression.Constant("order1"), OrderingDirection.Asc) }
       };
-      var statementWithOrderingsAndTopExpression = builder.GetSqlStatement ();
+      var statementWithOrderingsAndTopExpression = builder.GetSqlStatement();
 
-      var result = _factory.CreateSqlTableForStatement (
+      var result = _factory.CreateSqlTableForStatement(
           statementWithOrderingsAndTopExpression,
-          info => new SqlTable (info, JoinSemantics.Inner),
+          info => new SqlTable(info, JoinSemantics.Inner),
           OrderingExtractionPolicy.DoNotExtractOrderings);
 
       _stageMock.Verify();
 
-      Assert.That (result.ExtractedOrderings, Is.Empty);
-      
-      var tableInfo = result.SqlTable.TableInfo;
-      Assert.That (tableInfo, Is.TypeOf (typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(result.ExtractedOrderings, Is.Empty);
 
-      var subStatement = ((ResolvedSubStatementTableInfo) tableInfo).SqlStatement;
-      Assert.That (subStatement.Orderings, Is.Not.Empty);
-      Assert.That (subStatement.SelectProjection, Is.SameAs (statementWithOrderingsAndTopExpression.SelectProjection));
+      var tableInfo = result.SqlTable.TableInfo;
+      Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
+
+      var subStatement = ((ResolvedSubStatementTableInfo)tableInfo).SqlStatement;
+      Assert.That(subStatement.Orderings, Is.Not.Empty);
+      Assert.That(subStatement.SelectProjection, Is.SameAs(statementWithOrderingsAndTopExpression.SelectProjection));
     }
 
     private static MethodInfo GetTupleMethod (ConstructorInfo _middleTupleCtor, string methodName)
     {
-      Debug.Assert (_middleTupleCtor.DeclaringType != null, "_middleTupleCtor.DeclaringType != null");
-      return _middleTupleCtor.DeclaringType.GetMethod (methodName);
+      Debug.Assert(_middleTupleCtor.DeclaringType != null, "_middleTupleCtor.DeclaringType != null");
+      return _middleTupleCtor.DeclaringType.GetMethod(methodName);
     }
   }
 }

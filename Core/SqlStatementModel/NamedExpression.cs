@@ -40,30 +40,30 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     public static NamedExpression CreateFromMemberName (string memberName, Expression innerExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(memberName), memberName);
-      ArgumentUtility.CheckNotNull (nameof(innerExpression), innerExpression);
+      ArgumentUtility.CheckNotNull(nameof(memberName), memberName);
+      ArgumentUtility.CheckNotNull(nameof(innerExpression), innerExpression);
 
-      return new NamedExpression (memberName, innerExpression);
+      return new NamedExpression(memberName, innerExpression);
     }
 
     public static Expression CreateNewExpressionWithNamedArguments (NewExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      
-      return CreateNewExpressionWithNamedArguments (expression, expression.Arguments);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+
+      return CreateNewExpressionWithNamedArguments(expression, expression.Arguments);
     }
 
     public static Expression CreateNewExpressionWithNamedArguments (NewExpression expression, IEnumerable<Expression> processedArguments)
     {
-      var newArguments = processedArguments.Select ((e, i) => WrapIntoNamedExpression (GetMemberName (expression.Members, i), e)).ToArray ();
-      if (!newArguments.SequenceEqual (expression.Arguments))
+      var newArguments = processedArguments.Select((e, i) => WrapIntoNamedExpression(GetMemberName(expression.Members, i), e)).ToArray();
+      if (!newArguments.SequenceEqual(expression.Arguments))
       {
         // ReSharper disable ConditionIsAlwaysTrueOrFalse - ReSharper is wrong, expression.Members can be null
         // ReSharper disable HeuristicUnreachableCode
         if (expression.Members != null)
-          return New (expression.Constructor, newArguments, expression.Members);
+          return New(expression.Constructor, newArguments, expression.Members);
         else
-          return New (expression.Constructor, newArguments);
+          return New(expression.Constructor, newArguments);
         // ReSharper restore HeuristicUnreachableCode
         // ReSharper restore ConditionIsAlwaysTrueOrFalse
       }
@@ -77,20 +77,20 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
       if (expressionAsNamedExpression != null && expressionAsNamedExpression.Name == memberName)
         return expressionAsNamedExpression;
 
-      return CreateFromMemberName (memberName, argumentExpression);
+      return CreateFromMemberName(memberName, argumentExpression);
     }
 
     private static string GetMemberName (ReadOnlyCollection<MemberInfo> members, int index)
     {
       if (members == null || members.Count <= index)
         return "m" + index;
-      return StripGetPrefix (members[index].Name);
+      return StripGetPrefix(members[index].Name);
     }
 
     private static string StripGetPrefix (string memberName)
     {
-      if (memberName.StartsWith ("get_") && memberName.Length > 4)
-        memberName = memberName.Substring (4);
+      if (memberName.StartsWith("get_") && memberName.Length > 4)
+        memberName = memberName.Substring(4);
       return memberName;
     }
 
@@ -99,7 +99,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     public NamedExpression (string name, Expression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       _name = name;
       _expression = expression;
@@ -127,9 +127,9 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
-      var newExpression = visitor.Visit (_expression);
+      var newExpression = visitor.Visit(_expression);
       if (newExpression != _expression)
         return new NamedExpression(_name, newExpression);
       else
@@ -138,20 +138,20 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     protected override Expression Accept (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
       var specificVisitor = visitor as INamedExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitNamed (this);
+        return specificVisitor.VisitNamed(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
     {
-      return String.Format ("{0} AS {1}", _expression, _name ?? DefaultName);
+      return String.Format("{0} AS {1}", _expression, _name ?? DefaultName);
     }
   }
 
-  
+
 }

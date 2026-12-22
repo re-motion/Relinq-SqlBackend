@@ -44,22 +44,22 @@ namespace Remotion.Linq.IntegrationTests.CSharp.MiscTests
     [Test]
     public void GroupBy_AfterTake ()
     {
-      var query = DB.Orders.Take (10).GroupBy (c => c.Customer).Select (g => g.Key.CustomerID);
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      var query = DB.Orders.Take(10).GroupBy(c => c.Customer).Select(g => g.Key.CustomerID);
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void GroupBy_AfterDistinct ()
     {
-      var query = DB.Orders.Distinct().GroupBy (c => c.Customer).Select (g => g.Key.CustomerID);
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      var query = DB.Orders.Distinct().GroupBy(c => c.Customer).Select(g => g.Key.CustomerID);
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void GroupBy_AfterGroupBy ()
     {
-      var query = DB.Orders.GroupBy (o => o.Customer).GroupBy (c => c.Key.Country).Select (g => g.Key);
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      var query = DB.Orders.GroupBy(o => o.Customer).GroupBy(c => c.Key.Country).Select(g => g.Key);
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

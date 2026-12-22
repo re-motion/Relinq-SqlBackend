@@ -28,28 +28,28 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [Test]
     public void GetOrAddJoin_NewEntry ()
     {
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable (typeof (Cook));
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook));
       var unresolvedJoinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_CookSubstitution();
 
-      var joinedTable = sqlTable.GetOrAddLeftJoin (unresolvedJoinInfo, unresolvedJoinInfo.MemberInfo);
-      Assert.That (joinedTable.JoinSemantics, Is.EqualTo (JoinSemantics.Left));
-      Assert.That (joinedTable.JoinInfo, Is.SameAs (unresolvedJoinInfo));
+      var joinedTable = sqlTable.GetOrAddLeftJoin(unresolvedJoinInfo, unresolvedJoinInfo.MemberInfo);
+      Assert.That(joinedTable.JoinSemantics, Is.EqualTo(JoinSemantics.Left));
+      Assert.That(joinedTable.JoinInfo, Is.SameAs(unresolvedJoinInfo));
     }
-    
+
     [Test]
     public void GetOrAddJoin_GetEntry_Twice ()
     {
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable (typeof (Cook));
-      var memberInfo = typeof (Cook).GetProperty ("FirstName");
-      var unresolvedJoinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_CookSubstitution ();
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook));
+      var memberInfo = typeof(Cook).GetProperty("FirstName");
+      var unresolvedJoinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_CookSubstitution();
 
-      var joinedTable1 = sqlTable.GetOrAddLeftJoin (unresolvedJoinInfo, memberInfo);
+      var joinedTable1 = sqlTable.GetOrAddLeftJoin(unresolvedJoinInfo, memberInfo);
       var originalJoinInfo = joinedTable1.JoinInfo;
 
-      var joinedTable2 = sqlTable.GetOrAddLeftJoin (originalJoinInfo, memberInfo);
+      var joinedTable2 = sqlTable.GetOrAddLeftJoin(originalJoinInfo, memberInfo);
 
-      Assert.That (joinedTable2, Is.SameAs (joinedTable1));
-      Assert.That (joinedTable2.JoinInfo, Is.SameAs (originalJoinInfo));
+      Assert.That(joinedTable2, Is.SameAs(joinedTable1));
+      Assert.That(joinedTable2.JoinInfo, Is.SameAs(originalJoinInfo));
     }
 
   }

@@ -41,140 +41,140 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
       _readerMock = new Mock<DbDataReader>();
       _reverseMappingResolverMock = new Mock<IReverseMappingResolver>();
 
-      _metaModel = new AttributeMappingSource().GetModel (typeof (DataContextTestClass));
+      _metaModel = new AttributeMappingSource().GetModel(typeof(DataContextTestClass));
     }
 
     [Test]
     public void SimpleGetValue_ShouldReturnValue ()
     {
-      var columnID = new ColumnID ("Name", 1);
-      var rowWrapper = new RowWrapper (_readerMock.Object, _reverseMappingResolverMock.Object);
+      var columnID = new ColumnID("Name", 1);
+      var rowWrapper = new RowWrapper(_readerMock.Object, _reverseMappingResolverMock.Object);
       _readerMock
-          .Setup (mock => mock.GetValue (columnID.Position))
-          .Returns ("Peter")
+          .Setup(mock => mock.GetValue(columnID.Position))
+          .Returns("Peter")
           .Verifiable();
 
-      var value = rowWrapper.GetValue<string> (columnID);
+      var value = rowWrapper.GetValue<string>(columnID);
 
       _readerMock.Verify();
-      Assert.That ("Peter", Is.EqualTo (value));
+      Assert.That("Peter", Is.EqualTo(value));
     }
 
     [Test]
     public void GetEntity_TypeWithoutDiscriminator ()
     {
       _readerMock
-          .Setup (mock => mock.GetValue (1))
-          .Returns ("Peter")
+          .Setup(mock => mock.GetValue(1))
+          .Returns("Peter")
           .Verifiable();
       _readerMock
-          .Setup (mock => mock.GetValue (2))
-          .Returns (21)
+          .Setup(mock => mock.GetValue(2))
+          .Returns(21)
           .Verifiable();
       _reverseMappingResolverMock
-          .Setup (mock => mock.GetMetaDataMembers (typeof (PersonTestClass)))
-          .Returns (_metaModel.GetTable (typeof (PersonTestClass)).RowType.DataMembers.Where (dataMember => !dataMember.IsAssociation).ToArray())
+          .Setup(mock => mock.GetMetaDataMembers(typeof(PersonTestClass)))
+          .Returns(_metaModel.GetTable(typeof(PersonTestClass)).RowType.DataMembers.Where(dataMember => !dataMember.IsAssociation).ToArray())
           .Verifiable();
 
       var columnIDs = new[]
                       {
-                          new ColumnID ("FirstName", 1),
-                          new ColumnID ("Age", 2)
+                          new ColumnID("FirstName", 1),
+                          new ColumnID("Age", 2)
                       };
 
-      var rowWrapper = new RowWrapper (_readerMock.Object, _reverseMappingResolverMock.Object);
+      var rowWrapper = new RowWrapper(_readerMock.Object, _reverseMappingResolverMock.Object);
 
-      var instance = rowWrapper.GetEntity<PersonTestClass> (columnIDs);
+      var instance = rowWrapper.GetEntity<PersonTestClass>(columnIDs);
 
       _readerMock.Verify();
-      Assert.That (new PersonTestClass ("Peter", 21), Is.EqualTo (instance));
+      Assert.That(new PersonTestClass("Peter", 21), Is.EqualTo(instance));
     }
 
     [Test]
     public void GetEntity_CreatesInstanceAccordingToDiscriminatorColumn ()
     {
       _readerMock
-          .Setup (mock => mock.GetValue (2))
-          .Returns ("Customer")
+          .Setup(mock => mock.GetValue(2))
+          .Returns("Customer")
           .Verifiable(); //return value of discriminator column
       _reverseMappingResolverMock
-          .Setup (mock => mock.GetMetaDataMembers (typeof (ContactWithInheritanceHierarchy)))
-          .Returns (_metaModel.GetTable (typeof (ContactWithInheritanceHierarchy)).RowType.DataMembers.Where (dataMember => !dataMember.IsAssociation).ToArray())
+          .Setup(mock => mock.GetMetaDataMembers(typeof(ContactWithInheritanceHierarchy)))
+          .Returns(_metaModel.GetTable(typeof(ContactWithInheritanceHierarchy)).RowType.DataMembers.Where(dataMember => !dataMember.IsAssociation).ToArray())
           .Verifiable();
 
-      var rowWrapper = new RowWrapper (_readerMock.Object, _reverseMappingResolverMock.Object);
+      var rowWrapper = new RowWrapper(_readerMock.Object, _reverseMappingResolverMock.Object);
 
       var columnIDs = new[]
                       {
-                          new ColumnID ("ContactID", 1),
-                          new ColumnID ("ContactType", 2)
+                          new ColumnID("ContactID", 1),
+                          new ColumnID("ContactType", 2)
                       };
 
-      var customer = rowWrapper.GetEntity<ContactWithInheritanceHierarchy> (columnIDs);
+      var customer = rowWrapper.GetEntity<ContactWithInheritanceHierarchy>(columnIDs);
 
       _readerMock.Verify();
       _reverseMappingResolverMock.Verify();
-      Assert.That (customer, Is.InstanceOf(typeof(ContactWithInheritanceHierarchy.CustomerContact)));
+      Assert.That(customer, Is.InstanceOf(typeof(ContactWithInheritanceHierarchy.CustomerContact)));
     }
 
     [Test]
     public void GetEntity_CreateDefaultInstanceIfDiscriminatorIsNull ()
     {
       _readerMock
-          .Setup (mock => mock.GetValue (2))
-          .Returns ((object) null)
+          .Setup(mock => mock.GetValue(2))
+          .Returns((object)null)
           .Verifiable(); //return value of discriminator column
       _reverseMappingResolverMock
-          .Setup (mock => mock.GetMetaDataMembers (typeof (ContactWithInheritanceHierarchy)))
-          .Returns (_metaModel.GetTable (typeof (ContactWithInheritanceHierarchy)).RowType.DataMembers.Where (dataMember => !dataMember.IsAssociation).ToArray())
+          .Setup(mock => mock.GetMetaDataMembers(typeof(ContactWithInheritanceHierarchy)))
+          .Returns(_metaModel.GetTable(typeof(ContactWithInheritanceHierarchy)).RowType.DataMembers.Where(dataMember => !dataMember.IsAssociation).ToArray())
           .Verifiable();
 
-      var rowWrapper = new RowWrapper (_readerMock.Object, _reverseMappingResolverMock.Object);
+      var rowWrapper = new RowWrapper(_readerMock.Object, _reverseMappingResolverMock.Object);
 
       var columnIDs = new[]
                       {
-                          new ColumnID ("ContactID", 1),
-                          new ColumnID ("ContactType", 2)
+                          new ColumnID("ContactID", 1),
+                          new ColumnID("ContactType", 2)
                       };
 
-      var contact = rowWrapper.GetEntity<ContactWithInheritanceHierarchy> (columnIDs);
+      var contact = rowWrapper.GetEntity<ContactWithInheritanceHierarchy>(columnIDs);
 
       _readerMock.Verify();
       _reverseMappingResolverMock.Verify();
-      Assert.That (contact, Is.InstanceOf(typeof (ContactWithInheritanceHierarchy)));
+      Assert.That(contact, Is.InstanceOf(typeof(ContactWithInheritanceHierarchy)));
     }
 
     [Test]
     public void GetEntity_AdditionalMappedMembersInSubTypesDontCauseException ()
     {
       _readerMock
-          .Setup (mock => mock.GetValue (2))
-          .Returns (1)
+          .Setup(mock => mock.GetValue(2))
+          .Returns(1)
           .Verifiable();
       _readerMock
-          .Setup (mock => mock.GetValue (3))
-          .Returns ("Supplier")
+          .Setup(mock => mock.GetValue(3))
+          .Returns("Supplier")
           .Verifiable(); //return value of discriminator column
       _readerMock
-          .Setup (mock => mock.GetValue (1))
-          .Returns ("www.homepage.com")
+          .Setup(mock => mock.GetValue(1))
+          .Returns("www.homepage.com")
           .Verifiable();
 
       _reverseMappingResolverMock
-          .Setup (mock => mock.GetMetaDataMembers (typeof (ContactWithInheritanceHierarchy)))
-          .Returns (_metaModel.GetMetaType (typeof (ContactWithInheritanceHierarchy.SupplierContact)).DataMembers.ToArray())
+          .Setup(mock => mock.GetMetaDataMembers(typeof(ContactWithInheritanceHierarchy)))
+          .Returns(_metaModel.GetMetaType(typeof(ContactWithInheritanceHierarchy.SupplierContact)).DataMembers.ToArray())
           .Verifiable();
 
-      var rowWrapper = new RowWrapper (_readerMock.Object, _reverseMappingResolverMock.Object);
+      var rowWrapper = new RowWrapper(_readerMock.Object, _reverseMappingResolverMock.Object);
 
       var columnIDs = new[]
                       {
-                          new ColumnID ("HomePage", 1),
-                          new ColumnID ("ContactID", 2),
-                          new ColumnID ("ContactType", 3)
+                          new ColumnID("HomePage", 1),
+                          new ColumnID("ContactID", 2),
+                          new ColumnID("ContactType", 3)
                       };
 
-      var contact = rowWrapper.GetEntity<ContactWithInheritanceHierarchy> (columnIDs);
+      var contact = rowWrapper.GetEntity<ContactWithInheritanceHierarchy>(columnIDs);
 
       var expectedContact = new ContactWithInheritanceHierarchy.SupplierContact();
       expectedContact.ContactID = 1;
@@ -184,61 +184,61 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
       _readerMock.Verify();
       _reverseMappingResolverMock.Verify();
 
-      Assert.That (contact.Equals (expectedContact), Is.True);
+      Assert.That(contact.Equals(expectedContact), Is.True);
     }
 
     [Test]
     public void GetEntity_ByteArraysCanBeUsed ()
     {
       var encoding = new System.Text.UTF8Encoding();
-      var pw = encoding.GetBytes ("passwordtext");
+      var pw = encoding.GetBytes("passwordtext");
 
-      var photo = encoding.GetBytes ("myPhoto");
+      var photo = encoding.GetBytes("myPhoto");
 
       _readerMock
-          .Setup (mock => mock.GetValue (1))
-          .Returns (pw)
+          .Setup(mock => mock.GetValue(1))
+          .Returns(pw)
           .Verifiable();
       _readerMock
-          .Setup (mock => mock.GetValue (2))
-          .Returns (photo)
+          .Setup(mock => mock.GetValue(2))
+          .Returns(photo)
           .Verifiable();
       _readerMock
-          .Setup (mock => mock.GetValue (3))
-          .Returns (1)
+          .Setup(mock => mock.GetValue(3))
+          .Returns(1)
           .Verifiable(); //return value of discriminator column
       _readerMock
-          .Setup (mock => mock.GetValue (4))
-          .Returns ("Employee")
+          .Setup(mock => mock.GetValue(4))
+          .Returns("Employee")
           .Verifiable();
 
       _reverseMappingResolverMock
-          .Setup (mock => mock.GetMetaDataMembers (typeof (ContactWithInheritanceHierarchy)))
-          .Returns (_metaModel.GetMetaType (typeof (ContactWithInheritanceHierarchy.EmployeeContact)).DataMembers.ToArray())
+          .Setup(mock => mock.GetMetaDataMembers(typeof(ContactWithInheritanceHierarchy)))
+          .Returns(_metaModel.GetMetaType(typeof(ContactWithInheritanceHierarchy.EmployeeContact)).DataMembers.ToArray())
           .Verifiable();
 
-      var rowWrapper = new RowWrapper (_readerMock.Object, _reverseMappingResolverMock.Object);
+      var rowWrapper = new RowWrapper(_readerMock.Object, _reverseMappingResolverMock.Object);
 
       var columnIDs = new[]
                       {
-                          new ColumnID ("Password", 1),
-                          new ColumnID ("Photo", 2),
-                          new ColumnID ("ContactID", 3),
-                          new ColumnID ("ContactType", 4)
+                          new ColumnID("Password", 1),
+                          new ColumnID("Photo", 2),
+                          new ColumnID("ContactID", 3),
+                          new ColumnID("ContactType", 4)
                       };
 
-      var contact = rowWrapper.GetEntity<ContactWithInheritanceHierarchy> (columnIDs);
+      var contact = rowWrapper.GetEntity<ContactWithInheritanceHierarchy>(columnIDs);
 
       var expectedContact = new ContactWithInheritanceHierarchy.EmployeeContact();
       expectedContact.ContactID = 1;
       expectedContact.ContactType = "Employee";
       expectedContact.Password = pw;
-      expectedContact.Photo = new Binary (photo);
+      expectedContact.Photo = new Binary(photo);
 
       _readerMock.Verify();
       _reverseMappingResolverMock.Verify();
 
-      Assert.That (contact.Equals (expectedContact), Is.True);
+      Assert.That(contact.Equals(expectedContact), Is.True);
     }
   }
 }

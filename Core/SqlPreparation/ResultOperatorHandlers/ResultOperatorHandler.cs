@@ -33,7 +33,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
   {
     public Type SupportedResultOperatorType
     {
-      get { return typeof (T); }
+      get { return typeof(T); }
     }
 
     public abstract void HandleResultOperator (
@@ -46,46 +46,46 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
     protected void EnsureNoTopExpression (
         SqlStatementBuilder sqlStatementBuilder, UniqueIdentifierGenerator generator, ISqlPreparationStage stage, ISqlPreparationContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlStatementBuilder), sqlStatementBuilder);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatementBuilder), sqlStatementBuilder);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
 
       if (sqlStatementBuilder.TopExpression != null)
-        MoveCurrentStatementToSqlTable (sqlStatementBuilder, context, info => new SqlTable (info, JoinSemantics.Inner), stage);
+        MoveCurrentStatementToSqlTable(sqlStatementBuilder, context, info => new SqlTable(info, JoinSemantics.Inner), stage);
     }
 
     protected void EnsureNoDistinctQuery (
         SqlStatementBuilder sqlStatementBuilder, UniqueIdentifierGenerator generator, ISqlPreparationStage stage, ISqlPreparationContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlStatementBuilder), sqlStatementBuilder);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatementBuilder), sqlStatementBuilder);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
 
       if (sqlStatementBuilder.IsDistinctQuery)
-        MoveCurrentStatementToSqlTable (sqlStatementBuilder, context, info => new SqlTable (info, JoinSemantics.Inner), stage);
+        MoveCurrentStatementToSqlTable(sqlStatementBuilder, context, info => new SqlTable(info, JoinSemantics.Inner), stage);
     }
 
     protected void EnsureNoGroupExpression (
       SqlStatementBuilder sqlStatementBuilder, UniqueIdentifierGenerator generator, ISqlPreparationStage stage, ISqlPreparationContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlStatementBuilder), sqlStatementBuilder);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatementBuilder), sqlStatementBuilder);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
       if (sqlStatementBuilder.GroupByExpression != null)
-        MoveCurrentStatementToSqlTable (sqlStatementBuilder, context, info => new SqlTable (info, JoinSemantics.Inner), stage);
+        MoveCurrentStatementToSqlTable(sqlStatementBuilder, context, info => new SqlTable(info, JoinSemantics.Inner), stage);
     }
 
     protected void EnsureNoSetOperations (
         SqlStatementBuilder sqlStatementBuilder, UniqueIdentifierGenerator generator, ISqlPreparationStage stage, ISqlPreparationContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlStatementBuilder), sqlStatementBuilder);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatementBuilder), sqlStatementBuilder);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
 
       if (sqlStatementBuilder.SetOperationCombinedStatements.Any())
-        MoveCurrentStatementToSqlTable (sqlStatementBuilder, context, info => new SqlTable (info, JoinSemantics.Inner), stage);
+        MoveCurrentStatementToSqlTable(sqlStatementBuilder, context, info => new SqlTable(info, JoinSemantics.Inner), stage);
     }
 
     protected void MoveCurrentStatementToSqlTable (
@@ -96,19 +96,19 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
         OrderingExtractionPolicy orderingExtractionPolicy = OrderingExtractionPolicy.ExtractOrderingsIntoProjection)
     {
       // Ensure that select clause is named - usually SqlPreparationQueryModelVisitor would do this, but it hasn't done it yet
-      sqlStatementBuilder.SelectProjection = new NamedExpression (null, sqlStatementBuilder.SelectProjection);
+      sqlStatementBuilder.SelectProjection = new NamedExpression(null, sqlStatementBuilder.SelectProjection);
 
       var oldStatement = sqlStatementBuilder.GetStatementAndResetBuilder();
-      var fromExpressionInfo = stage.PrepareFromExpression (
-          new SqlSubStatementExpression (oldStatement),
+      var fromExpressionInfo = stage.PrepareFromExpression(
+          new SqlSubStatementExpression(oldStatement),
           context,
           tableGenerator,
           orderingExtractionPolicy);
 
-      sqlStatementBuilder.SqlTables.Add (fromExpressionInfo.SqlTable);
+      sqlStatementBuilder.SqlTables.Add(fromExpressionInfo.SqlTable);
       sqlStatementBuilder.SelectProjection = fromExpressionInfo.ItemSelector;
-      sqlStatementBuilder.Orderings.AddRange (fromExpressionInfo.ExtractedOrderings);
-      Assertion.DebugAssert (fromExpressionInfo.WhereCondition == null);
+      sqlStatementBuilder.Orderings.AddRange(fromExpressionInfo.ExtractedOrderings);
+      Assertion.DebugAssert(fromExpressionInfo.WhereCondition == null);
 
       // the new statement is an identity query that selects the result of its subquery, so it starts with the same data type
       sqlStatementBuilder.DataInfo = oldStatement.DataInfo;
@@ -118,7 +118,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
 
     protected void AddMappingForItemExpression (ISqlPreparationContext context, IStreamedDataInfo dataInfo, Expression replacement)
     {
-      Assertion.DebugAssert (dataInfo is StreamedSequenceInfo);
+      Assertion.DebugAssert(dataInfo is StreamedSequenceInfo);
 
       // Later ResultOperatorHandlers might have expressions that access the value streaming out from this result operator. These expressions must 
       // be updated to get their input expression (the ItemExpression of sqlStatement.DataInfo) from the sub-statement table we just created.
@@ -128,8 +128,8 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
       // ItemExpression, on the other hand, should compare fine because it is inserted by reference into the result operators' expressions during 
       // the front-end's lambda resolution process.)
 
-      var itemExpressionNowInSqlTable = ((StreamedSequenceInfo) dataInfo).ItemExpression;
-      context.AddExpressionMapping (itemExpressionNowInSqlTable, replacement);
+      var itemExpressionNowInSqlTable = ((StreamedSequenceInfo)dataInfo).ItemExpression;
+      context.AddExpressionMapping(itemExpressionNowInSqlTable, replacement);
     }
 
     /// <summary>
@@ -138,7 +138,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
     /// </summary>
     protected void UpdateDataInfo (ResultOperatorBase resultOperator, SqlStatementBuilder sqlStatementBuilder, IStreamedDataInfo dataInfo)
     {
-      sqlStatementBuilder.DataInfo = resultOperator.GetOutputDataInfo (dataInfo);
+      sqlStatementBuilder.DataInfo = resultOperator.GetOutputDataInfo(dataInfo);
     }
 
     void IResultOperatorHandler.HandleResultOperator (
@@ -148,14 +148,14 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
         ISqlPreparationStage stage,
         ISqlPreparationContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(resultOperator), resultOperator);
-      ArgumentUtility.CheckNotNull (nameof(sqlStatementBuilder), sqlStatementBuilder);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(resultOperator), resultOperator);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatementBuilder), sqlStatementBuilder);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      var castOperator = ArgumentUtility.CheckNotNullAndType<T> (nameof(resultOperator), resultOperator);
-      HandleResultOperator (castOperator, sqlStatementBuilder, generator, stage, context);
+      var castOperator = ArgumentUtility.CheckNotNullAndType<T>(nameof(resultOperator), resultOperator);
+      HandleResultOperator(castOperator, sqlStatementBuilder, generator, stage, context);
     }
   }
 }

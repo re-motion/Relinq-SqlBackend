@@ -34,25 +34,25 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [SetUp]
     public void SetUp ()
     {
-      _referencedGroupSource = SqlStatementModelObjectMother.CreateSqlTable (typeof (IGrouping<int, string>));
-      _tableInfo = new UnresolvedGroupReferenceTableInfo (_referencedGroupSource);
+      _referencedGroupSource = SqlStatementModelObjectMother.CreateSqlTable(typeof(IGrouping<int, string>));
+      _tableInfo = new UnresolvedGroupReferenceTableInfo(_referencedGroupSource);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_tableInfo.ItemType, Is.EqualTo (typeof (string)));
+      Assert.That(_tableInfo.ItemType, Is.EqualTo(typeof(string)));
     }
 
     [Test]
     public void Initialization_ThrowsWhenNoSequenceType ()
     {
-      var invalidGroupSource = SqlStatementModelObjectMother.CreateSqlTable (typeof (int));
+      var invalidGroupSource = SqlStatementModelObjectMother.CreateSqlTable(typeof(int));
 
-      Assert.That (
-          () => new UnresolvedGroupReferenceTableInfo (invalidGroupSource),
+      Assert.That(
+          () => new UnresolvedGroupReferenceTableInfo(invalidGroupSource),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Expected a closed generic type implementing IEnumerable<T>, but found 'System.Int32'.", "referencedGroupSource"));
     }
 
@@ -60,25 +60,25 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     public void Accept ()
     {
       var tableInfoVisitorMock = new Mock<ITableInfoVisitor>();
-      tableInfoVisitorMock.Setup (mock => mock.VisitUnresolvedGroupReferenceTableInfo (_tableInfo)).Verifiable();
+      tableInfoVisitorMock.Setup(mock => mock.VisitUnresolvedGroupReferenceTableInfo(_tableInfo)).Verifiable();
 
-      _tableInfo.Accept (tableInfoVisitorMock.Object);
+      _tableInfo.Accept(tableInfoVisitorMock.Object);
       tableInfoVisitorMock.Verify();
     }
 
     [Test]
     public void Initialize ()
     {
-      Assert.That (_tableInfo.ItemType, Is.SameAs (typeof (string)));
+      Assert.That(_tableInfo.ItemType, Is.SameAs(typeof(string)));
     }
 
     [Test]
     public void GetResolvedTableInfo ()
     {
-      Assert.That (
+      Assert.That(
           () => _tableInfo.GetResolvedTableInfo(),
           Throws.InvalidOperationException
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "This table has not yet been resolved; call the resolution step first."));
     }
 
@@ -87,7 +87,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     {
       var result = _tableInfo.ToString();
 
-      Assert.That (result, Is.EqualTo ("GROUP-REF-TABLE(TABLE-REF(UnresolvedTableInfo(IGrouping`2)))"));
+      Assert.That(result, Is.EqualTo("GROUP-REF-TABLE(TABLE-REF(UnresolvedTableInfo(IGrouping`2)))"));
     }
   }
 }

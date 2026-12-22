@@ -38,12 +38,12 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         SqlTableBase containingSqlTable,
         IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(referencedExpression), referencedExpression);
-      ArgumentUtility.CheckNotNull (nameof(containingSubStatementTableInfo), containingSubStatementTableInfo);
-      ArgumentUtility.CheckNotNull (nameof(containingSqlTable), containingSqlTable);
-      
-      var visitor = new SubStatementReferenceResolver (containingSubStatementTableInfo, containingSqlTable, context);
-      var result = visitor.Visit (referencedExpression);
+      ArgumentUtility.CheckNotNull(nameof(referencedExpression), referencedExpression);
+      ArgumentUtility.CheckNotNull(nameof(containingSubStatementTableInfo), containingSubStatementTableInfo);
+      ArgumentUtility.CheckNotNull(nameof(containingSqlTable), containingSqlTable);
+
+      var visitor = new SubStatementReferenceResolver(containingSubStatementTableInfo, containingSqlTable, context);
+      var result = visitor.Visit(referencedExpression);
 
       return result;
     }
@@ -54,29 +54,29 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     protected SubStatementReferenceResolver (ResolvedSubStatementTableInfo tableInfo, SqlTableBase sqlTable, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
-      ArgumentUtility.CheckNotNull (nameof(sqlTable), sqlTable);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
+      ArgumentUtility.CheckNotNull(nameof(sqlTable), sqlTable);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
       _tableInfo = tableInfo;
       _sqlTable = sqlTable;
       _context = context;
     }
-    
+
     public Expression VisitSqlEntity (SqlEntityExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var reference = expression.CreateReference (_tableInfo.TableAlias, expression.Type);
-      _context.AddSqlEntityMapping (reference, _sqlTable);
+      var reference = expression.CreateReference(_tableInfo.TableAlias, expression.Type);
+      _context.AddSqlEntityMapping(reference, _sqlTable);
       return reference;
     }
 
     public Expression VisitNamed (NamedExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      return new SqlColumnDefinitionExpression (
+      return new SqlColumnDefinitionExpression(
           expression.Type,
           _tableInfo.TableAlias,
           expression.Name ?? NamedExpression.DefaultName,
@@ -87,42 +87,42 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     // argument reference, otherwise all of them would be called "value"...
     protected override Expression VisitNew (NewExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var resolvedArguments = expression.Arguments.Select (expr => ResolveChildExpression (expr));
-      return NamedExpression.CreateNewExpressionWithNamedArguments (expression, resolvedArguments);
+      var resolvedArguments = expression.Arguments.Select(expr => ResolveChildExpression(expr));
+      return NamedExpression.CreateNewExpressionWithNamedArguments(expression, resolvedArguments);
     }
 
     public Expression VisitSqlGroupingSelect (SqlGroupingSelectExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var referenceToKeyExpression = ResolveChildExpression (expression.KeyExpression);
-      var referenceToElementExpression = ResolveChildExpression (expression.ElementExpression);
-      var referenceToAggregationExpressions = expression.AggregationExpressions.Select (expr => ResolveChildExpression (expr));
+      var referenceToKeyExpression = ResolveChildExpression(expression.KeyExpression);
+      var referenceToElementExpression = ResolveChildExpression(expression.ElementExpression);
+      var referenceToAggregationExpressions = expression.AggregationExpressions.Select(expr => ResolveChildExpression(expr));
 
-      var newGroupingExpression = SqlGroupingSelectExpression.CreateWithNames (referenceToKeyExpression, referenceToElementExpression);
+      var newGroupingExpression = SqlGroupingSelectExpression.CreateWithNames(referenceToKeyExpression, referenceToElementExpression);
       foreach (var aggregationExpression in referenceToAggregationExpressions)
-        newGroupingExpression.AddAggregationExpressionWithName (aggregationExpression);
+        newGroupingExpression.AddAggregationExpressionWithName(aggregationExpression);
 
-      _context.AddGroupReferenceMapping (newGroupingExpression, _sqlTable);
+      _context.AddGroupReferenceMapping(newGroupingExpression, _sqlTable);
 
       return newGroupingExpression;
     }
 
     private Expression ResolveChildExpression (Expression childExpression)
     {
-      return ResolveSubStatementReferenceExpression (childExpression, _tableInfo, _sqlTable, _context);
+      return ResolveSubStatementReferenceExpression(childExpression, _tableInfo, _sqlTable, _context);
     }
 
     Expression IResolvedSqlExpressionVisitor.VisitSqlColumn (SqlColumnExpression expression)
     {
-      throw new InvalidOperationException ("SqlColumnExpression is not valid at this point. (Must be wrapped within a NamedExpression.)");
+      throw new InvalidOperationException("SqlColumnExpression is not valid at this point. (Must be wrapped within a NamedExpression.)");
     }
 
     Expression IResolvedSqlExpressionVisitor.VisitSqlEntityConstant (SqlEntityConstantExpression expression)
     {
-      throw new InvalidOperationException ("SqlEntityConstantExpression is not valid at this point. (Must be wrapped within a NamedExpression.)");
+      throw new InvalidOperationException("SqlEntityConstantExpression is not valid at this point. (Must be wrapped within a NamedExpression.)");
     }
   }
 }

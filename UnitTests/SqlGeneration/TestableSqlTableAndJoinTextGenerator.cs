@@ -25,7 +25,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public TestableSqlTableAndJoinTextGenerator (ISqlCommandBuilder commandBuilder, ISqlGenerationStage stage)
         : base(commandBuilder, stage)
     {
-      
+
     }
 
 

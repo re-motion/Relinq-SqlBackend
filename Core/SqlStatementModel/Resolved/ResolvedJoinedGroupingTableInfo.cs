@@ -34,14 +34,14 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
     private readonly string _groupSourceTableAlias;
 
     public ResolvedJoinedGroupingTableInfo (
-        string tableAlias, 
-        SqlStatement sqlStatement, 
+        string tableAlias,
+        SqlStatement sqlStatement,
         SqlGroupingSelectExpression associatedGroupingSelectExpression,
         string groupSourceTableAlias)
-      : base (tableAlias, sqlStatement)
+      : base(tableAlias, sqlStatement)
     {
-      ArgumentUtility.CheckNotNull (nameof(associatedGroupingSelectExpression), associatedGroupingSelectExpression);
-      ArgumentUtility.CheckNotNull (nameof(groupSourceTableAlias), groupSourceTableAlias);
+      ArgumentUtility.CheckNotNull(nameof(associatedGroupingSelectExpression), associatedGroupingSelectExpression);
+      ArgumentUtility.CheckNotNull(nameof(groupSourceTableAlias), groupSourceTableAlias);
 
       _associatedGroupingSelectExpression = associatedGroupingSelectExpression;
       _groupSourceTableAlias = groupSourceTableAlias;
@@ -59,12 +59,12 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public override ITableInfo Accept (ITableInfoVisitor visitor)
     {
-      return visitor.VisitJoinedGroupingTableInfo (this);
+      return visitor.VisitJoinedGroupingTableInfo(this);
     }
 
     public override string ToString ()
     {
-      return string.Format ("JOINED-GROUPING([{0}], {1})", GroupSourceTableAlias, base.ToString());
+      return string.Format("JOINED-GROUPING([{0}], {1})", GroupSourceTableAlias, base.ToString());
     }
 
   }

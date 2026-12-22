@@ -46,6 +46,10 @@
     <None Include="**\*.licenseheader" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Remotion.Infrastructure.Styles.Analyzer" PrivateAssets="All" />
+  </ItemGroup>
+
   <ItemGroup Condition="'$(ProjectType)' == 'Library'" >
   </ItemGroup>
 

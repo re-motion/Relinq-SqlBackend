@@ -35,24 +35,24 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
   {
     public static readonly MethodInfo[] SupportedMethods = new[]
       {
-        MethodCallTransformerUtility.GetInstanceMethod (typeof (DateOnly), "AddDays", typeof (int)),
-        MethodCallTransformerUtility.GetInstanceMethod (typeof (DateOnly), "AddMonths", typeof (int)),
-        MethodCallTransformerUtility.GetInstanceMethod (typeof (DateOnly), "AddYears", typeof (int))
+        MethodCallTransformerUtility.GetInstanceMethod(typeof(DateOnly), "AddDays", typeof(int)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof(DateOnly), "AddMonths", typeof(int)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof(DateOnly), "AddYears", typeof(int))
       };
 
     public Expression Transform (MethodCallExpression methodCallExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodCallExpression), methodCallExpression);
+      ArgumentUtility.CheckNotNull(nameof(methodCallExpression), methodCallExpression);
 
-      MethodCallTransformerUtility.CheckArgumentCount (methodCallExpression, 1);
-      MethodCallTransformerUtility.CheckInstanceMethod (methodCallExpression);
+      MethodCallTransformerUtility.CheckArgumentCount(methodCallExpression, 1);
+      MethodCallTransformerUtility.CheckInstanceMethod(methodCallExpression);
 
       return methodCallExpression.Method.Name switch
         {
-          "AddDays" => AddUnits (methodCallExpression, "day"),
-          "AddMonths" => AddUnits (methodCallExpression, "month"),
-          "AddYears" => AddUnits (methodCallExpression, "year"),
-          _ => throw new ArgumentException (
+          "AddDays" => AddUnits(methodCallExpression, "day"),
+          "AddMonths" => AddUnits(methodCallExpression, "month"),
+          "AddYears" => AddUnits(methodCallExpression, "year"),
+          _ => throw new ArgumentException(
               $"The method '{methodCallExpression.Method.DeclaringType}.{methodCallExpression.Method.Name}' is not a supported method.",
               nameof(methodCallExpression))
         };
@@ -60,10 +60,10 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
 
     private Expression AddUnits (MethodCallExpression methodCallExpression, string unit)
     {
-      return new SqlFunctionExpression (
-          typeof (DateOnly),
+      return new SqlFunctionExpression(
+          typeof(DateOnly),
           "DATEADD",
-          new SqlCustomTextExpression (unit, typeof (string)),
+          new SqlCustomTextExpression(unit, typeof(string)),
           methodCallExpression.Arguments[0],
           methodCallExpression.Object);
     }

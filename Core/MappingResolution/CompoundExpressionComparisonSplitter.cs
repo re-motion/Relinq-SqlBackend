@@ -37,7 +37,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public Expression SplitPotentialCompoundComparison (BinaryExpression potentialCompoundComparison)
     {
-      ArgumentUtility.CheckNotNull (nameof(potentialCompoundComparison), potentialCompoundComparison);
+      ArgumentUtility.CheckNotNull(nameof(potentialCompoundComparison), potentialCompoundComparison);
 
       var left = potentialCompoundComparison.Left;
       var right = potentialCompoundComparison.Right;
@@ -49,7 +49,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
       if (leftExpressionAsNewExpression != null && rightExpressionAsNewExpression != null)
       {
-        return CreateCtorArgComparison (
+        return CreateCtorArgComparison(
             nodeType, leftExpressionAsNewExpression, rightExpressionAsNewExpression);
       }
 
@@ -57,27 +57,27 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       // comparison: "Value == object.Member".
 
       if (leftExpressionAsNewExpression != null)
-        return CreateMemberAccessComparison (nodeType, leftExpressionAsNewExpression, right);
+        return CreateMemberAccessComparison(nodeType, leftExpressionAsNewExpression, right);
 
       if (rightExpressionAsNewExpression != null)
-        return CreateMemberAccessComparison (nodeType, rightExpressionAsNewExpression, left);
+        return CreateMemberAccessComparison(nodeType, rightExpressionAsNewExpression, left);
 
       return potentialCompoundComparison;
     }
 
     public Expression SplitPotentialCompoundComparison (SqlIsNullExpression potentialCompoundComparison)
     {
-      ArgumentUtility.CheckNotNull (nameof(potentialCompoundComparison), potentialCompoundComparison);
+      ArgumentUtility.CheckNotNull(nameof(potentialCompoundComparison), potentialCompoundComparison);
 
       var innerExpressionAsNewExpression = potentialCompoundComparison.Expression as NewExpression;
       if (innerExpressionAsNewExpression != null)
       {
         if (innerExpressionAsNewExpression.Arguments.Count == 0)
-          return Expression.Constant (false);
+          return Expression.Constant(false);
 
         return innerExpressionAsNewExpression.Arguments
-            .Select (arg => (Expression) new SqlIsNullExpression (arg))
-            .Aggregate (Expression.AndAlso);
+            .Select(arg => (Expression)new SqlIsNullExpression(arg))
+            .Aggregate(Expression.AndAlso);
       }
 
       return potentialCompoundComparison;
@@ -85,17 +85,17 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public Expression SplitPotentialCompoundComparison (SqlIsNotNullExpression potentialCompoundComparison)
     {
-      ArgumentUtility.CheckNotNull (nameof(potentialCompoundComparison), potentialCompoundComparison);
+      ArgumentUtility.CheckNotNull(nameof(potentialCompoundComparison), potentialCompoundComparison);
 
       var innerExpressionAsNewExpression = potentialCompoundComparison.Expression as NewExpression;
       if (innerExpressionAsNewExpression != null)
       {
         if (innerExpressionAsNewExpression.Arguments.Count == 0)
-          return Expression.Constant (true);
+          return Expression.Constant(true);
 
         return innerExpressionAsNewExpression.Arguments
-            .Select (arg => (Expression) new SqlIsNotNullExpression (arg))
-            .Aggregate (Expression.OrElse);
+            .Select(arg => (Expression)new SqlIsNotNullExpression(arg))
+            .Aggregate(Expression.OrElse);
       }
 
       return potentialCompoundComparison;
@@ -103,19 +103,19 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     private Expression CreateCtorArgComparison (ExpressionType expressionType, NewExpression leftNewExpression, NewExpression rightNewExpression)
     {
-      if (!leftNewExpression.Constructor.Equals (rightNewExpression.Constructor))
+      if (!leftNewExpression.Constructor.Equals(rightNewExpression.Constructor))
       {
-        var message = string.Format (
+        var message = string.Format(
             "The results of constructor invocations can only be compared if the same constructors are used for both invocations. "
             + "Expressions: '{0}', '{1}'",
             leftNewExpression,
             rightNewExpression);
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
 
       return leftNewExpression.Arguments
-          .Select ((left, i) => (Expression) Expression.MakeBinary (expressionType, left, rightNewExpression.Arguments[i]))
-          .Aggregate ((previous, current) => CombineComparisons (previous, current, expressionType, leftNewExpression, rightNewExpression));
+          .Select((left, i) => (Expression)Expression.MakeBinary(expressionType, left, rightNewExpression.Arguments[i]))
+          .Aggregate((previous, current) => CombineComparisons(previous, current, expressionType, leftNewExpression, rightNewExpression));
     }
 
     private Expression CreateMemberAccessComparison (ExpressionType expressionType, NewExpression newExpression, Expression otherExpression)
@@ -125,26 +125,26 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       if (newExpression.Members == null || newExpression.Members.Count == 0)
       // ReSharper restore ConditionIsAlwaysTrueOrFalse
       {
-        var message = string.Format (
+        var message = string.Format(
             "Compound values can only be compared if the respective constructor invocation has members associated with it. Expressions: '{0}', '{1}'",
             newExpression,
             otherExpression);
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
 
       var combinedComparison = newExpression.Arguments
-          .Select ((arg, i) => (Expression) Expression.MakeBinary (expressionType, arg, GetMemberExpression (newExpression.Members[i], otherExpression)))
-          .Aggregate ((previous, current) => CombineComparisons (previous, current, expressionType, newExpression, otherExpression));
+          .Select((arg, i) => (Expression)Expression.MakeBinary(expressionType, arg, GetMemberExpression(newExpression.Members[i], otherExpression)))
+          .Aggregate((previous, current) => CombineComparisons(previous, current, expressionType, newExpression, otherExpression));
       //TODO RMLNQSQL-91: check if the filter needs to actually filter like it does during building the querymodel
-      return PartialEvaluatingExpressionVisitor.EvaluateIndependentSubtrees (combinedComparison, new NullEvaluatableExpressionFilter());
+      return PartialEvaluatingExpressionVisitor.EvaluateIndependentSubtrees(combinedComparison, new NullEvaluatableExpressionFilter());
     }
 
     private Expression GetMemberExpression (MemberInfo memberInfo, Expression instance)
     {
       if (memberInfo.MemberType == MemberTypes.Method)
-        return Expression.Call (instance, (MethodInfo) memberInfo);
+        return Expression.Call(instance, (MethodInfo)memberInfo);
       else
-        return Expression.MakeMemberAccess (instance, memberInfo);
+        return Expression.MakeMemberAccess(instance, memberInfo);
     }
 
     private Expression CombineComparisons (
@@ -163,21 +163,21 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         switch (comparisonExpressionType)
         {
           case ExpressionType.Equal:
-            previousParts = Expression.AndAlso (previousParts, currentPart);
+            previousParts = Expression.AndAlso(previousParts, currentPart);
             break;
           case ExpressionType.NotEqual:
-            previousParts = Expression.OrElse (previousParts, currentPart);
+            previousParts = Expression.OrElse(previousParts, currentPart);
             break;
           default:
-            var message = string.Format (
+            var message = string.Format(
                 "Compound values can only be compared using 'Equal' and 'NotEqual', not '{0}'. Expressions: {1}, {2}",
                 comparisonExpressionType,
                 leftCompoundExpression,
                 rightCompoundExpression);
-            throw new NotSupportedException (message);
+            throw new NotSupportedException(message);
         }
       }
       return previousParts;
-    } 
+    }
   }
 }

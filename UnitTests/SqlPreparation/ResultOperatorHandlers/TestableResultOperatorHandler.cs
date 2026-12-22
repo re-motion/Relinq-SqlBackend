@@ -36,9 +36,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
         UniqueIdentifierGenerator generator,
         ISqlPreparationStage stage,
         ISqlPreparationContext context)
-        
+
     {
-      base.EnsureNoTopExpression (sqlStatementBuilder, generator, stage, context);
+      base.EnsureNoTopExpression(sqlStatementBuilder, generator, stage, context);
     }
 
     public new void EnsureNoGroupExpression (
@@ -47,7 +47,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
         ISqlPreparationStage stage,
         ISqlPreparationContext context)
     {
-      base.EnsureNoGroupExpression (sqlStatementBuilder, generator, stage, context);
+      base.EnsureNoGroupExpression(sqlStatementBuilder, generator, stage, context);
     }
 
     public new void EnsureNoDistinctQuery (
@@ -75,12 +75,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
        ISqlPreparationStage stage,
        OrderingExtractionPolicy orderingExtractionPolicy)
     {
-      base.MoveCurrentStatementToSqlTable (sqlStatementBuilder, context, tableGenerator, stage, orderingExtractionPolicy);
+      base.MoveCurrentStatementToSqlTable(sqlStatementBuilder, context, tableGenerator, stage, orderingExtractionPolicy);
     }
 
     public new void UpdateDataInfo (ResultOperatorBase resultOperator, SqlStatementBuilder sqlStatementBuilder, IStreamedDataInfo dataInfo)
     {
-      base.UpdateDataInfo (resultOperator, sqlStatementBuilder, dataInfo);
+      base.UpdateDataInfo(resultOperator, sqlStatementBuilder, dataInfo);
     }
   }
 }

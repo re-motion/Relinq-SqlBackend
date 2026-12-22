@@ -31,79 +31,79 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     [SetUp]
     public void SetUp ()
     {
-      _literalExpression = new SqlLiteralExpression (10);
+      _literalExpression = new SqlLiteralExpression(10);
     }
 
     [Test]
     public void Initialization_Typed ()
     {
-      var intExpression = new SqlLiteralExpression (10);
-      Assert.That (intExpression.Value, Is.EqualTo (10));
-      Assert.That (intExpression.Type, Is.EqualTo (typeof (int)));
+      var intExpression = new SqlLiteralExpression(10);
+      Assert.That(intExpression.Value, Is.EqualTo(10));
+      Assert.That(intExpression.Type, Is.EqualTo(typeof(int)));
 
-      var nullableIntExpression = new SqlLiteralExpression (10, true);
-      Assert.That (nullableIntExpression.Value, Is.EqualTo (10));
-      Assert.That (nullableIntExpression.Type, Is.EqualTo (typeof (int?)));
+      var nullableIntExpression = new SqlLiteralExpression(10, true);
+      Assert.That(nullableIntExpression.Value, Is.EqualTo(10));
+      Assert.That(nullableIntExpression.Type, Is.EqualTo(typeof(int?)));
 
-      var longExpression = new SqlLiteralExpression (10L);
-      Assert.That (longExpression.Value, Is.EqualTo (10L));
-      Assert.That (longExpression.Type, Is.EqualTo (typeof (long)));
+      var longExpression = new SqlLiteralExpression(10L);
+      Assert.That(longExpression.Value, Is.EqualTo(10L));
+      Assert.That(longExpression.Type, Is.EqualTo(typeof(long)));
 
-      var nullableLongExpression = new SqlLiteralExpression (10L, true);
-      Assert.That (nullableLongExpression.Value, Is.EqualTo (10L));
-      Assert.That (nullableLongExpression.Type, Is.EqualTo (typeof (long?)));
+      var nullableLongExpression = new SqlLiteralExpression(10L, true);
+      Assert.That(nullableLongExpression.Value, Is.EqualTo(10L));
+      Assert.That(nullableLongExpression.Type, Is.EqualTo(typeof(long?)));
 
-      var stringExpression = new SqlLiteralExpression ("a");
-      Assert.That (stringExpression.Value, Is.EqualTo ("a"));
-      Assert.That (stringExpression.Type, Is.EqualTo (typeof (string)));
+      var stringExpression = new SqlLiteralExpression("a");
+      Assert.That(stringExpression.Value, Is.EqualTo("a"));
+      Assert.That(stringExpression.Type, Is.EqualTo(typeof(string)));
 
-      Assert.That (() => new SqlLiteralExpression (null), Throws.TypeOf<ArgumentNullException>());
+      Assert.That(() => new SqlLiteralExpression(null), Throws.TypeOf<ArgumentNullException>());
 
-      var doubleExpression = new SqlLiteralExpression (10.12);
-      Assert.That (doubleExpression.Value, Is.EqualTo (10.12));
-      Assert.That (doubleExpression.Type, Is.EqualTo (typeof (double)));
+      var doubleExpression = new SqlLiteralExpression(10.12);
+      Assert.That(doubleExpression.Value, Is.EqualTo(10.12));
+      Assert.That(doubleExpression.Type, Is.EqualTo(typeof(double)));
 
-      var nullableDoubleExpression = new SqlLiteralExpression (10.12, true);
-      Assert.That (nullableDoubleExpression.Value, Is.EqualTo (10.12));
-      Assert.That (nullableDoubleExpression.Type, Is.EqualTo (typeof (double?)));
+      var nullableDoubleExpression = new SqlLiteralExpression(10.12, true);
+      Assert.That(nullableDoubleExpression.Value, Is.EqualTo(10.12));
+      Assert.That(nullableDoubleExpression.Type, Is.EqualTo(typeof(double?)));
     }
 
     [Test]
     public void VisitChildren_ReturnsThis ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_literalExpression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_literalExpression, visitorMock.Object);
 
       visitorMock.Verify();
-      Assert.That (result, Is.SameAs (_literalExpression));
+      Assert.That(result, Is.SameAs(_literalExpression));
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlLiteralExpression, ISqlSpecificExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlLiteralExpression, ISqlSpecificExpressionVisitor>(
           _literalExpression,
-          mock => mock.VisitSqlLiteral (_literalExpression));
+          mock => mock.VisitSqlLiteral(_literalExpression));
     }
 
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_literalExpression);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_literalExpression);
     }
 
     [Test]
     public void ToString_Int ()
     {
-      Assert.That (_literalExpression.ToString(), Is.EqualTo ("10"));
+      Assert.That(_literalExpression.ToString(), Is.EqualTo("10"));
     }
 
     [Test]
     public void ToString_String ()
     {
-      var literalExpression = new SqlLiteralExpression ("test");
-      Assert.That (literalExpression.ToString (), Is.EqualTo ("\"test\""));
+      var literalExpression = new SqlLiteralExpression("test");
+      Assert.That(literalExpression.ToString(), Is.EqualTo("\"test\""));
     }
   }
 }

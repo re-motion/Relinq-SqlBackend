@@ -32,10 +32,10 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     private ITableInfo _tableInfo;
 
     public SqlTable (ITableInfo tableInfo, JoinSemantics joinSemantics)
-        : base (tableInfo.ItemType, joinSemantics)
+        : base(tableInfo.ItemType, joinSemantics)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
-      
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
+
       _tableInfo = tableInfo;
     }
 
@@ -47,11 +47,11 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
       get { return _tableInfo; }
       set
       {
-        ArgumentUtility.CheckNotNull (nameof(value), value);
+        ArgumentUtility.CheckNotNull(nameof(value), value);
         if (_tableInfo != null)
         {
           if (_tableInfo.ItemType != value.ItemType)
-            throw ArgumentUtility.CreateArgumentTypeException (nameof(value), value.ItemType, _tableInfo.ItemType);
+            throw ArgumentUtility.CreateArgumentTypeException(nameof(value), value.ItemType, _tableInfo.ItemType);
         }
         _tableInfo = value;
       }
@@ -59,7 +59,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     public override void Accept (ISqlTableBaseVisitor visitor)
     {
-      visitor.VisitSqlTable (this);
+      visitor.VisitSqlTable(this);
     }
 
     public override IResolvedTableInfo GetResolvedTableInfo ()
@@ -69,7 +69,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     public override string ToString ()
     {
-      return TableInfo + JoinedTables.Aggregate ("", (s, t) => s + " " + t);
+      return TableInfo + JoinedTables.Aggregate("", (s, t) => s + " " + t);
     }
   }
 }

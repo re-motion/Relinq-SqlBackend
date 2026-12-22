@@ -32,34 +32,34 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [SetUp]
     public void SetUp ()
     {
-      _tableInfo = SqlStatementModelObjectMother.CreateUnresolvedTableInfo (typeof (Cook));
+      _tableInfo = SqlStatementModelObjectMother.CreateUnresolvedTableInfo(typeof(Cook));
     }
 
     [Test]
     public void Accept ()
     {
       var tableInfoVisitorMock = new Mock<ITableInfoVisitor>();
-      tableInfoVisitorMock.Setup (mock => mock.VisitUnresolvedTableInfo (_tableInfo)).Verifiable();
+      tableInfoVisitorMock.Setup(mock => mock.VisitUnresolvedTableInfo(_tableInfo)).Verifiable();
 
-      _tableInfo.Accept (tableInfoVisitorMock.Object);
+      _tableInfo.Accept(tableInfoVisitorMock.Object);
       tableInfoVisitorMock.Verify();
     }
 
     [Test]
     public void GetResolvedTableInfo_Throws ()
     {
-      Assert.That (
+      Assert.That(
           () => _tableInfo.GetResolvedTableInfo(),
           Throws.InvalidOperationException
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "This table has not yet been resolved; call the resolution step first."));
     }
 
     [Test]
     public new void ToString ()
     {
-      var result = _tableInfo.ToString ();
-      Assert.That (result, Is.EqualTo ("TABLE(Cook)"));
+      var result = _tableInfo.ToString();
+      Assert.That(result, Is.EqualTo("TABLE(Cook)"));
     }
   }
 }

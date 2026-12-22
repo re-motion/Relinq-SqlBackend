@@ -29,19 +29,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void NullValue_InEvaluableSubExpression ()
     {
       string nullValue = null;
-      CheckQuery (
+      CheckQuery(
           from c in Cooks where nullValue.Length > c.ID select c.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ((LEN((NULL + '#')) - 1) > [t0].[ID])");
 
-      CheckQuery (
+      CheckQuery(
           from c in Cooks where nullValue != null && nullValue.Length > c.ID select c.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ((@1 = 1) AND ((LEN((NULL + '#')) - 1) > [t0].[ID]))",
-          new CommandParameter ("@1", 0));
+          new CommandParameter("@1", 0));
 
-      CheckQuery (
+      CheckQuery(
           from c in Cooks where nullValue == null || nullValue.Length > c.ID select c.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ((@1 = 1) OR ((LEN((NULL + '#')) - 1) > [t0].[ID]))",
-          new CommandParameter ("@1", 1));
+          new CommandParameter("@1", 1));
     }
   }
 }

@@ -45,7 +45,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
   {
     private bool isValidProduct (Product p)
     {
-      return p.ProductName.LastIndexOf ('C') == 0;
+      return p.ProductName.LastIndexOf('C') == 0;
     }
 
     ///<summary>
@@ -59,10 +59,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from p in DB.Products.AsEnumerable()
-          where isValidProduct (p)
+          where isValidProduct(p)
           select p;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     ///<summary>
@@ -77,7 +77,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           select c;
 
       Customer[] qArray = q.ToArray();
-      TestExecutor.Execute (qArray[3], MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(qArray[3], MethodBase.GetCurrentMethod());
     }
 
     ///<summary>
@@ -88,11 +88,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from e in DB.Employees
-          where e.HireDate >= new DateTime (1994, 1, 1)
+          where e.HireDate >= new DateTime(1994, 1, 1)
           select e;
 
       List<Employee> qList = q.ToList();
-      TestExecutor.Execute (qList, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(qList, MethodBase.GetCurrentMethod());
     }
 
     ///<summary>
@@ -106,7 +106,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           where p.UnitsInStock <= p.ReorderLevel && !p.Discontinued
           select p;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
   }
 }

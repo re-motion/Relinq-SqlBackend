@@ -50,15 +50,15 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       var q = (
                from c in DB.Customers
                select c.Phone
-              ).Concat (
+              ).Concat(
                from c in DB.Customers
                select c.Fax
-              ).Concat (
+              ).Concat(
                from e in DB.Employees
                select e.HomePhone
               );
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -70,12 +70,12 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       var q = (
                from c in DB.Customers
                select new { Name = c.CompanyName, c.Phone }
-              ).Concat (
+              ).Concat(
                from e in DB.Employees
                select new { Name = e.FirstName + " " + e.LastName, Phone = e.HomePhone }
               );
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -87,48 +87,48 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       var q = (
                from c in DB.Customers
                select c.Country
-              ).Union (
+              ).Union(
                from e in DB.Employees
                select e.Country
               );
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
     /// This sample uses Intersect to return a sequence of all countries that both Customers and Employees live in.
     /// </summary>
     [Test]
-    [Ignore ("RMLNQSQL-62: Support for the Intersect and Except query operators")]
+    [Ignore("RMLNQSQL-62: Support for the Intersect and Except query operators")]
     public void LinqToSqlUnion04 ()
     {
       var q = (
                from c in DB.Customers
                select c.Country
-              ).Intersect (
+              ).Intersect(
                from e in DB.Employees
                select e.Country
               );
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
     /// This sample uses Except to return a sequence of all countries that Customers live in but no Employees live in.
     /// </summary>
     [Test]
-    [Ignore ("RMLNQSQL-62: Support for the Intersect and Except query operators")]
+    [Ignore("RMLNQSQL-62: Support for the Intersect and Except query operators")]
     public void LinqToSqlUnion05 ()
     {
       var q = (
                from c in DB.Customers
                select c.Country
-              ).Except (
+              ).Except(
                from e in DB.Employees
                select e.Country
               );
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
   }
 }

@@ -30,31 +30,31 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
     public static readonly MethodInfo[] SupportedMethods =
         new[]
         {
-            MethodCallTransformerUtility.GetInstanceMethod (typeof (string), "Substring", typeof (int)),
-            MethodCallTransformerUtility.GetInstanceMethod (typeof (string), "Substring", typeof (int), typeof (int))
+            MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "Substring", typeof(int)),
+            MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "Substring", typeof(int), typeof(int))
         };
 
     public Expression Transform (MethodCallExpression methodCallExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodCallExpression), methodCallExpression);
+      ArgumentUtility.CheckNotNull(nameof(methodCallExpression), methodCallExpression);
 
-      MethodCallTransformerUtility.CheckArgumentCount (methodCallExpression, 1, 2);
-      MethodCallTransformerUtility.CheckInstanceMethod (methodCallExpression);
+      MethodCallTransformerUtility.CheckArgumentCount(methodCallExpression, 1, 2);
+      MethodCallTransformerUtility.CheckInstanceMethod(methodCallExpression);
 
-      var startIndexExpression = Expression.Add (methodCallExpression.Arguments[0], new SqlLiteralExpression (1));
+      var startIndexExpression = Expression.Add(methodCallExpression.Arguments[0], new SqlLiteralExpression(1));
 
       if (methodCallExpression.Arguments.Count == 1)
       {
-        return new SqlFunctionExpression (
+        return new SqlFunctionExpression(
             methodCallExpression.Type,
             "SUBSTRING",
             methodCallExpression.Object,
             startIndexExpression,
-            new SqlLengthExpression (methodCallExpression.Object));
+            new SqlLengthExpression(methodCallExpression.Object));
       }
       else if (methodCallExpression.Arguments.Count == 2)
       {
-        return new SqlFunctionExpression (
+        return new SqlFunctionExpression(
             methodCallExpression.Type,
             "SUBSTRING",
             methodCallExpression.Object,
@@ -63,11 +63,11 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
       }
       else
       {
-        var message = string.Format (
+        var message = string.Format(
             "Substring function with {0} arguments is not supported. Expression: '{1}'",
             methodCallExpression.Arguments.Count,
             methodCallExpression);
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
     }
   }

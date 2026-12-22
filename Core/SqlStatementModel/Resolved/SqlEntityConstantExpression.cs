@@ -31,9 +31,9 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public SqlEntityConstantExpression (Type type, object value, Expression identityExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      ArgumentUtility.CheckNotNull (nameof(value), value);
-      ArgumentUtility.CheckNotNull (nameof(identityExpression), identityExpression);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(value), value);
+      ArgumentUtility.CheckNotNull(nameof(identityExpression), identityExpression);
 
       _type = type;
       _value = value;
@@ -62,9 +62,9 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      var newPrimaryKeyExpression = visitor.Visit (_identityExpression);
+      var newPrimaryKeyExpression = visitor.Visit(_identityExpression);
       if (newPrimaryKeyExpression != _identityExpression)
-        return new SqlEntityConstantExpression (Type, _value, newPrimaryKeyExpression);
+        return new SqlEntityConstantExpression(Type, _value, newPrimaryKeyExpression);
       else
         return this;
     }
@@ -75,12 +75,12 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
       if (specificVisitor != null)
         return specificVisitor.VisitSqlEntityConstant(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
     {
-      return string.Format ("ENTITY({0})", _identityExpression);
+      return string.Format("ENTITY({0})", _identityExpression);
     }
   }
 }

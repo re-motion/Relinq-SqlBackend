@@ -31,22 +31,22 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void SupportedMethods ()
     {
-      Assert.That(StringLengthMethodCallTransformer.SupportedMethods.Contains (typeof (string).GetMethod("get_Length")));
+      Assert.That(StringLengthMethodCallTransformer.SupportedMethods.Contains(typeof(string).GetMethod("get_Length")));
     }
 
     [Test]
     public void Transform ()
     {
-      var method = typeof (string).GetMethod ("get_Length", new Type[] { });
-      var objectExpression = Expression.Constant ("Test");
-      var expression = Expression.Call (objectExpression, method);
-      var transformer = new StringLengthMethodCallTransformer ();
+      var method = typeof(string).GetMethod("get_Length", new Type[] { });
+      var objectExpression = Expression.Constant("Test");
+      var expression = Expression.Call(objectExpression, method);
+      var transformer = new StringLengthMethodCallTransformer();
 
-      var result = transformer.Transform (expression);
+      var result = transformer.Transform(expression);
 
-      var expectedResult = new SqlLengthExpression (objectExpression);
+      var expectedResult = new SqlLengthExpression(objectExpression);
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
   }
 }

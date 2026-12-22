@@ -41,22 +41,22 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
         Func<ITableInfo, SqlTable> tableGenerator,
         OrderingExtractionPolicy orderingExtractionPolicy)
     {
-      ArgumentUtility.CheckNotNull (nameof(fromExpression), fromExpression);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(provider), provider);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(fromExpression), fromExpression);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(provider), provider);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      var visitor = new SqlPreparationFromExpressionVisitor (generator, stage, provider, context, tableGenerator, orderingExtractionPolicy);
-      visitor.Visit (fromExpression);
+      var visitor = new SqlPreparationFromExpressionVisitor(generator, stage, provider, context, tableGenerator, orderingExtractionPolicy);
+      visitor.Visit(fromExpression);
       if (visitor.FromExpressionInfo != null)
         return visitor.FromExpressionInfo.Value;
 
-      var message = string.Format (
+      var message = string.Format(
           "Error parsing expression '{0}'. Expressions of type '{1}' cannot be used as the SqlTables of a from clause.",
           fromExpression,
           fromExpression.Type.Name);
-      throw new NotSupportedException (message);
+      throw new NotSupportedException(message);
     }
 
     private readonly UniqueIdentifierGenerator _generator;
@@ -68,12 +68,12 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
         ISqlPreparationStage stage,
         IMethodCallTransformerProvider provider,
         ISqlPreparationContext context,
-        Func<ITableInfo, SqlTable> tableGenerator, 
+        Func<ITableInfo, SqlTable> tableGenerator,
         OrderingExtractionPolicy orderingExtractionPolicy)
-        : base (context, stage, provider)
+        : base(context, stage, provider)
     {
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(tableGenerator), tableGenerator);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(tableGenerator), tableGenerator);
 
       _generator = generator;
       _tableGenerator = tableGenerator;
@@ -96,52 +96,52 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
 
     protected override Expression VisitConstant (ConstantExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var itemType = ReflectionUtility.GetItemTypeOfClosedGenericIEnumerable (expression.Type, "from expression");
-      var sqlTable = _tableGenerator (new UnresolvedTableInfo (itemType));
-      var sqlTableReferenceExpression = new SqlTableReferenceExpression (sqlTable);
-      FromExpressionInfo = new FromExpressionInfo (sqlTable, new Ordering[0], sqlTableReferenceExpression, null);
+      var itemType = ReflectionUtility.GetItemTypeOfClosedGenericIEnumerable(expression.Type, "from expression");
+      var sqlTable = _tableGenerator(new UnresolvedTableInfo(itemType));
+      var sqlTableReferenceExpression = new SqlTableReferenceExpression(sqlTable);
+      FromExpressionInfo = new FromExpressionInfo(sqlTable, new Ordering[0], sqlTableReferenceExpression, null);
 
       return sqlTableReferenceExpression;
     }
 
     protected override Expression VisitMember (MemberExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var preparedMemberExpression = (MemberExpression) TranslateExpression (expression, Context, Stage, MethodCallTransformerProvider);
+      var preparedMemberExpression = (MemberExpression)TranslateExpression(expression, Context, Stage, MethodCallTransformerProvider);
 
-      var joinInfo = new UnresolvedCollectionJoinInfo (preparedMemberExpression.Expression, preparedMemberExpression.Member);
-      var joinedTable = new SqlJoinedTable (joinInfo, JoinSemantics.Inner);
-      var oldStyleJoinedTable = _tableGenerator (joinedTable);
-      var sqlTableReferenceExpression = new SqlTableReferenceExpression (oldStyleJoinedTable);
-      FromExpressionInfo = new FromExpressionInfo (
-          oldStyleJoinedTable, new Ordering[0], sqlTableReferenceExpression, new JoinConditionExpression (joinedTable));
+      var joinInfo = new UnresolvedCollectionJoinInfo(preparedMemberExpression.Expression, preparedMemberExpression.Member);
+      var joinedTable = new SqlJoinedTable(joinInfo, JoinSemantics.Inner);
+      var oldStyleJoinedTable = _tableGenerator(joinedTable);
+      var sqlTableReferenceExpression = new SqlTableReferenceExpression(oldStyleJoinedTable);
+      FromExpressionInfo = new FromExpressionInfo(
+          oldStyleJoinedTable, new Ordering[0], sqlTableReferenceExpression, new JoinConditionExpression(joinedTable));
 
       return sqlTableReferenceExpression;
     }
 
     public override Expression VisitSqlSubStatement (SqlSubStatementExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       var sqlStatement = expression.SqlStatement;
 
-      var factory = new SqlPreparationSubStatementTableFactory (Stage, Context, _generator);
-      FromExpressionInfo = factory.CreateSqlTableForStatement (sqlStatement, _tableGenerator, _orderingExtractionPolicy);
-      Assertion.DebugAssert (FromExpressionInfo.Value.WhereCondition == null);
+      var factory = new SqlPreparationSubStatementTableFactory(Stage, Context, _generator);
+      FromExpressionInfo = factory.CreateSqlTableForStatement(sqlStatement, _tableGenerator, _orderingExtractionPolicy);
+      Assertion.DebugAssert(FromExpressionInfo.Value.WhereCondition == null);
 
-      return new SqlTableReferenceExpression (FromExpressionInfo.Value.SqlTable);
+      return new SqlTableReferenceExpression(FromExpressionInfo.Value.SqlTable);
     }
 
     public Expression VisitSqlTableReference (SqlTableReferenceExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var tableInfo = new UnresolvedGroupReferenceTableInfo (expression.SqlTable);
-      var sqlTable = new SqlTable (tableInfo, JoinSemantics.Inner);
-      FromExpressionInfo = new FromExpressionInfo (sqlTable, new Ordering[0], new SqlTableReferenceExpression (sqlTable), null);
+      var tableInfo = new UnresolvedGroupReferenceTableInfo(expression.SqlTable);
+      var sqlTable = new SqlTable(tableInfo, JoinSemantics.Inner);
+      FromExpressionInfo = new FromExpressionInfo(sqlTable, new Ordering[0], new SqlTableReferenceExpression(sqlTable), null);
 
       return expression;
     }
@@ -151,7 +151,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
       var groupJoinClause = expression.ReferencedQuerySource as GroupJoinClause;
       if (groupJoinClause != null)
       {
-        var fromExpressionInfo = AnalyzeFromExpression (
+        var fromExpressionInfo = AnalyzeFromExpression(
             groupJoinClause.JoinClause.InnerSequence,
             Stage,
             _generator,
@@ -160,30 +160,30 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
             _tableGenerator,
             _orderingExtractionPolicy);
 
-        Context.AddExpressionMapping (new QuerySourceReferenceExpression (groupJoinClause.JoinClause), fromExpressionInfo.ItemSelector);
+        Context.AddExpressionMapping(new QuerySourceReferenceExpression(groupJoinClause.JoinClause), fromExpressionInfo.ItemSelector);
 
         var whereCondition =
-            Stage.PrepareWhereExpression (
-                Expression.Equal (groupJoinClause.JoinClause.OuterKeySelector, groupJoinClause.JoinClause.InnerKeySelector), Context);
+            Stage.PrepareWhereExpression(
+                Expression.Equal(groupJoinClause.JoinClause.OuterKeySelector, groupJoinClause.JoinClause.InnerKeySelector), Context);
 
         if (fromExpressionInfo.WhereCondition != null)
-          whereCondition = Expression.AndAlso (fromExpressionInfo.WhereCondition, whereCondition);
+          whereCondition = Expression.AndAlso(fromExpressionInfo.WhereCondition, whereCondition);
 
-        FromExpressionInfo = new FromExpressionInfo (
+        FromExpressionInfo = new FromExpressionInfo(
             fromExpressionInfo.SqlTable,
             fromExpressionInfo.ExtractedOrderings.ToArray(),
             fromExpressionInfo.ItemSelector,
             whereCondition);
 
-        return new SqlTableReferenceExpression (fromExpressionInfo.SqlTable);
+        return new SqlTableReferenceExpression(fromExpressionInfo.SqlTable);
       }
 
-      return base.VisitQuerySourceReference (expression);
+      return base.VisitQuerySourceReference(expression);
     }
 
     Expression ISqlEntityRefMemberExpressionVisitor.VisitSqlEntityRefMember (SqlEntityRefMemberExpression expression)
     {
-      return VisitExtension (expression);
+      return VisitExtension(expression);
     }
   }
 }

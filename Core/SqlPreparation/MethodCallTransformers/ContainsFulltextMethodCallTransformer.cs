@@ -31,32 +31,32 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
   {
     public static readonly MethodInfo[] SupportedMethods = new[]
                                                            {
-                                                               MethodCallTransformerUtility.GetStaticMethod (
-                                                                   typeof (StringExtensions), "SqlContainsFulltext", typeof (string), typeof (string)),
-                                                               MethodCallTransformerUtility.GetStaticMethod (
-                                                                   typeof (StringExtensions),
+                                                               MethodCallTransformerUtility.GetStaticMethod(
+                                                                   typeof(StringExtensions), "SqlContainsFulltext", typeof(string), typeof(string)),
+                                                               MethodCallTransformerUtility.GetStaticMethod(
+                                                                   typeof(StringExtensions),
                                                                    "SqlContainsFulltext",
-                                                                   typeof (string),
-                                                                   typeof (string),
-                                                                   typeof (string))
+                                                                   typeof(string),
+                                                                   typeof(string),
+                                                                   typeof(string))
                                                            };
 
     public Expression Transform (MethodCallExpression methodCallExpression)
     {
-      MethodCallTransformerUtility.CheckArgumentCount (methodCallExpression, 2, 3);
-      MethodCallTransformerUtility.CheckStaticMethod (methodCallExpression);
+      MethodCallTransformerUtility.CheckArgumentCount(methodCallExpression, 2, 3);
+      MethodCallTransformerUtility.CheckStaticMethod(methodCallExpression);
 
       if (methodCallExpression.Arguments.Count == 2) // overload without language
-        return new SqlFunctionExpression (typeof (bool), "CONTAINS", methodCallExpression.Arguments[0], methodCallExpression.Arguments[1]);
-      else 
+        return new SqlFunctionExpression(typeof(bool), "CONTAINS", methodCallExpression.Arguments[0], methodCallExpression.Arguments[1]);
+      else
       {
-        MethodCallTransformerUtility.CheckConstantExpression (methodCallExpression.Method.Name, methodCallExpression.Arguments[2], "language parameter");
-        
-        var compositeExpression = new SqlCompositeCustomTextGeneratorExpression (
-            typeof (string), new SqlCustomTextExpression ("LANGUAGE ", typeof (string)), methodCallExpression.Arguments[2]);
+        MethodCallTransformerUtility.CheckConstantExpression(methodCallExpression.Method.Name, methodCallExpression.Arguments[2], "language parameter");
 
-        return new SqlFunctionExpression (
-            typeof (bool), "CONTAINS", methodCallExpression.Arguments[0], methodCallExpression.Arguments[1], compositeExpression);
+        var compositeExpression = new SqlCompositeCustomTextGeneratorExpression(
+            typeof(string), new SqlCustomTextExpression("LANGUAGE ", typeof(string)), methodCallExpression.Arguments[2]);
+
+        return new SqlFunctionExpression(
+            typeof(bool), "CONTAINS", methodCallExpression.Arguments[0], methodCallExpression.Arguments[1], compositeExpression);
       }
     }
   }
