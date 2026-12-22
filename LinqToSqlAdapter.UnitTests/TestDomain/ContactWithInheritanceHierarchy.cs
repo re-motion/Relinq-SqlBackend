@@ -21,11 +21,11 @@ using System.Data.Linq.Mapping;
 namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
 {
   [Table (Name = "dbo.Contacts")]
-  [InheritanceMapping (Code = "Unknown", Type = typeof (ContactWithInheritanceHierarchy), IsDefault = true)]
-  [InheritanceMapping (Code = "Employee", Type = typeof (EmployeeContact))]
-  [InheritanceMapping (Code = "Supplier", Type = typeof (SupplierContact))]
-  [InheritanceMapping (Code = "Customer", Type = typeof (CustomerContact))]
-  [InheritanceMapping (Code = "Shipper", Type = typeof (ShipperContact))]
+  [InheritanceMapping (Code = "Unknown", Type = typeof(ContactWithInheritanceHierarchy), IsDefault = true)]
+  [InheritanceMapping (Code = "Employee", Type = typeof(EmployeeContact))]
+  [InheritanceMapping (Code = "Supplier", Type = typeof(SupplierContact))]
+  [InheritanceMapping (Code = "Customer", Type = typeof(CustomerContact))]
+  [InheritanceMapping (Code = "Shipper", Type = typeof(ShipperContact))]
   public class ContactWithInheritanceHierarchy
   {
     #region inner classes

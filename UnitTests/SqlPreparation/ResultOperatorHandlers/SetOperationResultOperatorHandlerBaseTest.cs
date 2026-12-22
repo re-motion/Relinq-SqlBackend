@@ -47,10 +47,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _stageMock = new Mock<ISqlPreparationStage>();
       _handler = new UnionResultOperatorHandler();
       
-      var selectProjection = ExpressionHelper.CreateExpression(typeof (int));
+      var selectProjection = ExpressionHelper.CreateExpression(typeof(int));
       _sqlStatementBuilder = new SqlStatementBuilder 
       {
-        DataInfo = new StreamedSequenceInfo(typeof (int[]), selectProjection),
+        DataInfo = new StreamedSequenceInfo(typeof(int[]), selectProjection),
         SelectProjection = selectProjection
       };
       _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
@@ -59,7 +59,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     [Test]
     public void HandleResultOperator ()
     {
-      var resultOperator = new UnionResultOperator("x", typeof (int), ExpressionHelper.CreateExpression(typeof (int[])));
+      var resultOperator = new UnionResultOperator("x", typeof(int), ExpressionHelper.CreateExpression(typeof(int[])));
       var preparedSource2Statement = SqlStatementModelObjectMother.CreateSqlStatement();
       var preparedSource2Expression = new SqlSubStatementExpression(preparedSource2Statement);
       _stageMock
@@ -77,7 +77,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       Assert.That(_sqlStatementBuilder.SetOperationCombinedStatements[0].SqlStatement, Is.SameAs(preparedSource2Statement));
 
       // Data info
-      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof (StreamedSequenceInfo)));
+      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
       Assert.That(((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(int))));
       Assert.That(
           ((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).ItemExpression,
@@ -92,8 +92,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     [Test]
     public void HandleResultOperator_NonStatementAsSource2 ()
     {
-      var resultOperator = new UnionResultOperator("x", typeof (int), Expression.Constant(new[] { 1, 2, 3 }));
-      var preparedSource2Expression = ExpressionHelper.CreateExpression(typeof (int[]));
+      var resultOperator = new UnionResultOperator("x", typeof(int), Expression.Constant(new[] { 1, 2, 3 }));
+      var preparedSource2Expression = ExpressionHelper.CreateExpression(typeof(int[]));
       _stageMock
           .Setup(mock => mock.PrepareResultOperatorItemExpression(resultOperator.Source2, _context))
           .Returns(preparedSource2Expression)
@@ -157,7 +157,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
          Orderings = { SqlStatementModelObjectMother.CreateOrdering() },
          TopExpression = Expression.Constant(10)
        });
-       var resultOperator = new UnionResultOperator("x", typeof (int), new SqlSubStatementExpression(sqlStatement));
+       var resultOperator = new UnionResultOperator("x", typeof(int), new SqlSubStatementExpression(sqlStatement));
       
       var stage = CreateDefaultSqlPreparationStage();
 
@@ -169,7 +169,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     private static UnionResultOperator CreateValidResultOperator ()
     {
       var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement(Expression.Constant(0));
-      return new UnionResultOperator("x", typeof (int), new SqlSubStatementExpression(sqlStatement));
+      return new UnionResultOperator("x", typeof(int), new SqlSubStatementExpression(sqlStatement));
     }
   }
 }

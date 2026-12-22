@@ -50,7 +50,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateSql_ForTable ()
     {
       var sqlTable = SqlStatementModelObjectMother.CreateSqlTable_WithUnresolvedTableInfo();
-      sqlTable.TableInfo = new ResolvedSimpleTableInfo(typeof (int), "Table", "t");
+      sqlTable.TableInfo = new ResolvedSimpleTableInfo(typeof(int), "Table", "t");
       SqlTableAndJoinTextGenerator.GenerateSql(sqlTable, _commandBuilder, _stageMock.Object, true);
 
       Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[Table] AS [t]"));
@@ -72,11 +72,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateSql_ForJoinedTable ()
     {
-      var originalTable = new SqlTable(new ResolvedSimpleTableInfo(typeof (Kitchen), "KitchenTable", "t1"), JoinSemantics.Inner);
-      var kitchenCookMember = typeof (Kitchen).GetProperty("Cook");
-      var joinedTable = originalTable.GetOrAddLeftJoin(CreateResolvedJoinInfo(typeof (Cook), "t1", "ID", "CookTable", "t2", "FK"), kitchenCookMember);
+      var originalTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Kitchen), "KitchenTable", "t1"), JoinSemantics.Inner);
+      var kitchenCookMember = typeof(Kitchen).GetProperty("Cook");
+      var joinedTable = originalTable.GetOrAddLeftJoin(CreateResolvedJoinInfo(typeof(Cook), "t1", "ID", "CookTable", "t2", "FK"), kitchenCookMember);
 
-      joinedTable.JoinInfo = CreateResolvedJoinInfo(typeof (Cook), "t1", "ID", "CookTable", "t2", "FK");
+      joinedTable.JoinInfo = CreateResolvedJoinInfo(typeof(Cook), "t1", "ID", "CookTable", "t2", "FK");
 
       _stageMock
           .Setup(mock => mock.GenerateTextForJoinCondition(_commandBuilder, ((ResolvedJoinInfo) joinedTable.JoinInfo).JoinCondition))
@@ -93,11 +93,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateSql_ForJoinedTable_Recursive ()
     {
-      var originalTable = new SqlTable(new ResolvedSimpleTableInfo(typeof (Kitchen), "KitchenTable", "t1"), JoinSemantics.Inner);
-      var memberInfo1 = typeof (Kitchen).GetProperty("Cook");
-      var memberInfo2 = typeof (Cook).GetProperty("Substitution");
-      var joinedTable1 = originalTable.GetOrAddLeftJoin(CreateResolvedJoinInfo(typeof (Cook), "t1", "ID", "CookTable", "t2", "FK"), memberInfo1);
-      var joinedTable2 = joinedTable1.GetOrAddLeftJoin(CreateResolvedJoinInfo(typeof (Cook), "t2", "ID2", "CookTable2", "t3", "FK2"), memberInfo2);
+      var originalTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Kitchen), "KitchenTable", "t1"), JoinSemantics.Inner);
+      var memberInfo1 = typeof(Kitchen).GetProperty("Cook");
+      var memberInfo2 = typeof(Cook).GetProperty("Substitution");
+      var joinedTable1 = originalTable.GetOrAddLeftJoin(CreateResolvedJoinInfo(typeof(Cook), "t1", "ID", "CookTable", "t2", "FK"), memberInfo1);
+      var joinedTable2 = joinedTable1.GetOrAddLeftJoin(CreateResolvedJoinInfo(typeof(Cook), "t2", "ID2", "CookTable2", "t3", "FK2"), memberInfo2);
 
       _stageMock
           .Setup(mock => mock.GenerateTextForJoinCondition(_commandBuilder, ((ResolvedJoinInfo) joinedTable1.JoinInfo).JoinCondition))
@@ -122,7 +122,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateSql_InnerJoinSemantics_FirstTable ()
     {
-      var tableInfo = new ResolvedSimpleTableInfo(typeof (int), "Table", "t");
+      var tableInfo = new ResolvedSimpleTableInfo(typeof(int), "Table", "t");
       var sqlTable = new SqlTable(tableInfo, JoinSemantics.Inner);
 
       SqlTableAndJoinTextGenerator.GenerateSql(sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: true);
@@ -133,7 +133,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateSql_InnerJoinSemantics_NonFirstTable_SimpleTableInfo ()
     {
-      var tableInfo = new ResolvedSimpleTableInfo(typeof (int), "Table", "t");
+      var tableInfo = new ResolvedSimpleTableInfo(typeof(int), "Table", "t");
       var sqlTable = new SqlTable(tableInfo, JoinSemantics.Inner);
 
       SqlTableAndJoinTextGenerator.GenerateSql(sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: false);
@@ -144,7 +144,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateSql_InnerJoinSemantics_NonFirstTable_SubstatementTableInfo ()
     {
-      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook));
+      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook));
       var tableInfo = new ResolvedSubStatementTableInfo("q0", sqlStatement);
       var sqlTable = new SqlTable(tableInfo, JoinSemantics.Inner);
 
@@ -162,7 +162,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateSql_LeftJoinSemantics_FirstTable ()
     {
-      var tableInfo = new ResolvedSimpleTableInfo(typeof (int), "Table", "t");
+      var tableInfo = new ResolvedSimpleTableInfo(typeof(int), "Table", "t");
       var sqlTable = new SqlTable(tableInfo, JoinSemantics.Left);
 
       SqlTableAndJoinTextGenerator.GenerateSql(sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: true);
@@ -173,7 +173,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateSql_LeftJoinSemantics_NonFirstTable ()
     {
-      var tableInfo = new ResolvedSimpleTableInfo(typeof (int), "Table", "t");
+      var tableInfo = new ResolvedSimpleTableInfo(typeof(int), "Table", "t");
       var sqlTable = new SqlTable(tableInfo, JoinSemantics.Left);
 
       SqlTableAndJoinTextGenerator.GenerateSql(sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: false);
@@ -185,7 +185,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateSql_JoinedTable_WithLeftJoinSemantics ()
     {
       var condition = Expression.Constant(true);
-      var joinInfo = new ResolvedJoinInfo(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), condition);
+      var joinInfo = new ResolvedJoinInfo(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), condition);
 
       var sqlTable = SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo("KitchenTable", "k", JoinSemantics.Inner);
       sqlTable.GetOrAddLeftJoin(joinInfo, ExpressionHelper.GetMember<Kitchen>(k => k.Cook));
@@ -203,7 +203,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitSimpleTableInfo ()
     {
-      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c");
+      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c");
 
       _generator.VisitSimpleTableInfo(simpleTableInfo);
 
@@ -213,7 +213,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitSimpleTableInfo_FullQualifiedTableNameGetsSplit ()
     {
-      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof (Cook), "TestDomain.dbo.CookTable", "c");
+      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof(Cook), "TestDomain.dbo.CookTable", "c");
 
       _generator.VisitSimpleTableInfo(simpleTableInfo);
 
@@ -223,9 +223,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitSubStatementTableInfo ()
     {
-      var sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook[])))
+      var sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook[])))
       {
-        DataInfo = new StreamedSequenceInfo(typeof (IQueryable<Cook>), Expression.Constant(new Cook()))
+        DataInfo = new StreamedSequenceInfo(typeof(IQueryable<Cook>), Expression.Constant(new Cook()))
       }.GetSqlStatement();
       var resolvedSubTableInfo = new ResolvedSubStatementTableInfo("cook", sqlStatement);
 
@@ -243,9 +243,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitResolvedJoinedGroupingTableInfo ()
     {
-      var sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook[])))
+      var sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook[])))
       {
-        DataInfo = new StreamedSequenceInfo(typeof (IQueryable<Cook>), Expression.Constant(new Cook()))
+        DataInfo = new StreamedSequenceInfo(typeof(IQueryable<Cook>), Expression.Constant(new Cook()))
       }.GetSqlStatement();
       var resolvedSubTableInfo = SqlStatementModelObjectMother.CreateResolvedJoinedGroupingTableInfo(sqlStatement);
 
@@ -264,7 +264,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void VisitResolvedJoinInfo ()
     {
       var condition = Expression.Constant(true);
-      var resolvedJoinInfo = new ResolvedJoinInfo(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), condition);
+      var resolvedJoinInfo = new ResolvedJoinInfo(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), condition);
 
       _stageMock
         .Setup(mock => mock.GenerateTextForJoinCondition(_commandBuilder, condition))
@@ -281,7 +281,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateSql_JoinedTable_WithInnerJoinSemantics ()
     {
       var condition = Expression.Constant(true);
-      var joinInfo = new ResolvedJoinInfo(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), condition);
+      var joinInfo = new ResolvedJoinInfo(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), condition);
 
       var sqlTable = new SqlTable(new SqlJoinedTable(joinInfo, JoinSemantics.Inner), JoinSemantics.Inner);
 
@@ -302,9 +302,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateSql_WithUnresolvedJoinInfo ()
     {
-      var originalTable = new SqlTable(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
-      var kitchenCookMember = typeof (Kitchen).GetProperty("Cook");
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Kitchen));
+      var originalTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner);
+      var kitchenCookMember = typeof(Kitchen).GetProperty("Cook");
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Kitchen));
       var unresolvedJoinInfo = new UnresolvedJoinInfo(entityExpression, kitchenCookMember, JoinCardinality.One);
 
       originalTable.GetOrAddLeftJoin(unresolvedJoinInfo, kitchenCookMember);
@@ -317,8 +317,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateSql_WithUnresolvedCollectionJoinInfo ()
     {
-      var originalTable = new SqlTable(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
-      var memberInfo = typeof (Restaurant).GetProperty("Cooks");
+      var originalTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner);
+      var memberInfo = typeof(Restaurant).GetProperty("Cooks");
       var collectionJoinInfo = new UnresolvedCollectionJoinInfo(Expression.Constant(new Cook[] { }), memberInfo);
 
       originalTable.GetOrAddLeftJoin(collectionJoinInfo, memberInfo);
@@ -342,8 +342,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
         Type type, string originalTableAlias, string leftSideKeyName, string joinedTableName, string joinedTableAlias, string rightSideKeyName)
     {
       var foreignTableSource = new ResolvedSimpleTableInfo(type, joinedTableName, joinedTableAlias);
-      var primaryColumn = new SqlColumnDefinitionExpression(typeof (int), originalTableAlias, leftSideKeyName, false);
-      var foreignColumn = new SqlColumnDefinitionExpression(typeof (int), joinedTableAlias, rightSideKeyName, false);
+      var primaryColumn = new SqlColumnDefinitionExpression(typeof(int), originalTableAlias, leftSideKeyName, false);
+      var foreignColumn = new SqlColumnDefinitionExpression(typeof(int), joinedTableAlias, rightSideKeyName, false);
       return new ResolvedJoinInfo(foreignTableSource, Expression.Equal(primaryColumn, foreignColumn));
     }
   }

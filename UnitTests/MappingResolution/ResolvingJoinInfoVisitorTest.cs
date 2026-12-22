@@ -50,8 +50,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveJoinInfo_ResolvesUnresolvedJoinInfo ()
     {
-      var foreignTableInfo = new ResolvedSimpleTableInfo(typeof (string), "Cook", "c");
-      var condition = ExpressionHelper.CreateExpression(typeof (bool));
+      var foreignTableInfo = new ResolvedSimpleTableInfo(typeof(string), "Cook", "c");
+      var condition = ExpressionHelper.CreateExpression(typeof(bool));
 
       var resolvedJoinInfo = new ResolvedJoinInfo(foreignTableInfo, condition);
 
@@ -79,8 +79,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveJoinInfo_ResolvesUnresolvedJoinInfo_AndResolvesJoinedTable ()
     {
-      var foreignTableInfo = new ResolvedSimpleTableInfo(typeof (string), "Cook", "c");
-      var condition = ExpressionHelper.CreateExpression(typeof (bool));
+      var foreignTableInfo = new ResolvedSimpleTableInfo(typeof(string), "Cook", "c");
+      var condition = ExpressionHelper.CreateExpression(typeof(bool));
 
       var resolvedJoinInfo = new ResolvedJoinInfo(foreignTableInfo, condition);
       _resolverMock
@@ -88,7 +88,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Returns(resolvedJoinInfo)
           .Verifiable();
 
-      var fakeResolvedForeignTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo(typeof (string));
+      var fakeResolvedForeignTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo(typeof(string));
       _stageMock
           .Setup(mock => mock.ResolveTableInfo(foreignTableInfo, _mappingResolutionContext))
           .Returns(fakeResolvedForeignTableInfo)
@@ -110,8 +110,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveJoinInfo_ResolvesUnresolvedJoinInfo_AndResolvesCondition ()
     {
-      var foreignTableInfo = new ResolvedSimpleTableInfo(typeof (string), "Cook", "c");
-      var condition = ExpressionHelper.CreateExpression(typeof (bool));
+      var foreignTableInfo = new ResolvedSimpleTableInfo(typeof(string), "Cook", "c");
+      var condition = ExpressionHelper.CreateExpression(typeof(bool));
 
       var resolvedJoinInfo = new ResolvedJoinInfo(foreignTableInfo, condition);
 
@@ -124,7 +124,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Setup(mock => mock.ResolveTableInfo(foreignTableInfo, _mappingResolutionContext))
           .Returns(foreignTableInfo)
           .Verifiable();
-      var fakeResolvedCondition = ExpressionHelper.CreateExpression(typeof (bool));
+      var fakeResolvedCondition = ExpressionHelper.CreateExpression(typeof(bool));
       _stageMock
           .Setup(mock => mock.ResolveJoinCondition(condition, _mappingResolutionContext))
           .Returns(fakeResolvedCondition)
@@ -142,10 +142,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveJoinInfo_ResolvesCollectionJoinInfo ()
     {
-      var memberInfo = typeof (Cook).GetProperty("IllnessDays");
+      var memberInfo = typeof(Cook).GetProperty("IllnessDays");
       var unresolvedCollectionJoinInfo = new UnresolvedCollectionJoinInfo(Expression.Constant(new Cook()), memberInfo);
 
-      var sqlEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var sqlEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
 
       var fakeResolvedJoinInfo = SqlStatementModelObjectMother.CreateResolvedJoinInfo();
 
@@ -157,7 +157,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _resolverMock
           .Setup(
               mock => mock.ResolveJoinInfo(
-                  It.Is<UnresolvedJoinInfo>(a => a.MemberInfo == memberInfo && a.OriginatingEntity.Type == typeof (Cook)),
+                  It.Is<UnresolvedJoinInfo>(a => a.MemberInfo == memberInfo && a.OriginatingEntity.Type == typeof(Cook)),
                   _generator))
           .Returns(fakeResolvedJoinInfo)
           .Verifiable();
@@ -182,10 +182,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveJoinInfo_ResolvesCollectionJoinInfo_UnaryExpression ()
     {
-      var memberInfo = typeof (Cook).GetProperty("IllnessDays");
+      var memberInfo = typeof(Cook).GetProperty("IllnessDays");
       var unresolvedCollectionJoinInfo = new UnresolvedCollectionJoinInfo(Expression.Constant(new Cook()), memberInfo);
 
-      var sqlEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var sqlEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       var fakeUnaryExpression = Expression.Not(Expression.Constant(1));
 
       var fakeResolvedJoinInfo = SqlStatementModelObjectMother.CreateResolvedJoinInfo();
@@ -202,7 +202,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _resolverMock
           .Setup(
               mock => mock.ResolveJoinInfo(
-                  It.Is<UnresolvedJoinInfo>(a => a.MemberInfo == memberInfo && a.OriginatingEntity.Type == typeof (Cook)),
+                  It.Is<UnresolvedJoinInfo>(a => a.MemberInfo == memberInfo && a.OriginatingEntity.Type == typeof(Cook)),
                   _generator))
           .Returns(fakeResolvedJoinInfo)
           .Verifiable();
@@ -227,7 +227,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveJoinInfo_ResolvesCollectionJoinInfo_NoEntity ()
     {
-      var memberInfo = typeof (Cook).GetProperty("IllnessDays");
+      var memberInfo = typeof(Cook).GetProperty("IllnessDays");
       var unresolvedCollectionJoinInfo = new UnresolvedCollectionJoinInfo(Expression.Constant(new Cook()), memberInfo);
       var fakeExpression = Expression.Constant(1);
 
@@ -252,7 +252,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Setup(mock => mock.ResolveTableInfo(resolvedJoinInfo.ForeignTableInfo, _mappingResolutionContext))
           .Returns(fakeResolvedTableInfo)
           .Verifiable();
-      var fakeResolvedJoinCondition = ExpressionHelper.CreateExpression(typeof (bool));
+      var fakeResolvedJoinCondition = ExpressionHelper.CreateExpression(typeof(bool));
       _stageMock
           .Setup(mock => mock.ResolveJoinCondition(resolvedJoinInfo.JoinCondition, _mappingResolutionContext))
           .Returns(fakeResolvedJoinCondition)

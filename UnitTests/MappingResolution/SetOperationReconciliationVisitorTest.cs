@@ -42,8 +42,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ApplyReconciliation_SqlEntity_RequiringReconciliation_AppliesReconciliationViaStage ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
-      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
+      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
 
       _reconciliationContextMock
           .Setup(mock => mock.IsReconciliationRequired(entityExpression))
@@ -64,7 +64,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ApplyReconciliation_SqlEntity_NotRequiringReconciliation_ReturnsSameExpression ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
 
       _reconciliationContextMock
           .Setup(mock => mock.IsReconciliationRequired(entityExpression))
@@ -90,7 +90,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ApplyReconciliation_SqlEntityConstant_ReturnsSameExpression ()
     {
-      var entityConstantExpression = new SqlEntityConstantExpression(typeof (Cook), new Cook(), Expression.Constant(0));
+      var entityConstantExpression = new SqlEntityConstantExpression(typeof(Cook), new Cook(), Expression.Constant(0));
 
       var result = SetOperationReconciliationVisitor.ApplyReconciliation(
           entityConstantExpression, _reconciliationContextMock.Object, _stageMock.Object);

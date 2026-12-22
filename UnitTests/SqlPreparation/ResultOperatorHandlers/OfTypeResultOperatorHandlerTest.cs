@@ -53,18 +53,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     public void HandleResultOperator ()
     {
       var originalSelectProjection = _sqlStatementBuilder.SelectProjection;
-      var resultOperator = new OfTypeResultOperator(typeof (Chef));
+      var resultOperator = new OfTypeResultOperator(typeof(Chef));
 
       _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
 
-      Assert.That(_sqlStatementBuilder.WhereCondition, Is.TypeOf(typeof (TypeBinaryExpression)));
-      Assert.That(((TypeBinaryExpression) _sqlStatementBuilder.WhereCondition).TypeOperand, Is.EqualTo(typeof (Chef)));
+      Assert.That(_sqlStatementBuilder.WhereCondition, Is.TypeOf(typeof(TypeBinaryExpression)));
+      Assert.That(((TypeBinaryExpression) _sqlStatementBuilder.WhereCondition).TypeOperand, Is.EqualTo(typeof(Chef)));
 
-      var expectedSelectProjection = Expression.Convert(originalSelectProjection, typeof (Chef));
+      var expectedSelectProjection = Expression.Convert(originalSelectProjection, typeof(Chef));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedSelectProjection, _sqlStatementBuilder.SelectProjection);
       
-      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof (StreamedSequenceInfo)));
-      Assert.That(((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof (IQueryable<>).MakeGenericType(typeof (Chef))));
+      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
+      Assert.That(((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(Chef))));
     }
 
     [Test]

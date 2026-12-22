@@ -43,7 +43,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
     public Expression Value { get; }
 
     private SqlComputedColumnExpression (Expression value, Type type, string owningTableAlias, string columnName, bool isPrimaryKey)
-        : base (type, owningTableAlias, columnName, isPrimaryKey)
+        : base(type, owningTableAlias, columnName, isPrimaryKey)
     {
       ArgumentUtility.CheckNotNull(nameof(value), value);
 

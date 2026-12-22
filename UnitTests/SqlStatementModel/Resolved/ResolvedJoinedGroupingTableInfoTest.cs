@@ -36,10 +36,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [SetUp]
     public void SetUp ()
     {
-      _sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook)))
+      _sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook)))
       {
         SelectProjection = new NamedExpression("test", Expression.Constant(5)),
-        DataInfo = new StreamedSequenceInfo(typeof (int[]), Expression.Constant(0))
+        DataInfo = new StreamedSequenceInfo(typeof(int[]), Expression.Constant(0))
       }.GetSqlStatement();
 
       _tableInfo = new ResolvedJoinedGroupingTableInfo(
@@ -85,10 +85,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
 
       var result = _tableInfo.ResolveReference(sqlTable, resolverMock.Object, mappingResolutionContext, generator);
 
-      Assert.That(result, Is.TypeOf(typeof (SqlColumnDefinitionExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlColumnDefinitionExpression)));
       Assert.That(((SqlColumnDefinitionExpression) result).ColumnName, Is.EqualTo("test"));
       Assert.That(((SqlColumnDefinitionExpression) result).OwningTableAlias, Is.EqualTo(_tableInfo.TableAlias));
-      Assert.That(result.Type, Is.EqualTo(typeof (int)));
+      Assert.That(result.Type, Is.EqualTo(typeof(int)));
     }
   }
 }

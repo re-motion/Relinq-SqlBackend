@@ -49,10 +49,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     [Test]
     public void HandleResultOperator_WithMatchingTypes ()
     {
-      var sqlStatementBuilder = CreateSqlStatementBuilder(typeof (decimal));
+      var sqlStatementBuilder = CreateSqlStatementBuilder(typeof(decimal));
 
       var averageResultOperator = new AverageResultOperator();
-      Assert.That(averageResultOperator.GetOutputDataInfo(sqlStatementBuilder.DataInfo).DataType, Is.SameAs(typeof (decimal)));
+      Assert.That(averageResultOperator.GetOutputDataInfo(sqlStatementBuilder.DataInfo).DataType, Is.SameAs(typeof(decimal)));
 
       var previousSelectExpression = sqlStatementBuilder.SelectProjection;
 
@@ -62,17 +62,17 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       Assert.That(((AggregationExpression) sqlStatementBuilder.SelectProjection).AggregationModifier, Is.EqualTo(AggregationModifier.Average));
       Assert.That(((AggregationExpression) sqlStatementBuilder.SelectProjection).Expression, Is.SameAs(previousSelectExpression));
 
-      Assert.That(sqlStatementBuilder.DataInfo, Is.TypeOf(typeof (StreamedScalarValueInfo)));
-      Assert.That(((StreamedScalarValueInfo) sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof (decimal)));
+      Assert.That(sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedScalarValueInfo)));
+      Assert.That(((StreamedScalarValueInfo) sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(decimal)));
     }
 
     [Test]
     public void HandleResultOperator_WithNonMatchingTypes ()
     {
-      var sqlStatementBuilder = CreateSqlStatementBuilder(typeof (int));
+      var sqlStatementBuilder = CreateSqlStatementBuilder(typeof(int));
 
       var averageResultOperator = new AverageResultOperator();
-      Assert.That(averageResultOperator.GetOutputDataInfo(sqlStatementBuilder.DataInfo).DataType, Is.SameAs(typeof (double)));
+      Assert.That(averageResultOperator.GetOutputDataInfo(sqlStatementBuilder.DataInfo).DataType, Is.SameAs(typeof(double)));
 
       var previousSelectExpression = sqlStatementBuilder.SelectProjection;
 
@@ -83,11 +83,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       Assert.That(((AggregationExpression) sqlStatementBuilder.SelectProjection).Expression, Is.TypeOf<SqlConvertExpression>());
 
       var sqlConvertExpression = (SqlConvertExpression) ((AggregationExpression) sqlStatementBuilder.SelectProjection).Expression;
-      Assert.That(sqlConvertExpression.Type, Is.SameAs(typeof (double)));
+      Assert.That(sqlConvertExpression.Type, Is.SameAs(typeof(double)));
       Assert.That(sqlConvertExpression.Source, Is.SameAs(previousSelectExpression));
 
-      Assert.That(sqlStatementBuilder.DataInfo, Is.TypeOf(typeof (StreamedScalarValueInfo)));
-      Assert.That(((StreamedScalarValueInfo) sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof (double)));
+      Assert.That(sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedScalarValueInfo)));
+      Assert.That(((StreamedScalarValueInfo) sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(double)));
     }
 
     private SqlStatementBuilder CreateSqlStatementBuilder (Type sequenceItemType)

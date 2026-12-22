@@ -33,7 +33,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     private readonly List<CommandParameter> _parameters = new List<CommandParameter>();
     private readonly Dictionary<ConstantExpression, CommandParameter> _parameterMap = new Dictionary<ConstantExpression, CommandParameter>();
 
-    private readonly ParameterExpression _inMemoryProjectionRowParameter = Expression.Parameter(typeof (IDatabaseResultRow), "row");
+    private readonly ParameterExpression _inMemoryProjectionRowParameter = Expression.Parameter(typeof(IDatabaseResultRow), "row");
 
     private Expression _inMemoryProjectionBody = null;
     

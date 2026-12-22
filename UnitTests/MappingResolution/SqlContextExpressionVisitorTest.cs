@@ -80,9 +80,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ApplyContext_SemanticsPropagatedToChildExpressionsByDefault ()
     {
-      var expressionOfCorrectType = new ReducibleExtensionExpression(new TestExtensionExpressionWithoutChildren(typeof (bool)));
+      var expressionOfCorrectType = new ReducibleExtensionExpression(new TestExtensionExpressionWithoutChildren(typeof(bool)));
       var expressionOfIncorrectType =
-          new ReducibleExtensionExpression(new SqlConvertedBooleanExpression(new TestExtensionExpressionWithoutChildren(typeof (int))));
+          new ReducibleExtensionExpression(new SqlConvertedBooleanExpression(new TestExtensionExpressionWithoutChildren(typeof(int))));
 
       var result1 = _predicateRequiredVisitor.Visit(expressionOfCorrectType);
       var result2 = _predicateRequiredVisitor.Visit(expressionOfIncorrectType);
@@ -104,7 +104,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void Visit_CallsNodeSpecificVisitMethods ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
 
       var visitor = new TestableSqlContextExpressionVisitor(SqlExpressionContext.SingleValueRequired, _stageMock.Object, _mappingResolutionContext);
       Assert.That(() => visitor.Visit(entityExpression), Throws.TypeOf<NotSupportedException>());
@@ -113,8 +113,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void Visit_ValueRequired_ConvertsBool_ToValue ()
     {
-      var expression = new CustomExpression(typeof (bool));
-      var nullableExpression = new CustomExpression(typeof (bool?));
+      var expression = new CustomExpression(typeof(bool));
+      var nullableExpression = new CustomExpression(typeof(bool?));
 
       var visitor = new TestableSqlContextExpressionVisitor(SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
       var result = visitor.Visit(expression);
@@ -129,8 +129,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void Visit_SingleValueRequired_ConvertsBool_ToSingleValue ()
     {
-      var expression = new CustomExpression(typeof (bool));
-      var nullableExpression = new CustomExpression(typeof (bool?));
+      var expression = new CustomExpression(typeof(bool));
+      var nullableExpression = new CustomExpression(typeof(bool?));
 
       var visitor = new TestableSqlContextExpressionVisitor(SqlExpressionContext.SingleValueRequired, _stageMock.Object, _mappingResolutionContext);
       var result = visitor.Visit(expression);
@@ -156,7 +156,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void Visit_SingleValueRequired_LeavesExistingSingleValue ()
     {
-      var expression = new CustomExpression(typeof (int));
+      var expression = new CustomExpression(typeof(int));
 
       var visitor = new TestableSqlContextExpressionVisitor(SqlExpressionContext.SingleValueRequired, _stageMock.Object, _mappingResolutionContext);
       var result = visitor.Visit(expression);
@@ -187,8 +187,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void Visit_LeavesExistingPredicate ()
     {
-      var expression = new CustomExpression(typeof (bool));
-      var nullableExpression = new CustomExpression(typeof (bool?));
+      var expression = new CustomExpression(typeof(bool));
+      var nullableExpression = new CustomExpression(typeof(bool?));
 
       var visitor = new TestableSqlContextExpressionVisitor(SqlExpressionContext.PredicateRequired, _stageMock.Object, _mappingResolutionContext);
       var result = visitor.Visit(expression);
@@ -201,8 +201,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void Visit_ConvertedInt_ToPredicate ()
     {
-      var expression = new SqlConvertedBooleanExpression(new CustomExpression(typeof (int)));
-      var nullableExpression = new SqlConvertedBooleanExpression(new CustomExpression(typeof (int?)));
+      var expression = new SqlConvertedBooleanExpression(new CustomExpression(typeof(int)));
+      var nullableExpression = new SqlConvertedBooleanExpression(new CustomExpression(typeof(int?)));
 
       var visitor = new TestableSqlContextExpressionVisitor(SqlExpressionContext.PredicateRequired, _stageMock.Object, _mappingResolutionContext);
       var result = visitor.Visit(expression);
@@ -217,7 +217,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void Visit_ThrowsOnNonConvertible_ToPredicate ()
     {
-      var expression = new CustomExpression(typeof (string));
+      var expression = new CustomExpression(typeof(string));
 
       var visitor = new TestableSqlContextExpressionVisitor(SqlExpressionContext.PredicateRequired, _stageMock.Object, _mappingResolutionContext);
       Assert.That(
@@ -229,7 +229,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void Visit_ThrowsOnInvalidContext ()
     {
-      var expression = new CustomExpression(typeof (string));
+      var expression = new CustomExpression(typeof(string));
 
       var visitor = new TestableSqlContextExpressionVisitor((SqlExpressionContext) (-1), _stageMock.Object, _mappingResolutionContext);
       Assert.That(
@@ -241,7 +241,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void Visit_AppliesSpecifiedSemantics ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
 
       var visitor = new TestableSqlContextExpressionVisitor(SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
       var result = visitor.Visit(entityExpression);
@@ -264,9 +264,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var constantTrue = Expression.Constant(true);
       var constantFalse = Expression.Constant(false);
-      var constantNullableTrue = Expression.Constant(true, typeof (bool?));
-      var constantNullableFalse = Expression.Constant(false, typeof (bool?));
-      var constantNullableNull = Expression.Constant(null, typeof (bool?));
+      var constantNullableTrue = Expression.Constant(true, typeof(bool?));
+      var constantNullableFalse = Expression.Constant(false, typeof(bool?));
+      var constantNullableNull = Expression.Constant(null, typeof(bool?));
 
       var resultTrue = _valueRequiredVisitor.VisitConstant(constantTrue);
       var resultFalse = _valueRequiredVisitor.VisitConstant(constantFalse);
@@ -278,11 +278,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpressionTrue, resultTrue);
       var expectedExpressionFalse = new SqlConvertedBooleanExpression(Expression.Constant(0));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpressionFalse, resultFalse);
-      var expectedExpressionNullableTrue = new SqlConvertedBooleanExpression(Expression.Constant(1, typeof (int?)));
+      var expectedExpressionNullableTrue = new SqlConvertedBooleanExpression(Expression.Constant(1, typeof(int?)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpressionNullableTrue, resultNullableTrue);
-      var expectedExpressionNullableFalse = new SqlConvertedBooleanExpression(Expression.Constant(0, typeof (int?)));
+      var expectedExpressionNullableFalse = new SqlConvertedBooleanExpression(Expression.Constant(0, typeof(int?)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpressionNullableFalse, resultNullableFalse);
-      var expectedExpressionNullableNull = new SqlConvertedBooleanExpression(Expression.Constant(null, typeof (int?)));
+      var expectedExpressionNullableNull = new SqlConvertedBooleanExpression(Expression.Constant(null, typeof(int?)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpressionNullableNull, resultNullableNull);
     }
 
@@ -291,9 +291,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var constantTrue = Expression.Constant(true);
       var constantFalse = Expression.Constant(false);
-      var constantNullableTrue = Expression.Constant(true, typeof (bool?));
-      var constantNullableFalse = Expression.Constant(false, typeof (bool?));
-      var constantNullableNull = Expression.Constant(null, typeof (bool?));
+      var constantNullableTrue = Expression.Constant(true, typeof(bool?));
+      var constantNullableFalse = Expression.Constant(false, typeof(bool?));
+      var constantNullableNull = Expression.Constant(null, typeof(bool?));
 
       var resultTrue = _singleValueRequiredVisitor.VisitConstant(constantTrue);
       var resultFalse = _singleValueRequiredVisitor.VisitConstant(constantFalse);
@@ -305,11 +305,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpressionTrue, resultTrue);
       var expectedExpressionFalse = new SqlConvertedBooleanExpression(Expression.Constant(0));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpressionFalse, resultFalse);
-      var expectedExpressionNullableTrue = new SqlConvertedBooleanExpression(Expression.Constant(1, typeof (int?)));
+      var expectedExpressionNullableTrue = new SqlConvertedBooleanExpression(Expression.Constant(1, typeof(int?)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpressionNullableTrue, resultNullableTrue);
-      var expectedExpressionNullableFalse = new SqlConvertedBooleanExpression(Expression.Constant(0, typeof (int?)));
+      var expectedExpressionNullableFalse = new SqlConvertedBooleanExpression(Expression.Constant(0, typeof(int?)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpressionNullableFalse, resultNullableFalse);
-      var expectedExpressionNullableNull = new SqlConvertedBooleanExpression(Expression.Constant(null, typeof (int?)));
+      var expectedExpressionNullableNull = new SqlConvertedBooleanExpression(Expression.Constant(null, typeof(int?)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpressionNullableNull, resultNullableNull);
     }
 
@@ -318,9 +318,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var constantTrue = Expression.Constant(true);
       var constantFalse = Expression.Constant(false);
-      var constantNullableTrue = Expression.Constant(true, typeof (bool?));
-      var constantNullableFalse = Expression.Constant(false, typeof (bool?));
-      var constantNullableNull = Expression.Constant(null, typeof (bool?));
+      var constantNullableTrue = Expression.Constant(true, typeof(bool?));
+      var constantNullableFalse = Expression.Constant(false, typeof(bool?));
+      var constantNullableNull = Expression.Constant(null, typeof(bool?));
 
       var resultTrue = _predicateRequiredVisitor.VisitConstant(constantTrue);
       var resultFalse = _predicateRequiredVisitor.VisitConstant(constantFalse);
@@ -332,11 +332,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpressionTrue, resultTrue);
       var expectedExpressionFalse = new SqlConvertedBooleanExpression(Expression.Constant(0));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpressionFalse, resultFalse);
-      var expectedExpressionNullableTrue = new SqlConvertedBooleanExpression(Expression.Constant(1, typeof (int?)));
+      var expectedExpressionNullableTrue = new SqlConvertedBooleanExpression(Expression.Constant(1, typeof(int?)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpressionNullableTrue, resultNullableTrue);
-      var expectedExpressionNullableFalse = new SqlConvertedBooleanExpression(Expression.Constant(0, typeof (int?)));
+      var expectedExpressionNullableFalse = new SqlConvertedBooleanExpression(Expression.Constant(0, typeof(int?)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpressionNullableFalse, resultNullableFalse);
-      var expectedExpressionNullableNull = new SqlConvertedBooleanExpression(Expression.Constant(null, typeof (int?)));
+      var expectedExpressionNullableNull = new SqlConvertedBooleanExpression(Expression.Constant(null, typeof(int?)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpressionNullableNull, resultNullableNull);
     }
 
@@ -353,63 +353,63 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitSqlColumnExpression_BoolColumn_ConvertedToIntColumn_NoPrimaryColumn_ValueRequired ()
     {
-      var column = new SqlColumnDefinitionExpression(typeof (bool), "x", "y", false);
-      var nullableColumn = new SqlColumnDefinitionExpression(typeof (bool?), "x", "y", false);
+      var column = new SqlColumnDefinitionExpression(typeof(bool), "x", "y", false);
+      var nullableColumn = new SqlColumnDefinitionExpression(typeof(bool?), "x", "y", false);
 
       var result = _valueRequiredVisitor.VisitSqlColumn(column);
       var nullableResult = _valueRequiredVisitor.VisitSqlColumn(nullableColumn);
 
-      var expectedExpression = new SqlConvertedBooleanExpression(new SqlColumnDefinitionExpression(typeof (int), "x", "y", false));
+      var expectedExpression = new SqlConvertedBooleanExpression(new SqlColumnDefinitionExpression(typeof(int), "x", "y", false));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
-      var expectedNullableExpression = new SqlConvertedBooleanExpression(new SqlColumnDefinitionExpression(typeof (int?), "x", "y", false));
+      var expectedNullableExpression = new SqlConvertedBooleanExpression(new SqlColumnDefinitionExpression(typeof(int?), "x", "y", false));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedNullableExpression, nullableResult);
     }
 
     [Test]
     public void VisitSqlColumnExpression_BoolColumn_ConvertedToIntColumn_IsPrimaryColumn_ValueRequired ()
     {
-      var column = new SqlColumnDefinitionExpression(typeof (bool), "x", "y", true);
+      var column = new SqlColumnDefinitionExpression(typeof(bool), "x", "y", true);
 
       var result = _valueRequiredVisitor.VisitSqlColumn(column);
 
-      var expectedExpression = new SqlConvertedBooleanExpression(new SqlColumnDefinitionExpression(typeof (int), "x", "y", true));
+      var expectedExpression = new SqlConvertedBooleanExpression(new SqlColumnDefinitionExpression(typeof(int), "x", "y", true));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
 
     [Test]
     public void VisitSqlColumnExpression_BoolColumn_ConvertedToIntColumn_SingleValueRequired ()
     {
-      var column = new SqlColumnDefinitionExpression(typeof (bool), "x", "y", false);
-      var nullableColumn = new SqlColumnDefinitionExpression(typeof (bool?), "x", "y", false);
+      var column = new SqlColumnDefinitionExpression(typeof(bool), "x", "y", false);
+      var nullableColumn = new SqlColumnDefinitionExpression(typeof(bool?), "x", "y", false);
 
       var result = _singleValueRequiredVisitor.VisitSqlColumn(column);
       var nullableResult = _singleValueRequiredVisitor.VisitSqlColumn(nullableColumn);
 
-      var expectedExpression = new SqlConvertedBooleanExpression(new SqlColumnDefinitionExpression(typeof (int), "x", "y", false));
+      var expectedExpression = new SqlConvertedBooleanExpression(new SqlColumnDefinitionExpression(typeof(int), "x", "y", false));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
-      var expectedNullableExpression = new SqlConvertedBooleanExpression(new SqlColumnDefinitionExpression(typeof (int?), "x", "y", false));
+      var expectedNullableExpression = new SqlConvertedBooleanExpression(new SqlColumnDefinitionExpression(typeof(int?), "x", "y", false));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedNullableExpression, nullableResult);
     }
 
     [Test]
     public void VisitSqlColumnExpression_BoolColumn_ConvertedToIntColumn_PredicateRequired ()
     {
-      var nullableColumn = new SqlColumnDefinitionExpression(typeof (bool?), "x", "y", false);
-      var column = new SqlColumnDefinitionExpression(typeof (bool), "x", "y", false);
+      var nullableColumn = new SqlColumnDefinitionExpression(typeof(bool?), "x", "y", false);
+      var column = new SqlColumnDefinitionExpression(typeof(bool), "x", "y", false);
 
       var result = _predicateRequiredVisitor.VisitSqlColumn(column);
       var nullableResult = _predicateRequiredVisitor.VisitSqlColumn(nullableColumn);
 
-      var expectedExpression = new SqlConvertedBooleanExpression(new SqlColumnDefinitionExpression(typeof (int), "x", "y", false));
+      var expectedExpression = new SqlConvertedBooleanExpression(new SqlColumnDefinitionExpression(typeof(int), "x", "y", false));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
-      var expectedNullableExpression = new SqlConvertedBooleanExpression(new SqlColumnDefinitionExpression(typeof (int?), "x", "y", false));
+      var expectedNullableExpression = new SqlConvertedBooleanExpression(new SqlColumnDefinitionExpression(typeof(int?), "x", "y", false));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedNullableExpression, nullableResult);
     }
 
     [Test]
     public void VisitSqlColumnExpression_OtherColumn ()
     {
-      var column = new SqlColumnDefinitionExpression(typeof (string), "x", "y", false);
+      var column = new SqlColumnDefinitionExpression(typeof(string), "x", "y", false);
 
       var result = _valueRequiredVisitor.VisitSqlColumn(column);
 
@@ -419,7 +419,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitSqlEntityExpression_WithSingleValueSemantics_Throws ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), null, "t");
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), null, "t");
 
       Assert.That(
           () => _singleValueRequiredVisitor.VisitSqlEntity(entityExpression), 
@@ -430,7 +430,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitSqlEntityExpression_WithNonSingleValueSemantics_LeavesEntity ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
 
       var visitor = new TestableSqlContextExpressionVisitor(SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
       var result = visitor.VisitSqlEntity(entityExpression);
@@ -442,7 +442,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitBinaryExpression_BinaryBoolExpression_ConvertsLeftRightToValue_ForEqual ()
     {
       var expression = Expression.Equal(Expression.Constant(true), Expression.Constant(false));
-      var nullableExpression = Expression.Equal(Expression.Constant(true, typeof (bool?)), Expression.Constant(false, typeof (bool?)), true, null);
+      var nullableExpression = Expression.Equal(Expression.Constant(true, typeof(bool?)), Expression.Constant(false, typeof(bool?)), true, null);
 
       var result = _valueRequiredVisitor.VisitBinary(expression);
       var nullableResult = _valueRequiredVisitor.VisitBinary(nullableExpression);
@@ -451,8 +451,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           new SqlConvertedBooleanExpression(Expression.Constant(1)), new SqlConvertedBooleanExpression(Expression.Constant(0)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
       var expectedNullableExpression = Expression.Equal(
-          new SqlConvertedBooleanExpression(Expression.Constant(1, typeof (int?))),
-          new SqlConvertedBooleanExpression(Expression.Constant(0, typeof (int?))),
+          new SqlConvertedBooleanExpression(Expression.Constant(1, typeof(int?))),
+          new SqlConvertedBooleanExpression(Expression.Constant(0, typeof(int?))),
           true,
           null);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedNullableExpression, nullableResult);
@@ -462,9 +462,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitBinaryExpression_BinaryBoolExpression_RequiresSingleValue_ForEqual ()
     {
       var complexExpressionLeft = Expression.Equal(
-          SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook)), new CustomExpression(typeof (Cook)));
+          SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook)), new CustomExpression(typeof(Cook)));
       var complexExpressionRight = Expression.Equal(
-          new CustomExpression(typeof (Cook)), SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook)));
+          new CustomExpression(typeof(Cook)), SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook)));
 
       Assert.That(() => _valueRequiredVisitor.VisitBinary(complexExpressionLeft), Throws.TypeOf<NotSupportedException>());
       Assert.That(() => _valueRequiredVisitor.VisitBinary(complexExpressionRight), Throws.TypeOf<NotSupportedException>());
@@ -474,7 +474,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitBinaryExpression_BinaryBoolExpression_ConvertsLeftRightToValue_ForNotEqual ()
     {
       var expression = Expression.NotEqual(Expression.Constant(true), Expression.Constant(false));
-      var nullableExpression = Expression.NotEqual(Expression.Constant(true, typeof (bool?)), Expression.Constant(false, typeof (bool?)), true, null);
+      var nullableExpression = Expression.NotEqual(Expression.Constant(true, typeof(bool?)), Expression.Constant(false, typeof(bool?)), true, null);
 
       var result = _valueRequiredVisitor.VisitBinary(expression);
       var nullableResult = _valueRequiredVisitor.VisitBinary(nullableExpression);
@@ -483,8 +483,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           new SqlConvertedBooleanExpression(Expression.Constant(1)), new SqlConvertedBooleanExpression(Expression.Constant(0)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
       var expectedNullableExpression = Expression.NotEqual(
-          new SqlConvertedBooleanExpression(Expression.Constant(1, typeof (int?))),
-          new SqlConvertedBooleanExpression(Expression.Constant(0, typeof (int?))),
+          new SqlConvertedBooleanExpression(Expression.Constant(1, typeof(int?))),
+          new SqlConvertedBooleanExpression(Expression.Constant(0, typeof(int?))),
           true,
           null);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedNullableExpression, nullableResult);
@@ -494,9 +494,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitBinaryExpression_BinaryBoolExpression_RequiresSingleValue_ForNotEqual ()
     {
       var complexExpressionLeft = Expression.NotEqual(
-          SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook)), new CustomExpression(typeof (Cook)));
+          SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook)), new CustomExpression(typeof(Cook)));
       var complexExpressionRight = Expression.NotEqual(
-          new CustomExpression(typeof (Cook)), SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook)));
+          new CustomExpression(typeof(Cook)), SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook)));
 
       Assert.That(() => _valueRequiredVisitor.VisitBinary(complexExpressionLeft), Throws.TypeOf<NotSupportedException>());
       Assert.That(() => _valueRequiredVisitor.VisitBinary(complexExpressionRight), Throws.TypeOf<NotSupportedException>());
@@ -506,7 +506,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitBinaryExpression_BinaryBoolExpression_ConvertsLeftRightToPredicate_ForAndAlso ()
     {
       var expression = Expression.AndAlso(Expression.Constant(true), Expression.Constant(false));
-      var nullableExpression = Expression.AndAlso(Expression.Constant(true, typeof (bool?)), Expression.Constant(false, typeof (bool?)));
+      var nullableExpression = Expression.AndAlso(Expression.Constant(true, typeof(bool?)), Expression.Constant(false, typeof(bool?)));
 
       var result = _valueRequiredVisitor.VisitBinary(expression);
       var nullableResult = _valueRequiredVisitor.VisitBinary(nullableExpression);
@@ -516,8 +516,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           Expression.Equal(Expression.Constant(0), new SqlLiteralExpression(1)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
       var expectedNullableExpression = Expression.AndAlso(
-          Expression.Equal(Expression.Constant(1, typeof (int?)), new SqlLiteralExpression(1, true), true, null),
-          Expression.Equal(Expression.Constant(0, typeof (int?)), new SqlLiteralExpression(1, true), true, null));
+          Expression.Equal(Expression.Constant(1, typeof(int?)), new SqlLiteralExpression(1, true), true, null),
+          Expression.Equal(Expression.Constant(0, typeof(int?)), new SqlLiteralExpression(1, true), true, null));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedNullableExpression, nullableResult);
     }
 
@@ -525,7 +525,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitBinaryExpression_BinaryBoolExpression_ConvertsLeftRightToPredicate_ForOrElse ()
     {
       var expression = Expression.OrElse(Expression.Constant(true), Expression.Constant(false));
-      var nullableExpression = Expression.OrElse(Expression.Constant(true, typeof (bool?)), Expression.Constant(false, typeof (bool?)));
+      var nullableExpression = Expression.OrElse(Expression.Constant(true, typeof(bool?)), Expression.Constant(false, typeof(bool?)));
 
       var result = _valueRequiredVisitor.VisitBinary(expression);
       var nullableResult = _valueRequiredVisitor.VisitBinary(nullableExpression);
@@ -535,8 +535,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           Expression.Equal(Expression.Constant(0), new SqlLiteralExpression(1)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
       var expectedNullableExpression = Expression.OrElse(
-          Expression.Equal(Expression.Constant(1, typeof (int?)), new SqlLiteralExpression(1, true), true, null),
-          Expression.Equal(Expression.Constant(0, typeof (int?)), new SqlLiteralExpression(1, true), true, null));
+          Expression.Equal(Expression.Constant(1, typeof(int?)), new SqlLiteralExpression(1, true), true, null),
+          Expression.Equal(Expression.Constant(0, typeof(int?)), new SqlLiteralExpression(1, true), true, null));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedNullableExpression, nullableResult);
     }
 
@@ -544,7 +544,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitBinaryExpression_BinaryBoolExpression_ConvertsLeftRightToPredicate_ForAnd ()
     {
       var expression = Expression.And(Expression.Constant(true), Expression.Constant(false));
-      var nullableExpression = Expression.And(Expression.Constant(true, typeof (bool?)), Expression.Constant(false, typeof (bool?)));
+      var nullableExpression = Expression.And(Expression.Constant(true, typeof(bool?)), Expression.Constant(false, typeof(bool?)));
 
       var result = _valueRequiredVisitor.VisitBinary(expression);
       var nullableResult = _valueRequiredVisitor.VisitBinary(nullableExpression);
@@ -554,8 +554,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           Expression.Equal(Expression.Constant(0), new SqlLiteralExpression(1)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
       var expectedNullableExpression = Expression.And(
-          Expression.Equal(Expression.Constant(1, typeof (int?)), new SqlLiteralExpression(1, true), true, null),
-          Expression.Equal(Expression.Constant(0, typeof (int?)), new SqlLiteralExpression(1, true), true, null));
+          Expression.Equal(Expression.Constant(1, typeof(int?)), new SqlLiteralExpression(1, true), true, null),
+          Expression.Equal(Expression.Constant(0, typeof(int?)), new SqlLiteralExpression(1, true), true, null));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedNullableExpression, nullableResult);
     }
 
@@ -563,7 +563,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitBinaryExpression_BinaryBoolExpression_ConvertsLeftRightToPredicate_ForOr ()
     {
       var expression = Expression.Or(Expression.Constant(true), Expression.Constant(false));
-      var nullableExpression = Expression.Or(Expression.Constant(true, typeof (bool?)), Expression.Constant(false, typeof (bool?)));
+      var nullableExpression = Expression.Or(Expression.Constant(true, typeof(bool?)), Expression.Constant(false, typeof(bool?)));
 
       var result = _valueRequiredVisitor.VisitBinary(expression);
       var nullableResult = _valueRequiredVisitor.VisitBinary(nullableExpression);
@@ -573,8 +573,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           Expression.Equal(Expression.Constant(0), new SqlLiteralExpression(1)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
       var expectedNullableExpression = Expression.Or(
-          Expression.Equal(Expression.Constant(1, typeof (int?)), new SqlLiteralExpression(1, true), true, null),
-          Expression.Equal(Expression.Constant(0, typeof (int?)), new SqlLiteralExpression(1, true), true, null));
+          Expression.Equal(Expression.Constant(1, typeof(int?)), new SqlLiteralExpression(1, true), true, null),
+          Expression.Equal(Expression.Constant(0, typeof(int?)), new SqlLiteralExpression(1, true), true, null));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedNullableExpression, nullableResult);
     }
 
@@ -582,7 +582,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitBinaryExpression_BinaryBoolExpression_ConvertsLeftRightToPredicate_ForExclusiveOr ()
     {
       var expression = Expression.ExclusiveOr(Expression.Constant(true), Expression.Constant(false));
-      var nullableExpression = Expression.ExclusiveOr(Expression.Constant(true, typeof (bool?)), Expression.Constant(false, typeof (bool?)));
+      var nullableExpression = Expression.ExclusiveOr(Expression.Constant(true, typeof(bool?)), Expression.Constant(false, typeof(bool?)));
 
       var result = _valueRequiredVisitor.VisitBinary(expression);
       var nullableResult = _valueRequiredVisitor.VisitBinary(nullableExpression);
@@ -592,8 +592,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           Expression.Equal(Expression.Constant(0), new SqlLiteralExpression(1)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
       var expectedNullableExpression = Expression.ExclusiveOr(
-          Expression.Equal(Expression.Constant(1, typeof (int?)), new SqlLiteralExpression(1, true), true, null),
-          Expression.Equal(Expression.Constant(0, typeof (int?)), new SqlLiteralExpression(1, true), true, null));
+          Expression.Equal(Expression.Constant(1, typeof(int?)), new SqlLiteralExpression(1, true), true, null),
+          Expression.Equal(Expression.Constant(0, typeof(int?)), new SqlLiteralExpression(1, true), true, null));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedNullableExpression, nullableResult);
     }
 
@@ -617,23 +617,23 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitBinaryExpression_BinaryBoolExpression_Coalesce ()
     {
       // nullableBool ?? bool is converted not as ConvertedBool (nullableInt) ?? ConvertedBool (int), but as ConvertedBool (nullableInt ?? int).
-      var expression = Expression.Coalesce(Expression.Constant(false, typeof (bool?)), Expression.Constant(true));
-      var nullableExpression = Expression.Coalesce(Expression.Constant(false, typeof (bool?)), Expression.Constant(true, typeof (bool?)));
+      var expression = Expression.Coalesce(Expression.Constant(false, typeof(bool?)), Expression.Constant(true));
+      var nullableExpression = Expression.Coalesce(Expression.Constant(false, typeof(bool?)), Expression.Constant(true, typeof(bool?)));
 
       var result = _valueRequiredVisitor.VisitBinary(expression);
       var nullableResult = _valueRequiredVisitor.VisitBinary(nullableExpression);
       var resultForPredicateSemantics = _predicateRequiredVisitor.VisitBinary(expression);
 
       var expectedExpression = new SqlConvertedBooleanExpression(Expression.Coalesce(
-          Expression.Constant(0, typeof (int?)),
+          Expression.Constant(0, typeof(int?)),
           Expression.Constant(1)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
       var expectedNullableExpression = new SqlConvertedBooleanExpression(Expression.Coalesce(
-          Expression.Constant(0, typeof (int?)),
-          Expression.Constant(1, typeof (int?))));
+          Expression.Constant(0, typeof(int?)),
+          Expression.Constant(1, typeof(int?))));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedNullableExpression, nullableResult);
       var expectedResultForPredicateSemantics = new SqlConvertedBooleanExpression(Expression.Coalesce(
-          Expression.Constant(0, typeof (int?)),
+          Expression.Constant(0, typeof(int?)),
           Expression.Constant(1)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResultForPredicateSemantics, resultForPredicateSemantics);
     }
@@ -645,19 +645,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       // NULL in a falsey way in predicates, and the generated SQL is nicer.
       // With value semantics, this is not optimized.
 
-      var expression = Expression.Coalesce(Expression.Constant(true, typeof (bool?)), Expression.Constant(false));
+      var expression = Expression.Coalesce(Expression.Constant(true, typeof(bool?)), Expression.Constant(false));
 
       var resultForValueSemantics = _valueRequiredVisitor.VisitBinary(expression);
       var resultForPredicateSemantics = _predicateRequiredVisitor.VisitBinary(expression);
 
       var expectedExpressionForValueSemantics = new SqlConvertedBooleanExpression(Expression.Coalesce(
-          Expression.Constant(1, typeof (int?)),
+          Expression.Constant(1, typeof(int?)),
           Expression.Constant(0)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpressionForValueSemantics, resultForValueSemantics);
       var expectedResultForPredicateSemantics =
           Expression.Convert(
-              Expression.Equal(Expression.Constant(1, typeof (int?)), new SqlLiteralExpression(1, true), true, null),
-              typeof (bool));
+              Expression.Equal(Expression.Constant(1, typeof(int?)), new SqlLiteralExpression(1, true), true, null),
+              typeof(bool));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResultForPredicateSemantics, resultForPredicateSemantics);
     }
 
@@ -665,9 +665,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitBinaryExpression_BinaryBoolExpression_RequiresSingleValue_ForCoalesce ()
     {
       var complexExpressionLeft = Expression.Coalesce(
-          SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook)), new CustomExpression(typeof (Cook)));
+          SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook)), new CustomExpression(typeof(Cook)));
       var complexExpressionRight = Expression.Coalesce(
-          new CustomExpression(typeof (Cook)), SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook)));
+          new CustomExpression(typeof(Cook)), SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook)));
 
       Assert.That(() => _valueRequiredVisitor.VisitBinary(complexExpressionLeft), Throws.TypeOf<NotSupportedException>());
       Assert.That(() => _valueRequiredVisitor.VisitBinary(complexExpressionRight), Throws.TypeOf<NotSupportedException>());
@@ -686,7 +686,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitBinaryExpression_NonBoolBinaryExpression_OperandsGetSingleValueSemantics_SingleValueAllowed ()
     {
-      var binary = BinaryExpression.And(Expression.Convert(Expression.Not(Expression.Constant(true)), typeof (int)), Expression.Constant(5));
+      var binary = BinaryExpression.And(Expression.Convert(Expression.Not(Expression.Constant(true)), typeof(int)), Expression.Constant(5));
 
       var result = _valueRequiredVisitor.VisitBinary(binary);
 
@@ -695,7 +695,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
               Expression.Convert(
                   new SqlConvertedBooleanExpression(
                       GetNonNullablePredicateAsValueExpression(Expression.Not(Expression.Equal(Expression.Constant(1), new SqlLiteralExpression(1))))),
-                  typeof (int)),
+                  typeof(int)),
               Expression.Constant(5));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
@@ -703,8 +703,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitBinaryExpression_NonBoolBinaryExpression_OperandsGetSingleValueSemantics_ComplexValueNotAllowed ()
     {
-      var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
-      var other = new CustomExpression(typeof (Cook));
+      var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
+      var other = new CustomExpression(typeof(Cook));
       var complexExpressionLeft = BinaryExpression.And(entity, other, MemberInfoFromExpressionUtility.GetMethod(() => FakeAndOperator(null, null)));
       var complexExpressionRight = BinaryExpression.And(other, entity, MemberInfoFromExpressionUtility.GetMethod(() => FakeAndOperator(null, null)));
 
@@ -716,7 +716,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitUnaryExpression_UnaryBoolExpression_Not_OperandConvertedToPredicate ()
     {
       var unaryExpression = Expression.Not(Expression.Constant(true));
-      var unaryNullableExpression = Expression.Not(Expression.Constant(true, typeof (bool?)));
+      var unaryNullableExpression = Expression.Not(Expression.Constant(true, typeof(bool?)));
 
       var result = _valueRequiredVisitor.VisitUnary(unaryExpression);
       var resultNullable = _valueRequiredVisitor.VisitUnary(unaryNullableExpression);
@@ -724,14 +724,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var expectedExpression = Expression.Not(Expression.Equal(Expression.Constant(1), new SqlLiteralExpression(1)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
       var expectedNullableExpression =
-          Expression.Not(Expression.Equal(Expression.Constant(1, typeof (int?)), new SqlLiteralExpression(1, true), true, null));
+          Expression.Not(Expression.Equal(Expression.Constant(1, typeof(int?)), new SqlLiteralExpression(1, true), true, null));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedNullableExpression, resultNullable);
     }
 
     [Test]
     public void VisitUnaryExpression_ConvertExpression_OperandChanged ()
     {
-      var unaryExpression = Expression.Convert(Expression.Constant(true), typeof (object));
+      var unaryExpression = Expression.Convert(Expression.Constant(true), typeof(object));
 
       var result = _singleValueRequiredVisitor.VisitUnary(unaryExpression);
 
@@ -743,7 +743,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitUnaryExpression_ConvertExpression_SameOperand ()
     {
-      var unaryExpression = Expression.Convert(SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook)), typeof (object));
+      var unaryExpression = Expression.Convert(SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook)), typeof(object));
 
       var result = _valueRequiredVisitor.VisitUnary(unaryExpression);
 
@@ -770,7 +770,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
                   Expression.Not(
                       Expression.Constant(true)
                       ),
-                  typeof (int)));
+                  typeof(int)));
 
       var result = _valueRequiredVisitor.VisitUnary(unaryExpression);
 
@@ -779,22 +779,22 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
               Expression.Convert(
                   new SqlConvertedBooleanExpression(
                     GetNonNullablePredicateAsValueExpression(Expression.Not(Expression.Equal(Expression.Constant(1), new SqlLiteralExpression(1))))),
-                  typeof (int)));
+                  typeof(int)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
 
     [Test]
     public void VisitUnaryExpression_SqlConvertedBooleanExpression ()
     {
-      var convertToBoolExpression = Expression.Convert(Expression.Constant(true, typeof (bool?)), typeof (bool));
-      var convertToNullableBoolExpression = Expression.Convert(Expression.Constant(true), typeof (bool?));
+      var convertToBoolExpression = Expression.Convert(Expression.Constant(true, typeof(bool?)), typeof(bool));
+      var convertToNullableBoolExpression = Expression.Convert(Expression.Constant(true), typeof(bool?));
 
       var result = _valueRequiredVisitor.VisitUnary(convertToBoolExpression);
       var resultNullable = _valueRequiredVisitor.VisitUnary(convertToNullableBoolExpression);
 
-      var expectedExpression = new SqlConvertedBooleanExpression(Expression.Convert(Expression.Constant(1, typeof (int?)), typeof (int)));
+      var expectedExpression = new SqlConvertedBooleanExpression(Expression.Convert(Expression.Constant(1, typeof(int?)), typeof(int)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
-      var expectedNullableExpression = new SqlConvertedBooleanExpression(Expression.Convert(Expression.Constant(1), typeof (int?)));
+      var expectedNullableExpression = new SqlConvertedBooleanExpression(Expression.Convert(Expression.Constant(1), typeof(int?)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedNullableExpression, resultNullable);
     }
 
@@ -811,7 +811,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitSqlIsNullExpression_AppliesSingleValueSemantics_ThrowsForComplexValue ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       var sqlIsNullExpressionWithEntity = new SqlIsNullExpression(entityExpression);
 
       Assert.That(() => _valueRequiredVisitor.VisitSqlIsNull(sqlIsNullExpressionWithEntity), Throws.TypeOf<NotSupportedException>());
@@ -830,7 +830,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitSqlIsNotNullExpression_AppliesSingleValueSemantics_ThrowsForComplexValue ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       var sqlIsNotNullExpressionWithEntity = new SqlIsNotNullExpression(entityExpression);
 
       Assert.That(() => _valueRequiredVisitor.VisitSqlIsNotNull(sqlIsNotNullExpressionWithEntity), Throws.TypeOf<NotSupportedException>());
@@ -839,7 +839,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitSqlEntityConstantExpression_ValueRequired ()
     {
-      var expression = new SqlEntityConstantExpression(typeof (int), 5, Expression.Constant(1));
+      var expression = new SqlEntityConstantExpression(typeof(int), 5, Expression.Constant(1));
       var result = _valueRequiredVisitor.VisitSqlEntityConstant(expression);
 
       Assert.That(result, Is.SameAs(expression));
@@ -848,7 +848,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitSqlEntityConstantExpression_Throws ()
     {
-      var entityConstantExpression = new SqlEntityConstantExpression(typeof (Cook), new Cook(), Expression.Constant(0));
+      var entityConstantExpression = new SqlEntityConstantExpression(typeof(Cook), new Cook(), Expression.Constant(0));
 
       Assert.That(
           () => _singleValueRequiredVisitor.VisitSqlEntityConstant(entityConstantExpression), 
@@ -870,7 +870,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       var result = _valueRequiredVisitor.VisitSqlSubStatement(sqlSubStatementExpression);
 
-      Assert.That(result, Is.TypeOf(typeof (SqlSubStatementExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlSubStatementExpression)));
       Assert.That(((SqlSubStatementExpression) result).SqlStatement, Is.Not.SameAs(sqlStatement));
       _stageMock.Verify();
     }
@@ -878,11 +878,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitNewExpression_KeepsValueSemantics ()
     {
-      var argument = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var argument = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       var expression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (Cook)),
+          TypeForNewExpression.GetConstructor(typeof(Cook)),
           new[] { argument },
-          (MemberInfo) typeof (TypeForNewExpression).GetProperty("D"));
+          (MemberInfo) typeof(TypeForNewExpression).GetProperty("D"));
 
       var result = _valueRequiredVisitor.VisitNew(expression);
 
@@ -893,9 +893,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitNewExpression_VisitsChildExpressions ()
     {
       var expression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (bool)),
+          TypeForNewExpression.GetConstructor(typeof(bool)),
           new[] { Expression.Constant(false) },
-          (MemberInfo) typeof (TypeForNewExpression).GetProperty("E"));
+          (MemberInfo) typeof(TypeForNewExpression).GetProperty("E"));
 
       var result = _valueRequiredVisitor.VisitNew(expression);
 
@@ -909,7 +909,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitNewExpression_NoMembers ()
     {
-      var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof (int)), new[] { Expression.Constant(0) });
+      var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int)), new[] { Expression.Constant(0) });
 
       var result = _valueRequiredVisitor.VisitNew(expression);
 
@@ -931,8 +931,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitMethodCallExpression_KeepsValueSemantics ()
     {
-      var instance = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
-      var argument = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Restaurant));
+      var instance = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
+      var argument = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Restaurant));
       var expression = Expression.Call(instance, MemberInfoFromExpressionUtility.GetMethod(() => ((Cook) null).GetSubKitchenCook(null)), argument);
 
       var result = _singleValueRequiredVisitor.VisitMethodCall(expression);
@@ -962,7 +962,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitMethodCallExpression_NoObject ()
     {
-      var argument = ExpressionHelper.CreateExpression(typeof (string));
+      var argument = ExpressionHelper.CreateExpression(typeof(string));
       var expression = Expression.Call(MemberInfoFromExpressionUtility.GetMethod(() => int.Parse("arg")), argument);
 
       var result = _predicateRequiredVisitor.VisitMethodCall(expression);
@@ -984,12 +984,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitSqlGroupingSelectExpression_KeepsValueSemantics ()
     {
-      var keyExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
-      var elementExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
-      var aggregateExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var keyExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
+      var elementExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
+      var aggregateExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
 
       var expression = new SqlGroupingSelectExpression(keyExpression, elementExpression, new[] { aggregateExpression });
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook));
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook));
       _mappingResolutionContext.AddGroupReferenceMapping(expression, sqlTable);
 
       var result = _singleValueRequiredVisitor.VisitSqlGroupingSelect(expression);
@@ -1006,7 +1006,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var aggregateExpression = Expression.Constant(true);
 
       var expression = new SqlGroupingSelectExpression(keyExpression, elementExpression, new[] { aggregateExpression });
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook));
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook));
       _mappingResolutionContext.AddGroupReferenceMapping(expression, sqlTable);
 
       var result = (SqlGroupingSelectExpression) _singleValueRequiredVisitor.VisitSqlGroupingSelect(expression);
@@ -1022,8 +1022,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitSqlFunctionExpression ()
     {
-      var expression = new SqlFunctionExpression(typeof (int), "Test", Expression.Constant(true));
-      var expectedResult = new SqlFunctionExpression(typeof (int), "Test", new SqlConvertedBooleanExpression(Expression.Constant(1)));
+      var expression = new SqlFunctionExpression(typeof(int), "Test", Expression.Constant(true));
+      var expectedResult = new SqlFunctionExpression(typeof(int), "Test", new SqlConvertedBooleanExpression(Expression.Constant(1)));
 
       var result = _predicateRequiredVisitor.VisitSqlFunction(expression);
 
@@ -1033,8 +1033,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitSqlConvertExpression ()
     {
-      var expression = new SqlConvertExpression(typeof (bool), Expression.Constant(true));
-      var expectedResult = new SqlConvertExpression(typeof (bool), new SqlConvertedBooleanExpression(Expression.Constant(1)));
+      var expression = new SqlConvertExpression(typeof(bool), Expression.Constant(true));
+      var expectedResult = new SqlConvertExpression(typeof(bool), new SqlConvertedBooleanExpression(Expression.Constant(1)));
 
       var result = _predicateRequiredVisitor.VisitSqlConvert(expression);
 
@@ -1090,7 +1090,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var case1 = new SqlCaseExpression.CaseWhenPair(Expression.Constant(true), Expression.Constant(true));
       var case2 = new SqlCaseExpression.CaseWhenPair(Expression.Constant(false), Expression.Constant(false));
       var elseCase = Expression.Constant(true);
-      var expression = new SqlCaseExpression(typeof (bool), new[] { case1, case2 }, elseCase);
+      var expression = new SqlCaseExpression(typeof(bool), new[] { case1, case2 }, elseCase);
 
       var result = _valueRequiredVisitor.VisitSqlCase(expression);
 
@@ -1099,19 +1099,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var expectedCase2 = new SqlCaseExpression.CaseWhenPair(
           Expression.Equal(Expression.Constant(0), new SqlLiteralExpression(1)), new SqlConvertedBooleanExpression(Expression.Constant(0)));
       var expectedElseCase = new SqlConvertedBooleanExpression(Expression.Constant(1));
-      var expectedExpression = new SqlCaseExpression(typeof (bool), new[] { expectedCase1, expectedCase2 }, expectedElseCase);
+      var expectedExpression = new SqlCaseExpression(typeof(bool), new[] { expectedCase1, expectedCase2 }, expectedElseCase);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
 
     [Test]
     public void VisitSqlCaseExpression_RequiresSingleValue_InThen ()
     {
-      var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
-      var nonEntity = Expression.Constant(null, typeof (Cook));
+      var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
+      var nonEntity = Expression.Constant(null, typeof(Cook));
 
       var case1 = new SqlCaseExpression.CaseWhenPair(Expression.Constant(true), entity);
       var elseCase = nonEntity;
-      var expression = new SqlCaseExpression(typeof (Cook), new[] { case1 }, elseCase);
+      var expression = new SqlCaseExpression(typeof(Cook), new[] { case1 }, elseCase);
 
       Assert.That(
           () => _valueRequiredVisitor.VisitSqlCase(expression),
@@ -1122,12 +1122,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitSqlCaseExpression_RequiresSingleValue_InElse ()
     {
-      var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
-      var nonEntity = Expression.Constant(null, typeof (Cook));
+      var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
+      var nonEntity = Expression.Constant(null, typeof(Cook));
 
       var case1 = new SqlCaseExpression.CaseWhenPair(Expression.Constant(true), nonEntity);
       var elseCase = entity;
-      var expression = new SqlCaseExpression(typeof (Cook), new[] { case1 }, elseCase);
+      var expression = new SqlCaseExpression(typeof(Cook), new[] { case1 }, elseCase);
 
       Assert.That(
           () => _valueRequiredVisitor.VisitSqlCase(expression),
@@ -1140,7 +1140,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var case1 = new SqlCaseExpression.CaseWhenPair(Expression.Constant(true), Expression.Constant(true));
       var case2 = new SqlCaseExpression.CaseWhenPair(Expression.Constant(false), Expression.Constant(false));
-      var expression = new SqlCaseExpression(typeof (bool?), new[] { case1, case2 }, null);
+      var expression = new SqlCaseExpression(typeof(bool?), new[] { case1, case2 }, null);
 
       var result = _valueRequiredVisitor.VisitSqlCase(expression);
 
@@ -1148,7 +1148,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           Expression.Equal(Expression.Constant(1), new SqlLiteralExpression(1)), new SqlConvertedBooleanExpression(Expression.Constant(1)));
       var expectedCase2 = new SqlCaseExpression.CaseWhenPair(
           Expression.Equal(Expression.Constant(0), new SqlLiteralExpression(1)), new SqlConvertedBooleanExpression(Expression.Constant(0)));
-      var expectedExpression = new SqlCaseExpression(typeof (bool?), new[] { expectedCase1, expectedCase2 }, null);
+      var expectedExpression = new SqlCaseExpression(typeof(bool?), new[] { expectedCase1, expectedCase2 }, null);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
 
@@ -1202,11 +1202,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitAggregationExpression_AppliesValueContextToInnerExpression ()
     {
-      var aggregationExpression = new AggregationExpression(typeof (int), Expression.Constant(true), AggregationModifier.Count);
+      var aggregationExpression = new AggregationExpression(typeof(int), Expression.Constant(true), AggregationModifier.Count);
 
       var result = _singleValueRequiredVisitor.Visit(aggregationExpression);
 
-      var expected = new AggregationExpression(typeof (int), new SqlConvertedBooleanExpression(Expression.Constant(1)), AggregationModifier.Count);
+      var expected = new AggregationExpression(typeof(int), new SqlConvertedBooleanExpression(Expression.Constant(1)), AggregationModifier.Count);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expected, result);
     }
 
@@ -1214,7 +1214,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitAggregationExpression_ComplexValue_AcceptedByCount ()
     {
       var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression();
-      var aggregationExpression = new AggregationExpression(typeof (int), entity, AggregationModifier.Count);
+      var aggregationExpression = new AggregationExpression(typeof(int), entity, AggregationModifier.Count);
 
       var result = _singleValueRequiredVisitor.Visit(aggregationExpression);
 
@@ -1225,7 +1225,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitAggregationExpression_ComplexValue_ThrowsWithOtherAggregations ()
     {
       var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression();
-      var aggregationExpression = new AggregationExpression(typeof (int), entity, AggregationModifier.Sum);
+      var aggregationExpression = new AggregationExpression(typeof(int), entity, AggregationModifier.Sum);
 
       Assert.That(() => _valueRequiredVisitor.Visit(aggregationExpression), Throws.TypeOf<NotSupportedException>());
     }
@@ -1265,12 +1265,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
     private static SqlCaseExpression GetNonNullablePredicateAsValueExpression (Expression expression)
     {
-      return SqlCaseExpression.CreateIfThenElse(typeof (int), expression, new SqlLiteralExpression(1), new SqlLiteralExpression(0));
+      return SqlCaseExpression.CreateIfThenElse(typeof(int), expression, new SqlLiteralExpression(1), new SqlLiteralExpression(0));
     }
 
     private static SqlCaseExpression GetNullablePredicateAsValueExpression (Expression expression)
     {
-      return SqlCaseExpression.CreateIfThenElseNull(typeof (int?), expression, new SqlLiteralExpression(1), new SqlLiteralExpression(0));
+      return SqlCaseExpression.CreateIfThenElseNull(typeof(int?), expression, new SqlLiteralExpression(1), new SqlLiteralExpression(0));
     }
 
     private static bool MethodWithBoolResult ()
@@ -1280,7 +1280,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
     private static NewExpression CreateNewExpression ()
     {
-      return Expression.New(TypeForNewExpression.GetConstructor(typeof (int)), Expression.Constant(0));
+      return Expression.New(TypeForNewExpression.GetConstructor(typeof(int)), Expression.Constant(0));
     }
 
   }

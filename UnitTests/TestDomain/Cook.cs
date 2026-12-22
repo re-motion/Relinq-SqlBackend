@@ -52,7 +52,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.TestDomain
       return restaurant.SubKitchen.Cook;
     }
 
-    [MethodCallExpressionTransformer (typeof (FullNameTransformer))]
+    [MethodCallExpressionTransformer (typeof(FullNameTransformer))]
     public virtual string GetFullName ()
     {
       return FirstName + " " + Name;
@@ -60,17 +60,17 @@ namespace Remotion.Linq.SqlBackend.UnitTests.TestDomain
 
     public double WeightInLbs
     {
-      [MethodCallExpressionTransformer (typeof (ToLbsTransformer))]
+      [MethodCallExpressionTransformer (typeof(ToLbsTransformer))]
       get { return Weight * 2.20462262; }
     }
 
     public Cook this[int assistantIndex]
     {
-      [MethodCallExpressionTransformer (typeof (IndexerTransformer))]
+      [MethodCallExpressionTransformer (typeof(IndexerTransformer))]
       get { return Assistants.Take(assistantIndex).First(); }
     }
 
-    [MethodCallExpressionTransformer (typeof (AssistantCountTransformer))]
+    [MethodCallExpressionTransformer (typeof(AssistantCountTransformer))]
     public int GetAssistantCount ()
     {
       return Assistants.Count();
@@ -91,13 +91,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.TestDomain
 
       public Expression Transform (MethodCallExpression methodCallExpression)
       {
-        var concatMethod = typeof (string).GetMethod("Concat", new[] { typeof (string), typeof (string) });
+        var concatMethod = typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string) });
         return Expression.Add(
             Expression.Add(
-                Expression.MakeMemberAccess(methodCallExpression.Object, typeof (Cook).GetProperty("FirstName")),
+                Expression.MakeMemberAccess(methodCallExpression.Object, typeof(Cook).GetProperty("FirstName")),
                 Expression.Constant(" "),
                 concatMethod),
-            Expression.MakeMemberAccess(methodCallExpression.Object, typeof (Cook).GetProperty("Name")),
+            Expression.MakeMemberAccess(methodCallExpression.Object, typeof(Cook).GetProperty("Name")),
             concatMethod);
       }
     }
@@ -112,7 +112,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.TestDomain
       public Expression Transform (MethodCallExpression methodCallExpression)
       {
         return Expression.Multiply(
-            Expression.MakeMemberAccess(methodCallExpression.Object, typeof (Cook).GetProperty("Weight")),
+            Expression.MakeMemberAccess(methodCallExpression.Object, typeof(Cook).GetProperty("Weight")),
             Expression.Constant(2.20462262));
       }
     }
@@ -126,8 +126,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.TestDomain
 
       public Expression Transform (MethodCallExpression methodCallExpression)
       {
-        var assistantsMember = Expression.MakeMemberAccess(methodCallExpression.Object, typeof (Cook).GetProperty("Assistants"));
-        return Expression.Call(typeof (Enumerable), "Count", new[] { typeof (Cook) }, assistantsMember);
+        var assistantsMember = Expression.MakeMemberAccess(methodCallExpression.Object, typeof(Cook).GetProperty("Assistants"));
+        return Expression.Call(typeof(Enumerable), "Count", new[] { typeof(Cook) }, assistantsMember);
       }
     }
 
@@ -140,9 +140,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.TestDomain
 
       public Expression Transform (MethodCallExpression methodCallExpression)
       {
-        var assistantsMember = Expression.MakeMemberAccess(methodCallExpression.Object, typeof (Cook).GetProperty("Assistants"));
-        var takenAssistants = Expression.Call(typeof (Enumerable), "Take", new[] { typeof (Cook) }, assistantsMember, methodCallExpression.Arguments.Single());
-        return Expression.Call(typeof (Enumerable), "First", new[] { typeof (Cook) }, takenAssistants);
+        var assistantsMember = Expression.MakeMemberAccess(methodCallExpression.Object, typeof(Cook).GetProperty("Assistants"));
+        var takenAssistants = Expression.Call(typeof(Enumerable), "Take", new[] { typeof(Cook) }, assistantsMember, methodCallExpression.Arguments.Single());
+        return Expression.Call(typeof(Enumerable), "First", new[] { typeof(Cook) }, takenAssistants);
       }
     }
 

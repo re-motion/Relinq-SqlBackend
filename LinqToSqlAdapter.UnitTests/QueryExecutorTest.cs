@@ -43,14 +43,14 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     public void SetUp ()
     {
       // var query = from c in Customers select null
-      _mainFromClause = new MainFromClause("c", typeof (DataContextTestClass.Customer), Expression.Constant(new DataContextTestClass.Customer[0]));
-      _selectClause = new SelectClause(Expression.Constant(null, typeof (DataContextTestClass.Customer)));
+      _mainFromClause = new MainFromClause("c", typeof(DataContextTestClass.Customer), Expression.Constant(new DataContextTestClass.Customer[0]));
+      _selectClause = new SelectClause(Expression.Constant(null, typeof(DataContextTestClass.Customer)));
       _queryModel = new QueryModel(_mainFromClause, _selectClause);
 
       _resolverStub = new Mock<IMappingResolver>();
       _resolverStub
           .Setup(stub => stub.ResolveTableInfo(It.IsAny<UnresolvedTableInfo>(), It.IsAny<UniqueIdentifierGenerator>()))
-          .Returns(new ResolvedSimpleTableInfo(typeof (DataContextTestClass.Customer), "CustomerTable", "t0"));
+          .Returns(new ResolvedSimpleTableInfo(typeof(DataContextTestClass.Customer), "CustomerTable", "t0"));
       _resolverStub
           .Setup(stub => stub.ResolveConstantExpression((ConstantExpression) _selectClause.Selector))
           .Returns(_selectClause.Selector);
@@ -97,7 +97,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
       var result = executor.ExecuteSingle<DataContextTestClass.Customer>(_queryModel, true);
 
       retrieverMock.Verify();
-      Assert.That(result, Is.EqualTo(default (DataContextTestClass.Customer)));
+      Assert.That(result, Is.EqualTo(default(DataContextTestClass.Customer)));
     }
 
     [Test]

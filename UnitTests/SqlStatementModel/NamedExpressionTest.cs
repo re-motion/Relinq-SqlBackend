@@ -44,7 +44,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [Test]
     public void CreateFromMemberName ()
     {
-      var memberInfo = typeof (Cook).GetProperty("Name");
+      var memberInfo = typeof(Cook).GetProperty("Name");
       var innerExpression = Expression.Constant("inner");
 
       var result = NamedExpression.CreateFromMemberName(memberInfo.Name, innerExpression);
@@ -56,7 +56,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [Test]
     public void Initialization ()
     {
-      Assert.That(_namedExpression.Type, Is.EqualTo(typeof (int)));
+      Assert.That(_namedExpression.Type, Is.EqualTo(typeof(int)));
     }
 
     [Test]
@@ -120,16 +120,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void CreateNewExpressionWithNamedArguments_WithMembers ()
     {
       var innerExpression = Expression.Constant(0);
-      var memberInfo = (MemberInfo) typeof (TypeForNewExpression).GetProperty("A");
+      var memberInfo = (MemberInfo) typeof(TypeForNewExpression).GetProperty("A");
       var expression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int)),
+          TypeForNewExpression.GetConstructor(typeof(int)),
           new[] { innerExpression },
           memberInfo);
 
       var result = NamedExpression.CreateNewExpressionWithNamedArguments(expression);
 
       var expectedResult = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int)), new[] { new NamedExpression("A", innerExpression) }, memberInfo);
+          TypeForNewExpression.GetConstructor(typeof(int)), new[] { new NamedExpression("A", innerExpression) }, memberInfo);
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
@@ -138,16 +138,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void CreateNewExpressionWithNamedArguments_WithGetter ()
     {
       var innerExpression = Expression.Constant(0);
-      var memberInfo = (MemberInfo) typeof (TypeForNewExpression).GetProperty("A").GetGetMethod();
+      var memberInfo = (MemberInfo) typeof(TypeForNewExpression).GetProperty("A").GetGetMethod();
       var expression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int)),
+          TypeForNewExpression.GetConstructor(typeof(int)),
           new[] { innerExpression },
           memberInfo);
 
       var result = NamedExpression.CreateNewExpressionWithNamedArguments(expression);
 
       var expectedResult = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int)), new[] { new NamedExpression("A", innerExpression) }, memberInfo);
+          TypeForNewExpression.GetConstructor(typeof(int)), new[] { new NamedExpression("A", innerExpression) }, memberInfo);
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
@@ -156,16 +156,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void CreateNewExpressionWithNamedArguments_WithPropertyCalledGet ()
     {
       var innerExpression = Expression.Constant(0);
-      var memberInfo = (MemberInfo) typeof (TypeForNewExpression).GetProperty("get_");
+      var memberInfo = (MemberInfo) typeof(TypeForNewExpression).GetProperty("get_");
       var expression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int)),
+          TypeForNewExpression.GetConstructor(typeof(int)),
           new[] { innerExpression },
           memberInfo);
 
       var result = NamedExpression.CreateNewExpressionWithNamedArguments(expression);
 
       var expectedResult = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int)), new[] { new NamedExpression("get_", innerExpression) }, memberInfo);
+          TypeForNewExpression.GetConstructor(typeof(int)), new[] { new NamedExpression("get_", innerExpression) }, memberInfo);
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
@@ -174,7 +174,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void CreateNewExpressionWithNamedArguments_ArgumentsAlreadyNamedCorrectly ()
     {
       var innerExpression = new NamedExpression("m0", Expression.Constant(0));
-      var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof (int)), new[] { innerExpression });
+      var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int)), new[] { innerExpression });
 
       var result = NamedExpression.CreateNewExpressionWithNamedArguments(expression);
 
@@ -185,12 +185,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void CreateNewExpressionWithNamedArguments_ArgumentsAlreadyNamedWithDifferentName ()
     {
       var innerExpression = new NamedExpression("test", Expression.Constant(0));
-      var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof (int)), new[] { innerExpression });
+      var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int)), new[] { innerExpression });
 
       var result = NamedExpression.CreateNewExpressionWithNamedArguments(expression);
 
       var expectedResult = Expression.New(
-           TypeForNewExpression.GetConstructor(typeof (int)), new[] { new NamedExpression("m0", innerExpression) });
+           TypeForNewExpression.GetConstructor(typeof(int)), new[] { new NamedExpression("m0", innerExpression) });
 
       Assert.That(result, Is.Not.SameAs(expression));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
@@ -200,8 +200,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void CreateNewExpressionWithNamedArguments_ArgumentsAlreadyNamedCorrectly_WithMembers ()
     {
       var innerExpression = new NamedExpression("A", Expression.Constant(0));
-      var memberInfo = (MemberInfo) typeof (TypeForNewExpression).GetProperty("A");
-      var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof (int)), new[] { innerExpression }, memberInfo);
+      var memberInfo = (MemberInfo) typeof(TypeForNewExpression).GetProperty("A");
+      var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int)), new[] { innerExpression }, memberInfo);
 
       var result = NamedExpression.CreateNewExpressionWithNamedArguments(expression);
 
@@ -212,8 +212,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void CreateNewExpressionWithNamedArguments_ArgumentsAlreadyNamedCorrectly_WithGetters ()
     {
       var innerExpression = new NamedExpression("A", Expression.Constant(0));
-      var memberInfo = (MemberInfo) typeof (TypeForNewExpression).GetProperty("A").GetGetMethod();
-      var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof (int)), new[] { innerExpression }, memberInfo);
+      var memberInfo = (MemberInfo) typeof(TypeForNewExpression).GetProperty("A").GetGetMethod();
+      var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int)), new[] { innerExpression }, memberInfo);
 
       var result = NamedExpression.CreateNewExpressionWithNamedArguments(expression);
 
@@ -223,16 +223,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [Test]
     public void CreateNewExpressionWithNamedArguments_DedicatedArguments ()
     {
-      var memberInfo = (MemberInfo) typeof (TypeForNewExpression).GetProperty("A");
-      var originalArgument = ExpressionHelper.CreateExpression(typeof (int));
-      var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof (int)), new[] { originalArgument }, memberInfo);
+      var memberInfo = (MemberInfo) typeof(TypeForNewExpression).GetProperty("A");
+      var originalArgument = ExpressionHelper.CreateExpression(typeof(int));
+      var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int)), new[] { originalArgument }, memberInfo);
 
-      var processedArgument = ExpressionHelper.CreateExpression(typeof (int));
+      var processedArgument = ExpressionHelper.CreateExpression(typeof(int));
 
       var result = NamedExpression.CreateNewExpressionWithNamedArguments(expression, new[] { processedArgument });
 
       var expectedResult = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int)), new[] { new NamedExpression("A", processedArgument) }, memberInfo);
+          TypeForNewExpression.GetConstructor(typeof(int)), new[] { new NamedExpression("A", processedArgument) }, memberInfo);
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }

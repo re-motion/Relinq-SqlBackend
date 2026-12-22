@@ -61,7 +61,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [Test]
     public void ToString_SqlTableWithResolvedTableInfo ()
     {
-      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), JoinSemantics.Left);
+      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Left);
       var expression = new SqlTableReferenceExpression(sqlTable);
       var result = expression.ToString();
 
@@ -71,7 +71,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [Test]
     public void ToString_SqlTableWithUnresolvedTableInfo ()
     {
-      var sqlTable = new SqlTable(new UnresolvedTableInfo(typeof (Cook)), JoinSemantics.Left);
+      var sqlTable = new SqlTable(new UnresolvedTableInfo(typeof(Cook)), JoinSemantics.Left);
       var expression = new SqlTableReferenceExpression(sqlTable);
       var result = expression.ToString();
 
@@ -84,7 +84,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
       var sqlTable =
           new SqlJoinedTable(
               new ResolvedJoinInfo(
-                  new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), Expression.Constant(true)),
+                  new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), Expression.Constant(true)),
               JoinSemantics.Left);
       var expression = new SqlTableReferenceExpression(sqlTable);
       var result = expression.ToString();
@@ -105,7 +105,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [Test]
     public void ToString_OtherSqlTable ()
     {
-      var sqlTable = new OtherSqlTable(typeof (Cook), JoinSemantics.Left);
+      var sqlTable = new OtherSqlTable(typeof(Cook), JoinSemantics.Left);
       var expression = new SqlTableReferenceExpression(sqlTable);
       var result = expression.ToString();
 

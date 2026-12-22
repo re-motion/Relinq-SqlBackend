@@ -34,21 +34,21 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     public void SupportedMethods ()
     {
       Assert.That(ContainsFreetextMethodCallTransformer.SupportedMethods.Contains(
-          typeof (StringExtensions).GetMethod("SqlContainsFreetext", new[] { typeof (string), typeof (string)})), Is.True);
+          typeof(StringExtensions).GetMethod("SqlContainsFreetext", new[] { typeof(string), typeof(string)})), Is.True);
 
       Assert.That(ContainsFreetextMethodCallTransformer.SupportedMethods.Contains(
-          typeof (StringExtensions).GetMethod("SqlContainsFreetext", new[] { typeof (string), typeof (string), typeof (string) })), Is.True);
+          typeof(StringExtensions).GetMethod("SqlContainsFreetext", new[] { typeof(string), typeof(string), typeof(string) })), Is.True);
     }
 
     [Test]
     public void Transform_OneArgument ()
     {
-      var method = typeof (StringExtensions).GetMethod(
+      var method = typeof(StringExtensions).GetMethod(
           "SqlContainsFulltext",
           BindingFlags.Public | BindingFlags.Static,
           null,
           CallingConventions.Any,
-          new[] { typeof (string), typeof (string) },
+          new[] { typeof(string), typeof(string) },
           null);
       var objectExpression = Expression.Constant("Test");
       var argument1 = Expression.Constant("es");
@@ -58,7 +58,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
       var result = transformer.Transform(expression);
 
       var rightExpression = Expression.Constant(string.Format("{0}", argument1.Value));
-      var expectedResult = new SqlFunctionExpression(typeof (bool), "FREETEXT", objectExpression, rightExpression);
+      var expectedResult = new SqlFunctionExpression(typeof(bool), "FREETEXT", objectExpression, rightExpression);
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
@@ -66,12 +66,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void Transform_TwoArguments ()
     {
-      var method = typeof (StringExtensions).GetMethod(
+      var method = typeof(StringExtensions).GetMethod(
           "SqlContainsFulltext",
           BindingFlags.Public | BindingFlags.Static,
           null,
           CallingConventions.Any,
-          new[] { typeof (string), typeof (string), typeof (string) },
+          new[] { typeof(string), typeof(string), typeof(string) },
           null);
       var objectExpression = Expression.Constant("Test");
       var argument1 = Expression.Constant("es");
@@ -84,10 +84,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
       var argumentExpression = Expression.Constant(string.Format("{0}", argument1.Value));
 
       var compositeExpression = new SqlCompositeCustomTextGeneratorExpression(
-          typeof (string), new SqlCustomTextExpression("LANGUAGE ", typeof (string)), language);
+          typeof(string), new SqlCustomTextExpression("LANGUAGE ", typeof(string)), language);
 
       var expectedResult =
-          new SqlFunctionExpression(typeof (bool), "FREETEXT", objectExpression, argumentExpression, compositeExpression);
+          new SqlFunctionExpression(typeof(bool), "FREETEXT", objectExpression, argumentExpression, compositeExpression);
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }

@@ -75,7 +75,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests
 
     public static ConstructorInfo GetConstructor (params Type[] parameterTypes)
     {
-      var constructorInfo = typeof (TypeForNewExpression).GetConstructor(parameterTypes);
+      var constructorInfo = typeof(TypeForNewExpression).GetConstructor(parameterTypes);
       if (constructorInfo == null)
         throw new ArgumentException("Ctor not found.", nameof(parameterTypes));
       return constructorInfo;

@@ -32,7 +32,7 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind.CustomTrans
   /// </summary>
   public class DateDiffDayMethodCallTransformer : IMethodCallTransformer
   {
-    public static readonly MethodInfo[] SupportedMethods = typeof (SqlMethods).GetMethods().Where(mi => mi.Name == "DateDiffDay").ToArray();
+    public static readonly MethodInfo[] SupportedMethods = typeof(SqlMethods).GetMethods().Where(mi => mi.Name == "DateDiffDay").ToArray();
 
     public Expression Transform (MethodCallExpression methodCallExpression)
     {
@@ -41,7 +41,7 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind.CustomTrans
       return new SqlFunctionExpression(
           methodCallExpression.Type, 
           "DATEDIFF", 
-          new SqlCustomTextExpression("day", typeof (string)), 
+          new SqlCustomTextExpression("day", typeof(string)), 
           methodCallExpression.Arguments[0], 
           methodCallExpression.Arguments[1]);
     }

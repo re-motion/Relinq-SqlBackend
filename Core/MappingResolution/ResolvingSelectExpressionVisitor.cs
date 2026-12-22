@@ -91,7 +91,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         IGroupAggregateSimplifier groupAggregateSimplifier,
         bool resolveEntityRefMemberExpressions,
         SqlStatementBuilder sqlStatementBuilder)
-        : base (
+        : base(
             resolver,
             stage,
             context,

@@ -24,7 +24,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
   public class TestableSqlContextExpressionVisitor : SqlContextExpressionVisitor
   {
     public TestableSqlContextExpressionVisitor (SqlExpressionContext currentContext, IMappingResolutionStage stage, IMappingResolutionContext context)
-        : base (currentContext, stage, context)
+        : base(currentContext, stage, context)
     {
     }
 

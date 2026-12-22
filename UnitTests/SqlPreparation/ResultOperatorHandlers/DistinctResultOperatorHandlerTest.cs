@@ -47,7 +47,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _handler = new DistinctResultOperatorHandler();
       _sqlStatementBuilder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement())
       {
-        DataInfo = new StreamedSequenceInfo(typeof (Cook[]), Expression.Constant(new Cook()))
+        DataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook()))
       };
       _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
     }
@@ -60,7 +60,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
 
       Assert.That(_sqlStatementBuilder.IsDistinctQuery, Is.True);
-      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof (StreamedSequenceInfo)));
+      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
       Assert.That(((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(Cook))));
     }
 

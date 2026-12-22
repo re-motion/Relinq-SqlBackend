@@ -31,18 +31,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void SupportedMethods ()
     {
-      Assert.That(IndexOfMethodCallTransformer.SupportedMethods.Contains(typeof (string).GetMethod("IndexOf", new[] { typeof (string) })), Is.True);
-      Assert.That(IndexOfMethodCallTransformer.SupportedMethods.Contains(typeof (string).GetMethod( "IndexOf", new[] { typeof (char)})), Is.True);
-      Assert.That(IndexOfMethodCallTransformer.SupportedMethods.Contains(typeof (string).GetMethod("IndexOf", new[] { typeof (string), typeof (int)})), Is.True);
-      Assert.That(IndexOfMethodCallTransformer.SupportedMethods.Contains(typeof (string).GetMethod( "IndexOf", new[] { typeof (char), typeof (int)})), Is.True);
-      Assert.That(IndexOfMethodCallTransformer.SupportedMethods.Contains(typeof (string).GetMethod("IndexOf", new[] { typeof (string), typeof (int), typeof (int)})), Is.True);
-      Assert.That(IndexOfMethodCallTransformer.SupportedMethods.Contains(typeof (string).GetMethod("IndexOf", new[] { typeof (char), typeof (int), typeof (int)})), Is.True);
+      Assert.That(IndexOfMethodCallTransformer.SupportedMethods.Contains(typeof(string).GetMethod("IndexOf", new[] { typeof(string) })), Is.True);
+      Assert.That(IndexOfMethodCallTransformer.SupportedMethods.Contains(typeof(string).GetMethod( "IndexOf", new[] { typeof(char)})), Is.True);
+      Assert.That(IndexOfMethodCallTransformer.SupportedMethods.Contains(typeof(string).GetMethod("IndexOf", new[] { typeof(string), typeof(int)})), Is.True);
+      Assert.That(IndexOfMethodCallTransformer.SupportedMethods.Contains(typeof(string).GetMethod( "IndexOf", new[] { typeof(char), typeof(int)})), Is.True);
+      Assert.That(IndexOfMethodCallTransformer.SupportedMethods.Contains(typeof(string).GetMethod("IndexOf", new[] { typeof(string), typeof(int), typeof(int)})), Is.True);
+      Assert.That(IndexOfMethodCallTransformer.SupportedMethods.Contains(typeof(string).GetMethod("IndexOf", new[] { typeof(char), typeof(int), typeof(int)})), Is.True);
     }
 
     [Test]
     public void Transform_WithOneArgument_TypeString ()
     {
-      var method = typeof (string).GetMethod("IndexOf", new[] { typeof (string) });
+      var method = typeof(string).GetMethod("IndexOf", new[] { typeof(string) });
       var objectExpression = Expression.Constant("Test");
 
       var argument1 = Expression.Constant("es");
@@ -64,7 +64,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void Transform_WithOneArgument_TypeChar ()
     {
-      var method = typeof (string).GetMethod("IndexOf", new[] { typeof (char) });
+      var method = typeof(string).GetMethod("IndexOf", new[] { typeof(char) });
       var objectExpression = Expression.Constant("Test");
 
       var argument1 = Expression.Constant('e');
@@ -86,7 +86,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void Transform_WithTwoArgument_TypeString ()
     {
-      var method = typeof (string).GetMethod("IndexOf", new[] { typeof (string), typeof (int) });
+      var method = typeof(string).GetMethod("IndexOf", new[] { typeof(string), typeof(int) });
       var objectExpression = Expression.Constant("Test");
 
       var argument1 = Expression.Constant("es");
@@ -117,7 +117,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void Transform_WithTwoArgument_TypeChar ()
     {
-      var method = typeof (string).GetMethod("IndexOf", new[] { typeof (char), typeof (int) });
+      var method = typeof(string).GetMethod("IndexOf", new[] { typeof(char), typeof(int) });
       var objectExpression = Expression.Constant("Test");
 
       var argument1 = Expression.Constant('e');
@@ -148,7 +148,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void Transform_WithThreeArgument_TypeString ()
     {
-      var method = typeof (string).GetMethod("IndexOf", new[] { typeof (string), typeof (int), typeof (int) });
+      var method = typeof(string).GetMethod("IndexOf", new[] { typeof(string), typeof(int), typeof(int) });
       var objectExpression = Expression.Constant("Test");
 
       var argument1 = Expression.Constant("es");
@@ -169,7 +169,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
 
       var startAddCountExpression = Expression.Add(argument2, argument3);
       var substringExpression = new SqlFunctionExpression(
-          typeof (string), "SUBSTRING", objectExpression, new SqlLiteralExpression(1), startAddCountExpression);
+          typeof(string), "SUBSTRING", objectExpression, new SqlLiteralExpression(1), startAddCountExpression);
 
       var charIndexExpression = new SqlFunctionExpression(
           expression.Type, "CHARINDEX", argument1, substringExpression, startIndexExpression);
@@ -184,7 +184,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void Transform_WithThreeArgument_TypeChar ()
     {
-      var method = typeof (string).GetMethod("IndexOf", new[] { typeof (char), typeof (int), typeof (int) });
+      var method = typeof(string).GetMethod("IndexOf", new[] { typeof(char), typeof(int), typeof(int) });
       var objectExpression = Expression.Constant("Test");
 
       var argument1 = Expression.Constant('c');
@@ -205,7 +205,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
 
       var startAddCountExpression = Expression.Add(argument2, argument3);
       var substringExpression = new SqlFunctionExpression(
-          typeof (string), "SUBSTRING", objectExpression, new SqlLiteralExpression(1), startAddCountExpression);
+          typeof(string), "SUBSTRING", objectExpression, new SqlLiteralExpression(1), startAddCountExpression);
 
       var charIndexExpression = new SqlFunctionExpression(
           expression.Type, "CHARINDEX", argument1, substringExpression, startIndexExpression);

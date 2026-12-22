@@ -28,7 +28,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
   public class ConcatResultOperatorHandler : SetOperationResultOperatorHandlerBase<ConcatResultOperator>
   {
     public ConcatResultOperatorHandler ()
-        : base (SetOperation.UnionAll, "Concat")
+        : base(SetOperation.UnionAll, "Concat")
     {
     }
 

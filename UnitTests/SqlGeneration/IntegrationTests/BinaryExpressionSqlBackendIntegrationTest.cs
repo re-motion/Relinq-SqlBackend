@@ -250,19 +250,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void ArithmeticOperators_Checked ()
     {
       CheckQuery(
-          from c in Cooks select checked (c.ID + 10),
+          from c in Cooks select checked(c.ID + 10),
           "SELECT ([t0].[ID] + @1) AS [value] FROM [CookTable] AS [t0]",
           row => (object) row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
       CheckQuery(
-          from c in Cooks select checked (c.ID - 10),
+          from c in Cooks select checked(c.ID - 10),
           "SELECT ([t0].[ID] - @1) AS [value] FROM [CookTable] AS [t0]",
           row => (object) row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
       CheckQuery(
-          from c in Cooks select checked (c.ID * 10),
+          from c in Cooks select checked(c.ID * 10),
           "SELECT ([t0].[ID] * @1) AS [value] FROM [CookTable] AS [t0]",
           row => (object) row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
@@ -273,19 +273,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void ArithmeticOperators_Unchecked ()
     {
       CheckQuery(
-          from c in Cooks select unchecked (c.ID + 10),
+          from c in Cooks select unchecked(c.ID + 10),
           "SELECT ([t0].[ID] + @1) AS [value] FROM [CookTable] AS [t0]",
           row => (object) row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
       CheckQuery(
-          from c in Cooks select unchecked (c.ID - 10),
+          from c in Cooks select unchecked(c.ID - 10),
           "SELECT ([t0].[ID] - @1) AS [value] FROM [CookTable] AS [t0]",
           row => (object) row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
       CheckQuery(
-          from c in Cooks select unchecked (c.ID * 10),
+          from c in Cooks select unchecked(c.ID * 10),
           "SELECT ([t0].[ID] * @1) AS [value] FROM [CookTable] AS [t0]",
           row => (object) row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
@@ -295,8 +295,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void Power ()
     {
-      var parameter = Expression.Parameter(typeof (Cook), "c");
-      var weight = Expression.MakeMemberAccess(parameter, typeof (Cook).GetProperty("Weight"));
+      var parameter = Expression.Parameter(typeof(Cook), "c");
+      var weight = Expression.MakeMemberAccess(parameter, typeof(Cook).GetProperty("Weight"));
       var selector = Expression.Lambda<Func<Cook, double>>(Expression.Power(weight, Expression.Constant(3.0)), parameter);
       var query = Cooks.Select(selector); // from c in Cooks select c.Weight**3
 
@@ -430,8 +430,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           "WHERE ([t3].[ID] = [t4].[ID])");
 
       // Note: ConvertChecked doesn't work with entities, so we can't test it here:
-      var kitchenParameter = Expression.Parameter(typeof (Kitchen), "k");
-      var convertCheckedExpression = Expression.ConvertChecked(Expression.Property(kitchenParameter, "Cook"), typeof (Chef));
+      var kitchenParameter = Expression.Parameter(typeof(Kitchen), "k");
+      var convertCheckedExpression = Expression.ConvertChecked(Expression.Property(kitchenParameter, "Cook"), typeof(Chef));
       Assert.That(convertCheckedExpression.NodeType, Is.EqualTo(ExpressionType.Convert));
     }
     

@@ -71,7 +71,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       _stageMock.Verify();
       _groupAggregateSimplifier.Verify();
-      Assert.That(result, Is.TypeOf(typeof (SqlSubStatementExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlSubStatementExpression)));
       Assert.That(((SqlSubStatementExpression) result).SqlStatement, Is.SameAs(sqlStatement));
     }
 
@@ -95,7 +95,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       _stageMock.Verify();
       _groupAggregateSimplifier.Verify();
-      Assert.That(result, Is.TypeOf(typeof (SqlSubStatementExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlSubStatementExpression)));
       Assert.That(((SqlSubStatementExpression) result).SqlStatement, Is.SameAs(sqlStatement));
     }
 
@@ -124,7 +124,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
               {
                 var expectedStatement =
                     new SqlStatementBuilder(fakeResolvedSqlStatement)
-                    { DataInfo = new StreamedSequenceInfo(typeof (IEnumerable<int>), fakeResolvedSqlStatement.SelectProjection) }.GetSqlStatement();
+                    { DataInfo = new StreamedSequenceInfo(typeof(IEnumerable<int>), fakeResolvedSqlStatement.SelectProjection) }.GetSqlStatement();
                 sqlTable = (SqlTable) expression.SqlTable;
                 Assert.That(((ResolvedSubStatementTableInfo) sqlTable.TableInfo).SqlStatement, Is.EqualTo(expectedStatement));
               })
@@ -153,15 +153,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void ResolveExpression_OptimizesEntityRefMemberComparisons ()
     {
       // This test proves that the first stage (without resolving SqlEntityRefMemberExpressions) is executed.
-      var memberInfo = typeof (Kitchen).GetProperty("Cook");
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Kitchen));
-      var fakeOptimizedRefIdentity = new SqlColumnDefinitionExpression(typeof (int), "c", "KitchenID", false);
+      var memberInfo = typeof(Kitchen).GetProperty("Cook");
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Kitchen));
+      var fakeOptimizedRefIdentity = new SqlColumnDefinitionExpression(typeof(int), "c", "KitchenID", false);
       var entityRefMemberExpression = new SqlEntityRefMemberExpression(entityExpression, memberInfo);
       _resolverMock
           .Setup(stub => stub.TryResolveOptimizedIdentity(entityRefMemberExpression))
           .Returns(fakeOptimizedRefIdentity);
 
-      var entity = CreateEntityExpressionWithIdentity(typeof (Cook), typeof (int));
+      var entity = CreateEntityExpressionWithIdentity(typeof(Cook), typeof(int));
       var binary = Expression.Equal(entityRefMemberExpression, entity);
       var sqlStatementBuilder = new SqlStatementBuilder();
 
@@ -176,12 +176,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void ResolveExpression_ResolvesSqlEntityRefMemberExpressions ()
     {
       // This test proves that the second stage (resolving SqlEntityRefMemberExpressions) is executed.
-      var memberInfo = typeof (Cook).GetProperty("Kitchen");
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var memberInfo = typeof(Cook).GetProperty("Kitchen");
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       var entityRefMemberExpression = new SqlEntityRefMemberExpression(entityExpression, memberInfo);
       var sqlStatementBuilder = new SqlStatementBuilder();
 
-      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Kitchen));
+      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Kitchen));
       _stageMock
           .Setup(
               mock => mock.ResolveEntityRefMemberExpression(
@@ -207,7 +207,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       return (ResolvingSelectExpressionVisitor)
              Activator.CreateInstance(
-                 typeof (ResolvingSelectExpressionVisitor),
+                 typeof(ResolvingSelectExpressionVisitor),
                  BindingFlags.Instance | BindingFlags.NonPublic,
                  null,
                  new object[]

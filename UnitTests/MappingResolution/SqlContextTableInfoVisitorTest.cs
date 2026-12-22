@@ -43,7 +43,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ApplyContext_ResolvedSimpleTableInfo ()
     {
-      var tableInfo = new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c");
+      var tableInfo = new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c");
 
       var result = SqlContextTableInfoVisitor.ApplyContext(tableInfo, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingresolutionContext);
 
@@ -53,7 +53,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ApplyContext_UnresolvedTableInfo ()
     {
-      var tableInfo = new UnresolvedTableInfo(typeof (Cook));
+      var tableInfo = new UnresolvedTableInfo(typeof(Cook));
 
       var result = SqlContextTableInfoVisitor.ApplyContext(tableInfo, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingresolutionContext);
 
@@ -63,7 +63,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ApplyContext_ResolvedSubStatementTableInfo_SameTableInfo ()
     {
-      var subStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook));
+      var subStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook));
       var subStatementTableInfo = new ResolvedSubStatementTableInfo("c", subStatement);
      
       _stageMock
@@ -80,9 +80,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ApplyContext_ResolvedSubStatementTableInfo_NewTableInfo ()
     {
-      var subStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook));
+      var subStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook));
       var subStatementTableInfo = new ResolvedSubStatementTableInfo("c", subStatement);
-      var returnedStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook));
+      var returnedStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook));
 
       _stageMock
           .Setup(mock => mock.ApplySelectionContext(subStatement, SqlExpressionContext.ValueRequired, _mappingresolutionContext))
@@ -104,7 +104,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ApplyContext_ResolvedJoinedGroupingTableInfo_SameTableInfo ()
     {
-      var subStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook));
+      var subStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook));
       var joinedGroupingTableInfo = SqlStatementModelObjectMother.CreateResolvedJoinedGroupingTableInfo(subStatement);
 
       _stageMock
@@ -121,10 +121,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ApplyContext_ResolvedJoinedGroupingTableInfo_NewTableInfo ()
     {
-      var subStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook));
+      var subStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook));
 
       var joinedGroupingTableInfo = SqlStatementModelObjectMother.CreateResolvedJoinedGroupingTableInfo(subStatement);
-      var returnedStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook));
+      var returnedStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook));
 
       _stageMock
           .Setup(mock => mock.ApplySelectionContext(subStatement, SqlExpressionContext.ValueRequired, _mappingresolutionContext))

@@ -57,24 +57,24 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     [Test]
     public void Create_ArgumentIsNotNullAndNoConstantExpression ()
     {
-      var method = typeof (string).GetMethod("Contains", new[] { typeof (string) });
+      var method = typeof(string).GetMethod("Contains", new[] { typeof(string) });
       var objectExpression = Expression.Constant("Test");
-      var argument1 = Expression.MakeMemberAccess(Expression.Constant(new Cook()), typeof (Cook).GetProperty("Name"));
+      var argument1 = Expression.MakeMemberAccess(Expression.Constant(new Cook()), typeof(Cook).GetProperty("Name"));
       var expression = Expression.Call(objectExpression, method, argument1);
       
       var result = SqlLikeExpression.Create(expression.Object, expression.Arguments[0], "%", "%");
 
       Expression rightExpression = new SqlFunctionExpression(
-          typeof (string),
+          typeof(string),
           "REPLACE",
           new SqlFunctionExpression(
-              typeof (string),
+              typeof(string),
               "REPLACE",
                  new SqlFunctionExpression(
-                      typeof (string),
+                      typeof(string),
                       "REPLACE",
                       new SqlFunctionExpression(
-                          typeof (string),
+                          typeof(string),
                           "REPLACE",
                           argument1,
                           new SqlLiteralExpression(@"\"),
@@ -86,9 +86,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
               new SqlLiteralExpression(@"["),
               new SqlLiteralExpression(@"\["));
       rightExpression = Expression.Add(
-          new SqlLiteralExpression("%"), rightExpression, typeof (string).GetMethod("Concat", new[] { typeof (string), typeof (string) }));
+          new SqlLiteralExpression("%"), rightExpression, typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string) }));
       rightExpression = Expression.Add(
-          rightExpression, new SqlLiteralExpression("%"), typeof (string).GetMethod("Concat", new[] { typeof (string), typeof (string) }));
+          rightExpression, new SqlLiteralExpression("%"), typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string) }));
       var expectedResult = new SqlLikeExpression(objectExpression, rightExpression, new SqlLiteralExpression(@"\"));
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);  
@@ -134,10 +134,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
       var result = SqlLikeExpression.Escape(expression, @"\");
 
       var expectedResult =
-        new SqlFunctionExpression(typeof (string), "REPLACE",
-          new SqlFunctionExpression(typeof (string), "REPLACE",
-            new SqlFunctionExpression(typeof (string), "REPLACE",
-              new SqlFunctionExpression(typeof (string), "REPLACE", expression,
+        new SqlFunctionExpression(typeof(string), "REPLACE",
+          new SqlFunctionExpression(typeof(string), "REPLACE",
+            new SqlFunctionExpression(typeof(string), "REPLACE",
+              new SqlFunctionExpression(typeof(string), "REPLACE", expression,
                 new SqlLiteralExpression(@"\"), new SqlLiteralExpression(@"\\")),
                   new SqlLiteralExpression("%"), new SqlLiteralExpression(@"\%")),
                     new SqlLiteralExpression("_"), new SqlLiteralExpression(@"\_")),

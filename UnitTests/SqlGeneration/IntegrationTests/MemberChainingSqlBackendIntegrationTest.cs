@@ -286,7 +286,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     }
 
     // ReSharper disable once UnusedParameter.Local
-    [MethodCallExpressionTransformer (typeof (GetNamedItemTransformer))]
+    [MethodCallExpressionTransformer (typeof(GetNamedItemTransformer))]
     private T GetNamedItem<T> (T o)
     {
       throw new NotImplementedException();

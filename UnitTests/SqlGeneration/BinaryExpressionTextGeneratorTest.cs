@@ -95,7 +95,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
           .Callback((Expression node) => _commandBuilder.Append("rightString"))
           .Returns(_rightStringExpression);
 
-      _nullExpression = Expression.Constant(null, typeof (string));
+      _nullExpression = Expression.Constant(null, typeof(string));
       _expressionVisitorMock
           .Setup(stub => stub.Visit(_nullExpression))
           .Callback((Expression node) => _commandBuilder.Append("NULL"))
@@ -113,19 +113,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
           .Callback((Expression node) => _commandBuilder.Append("false"))
           .Returns(_falseExpression);
 
-      _nullableTrueExpression = Expression.Constant(true, typeof (bool?));
+      _nullableTrueExpression = Expression.Constant(true, typeof(bool?));
       _expressionVisitorMock
           .Setup(stub => stub.Visit(_nullableTrueExpression))
           .Callback((Expression node) => _commandBuilder.Append("true"))
           .Returns(_nullableTrueExpression);
 
-      _nullableFalseExpression = Expression.Constant(false, typeof (bool?));
+      _nullableFalseExpression = Expression.Constant(false, typeof(bool?));
       _expressionVisitorMock
           .Setup(stub => stub.Visit(_nullableFalseExpression))
           .Callback((Expression node) => _commandBuilder.Append("false"))
           .Returns(_nullableFalseExpression);
 
-      _sqlEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      _sqlEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       _expressionVisitorMock
           .Setup(stub => stub.Visit(_sqlEntityExpression))
           .Callback((Expression node) => _commandBuilder.Append("[c].[ID]"))

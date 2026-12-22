@@ -49,12 +49,12 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlAdvanced01 ()
     {
-      ParameterExpression param = Expression.Parameter(typeof (Customer), "c");
-      Expression selector = Expression.Property(param, typeof (Customer).GetProperty("ContactName"));
+      ParameterExpression param = Expression.Parameter(typeof(Customer), "c");
+      Expression selector = Expression.Property(param, typeof(Customer).GetProperty("ContactName"));
       Expression pred = Expression.Lambda(selector, param);
 
       IQueryable<Customer> custs = DB.Customers;
-      Expression expr = Expression.Call(typeof (Queryable), "Select", new[] { typeof (Customer), typeof (string) }, Expression.Constant(custs), pred);
+      Expression expr = Expression.Call(typeof(Queryable), "Select", new[] { typeof(Customer), typeof(string) }, Expression.Constant(custs), pred);
       IQueryable<string> query = DB.Customers.AsQueryable().Provider.CreateQuery<string>(expr);
 
       TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
@@ -67,13 +67,13 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     public void LinqToSqlAdvanced02 ()
     {
       IQueryable<Customer> custs = DB.Customers;
-      ParameterExpression param = Expression.Parameter(typeof (Customer), "c");
+      ParameterExpression param = Expression.Parameter(typeof(Customer), "c");
       Expression right = Expression.Constant("London");
-      Expression left = Expression.Property(param, typeof (Customer).GetProperty("City"));
+      Expression left = Expression.Property(param, typeof(Customer).GetProperty("City"));
       Expression filter = Expression.Equal(left, right);
       Expression pred = Expression.Lambda(filter, param);
 
-      Expression expr = Expression.Call(typeof (Queryable), "Where", new[] { typeof (Customer) }, Expression.Constant(custs), pred);
+      Expression expr = Expression.Call(typeof(Queryable), "Where", new[] { typeof(Customer) }, Expression.Constant(custs), pred);
       IQueryable<Customer> query = DB.Customers.AsQueryable().Provider.CreateQuery<Customer>(expr);
       TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
@@ -87,19 +87,19 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlAdvanced03 ()
     {
-      ParameterExpression param = Expression.Parameter(typeof (Customer), "c");
-      Expression left = Expression.Property(param, typeof (Customer).GetProperty("City"));
+      ParameterExpression param = Expression.Parameter(typeof(Customer), "c");
+      Expression left = Expression.Property(param, typeof(Customer).GetProperty("City"));
       Expression right = Expression.Constant("London");
       Expression filter = Expression.Equal(left, right);
       Expression pred = Expression.Lambda(filter, param);
 
       IQueryable custs = DB.Customers;
 
-      Expression expr = Expression.Call(typeof (Queryable), "Where",
-          new[] { typeof (Customer) }, Expression.Constant(custs), pred);
+      Expression expr = Expression.Call(typeof(Queryable), "Where",
+          new[] { typeof(Customer) }, Expression.Constant(custs), pred);
 
-      expr = Expression.Call(typeof (Queryable), "OrderBy",
-          new[] { typeof (Customer), typeof (string) }, custs.Expression, Expression.Lambda(Expression.Property(param, "ContactName"), param));
+      expr = Expression.Call(typeof(Queryable), "OrderBy",
+          new[] { typeof(Customer), typeof(string) }, custs.Expression, Expression.Lambda(Expression.Property(param, "ContactName"), param));
 
 
       IQueryable<Customer> query = DB.Customers.AsQueryable().Provider.CreateQuery<Customer>(expr);
@@ -115,17 +115,17 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     public void LinqToSqlAdvanced04 ()
     {
       IQueryable<Customer> custs = DB.Customers;
-      ParameterExpression param1 = Expression.Parameter(typeof (Customer), "e");
-      Expression left1 = Expression.Property(param1, typeof (Customer).GetProperty("City"));
+      ParameterExpression param1 = Expression.Parameter(typeof(Customer), "e");
+      Expression left1 = Expression.Property(param1, typeof(Customer).GetProperty("City"));
       Expression pred1 = Expression.Lambda(left1, param1);
 
       IQueryable<Employee> employees = DB.Employees;
-      ParameterExpression param2 = Expression.Parameter(typeof (Employee), "c");
-      Expression left2 = Expression.Property(param2, typeof (Employee).GetProperty("City"));
+      ParameterExpression param2 = Expression.Parameter(typeof(Employee), "c");
+      Expression left2 = Expression.Property(param2, typeof(Employee).GetProperty("City"));
       Expression pred2 = Expression.Lambda(left2, param2);
 
-      Expression expr1 = Expression.Call(typeof (Queryable), "Select", new[] { typeof (Customer), typeof (string) }, Expression.Constant(custs), pred1);
-      Expression expr2 = Expression.Call(typeof (Queryable), "Select", new[] { typeof (Employee), typeof (string) }, Expression.Constant(employees), pred2);
+      Expression expr1 = Expression.Call(typeof(Queryable), "Select", new[] { typeof(Customer), typeof(string) }, Expression.Constant(custs), pred1);
+      Expression expr2 = Expression.Call(typeof(Queryable), "Select", new[] { typeof(Employee), typeof(string) }, Expression.Constant(employees), pred2);
 
       IQueryable<string> q1 = DB.Customers.AsQueryable().Provider.CreateQuery<string>(expr1);
       IQueryable<string> q2 = DB.Employees.AsQueryable().Provider.CreateQuery<string>(expr2);

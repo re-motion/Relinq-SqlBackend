@@ -39,7 +39,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     private IJoinInfo _joinInfo;
 
     public SqlJoinedTable (IJoinInfo joinInfo, JoinSemantics joinSemantics)
-        : base (joinInfo.ItemType, joinSemantics)
+        : base(joinInfo.ItemType, joinSemantics)
     {
       ArgumentUtility.CheckNotNull(nameof(joinInfo), joinInfo);
       ArgumentUtility.CheckNotNull(nameof(joinSemantics), joinSemantics);

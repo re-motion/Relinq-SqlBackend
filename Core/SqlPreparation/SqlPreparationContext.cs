@@ -33,7 +33,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
     private readonly Dictionary<Expression, Expression> _mapping;
 
     public SqlPreparationContext (SqlStatementBuilder sqlStatementBuilder)
-        : this (null, sqlStatementBuilder)
+        : this(null, sqlStatementBuilder)
     {
     }
 

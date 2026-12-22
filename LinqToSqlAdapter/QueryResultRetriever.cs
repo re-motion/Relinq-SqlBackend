@@ -80,7 +80,7 @@ namespace Remotion.Linq.LinqToSqlAdapter
         }
       }
 
-      return default (T);
+      return default(T);
     }
 
     private static void AddParametersToCommand (DbCommand command, IEnumerable<CommandParameter> parameters)

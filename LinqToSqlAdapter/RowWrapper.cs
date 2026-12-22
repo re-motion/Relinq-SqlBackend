@@ -43,10 +43,10 @@ namespace Remotion.Linq.LinqToSqlAdapter
     public T GetValue<T> (Remotion.Linq.SqlBackend.SqlGeneration.ColumnID id)
     {
       if (_dataReader.IsDBNull(id.Position))
-        return default (T);
+        return default(T);
 
 #if NET6_0_OR_GREATER
-      if (typeof (T) == typeof (DateOnly) || typeof (T) == typeof (DateOnly?))
+      if (typeof(T) == typeof(DateOnly) || typeof(T) == typeof(DateOnly?))
       {
         var dateTimeValue = (DateTime) _dataReader.GetValue(id.Position);
         return (T) (object) DateOnly.FromDateTime(dateTimeValue);
@@ -59,13 +59,13 @@ namespace Remotion.Linq.LinqToSqlAdapter
 
     public T GetEntity<T> (Remotion.Linq.SqlBackend.SqlGeneration.ColumnID[] columnIDs)
     {
-      var entityMembers = _resolver.GetMetaDataMembers(typeof (T)); //get metadatamembers of subtypes
+      var entityMembers = _resolver.GetMetaDataMembers(typeof(T)); //get metadatamembers of subtypes
 
       Assertion.DebugAssert(entityMembers.Length == columnIDs.Length);
 
       var entityMembersWithColumnIDs = entityMembers.Select((member, index) => new { Member = member, ColumnID = columnIDs[index] });
 
-      Type instanceType = typeof (T);
+      Type instanceType = typeof(T);
       var discriminatorMember = entityMembersWithColumnIDs.SingleOrDefault(tuple => tuple.Member.IsDiscriminator);
       if (discriminatorMember != null)
       {
@@ -87,14 +87,14 @@ namespace Remotion.Linq.LinqToSqlAdapter
 
         if (value is byte[])
         {
-          if (member.Member.Type == typeof (Binary))
+          if (member.Member.Type == typeof(Binary))
             value = new Binary((byte[]) value);
         }
 
 #if NET6_0_OR_GREATER
         if (value is DateTime)
         {
-          if (member.Member.Type == typeof (DateOnly) || member.Member.Type == typeof (DateOnly?))
+          if (member.Member.Type == typeof(DateOnly) || member.Member.Type == typeof(DateOnly?))
             value = DateOnly.FromDateTime((DateTime) value);
         }
 #endif

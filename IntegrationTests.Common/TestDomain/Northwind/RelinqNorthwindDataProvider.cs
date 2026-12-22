@@ -60,15 +60,15 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind
 
       _methodCallTransformerProvider = new CompoundMethodCallTransformerProvider(methodBasedTransformerRegistry, nameBasedTransformerRegistry);
       methodBasedTransformerRegistry.Register(
-          typeof (SqlMethods).GetMethod("Like", new[] { typeof (string), typeof (string) }), 
+          typeof(SqlMethods).GetMethod("Like", new[] { typeof(string), typeof(string) }), 
           new LikeMethodCallTransformer());
       methodBasedTransformerRegistry.Register(DateDiffDayMethodCallTransformer.SupportedMethods, new DateDiffDayMethodCallTransformer());
 
-      foreach (var userDefinedFunction in _context.GetType().GetMethods().Where(mi => mi.IsDefined(typeof (FunctionAttribute), false)))
+      foreach (var userDefinedFunction in _context.GetType().GetMethods().Where(mi => mi.IsDefined(typeof(FunctionAttribute), false)))
         methodBasedTransformerRegistry.Register(userDefinedFunction, new UserDefinedFunctionTransformer());
 
       var customNodeTypeRegistry = new MethodInfoBasedNodeTypeRegistry();
-      customNodeTypeRegistry.Register(new[] { typeof (EntitySet<>).GetMethod("Contains") }, typeof (ContainsExpressionNode));
+      customNodeTypeRegistry.Register(new[] { typeof(EntitySet<>).GetMethod("Contains") }, typeof(ContainsExpressionNode));
       
       var nodeTypeProvider = ExpressionTreeParser.CreateDefaultNodeTypeProvider();
       nodeTypeProvider.InnerProviders.Add(customNodeTypeRegistry);

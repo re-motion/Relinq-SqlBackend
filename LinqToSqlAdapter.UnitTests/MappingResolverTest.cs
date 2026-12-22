@@ -37,7 +37,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     private UniqueIdentifierGenerator _generator;
     private MappingResolver _mappingResolver;
 
-    private readonly Type _unmappedType = typeof (Type);
+    private readonly Type _unmappedType = typeof(Type);
     private const string _unmappedTypeMsg = "System.Type";
 
     private PropertyInfo _unmappedInfo;
@@ -47,19 +47,19 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     public void SetUp ()
     {
       _generator = new UniqueIdentifierGenerator();
-      _mappingResolver = new MappingResolver(new AttributeMappingSource().GetModel(typeof (DataContextTestClass)));
+      _mappingResolver = new MappingResolver(new AttributeMappingSource().GetModel(typeof(DataContextTestClass)));
       _unmappedInfo = _unmappedType.GetProperty("GUID");
-      new AttributeMappingSource().GetModel(typeof (DataContextTestClass));
+      new AttributeMappingSource().GetModel(typeof(DataContextTestClass));
     }
 
     [Test]
     public void ResolveTableInfo ()
     {
-      var unresolvedTableInfo = new UnresolvedTableInfo(typeof (DataContextTestClass.Customer));
+      var unresolvedTableInfo = new UnresolvedTableInfo(typeof(DataContextTestClass.Customer));
 
       var resolvedTableInfo = (ResolvedSimpleTableInfo) _mappingResolver.ResolveTableInfo(unresolvedTableInfo, _generator);
 
-      Assert.That(resolvedTableInfo.ItemType, Is.EqualTo(typeof (DataContextTestClass.Customer)));
+      Assert.That(resolvedTableInfo.ItemType, Is.EqualTo(typeof(DataContextTestClass.Customer)));
       Assert.That(resolvedTableInfo.TableAlias, Is.EqualTo("t0"));
       Assert.That(resolvedTableInfo.TableName, Is.EqualTo("Customers"));
     }
@@ -77,8 +77,8 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void ResolveJoinInfo_ForeignKeyOnTheRight ()
     {
-      var customerTableInfo = new ResolvedSimpleTableInfo(typeof (DataContextTestClass.Customer), "dbo.Customers", "t1");
-      var customerPrimaryKey = new SqlColumnDefinitionExpression(typeof (string), customerTableInfo.TableAlias, "CustomerID", true);
+      var customerTableInfo = new ResolvedSimpleTableInfo(typeof(DataContextTestClass.Customer), "dbo.Customers", "t1");
+      var customerPrimaryKey = new SqlColumnDefinitionExpression(typeof(string), customerTableInfo.TableAlias, "CustomerID", true);
       var customerEntity = new SqlEntityDefinitionExpression(customerTableInfo.ItemType, customerTableInfo.TableAlias, null, e => e);
 
       var ordersMember = customerTableInfo.ItemType.GetProperty("Orders");
@@ -86,8 +86,8 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
 
       var resolvedJoinInfo = _mappingResolver.ResolveJoinInfo(unresolvedJoinInfo, _generator);
 
-      var expectedOrderTableInfo = new ResolvedSimpleTableInfo(typeof (DataContextTestClass.Order), "dbo.Order", "t0");
-      var expectedOrderForeignKey = new SqlColumnDefinitionExpression(typeof (string), expectedOrderTableInfo.TableAlias, "CustomerID", false);
+      var expectedOrderTableInfo = new ResolvedSimpleTableInfo(typeof(DataContextTestClass.Order), "dbo.Order", "t0");
+      var expectedOrderForeignKey = new SqlColumnDefinitionExpression(typeof(string), expectedOrderTableInfo.TableAlias, "CustomerID", false);
       SqlExpressionTreeComparer.CheckAreEqualTrees(Expression.Equal(customerPrimaryKey, expectedOrderForeignKey), resolvedJoinInfo.JoinCondition);
 
       Assert.That(resolvedJoinInfo.ItemType, Is.EqualTo(expectedOrderTableInfo.ItemType));
@@ -98,19 +98,19 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void ResolveJoinInfo_ForeignKeyOnTheLeft ()
     {
-      var orderTableInfo = new ResolvedSimpleTableInfo(typeof (DataContextTestClass.Order), "dbo.Order", "t1");
+      var orderTableInfo = new ResolvedSimpleTableInfo(typeof(DataContextTestClass.Order), "dbo.Order", "t1");
 
       var orderEntity = new SqlEntityDefinitionExpression(
-          orderTableInfo.ItemType, orderTableInfo.TableAlias, null, e => e.GetColumn(typeof (string), "OrderID", true));
+          orderTableInfo.ItemType, orderTableInfo.TableAlias, null, e => e.GetColumn(typeof(string), "OrderID", true));
 
       var customerMember = orderTableInfo.ItemType.GetProperty("Customer");
       var unresolvedJoinInfo = new UnresolvedJoinInfo(orderEntity, customerMember, JoinCardinality.One);
 
       var resolvedJoinInfo = _mappingResolver.ResolveJoinInfo(unresolvedJoinInfo, _generator);
 
-      var orderForeignKey = new SqlColumnDefinitionExpression(typeof (string), orderTableInfo.TableAlias, "CustomerID", false);
-      var expectedCustomerTableInfo = new ResolvedSimpleTableInfo(typeof (DataContextTestClass.Customer), "dbo.Customers", "t0");
-      var expectedCustomerPrimaryKey = new SqlColumnDefinitionExpression(typeof (string), expectedCustomerTableInfo.TableAlias, "CustomerID", true);
+      var orderForeignKey = new SqlColumnDefinitionExpression(typeof(string), orderTableInfo.TableAlias, "CustomerID", false);
+      var expectedCustomerTableInfo = new ResolvedSimpleTableInfo(typeof(DataContextTestClass.Customer), "dbo.Customers", "t0");
+      var expectedCustomerPrimaryKey = new SqlColumnDefinitionExpression(typeof(string), expectedCustomerTableInfo.TableAlias, "CustomerID", true);
       SqlExpressionTreeComparer.CheckAreEqualTrees(Expression.Equal(orderForeignKey, expectedCustomerPrimaryKey), resolvedJoinInfo.JoinCondition);
 
       Assert.That(resolvedJoinInfo.ItemType, Is.EqualTo(expectedCustomerTableInfo.ItemType));
@@ -121,7 +121,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void ResolveJoinInfo_OneNullableColumn_TheOtherNot_LeadsToConversion ()
     {
-      var regionTableInfo = new ResolvedSimpleTableInfo(typeof (DataContextTestClass.Region), "dbo.Regions", "t1");
+      var regionTableInfo = new ResolvedSimpleTableInfo(typeof(DataContextTestClass.Region), "dbo.Regions", "t1");
       var regionEntity = new SqlEntityDefinitionExpression(regionTableInfo.ItemType, regionTableInfo.TableAlias, null, e => e);
 
       var territoriesMember = regionTableInfo.ItemType.GetProperty("Territories");
@@ -129,19 +129,19 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
 
       var resolvedJoinInfo = _mappingResolver.ResolveJoinInfo(unresolvedJoinInfo, _generator);
 
-      var regionPrimaryKey = new SqlColumnDefinitionExpression(typeof (int), regionTableInfo.TableAlias, "RegionID", true);
-      var expectedTerritoryTableInfo = new ResolvedSimpleTableInfo(typeof (DataContextTestClass.Territory), "dbo.Territories", "t0");
-      var expectedTerritoryForeignKey = new SqlColumnDefinitionExpression(typeof (int?), expectedTerritoryTableInfo.TableAlias, "RegionID", false);
+      var regionPrimaryKey = new SqlColumnDefinitionExpression(typeof(int), regionTableInfo.TableAlias, "RegionID", true);
+      var expectedTerritoryTableInfo = new ResolvedSimpleTableInfo(typeof(DataContextTestClass.Territory), "dbo.Territories", "t0");
+      var expectedTerritoryForeignKey = new SqlColumnDefinitionExpression(typeof(int?), expectedTerritoryTableInfo.TableAlias, "RegionID", false);
       SqlExpressionTreeComparer.CheckAreEqualTrees(
           Expression.Equal(
-            Expression.Convert(regionPrimaryKey, typeof (int?)), 
+            Expression.Convert(regionPrimaryKey, typeof(int?)), 
             expectedTerritoryForeignKey), resolvedJoinInfo.JoinCondition);
     }
 
     [Test]
     public void ResolveJoinInfo_ShouldThrowUnmappedExceptionForType ()
     {
-      var customerTableInfo = new ResolvedSimpleTableInfo(typeof (DataContextTestClass.Customer), "dbo.Customers", "t1");
+      var customerTableInfo = new ResolvedSimpleTableInfo(typeof(DataContextTestClass.Customer), "dbo.Customers", "t1");
 
       var customerDefinition = new SqlEntityDefinitionExpression(_unmappedType, customerTableInfo.TableAlias, null, e => e);
       PropertyInfo customerOrders = customerTableInfo.ItemType.GetProperty("Orders");
@@ -156,7 +156,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void ResolveJoinInfo_ShouldThrowUnmappedExceptionForMember ()
     {
-      var customerTableInfo = new ResolvedSimpleTableInfo(typeof (DataContextTestClass.Customer), "dbo.Customers", "t1");
+      var customerTableInfo = new ResolvedSimpleTableInfo(typeof(DataContextTestClass.Customer), "dbo.Customers", "t1");
 
       var customerDefinition = new SqlEntityDefinitionExpression(customerTableInfo.ItemType, customerTableInfo.TableAlias, null, e => e);
 
@@ -171,15 +171,15 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void ResolveSimpleTableInfo ()
     {
-      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof (DataContextTestClass.Region), "dbo.Region", "t0");
+      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof(DataContextTestClass.Region), "dbo.Region", "t0");
 
       SqlEntityDefinitionExpression resolvedExpr = _mappingResolver.ResolveSimpleTableInfo(simpleTableInfo, _generator);
 
-      SqlColumnExpression expectedPrimaryColumn = new SqlColumnDefinitionExpression(typeof (int), simpleTableInfo.TableAlias, "RegionID", true);
+      SqlColumnExpression expectedPrimaryColumn = new SqlColumnDefinitionExpression(typeof(int), simpleTableInfo.TableAlias, "RegionID", true);
       SqlColumnExpression expectedDescriptionColumn =
-          new SqlColumnDefinitionExpression(typeof (string), simpleTableInfo.TableAlias, "RegionDescription", false);
+          new SqlColumnDefinitionExpression(typeof(string), simpleTableInfo.TableAlias, "RegionDescription", false);
 
-      Assert.That(resolvedExpr.Type, Is.SameAs(typeof (DataContextTestClass.Region)));
+      Assert.That(resolvedExpr.Type, Is.SameAs(typeof(DataContextTestClass.Region)));
       Assert.That(resolvedExpr.TableAlias, Is.EqualTo("t0"));
       Assert.That(resolvedExpr.Name, Is.Null);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedPrimaryColumn, resolvedExpr.GetIdentityExpression());
@@ -191,19 +191,19 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void ResolveSimpleTableInfo_MultiplePrimaryKeyProperties ()
     {
-      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof (DataContextTestClass.ClassWithCompoundPrimaryKey), "ClassWithCompoundPrimaryKey", "t0");
+      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof(DataContextTestClass.ClassWithCompoundPrimaryKey), "ClassWithCompoundPrimaryKey", "t0");
 
       SqlEntityDefinitionExpression resolvedExpr = _mappingResolver.ResolveSimpleTableInfo(simpleTableInfo, _generator);
 
-      SqlColumnExpression expectedPrimaryColumn1 = new SqlColumnDefinitionExpression(typeof (int), simpleTableInfo.TableAlias, "Key1", true);
-      SqlColumnExpression expectedPrimaryColumn2 = new SqlColumnDefinitionExpression(typeof (string), simpleTableInfo.TableAlias, "Key2", true);
-      var type = typeof (MappingResolver.CompoundIdentityTuple<int, string>);
+      SqlColumnExpression expectedPrimaryColumn1 = new SqlColumnDefinitionExpression(typeof(int), simpleTableInfo.TableAlias, "Key1", true);
+      SqlColumnExpression expectedPrimaryColumn2 = new SqlColumnDefinitionExpression(typeof(string), simpleTableInfo.TableAlias, "Key2", true);
+      var type = typeof(MappingResolver.CompoundIdentityTuple<int, string>);
       var expectedIdentityExpression = Expression.New(
           type.GetConstructors().Single(), 
           new[] { new NamedExpression("Item1", expectedPrimaryColumn1), new NamedExpression("Item2", expectedPrimaryColumn2) },
           new[] { type.GetProperty("Item1"), type.GetProperty("Item2") });
 
-      Assert.That(resolvedExpr.Type, Is.SameAs(typeof (DataContextTestClass.ClassWithCompoundPrimaryKey)));
+      Assert.That(resolvedExpr.Type, Is.SameAs(typeof(DataContextTestClass.ClassWithCompoundPrimaryKey)));
       Assert.That(resolvedExpr.TableAlias, Is.EqualTo("t0"));
       Assert.That(resolvedExpr.Name, Is.Null);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedIdentityExpression, resolvedExpr.GetIdentityExpression());
@@ -212,7 +212,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void ResolveSimpleTableInfo_WithInheritanceHierarchy ()
     {
-      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof (ContactWithInheritanceHierarchy), "dbo.Contact", "t0");
+      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof(ContactWithInheritanceHierarchy), "dbo.Contact", "t0");
 
       SqlEntityDefinitionExpression resolvedExpr = _mappingResolver.ResolveSimpleTableInfo(simpleTableInfo, _generator);
       var actualColumnNames = resolvedExpr.Columns.Select(c => c.ColumnName).ToArray();
@@ -236,47 +236,47 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void ResolveMemberExpression ()
     {
-      var sqlEntityExpression = new SqlEntityDefinitionExpression(typeof (PersonTestClass), "p", null, e => e);
+      var sqlEntityExpression = new SqlEntityDefinitionExpression(typeof(PersonTestClass), "p", null, e => e);
 
-      var memberInfo = typeof (PersonTestClass).GetProperty("First");
+      var memberInfo = typeof(PersonTestClass).GetProperty("First");
       Expression result = _mappingResolver.ResolveMemberExpression(sqlEntityExpression, memberInfo);
 
-      var expectedExpression = new SqlColumnDefinitionExpression(typeof (string), "p", "FirstName", true);
+      var expectedExpression = new SqlColumnDefinitionExpression(typeof(string), "p", "FirstName", true);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
 
     [Test]
     public void ResolveMemberExpression_PrimaryKey ()
     {
-      var sqlEntityExpression = new SqlEntityDefinitionExpression(typeof (DataContextTestClass.Customer), "c", null, e => e);
+      var sqlEntityExpression = new SqlEntityDefinitionExpression(typeof(DataContextTestClass.Customer), "c", null, e => e);
 
-      var memberInfo = typeof (DataContextTestClass.Customer).GetProperty("CustomerID");
+      var memberInfo = typeof(DataContextTestClass.Customer).GetProperty("CustomerID");
       Expression result = _mappingResolver.ResolveMemberExpression(sqlEntityExpression, memberInfo);
 
-      var expectedExpression = new SqlColumnDefinitionExpression(typeof (string), "c", "CustomerID", true);
+      var expectedExpression = new SqlColumnDefinitionExpression(typeof(string), "c", "CustomerID", true);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
 
     [Test]
     public void ResolveMemberExpression_NonPrimaryKey ()
     {
-      var sqlEntityExpression = new SqlEntityDefinitionExpression(typeof (DataContextTestClass.Customer), "c", null, e => e);
+      var sqlEntityExpression = new SqlEntityDefinitionExpression(typeof(DataContextTestClass.Customer), "c", null, e => e);
 
-      var memberInfo = typeof (DataContextTestClass.Customer).GetProperty("CompanyName");
+      var memberInfo = typeof(DataContextTestClass.Customer).GetProperty("CompanyName");
       Expression result = _mappingResolver.ResolveMemberExpression(sqlEntityExpression, memberInfo);
 
-      var expectedExpression = new SqlColumnDefinitionExpression(typeof (string), "c", "CompanyName", false);
+      var expectedExpression = new SqlColumnDefinitionExpression(typeof(string), "c", "CompanyName", false);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
 
     [Test]
     public void ResolveMemberExpression_Association ()
     {
-      var referencedSqlExpression = new SqlEntityDefinitionExpression(typeof (DataContextTestClass.Customer), "c", null, e => e);
+      var referencedSqlExpression = new SqlEntityDefinitionExpression(typeof(DataContextTestClass.Customer), "c", null, e => e);
 
-      var sqlEntityExpression = new SqlEntityReferenceExpression(typeof (DataContextTestClass.Order), "o", null, referencedSqlExpression);
+      var sqlEntityExpression = new SqlEntityReferenceExpression(typeof(DataContextTestClass.Order), "o", null, referencedSqlExpression);
 
-      var memberInfo = typeof (DataContextTestClass.Order).GetProperty("Customer");
+      var memberInfo = typeof(DataContextTestClass.Order).GetProperty("Customer");
       var result = _mappingResolver.ResolveMemberExpression(sqlEntityExpression, memberInfo);
 
       var expectedExpression = new SqlEntityRefMemberExpression(sqlEntityExpression, memberInfo);
@@ -286,7 +286,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void ResolveMemberExpression_ShouldThrowUnmappedExceptionForType ()
     {
-      var sqlEntityExpression = new SqlEntityDefinitionExpression(typeof (PersonTestClass), "p", null, e => e);
+      var sqlEntityExpression = new SqlEntityDefinitionExpression(typeof(PersonTestClass), "p", null, e => e);
 
       var memberInfoStub = new Mock<MemberInfo>();
       memberInfoStub
@@ -302,12 +302,12 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void ResolveMemberExpression_ShouldThrowUnmappedExceptionForMember ()
     {
-      var sqlEntityExpression = new SqlEntityDefinitionExpression(typeof (PersonTestClass), "p", null, e => e);
+      var sqlEntityExpression = new SqlEntityDefinitionExpression(typeof(PersonTestClass), "p", null, e => e);
 
       var memberInfoStub = new Mock<MemberInfo>();
       memberInfoStub
           .Setup(stub => stub.DeclaringType)
-          .Returns(typeof (PersonTestClass));
+          .Returns(typeof(PersonTestClass));
       memberInfoStub
           .Setup(stub => stub.Name)
           .Returns("stub");
@@ -321,9 +321,9 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void ResolveMemberExpression_WithSqlColumnExpression ()
     {
-      var columnExpression = new SqlColumnDefinitionExpression(typeof (string), "c", "CustomerID", true);
+      var columnExpression = new SqlColumnDefinitionExpression(typeof(string), "c", "CustomerID", true);
 
-      var memberInfo = typeof (DataContextTestClass.Customer).GetProperty("CustomerID");
+      var memberInfo = typeof(DataContextTestClass.Customer).GetProperty("CustomerID");
       Assert.That(
           () => _mappingResolver.ResolveMemberExpression(columnExpression, memberInfo),
           Throws.InstanceOf<UnmappedItemException>()
@@ -339,7 +339,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
 
       var result = _mappingResolver.ResolveConstantExpression(constantExpr);
 
-      var expectedExpr = new SqlEntityConstantExpression(typeof (DataContextTestClass.Customer), customer, Expression.Constant(customer.CustomerID, typeof (string)));
+      var expectedExpr = new SqlEntityConstantExpression(typeof(DataContextTestClass.Customer), customer, Expression.Constant(customer.CustomerID, typeof(string)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpr, result);
     }
 
@@ -351,8 +351,8 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
 
       var result = _mappingResolver.ResolveConstantExpression(constantExpr);
 
-      var type = typeof (MappingResolver.CompoundIdentityTuple<int, string>);
-      var expectedExpr = new SqlEntityConstantExpression(typeof (DataContextTestClass.ClassWithCompoundPrimaryKey), entity, Expression.New(
+      var type = typeof(MappingResolver.CompoundIdentityTuple<int, string>);
+      var expectedExpr = new SqlEntityConstantExpression(typeof(DataContextTestClass.ClassWithCompoundPrimaryKey), entity, Expression.New(
           type.GetConstructors().Single(), 
           new[] { new NamedExpression("Item1", Expression.Constant(1)), new NamedExpression("Item2", Expression.Constant("two")) },
           new[] { type.GetProperty("Item1"), type.GetProperty("Item2") }));
@@ -362,7 +362,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void ResolveConstantExpression_Null ()
     {
-      var constantExpr = Expression.Constant(null, typeof (DataContextTestClass.Customer));
+      var constantExpr = Expression.Constant(null, typeof(DataContextTestClass.Customer));
 
       var result = _mappingResolver.ResolveConstantExpression(constantExpr);
 
@@ -396,7 +396,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     public void ResolveTypeCheck_ForObviouslyTrueCheck_ShouldReturnConstantExpression ()
     {
       Expression customerExpression = Expression.Constant(new ContactWithInheritanceHierarchy.CustomerContact());
-      Type desiredType = typeof (ContactWithInheritanceHierarchy);
+      Type desiredType = typeof(ContactWithInheritanceHierarchy);
 
       Expression result = _mappingResolver.ResolveTypeCheck(customerExpression, desiredType);
       
@@ -408,7 +408,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     public void ResolveTypeCheck_ForObviouslyFalseCheck_ShouldReturnConstantExpression ()
     {
       Expression customerExpression = Expression.Constant(new ContactWithInheritanceHierarchy.CustomerContact());
-      Type desiredType = typeof (PersonTestClass);
+      Type desiredType = typeof(PersonTestClass);
 
       Expression result = _mappingResolver.ResolveTypeCheck(customerExpression, desiredType);
 
@@ -420,7 +420,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     public void ResolveTypeCheck_ShouldThrowUnmappedItemException_WhenNoInheritanceCode ()
     {
       Expression contactExpression = Expression.Constant(new DataContextTestClass.FakeClassWithoutInheritanceCodeBase());
-      Type desiredType = typeof (DataContextTestClass.FakeClassWithoutInheritanceCode);
+      Type desiredType = typeof(DataContextTestClass.FakeClassWithoutInheritanceCode);
       Assert.That(
           () => _mappingResolver.ResolveTypeCheck(contactExpression, desiredType),
           Throws.InstanceOf<UnmappedItemException>()
@@ -450,7 +450,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void TryResolveOptimizedIdentity_ForeignKeyOnTheRight ()
     {
-      var tableInfo = new ResolvedSimpleTableInfo(typeof (DataContextTestClass.ClassWithOneToOneRelation_VirtualSide), "X", "x");
+      var tableInfo = new ResolvedSimpleTableInfo(typeof(DataContextTestClass.ClassWithOneToOneRelation_VirtualSide), "X", "x");
       var originatingEntity = new SqlEntityDefinitionExpression(tableInfo.ItemType, tableInfo.TableAlias, null, e => e);
 
       var relationMember = tableInfo.ItemType.GetProperty("ForeignKeySide");
@@ -464,30 +464,30 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void TryResolveOptimizedIdentity_ForeignKeyOnTheLeft ()
     {
-      var tableInfo = new ResolvedSimpleTableInfo(typeof (DataContextTestClass.ClassWithOneToOneRelation_ForeignKeySide), "X", "x");
+      var tableInfo = new ResolvedSimpleTableInfo(typeof(DataContextTestClass.ClassWithOneToOneRelation_ForeignKeySide), "X", "x");
 
       var originatingEntity = new SqlEntityDefinitionExpression(
-          tableInfo.ItemType, tableInfo.TableAlias, null, e => e.GetColumn(typeof (int), "ID", true));
+          tableInfo.ItemType, tableInfo.TableAlias, null, e => e.GetColumn(typeof(int), "ID", true));
 
       var relationMember = tableInfo.ItemType.GetProperty("VirtualSide");
       var entityRefMemberExpression = new SqlEntityRefMemberExpression(originatingEntity, relationMember);
 
       var result = _mappingResolver.TryResolveOptimizedIdentity(entityRefMemberExpression);
 
-      var orderForeignKey = new SqlColumnDefinitionExpression(typeof (int), tableInfo.TableAlias, "VirtualSideID", false);
+      var orderForeignKey = new SqlColumnDefinitionExpression(typeof(int), tableInfo.TableAlias, "VirtualSideID", false);
       SqlExpressionTreeComparer.CheckAreEqualTrees(orderForeignKey, result);
     }
 
     [Test]
     public void TryResolveOptimizedMemberExpression_IdentityMember_ForeignKeyOnTheRight ()
     {
-      var tableInfo = new ResolvedSimpleTableInfo(typeof (DataContextTestClass.ClassWithOneToOneRelation_VirtualSide), "X", "x");
+      var tableInfo = new ResolvedSimpleTableInfo(typeof(DataContextTestClass.ClassWithOneToOneRelation_VirtualSide), "X", "x");
       var originatingEntity = new SqlEntityDefinitionExpression(tableInfo.ItemType, tableInfo.TableAlias, null, e => e);
 
       var relationMember = tableInfo.ItemType.GetProperty("ForeignKeySide");
       var entityRefMemberExpression = new SqlEntityRefMemberExpression(originatingEntity, relationMember);
 
-      var identityMember = typeof (DataContextTestClass.ClassWithOneToOneRelation_ForeignKeySide).GetProperty("ID");
+      var identityMember = typeof(DataContextTestClass.ClassWithOneToOneRelation_ForeignKeySide).GetProperty("ID");
       var result = _mappingResolver.TryResolveOptimizedMemberExpression(entityRefMemberExpression, identityMember);
 
       Assert.That(result, Is.Null);
@@ -496,33 +496,33 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void TryResolveOptimizedMemberExpression_IdentityMember_ForeignKeyOnTheLeft ()
     {
-      var tableInfo = new ResolvedSimpleTableInfo(typeof (DataContextTestClass.ClassWithOneToOneRelation_ForeignKeySide), "X", "x");
+      var tableInfo = new ResolvedSimpleTableInfo(typeof(DataContextTestClass.ClassWithOneToOneRelation_ForeignKeySide), "X", "x");
 
       var originatingEntity = new SqlEntityDefinitionExpression(
-          tableInfo.ItemType, tableInfo.TableAlias, null, e => e.GetColumn(typeof (int), "ID", true));
+          tableInfo.ItemType, tableInfo.TableAlias, null, e => e.GetColumn(typeof(int), "ID", true));
 
       var relationMember = tableInfo.ItemType.GetProperty("VirtualSide");
       var entityRefMemberExpression = new SqlEntityRefMemberExpression(originatingEntity, relationMember);
 
-      var identityMember = typeof (DataContextTestClass.ClassWithOneToOneRelation_VirtualSide).GetProperty("ID");
+      var identityMember = typeof(DataContextTestClass.ClassWithOneToOneRelation_VirtualSide).GetProperty("ID");
       var result = _mappingResolver.TryResolveOptimizedMemberExpression(entityRefMemberExpression, identityMember);
 
-      var orderForeignKey = new SqlColumnDefinitionExpression(typeof (int), tableInfo.TableAlias, "VirtualSideID", false);
+      var orderForeignKey = new SqlColumnDefinitionExpression(typeof(int), tableInfo.TableAlias, "VirtualSideID", false);
       SqlExpressionTreeComparer.CheckAreEqualTrees(orderForeignKey, result);
     }
 
     [Test]
     public void TryResolveOptimizedMemberExpression_OtherMember ()
     {
-      var tableInfo = new ResolvedSimpleTableInfo(typeof (DataContextTestClass.ClassWithOneToOneRelation_ForeignKeySide), "X", "x");
+      var tableInfo = new ResolvedSimpleTableInfo(typeof(DataContextTestClass.ClassWithOneToOneRelation_ForeignKeySide), "X", "x");
 
       var originatingEntity = new SqlEntityDefinitionExpression(
-          tableInfo.ItemType, tableInfo.TableAlias, null, e => e.GetColumn(typeof (int), "ID", true));
+          tableInfo.ItemType, tableInfo.TableAlias, null, e => e.GetColumn(typeof(int), "ID", true));
 
       var relationMember = tableInfo.ItemType.GetProperty("VirtualSide");
       var entityRefMemberExpression = new SqlEntityRefMemberExpression(originatingEntity, relationMember);
 
-      var identityMember = typeof (DataContextTestClass.ClassWithOneToOneRelation_VirtualSide).GetProperty("OtherMember");
+      var identityMember = typeof(DataContextTestClass.ClassWithOneToOneRelation_VirtualSide).GetProperty("OtherMember");
       var result = _mappingResolver.TryResolveOptimizedMemberExpression(entityRefMemberExpression, identityMember);
 
       Assert.That(result, Is.Null);
@@ -531,7 +531,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void GetMetaDataMembers_RetrievesSameMembers_AsResolveSimpleTableInfo ()
     {
-      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof (DataContextTestClass.Region), "dbo.Region", "t0");
+      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof(DataContextTestClass.Region), "dbo.Region", "t0");
 
       MetaDataMember[] metaDataMembers = _mappingResolver.GetMetaDataMembers(simpleTableInfo.ItemType);
 
@@ -545,15 +545,15 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     [Test]
     public void GetMetaDataMembers_WithInheritance_ShouldReturnMembersOfSubclasses ()
     {
-      var members = _mappingResolver.GetMetaDataMembers(typeof (ContactWithInheritanceHierarchy));
+      var members = _mappingResolver.GetMetaDataMembers(typeof(ContactWithInheritanceHierarchy));
       var actualMembersAndDeclaringTypes = members.Select(m => new { m.DeclaringType.Type, Member = m.Member.Name }).ToArray();
 
       var expectedMembersAndDeclaringTypes = new[] { 
-          new { Type = typeof (ContactWithInheritanceHierarchy), Member = "ContactID"},
-          new { Type = typeof (ContactWithInheritanceHierarchy), Member = "ContactType"},
-          new { Type = typeof (ContactWithInheritanceHierarchy.EmployeeContact), Member = "Password"},
-          new { Type = typeof (ContactWithInheritanceHierarchy.EmployeeContact), Member = "Photo"},
-          new { Type = typeof (ContactWithInheritanceHierarchy.SupplierContact), Member = "HomePage"}
+          new { Type = typeof(ContactWithInheritanceHierarchy), Member = "ContactID"},
+          new { Type = typeof(ContactWithInheritanceHierarchy), Member = "ContactType"},
+          new { Type = typeof(ContactWithInheritanceHierarchy.EmployeeContact), Member = "Password"},
+          new { Type = typeof(ContactWithInheritanceHierarchy.EmployeeContact), Member = "Photo"},
+          new { Type = typeof(ContactWithInheritanceHierarchy.SupplierContact), Member = "HomePage"}
       };
       Assert.That(actualMembersAndDeclaringTypes, Is.EquivalentTo(expectedMembersAndDeclaringTypes));
     }

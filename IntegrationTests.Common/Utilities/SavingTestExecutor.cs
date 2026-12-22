@@ -44,7 +44,7 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
       var fileName = Path.Combine(_directory, resourceName);
       using (var writer = File.CreateText(fileName))
       {
-        var serializer = new TestResultSerializer(writer, info => !info.IsDefined(typeof (System.Data.Linq.Mapping.AssociationAttribute), false));
+        var serializer = new TestResultSerializer(writer, info => !info.IsDefined(typeof(System.Data.Linq.Mapping.AssociationAttribute), false));
         serializer.Serialize(queryResult);
       }
     }

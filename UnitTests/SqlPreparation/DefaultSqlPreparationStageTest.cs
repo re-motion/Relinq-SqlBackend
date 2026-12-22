@@ -44,7 +44,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
 
       var querySource = ExpressionHelper.CreateMainFromClause<Cook>();
-      _sqlTable = new SqlTable(new UnresolvedTableInfo(typeof (Cook)), JoinSemantics.Inner);
+      _sqlTable = new SqlTable(new UnresolvedTableInfo(typeof(Cook)), JoinSemantics.Inner);
 
       _context.AddExpressionMapping(new QuerySourceReferenceExpression(querySource), new SqlTableReferenceExpression(_sqlTable));
 
@@ -92,7 +92,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           info => new SqlTable(info, JoinSemantics.Inner),
           OrderingExtractionPolicy.ExtractOrderingsIntoProjection);
 
-      Assert.That(result.SqlTable, Is.TypeOf(typeof (SqlTable)));
+      Assert.That(result.SqlTable, Is.TypeOf(typeof(SqlTable)));
     }
 
     [Test]

@@ -38,7 +38,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
         SqlStatement sqlStatement, 
         SqlGroupingSelectExpression associatedGroupingSelectExpression,
         string groupSourceTableAlias)
-      : base (tableAlias, sqlStatement)
+      : base(tableAlias, sqlStatement)
     {
       ArgumentUtility.CheckNotNull(nameof(associatedGroupingSelectExpression), associatedGroupingSelectExpression);
       ArgumentUtility.CheckNotNull(nameof(groupSourceTableAlias), groupSourceTableAlias);

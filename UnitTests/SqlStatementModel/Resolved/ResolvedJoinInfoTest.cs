@@ -32,7 +32,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     public void Initialization_BooleanJoinCondition ()
     {
       var foreignTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo();
-      var joinCondition = ExpressionHelper.CreateExpression(typeof (bool));
+      var joinCondition = ExpressionHelper.CreateExpression(typeof(bool));
       
       var joinInfo = new ResolvedJoinInfo(foreignTableInfo, joinCondition);
 
@@ -44,7 +44,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     public void Initialization_NullableBooleanJoinCondition ()
     {
       var foreignTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo();
-      var joinCondition = ExpressionHelper.CreateExpression(typeof (bool?));
+      var joinCondition = ExpressionHelper.CreateExpression(typeof(bool?));
 
       var joinInfo = new ResolvedJoinInfo(foreignTableInfo, joinCondition);
 
@@ -56,7 +56,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     public void Initialization_NonBooleanJoinCondition ()
     {
       var foreignTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo();
-      var joinCondition = ExpressionHelper.CreateExpression(typeof (int));
+      var joinCondition = ExpressionHelper.CreateExpression(typeof(int));
 
       Assert.That(
           () => new ResolvedJoinInfo(foreignTableInfo, joinCondition),
@@ -77,7 +77,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [Test]
     public new void ToString ()
     {
-      var foreignTableInfo = new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c");
+      var foreignTableInfo = new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c");
       var joinInfo = new ResolvedJoinInfo(foreignTableInfo, Expression.Equal(Expression.Constant(0), Expression.Constant(1)));
       var result = joinInfo.ToString();
 

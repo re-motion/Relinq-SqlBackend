@@ -28,16 +28,16 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
   {
     private static readonly Dictionary<Type, string> s_sqlTypeMapping = new Dictionary<Type, string> 
                                                           {
-                                                              { typeof (string), "NVARCHAR(MAX)" },
-                                                              { typeof (int), "INT" },
-                                                              { typeof (bool), "BIT" },
-                                                              { typeof (long), "BIGINT" },
-                                                              { typeof (char), "CHAR" },
-                                                              { typeof (DateTime), "DATETIME" },
-                                                              { typeof (decimal), "DECIMAL" },
-                                                              { typeof (double), "FLOAT" },
-                                                              { typeof (short), "SMALLINT" },
-                                                              { typeof (Guid), "UNIQUEIDENTIFIER" }
+                                                              { typeof(string), "NVARCHAR(MAX)" },
+                                                              { typeof(int), "INT" },
+                                                              { typeof(bool), "BIT" },
+                                                              { typeof(long), "BIGINT" },
+                                                              { typeof(char), "CHAR" },
+                                                              { typeof(DateTime), "DATETIME" },
+                                                              { typeof(decimal), "DECIMAL" },
+                                                              { typeof(double), "FLOAT" },
+                                                              { typeof(short), "SMALLINT" },
+                                                              { typeof(Guid), "UNIQUEIDENTIFIER" }
                                                           };
 
     public static string GetSqlTypeName (Type type)

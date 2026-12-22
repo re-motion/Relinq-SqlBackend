@@ -52,7 +52,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateSql_VisitSqlColumnExpression ()
     {
-      SqlColumnExpression sqlColumnExpression = new SqlColumnDefinitionExpression(typeof (int), "s", "ID", false);
+      SqlColumnExpression sqlColumnExpression = new SqlColumnDefinitionExpression(typeof(int), "s", "ID", false);
       SqlGeneratingExpressionVisitor.GenerateSql(
           sqlColumnExpression, _commandBuilder, _stageMock.Object);
 
@@ -62,7 +62,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateSql_VisitSqlColumnExpressionWithStar ()
     {
-      var sqlColumnExpression = new SqlColumnDefinitionExpression(typeof (Cook), "c", "*", false);
+      var sqlColumnExpression = new SqlColumnDefinitionExpression(typeof(Cook), "c", "*", false);
       SqlGeneratingExpressionVisitor.GenerateSql(sqlColumnExpression, _commandBuilder, _stageMock.Object);
 
       Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[c].*"));
@@ -71,7 +71,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateSql_VisitSqlColumnDefinitionExpression ()
     {
-      var sqlColumnExpression = new SqlColumnDefinitionExpression(typeof (int), "s", "ID", false);
+      var sqlColumnExpression = new SqlColumnDefinitionExpression(typeof(int), "s", "ID", false);
       SqlGeneratingExpressionVisitor.GenerateSql(sqlColumnExpression, _commandBuilder, _stageMock.Object);
 
       Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[s].[ID]"));
@@ -82,7 +82,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     {
       var sqlColumnExpression = SqlComputedColumnExpression.CreateConstant(
           null,
-          typeof (int),
+          typeof(int),
           "s",
           "ID",
           false);
@@ -98,7 +98,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     {
       var sqlColumnExpression = SqlComputedColumnExpression.CreateConstant(
           "constant",
-          typeof (int),
+          typeof(int),
           "s",
           "ID",
           false);
@@ -116,8 +116,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateSql_VisitSqlColumnReferenceExpression_WithNamedEntity ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), "Test");
-      var sqlColumnExpression = new SqlColumnReferenceExpression(typeof (int), "s", "ID", false, entityExpression);
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), "Test");
+      var sqlColumnExpression = new SqlColumnReferenceExpression(typeof(int), "s", "ID", false, entityExpression);
       SqlGeneratingExpressionVisitor.GenerateSql(sqlColumnExpression, _commandBuilder, _stageMock.Object);
 
       Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[s].[Test_ID]"));
@@ -127,12 +127,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateSql_VisitSqlColumnReferenceExpression_WithNamedEntity_WithStarColumn ()
     {
       var entityExpression = new SqlEntityDefinitionExpression(
-          typeof (Cook),
+          typeof(Cook),
           "c",
           "Test",
-          e => e.GetColumn(typeof (int), "ID", true),
-          new SqlColumnDefinitionExpression(typeof (Cook), "c", "*", false));
-      var sqlColumnExpression = new SqlColumnReferenceExpression(typeof (int), "s", "ID", false, entityExpression);
+          e => e.GetColumn(typeof(int), "ID", true),
+          new SqlColumnDefinitionExpression(typeof(Cook), "c", "*", false));
+      var sqlColumnExpression = new SqlColumnReferenceExpression(typeof(int), "s", "ID", false, entityExpression);
 
       SqlGeneratingExpressionVisitor.GenerateSql(sqlColumnExpression, _commandBuilder, _stageMock.Object);
 
@@ -142,8 +142,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateSql_VisitSqlColumnReferenceExpression_WithUnnamedEntity ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), null);
-      var sqlColumnExpression = new SqlColumnReferenceExpression(typeof (int), "s", "ID", false, entityExpression);
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), null);
+      var sqlColumnExpression = new SqlColumnReferenceExpression(typeof(int), "s", "ID", false, entityExpression);
       SqlGeneratingExpressionVisitor.GenerateSql(sqlColumnExpression, _commandBuilder, _stageMock.Object);
 
       Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[s].[ID]"));
@@ -153,15 +153,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateSql_VisitSqlEntityExpression_EntityDefinition ()
     {
       var sqlColumnListExpression = new SqlEntityDefinitionExpression(
-          typeof (string),
+          typeof(string),
           "t",
           null,
           e => e,
           new SqlColumnExpression[]
           {
-              new SqlColumnDefinitionExpression(typeof (string), "t", "ID", true),
-              new SqlColumnDefinitionExpression(typeof (string), "t", "Name", false),
-              new SqlColumnDefinitionExpression(typeof (string), "t", "City", false)
+              new SqlColumnDefinitionExpression(typeof(string), "t", "ID", true),
+              new SqlColumnDefinitionExpression(typeof(string), "t", "Name", false),
+              new SqlColumnDefinitionExpression(typeof(string), "t", "City", false)
           });
       SqlGeneratingExpressionVisitor.GenerateSql(
           sqlColumnListExpression, _commandBuilder, _stageMock.Object);
@@ -173,16 +173,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateSql_VisitSqlEntityExpression_EntityReference ()
     {
       var referencedEntity = new SqlEntityDefinitionExpression(
-          typeof (Cook),
+          typeof(Cook),
           "c",
           "Cook",
           e => e,
           new SqlColumnExpression[]
           {
-              new SqlColumnDefinitionExpression(typeof (string), "t", "Name", false),
-              new SqlColumnDefinitionExpression(typeof (string), "t", "City", false)
+              new SqlColumnDefinitionExpression(typeof(string), "t", "Name", false),
+              new SqlColumnDefinitionExpression(typeof(string), "t", "City", false)
           });
-      var entityExpression = new SqlEntityReferenceExpression(typeof (Cook), "c", null, referencedEntity);
+      var entityExpression = new SqlEntityReferenceExpression(typeof(Cook), "c", null, referencedEntity);
 
       SqlGeneratingExpressionVisitor.GenerateSql(entityExpression, _commandBuilder, _stageMock.Object);
 
@@ -193,15 +193,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateSql_VisitSqlEntityExpression_NamedEntity ()
     {
       var sqlColumnListExpression = new SqlEntityDefinitionExpression(
-          typeof (string),
+          typeof(string),
           "t",
           "Test",
           e => e,
           new SqlColumnExpression[]
           {
-              new SqlColumnDefinitionExpression(typeof (string), "t", "ID", true),
-              new SqlColumnDefinitionExpression(typeof (string), "t", "Name", false),
-              new SqlColumnDefinitionExpression(typeof (string), "t", "City", false)
+              new SqlColumnDefinitionExpression(typeof(string), "t", "ID", true),
+              new SqlColumnDefinitionExpression(typeof(string), "t", "Name", false),
+              new SqlColumnDefinitionExpression(typeof(string), "t", "City", false)
           });
       SqlGeneratingExpressionVisitor.GenerateSql(
           sqlColumnListExpression, _commandBuilder, _stageMock.Object);
@@ -233,9 +233,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateSql_VistNewExpression ()
     {
       var expression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int)),
+          TypeForNewExpression.GetConstructor(typeof(int)),
           new[] { Expression.Constant(0) },
-          (MemberInfo) typeof (TypeForNewExpression).GetProperty("A"));
+          (MemberInfo) typeof(TypeForNewExpression).GetProperty("A"));
 
       SqlGeneratingExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
 
@@ -246,7 +246,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateSql_UnsupportedExpression ()
     {
-      var unknownExpression = new CustomExpression(typeof (int));
+      var unknownExpression = new CustomExpression(typeof(int));
 
       Assert.That(
           () => SqlGeneratingExpressionVisitor.GenerateSql(unknownExpression, _commandBuilder, _stageMock.Object),
@@ -345,9 +345,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitUnaryExpression_UnaryNot_NullableBool ()
     {
-      var unaryNotExpression = Expression.Not(Expression.Equal(Expression.Constant(4, typeof (int?)), Expression.Constant(5, typeof (int?)), true, null));
+      var unaryNotExpression = Expression.Not(Expression.Equal(Expression.Constant(4, typeof(int?)), Expression.Constant(5, typeof(int?)), true, null));
       Assert.That(unaryNotExpression.IsLiftedToNull, Is.True);
-      Assert.That(unaryNotExpression.Type, Is.SameAs(typeof (bool?)));
+      Assert.That(unaryNotExpression.Type, Is.SameAs(typeof(bool?)));
 
       SqlGeneratingExpressionVisitor.GenerateSql(unaryNotExpression, _commandBuilder, _stageMock.Object);
       var result = _commandBuilder.GetCommandText();
@@ -393,7 +393,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitUnaryExpression_Convert ()
     {
-      var unaryNotExpression = Expression.Convert(Expression.Constant(1), typeof (double));
+      var unaryNotExpression = Expression.Convert(Expression.Constant(1), typeof(double));
 
       SqlGeneratingExpressionVisitor.GenerateSql(
           unaryNotExpression, _commandBuilder, _stageMock.Object);
@@ -405,7 +405,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitUnaryExpression_ConvertChecked ()
     {
-      var unaryNotExpression = Expression.ConvertChecked(Expression.Constant(1), typeof (double));
+      var unaryNotExpression = Expression.ConvertChecked(Expression.Constant(1), typeof(double));
 
       SqlGeneratingExpressionVisitor.GenerateSql(
           unaryNotExpression, _commandBuilder, _stageMock.Object);
@@ -417,7 +417,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitUnaryExpression_NotSupported ()
     {
-      var unaryExpression = Expression.TypeAs(Expression.Constant("1"), typeof (string));
+      var unaryExpression = Expression.TypeAs(Expression.Constant("1"), typeof(string));
 
       Assert.That(
           () => SqlGeneratingExpressionVisitor.GenerateSql(unaryExpression, _commandBuilder, _stageMock.Object),
@@ -441,7 +441,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitSqlSubStatementExpression ()
     {
-      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook));
+      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook));
       var subStatementExpression = new SqlSubStatementExpression(sqlStatement);
 
       _stageMock
@@ -553,9 +553,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitSqlCaseExpression_NoElse ()
     {
-      var case1 = new SqlCaseExpression.CaseWhenPair(new SqlCustomTextExpression("test1", typeof (bool)), new SqlCustomTextExpression("value1", typeof (int)));
-      var case2 = new SqlCaseExpression.CaseWhenPair(new SqlCustomTextExpression("test2", typeof (bool)), new SqlCustomTextExpression("value2", typeof (int)));
-      var expression = new SqlCaseExpression(typeof (int?), new[] { case1, case2 }, null);
+      var case1 = new SqlCaseExpression.CaseWhenPair(new SqlCustomTextExpression("test1", typeof(bool)), new SqlCustomTextExpression("value1", typeof(int)));
+      var case2 = new SqlCaseExpression.CaseWhenPair(new SqlCustomTextExpression("test2", typeof(bool)), new SqlCustomTextExpression("value2", typeof(int)));
+      var expression = new SqlCaseExpression(typeof(int?), new[] { case1, case2 }, null);
 
       SqlGeneratingExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
 
@@ -565,10 +565,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitSqlCaseExpression_WithElse ()
     {
-      var case1 = new SqlCaseExpression.CaseWhenPair(new SqlCustomTextExpression("test1", typeof (bool)), new SqlCustomTextExpression("value1", typeof (int)));
-      var case2 = new SqlCaseExpression.CaseWhenPair(new SqlCustomTextExpression("test2", typeof (bool)), new SqlCustomTextExpression("value2", typeof (int)));
-      var elseCase = new SqlCustomTextExpression("elseValue", typeof (int));
-      var expression = new SqlCaseExpression(typeof (int), new[] { case1, case2 }, elseCase);
+      var case1 = new SqlCaseExpression.CaseWhenPair(new SqlCustomTextExpression("test1", typeof(bool)), new SqlCustomTextExpression("value1", typeof(int)));
+      var case2 = new SqlCaseExpression.CaseWhenPair(new SqlCustomTextExpression("test2", typeof(bool)), new SqlCustomTextExpression("value2", typeof(int)));
+      var elseCase = new SqlCustomTextExpression("elseValue", typeof(int));
+      var expression = new SqlCaseExpression(typeof(int), new[] { case1, case2 }, elseCase);
 
       SqlGeneratingExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
 
@@ -610,7 +610,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitSqlFunctionExpression ()
     {
-      var sqlFunctionExpression = new SqlFunctionExpression(typeof (int), "LENFUNC", new SqlLiteralExpression("test"), new SqlLiteralExpression(1));
+      var sqlFunctionExpression = new SqlFunctionExpression(typeof(int), "LENFUNC", new SqlLiteralExpression("test"), new SqlLiteralExpression(1));
 
       SqlGeneratingExpressionVisitor.GenerateSql(
           sqlFunctionExpression, _commandBuilder, _stageMock.Object);
@@ -621,7 +621,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitSqlConvertExpression ()
     {
-      var sqlConvertExpression = new SqlConvertExpression(typeof (string), Expression.Constant("1"));
+      var sqlConvertExpression = new SqlConvertExpression(typeof(string), Expression.Constant("1"));
 
       SqlGeneratingExpressionVisitor.GenerateSql(sqlConvertExpression, _commandBuilder, _stageMock.Object);
 
@@ -659,7 +659,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitSqlCustomTextGeneratorExpression ()
     {
-      var expression = new TestableSqlCustomTextGeneratorExpression(typeof (string));
+      var expression = new TestableSqlCustomTextGeneratorExpression(typeof(string));
 
       SqlGeneratingExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
 
@@ -669,7 +669,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitNamedExpression ()
     {
-      var columnExpression = new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false);
+      var columnExpression = new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false);
       var expression = new NamedExpression("xx", columnExpression);
 
       SqlGeneratingExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
@@ -680,8 +680,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitAggregationExpression_Max ()
     {
-      var columnExpression = new NamedExpression(null, new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false));
-      var expression = new AggregationExpression(typeof (int), columnExpression, AggregationModifier.Max);
+      var columnExpression = new NamedExpression(null, new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false));
+      var expression = new AggregationExpression(typeof(int), columnExpression, AggregationModifier.Max);
 
       SqlGeneratingExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
 
@@ -691,8 +691,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitAggregationExpression_Min ()
     {
-      var columnExpression = new NamedExpression(null, new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false));
-      var expression = new AggregationExpression(typeof (int), columnExpression, AggregationModifier.Min);
+      var columnExpression = new NamedExpression(null, new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false));
+      var expression = new AggregationExpression(typeof(int), columnExpression, AggregationModifier.Min);
 
       SqlGeneratingExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
 
@@ -702,8 +702,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitAggregationExpression_Sum ()
     {
-      var columnExpression = new NamedExpression(null, new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false));
-      var expression = new AggregationExpression(typeof (int), columnExpression, AggregationModifier.Sum);
+      var columnExpression = new NamedExpression(null, new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false));
+      var expression = new AggregationExpression(typeof(int), columnExpression, AggregationModifier.Sum);
 
       SqlGeneratingExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
 
@@ -713,8 +713,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitAggregationExpression_Average ()
     {
-      var columnExpression = new NamedExpression(null, new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false));
-      var expression = new AggregationExpression(typeof (double), columnExpression, AggregationModifier.Average);
+      var columnExpression = new NamedExpression(null, new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false));
+      var expression = new AggregationExpression(typeof(double), columnExpression, AggregationModifier.Average);
 
       SqlGeneratingExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
 
@@ -724,8 +724,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitAggregationExpression_Count ()
     {
-      var columnExpression = new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false);
-      var expression = new AggregationExpression(typeof (int), columnExpression, AggregationModifier.Count);
+      var columnExpression = new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false);
+      var expression = new AggregationExpression(typeof(int), columnExpression, AggregationModifier.Count);
 
       SqlGeneratingExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
 
@@ -746,7 +746,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitSqlEntityConstantExpression ()
     {
-      var entityConstant = new SqlEntityConstantExpression(typeof (Cook), new Cook(), Expression.Constant(0));
+      var entityConstant = new SqlEntityConstantExpression(typeof(Cook), new Cook(), Expression.Constant(0));
 
       Assert.That(
           () => SqlGeneratingExpressionVisitor.GenerateSql(entityConstant, _commandBuilder, _stageMock.Object),

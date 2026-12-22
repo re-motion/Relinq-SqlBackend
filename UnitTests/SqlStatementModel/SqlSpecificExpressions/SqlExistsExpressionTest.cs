@@ -38,7 +38,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     [Test]
     public void Initialization_CheckType ()
     {
-      Assert.That(_sqlExistsExpression.Type, Is.EqualTo(typeof (bool)));
+      Assert.That(_sqlExistsExpression.Type, Is.EqualTo(typeof(bool)));
     }
 
     [Test]

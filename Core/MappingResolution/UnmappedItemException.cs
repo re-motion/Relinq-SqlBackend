@@ -35,12 +35,12 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 #endif
 
     public UnmappedItemException (string message)
-        : this (message, null)
+        : this(message, null)
     {
     }
 
     public UnmappedItemException (string message, Exception innerException)
-        : base (message, innerException)
+        : base(message, innerException)
     {
 #if NETFRAMEWORK 
       _state = new UnmappedItemExceptionState();

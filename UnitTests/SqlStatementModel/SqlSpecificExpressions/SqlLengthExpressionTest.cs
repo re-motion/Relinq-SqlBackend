@@ -45,7 +45,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
       var lengthExpression = new SqlLengthExpression(stringExpression);
 
       Assert.That(lengthExpression.Expression, Is.SameAs(stringExpression));
-      Assert.That(lengthExpression.Type, Is.EqualTo(typeof (int)));
+      Assert.That(lengthExpression.Type, Is.EqualTo(typeof(int)));
     }
 
     [Test]
@@ -55,7 +55,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
       var lengthExpression = new SqlLengthExpression(charExpression);
 
       Assert.That(lengthExpression.Expression, Is.SameAs(charExpression));
-      Assert.That(lengthExpression.Type, Is.EqualTo(typeof (int)));
+      Assert.That(lengthExpression.Type, Is.EqualTo(typeof(int)));
     }
 
     [Test]

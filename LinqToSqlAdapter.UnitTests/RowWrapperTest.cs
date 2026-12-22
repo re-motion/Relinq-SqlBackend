@@ -41,7 +41,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
       _readerMock = new Mock<DbDataReader>();
       _reverseMappingResolverMock = new Mock<IReverseMappingResolver>();
 
-      _metaModel = new AttributeMappingSource().GetModel(typeof (DataContextTestClass));
+      _metaModel = new AttributeMappingSource().GetModel(typeof(DataContextTestClass));
     }
 
     [Test]
@@ -72,8 +72,8 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
           .Returns(21)
           .Verifiable();
       _reverseMappingResolverMock
-          .Setup(mock => mock.GetMetaDataMembers(typeof (PersonTestClass)))
-          .Returns(_metaModel.GetTable(typeof (PersonTestClass)).RowType.DataMembers.Where(dataMember => !dataMember.IsAssociation).ToArray())
+          .Setup(mock => mock.GetMetaDataMembers(typeof(PersonTestClass)))
+          .Returns(_metaModel.GetTable(typeof(PersonTestClass)).RowType.DataMembers.Where(dataMember => !dataMember.IsAssociation).ToArray())
           .Verifiable();
 
       var columnIDs = new[]
@@ -98,8 +98,8 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
           .Returns("Customer")
           .Verifiable(); //return value of discriminator column
       _reverseMappingResolverMock
-          .Setup(mock => mock.GetMetaDataMembers(typeof (ContactWithInheritanceHierarchy)))
-          .Returns(_metaModel.GetTable(typeof (ContactWithInheritanceHierarchy)).RowType.DataMembers.Where(dataMember => !dataMember.IsAssociation).ToArray())
+          .Setup(mock => mock.GetMetaDataMembers(typeof(ContactWithInheritanceHierarchy)))
+          .Returns(_metaModel.GetTable(typeof(ContactWithInheritanceHierarchy)).RowType.DataMembers.Where(dataMember => !dataMember.IsAssociation).ToArray())
           .Verifiable();
 
       var rowWrapper = new RowWrapper(_readerMock.Object, _reverseMappingResolverMock.Object);
@@ -125,8 +125,8 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
           .Returns((object) null)
           .Verifiable(); //return value of discriminator column
       _reverseMappingResolverMock
-          .Setup(mock => mock.GetMetaDataMembers(typeof (ContactWithInheritanceHierarchy)))
-          .Returns(_metaModel.GetTable(typeof (ContactWithInheritanceHierarchy)).RowType.DataMembers.Where(dataMember => !dataMember.IsAssociation).ToArray())
+          .Setup(mock => mock.GetMetaDataMembers(typeof(ContactWithInheritanceHierarchy)))
+          .Returns(_metaModel.GetTable(typeof(ContactWithInheritanceHierarchy)).RowType.DataMembers.Where(dataMember => !dataMember.IsAssociation).ToArray())
           .Verifiable();
 
       var rowWrapper = new RowWrapper(_readerMock.Object, _reverseMappingResolverMock.Object);
@@ -141,7 +141,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
 
       _readerMock.Verify();
       _reverseMappingResolverMock.Verify();
-      Assert.That(contact, Is.InstanceOf(typeof (ContactWithInheritanceHierarchy)));
+      Assert.That(contact, Is.InstanceOf(typeof(ContactWithInheritanceHierarchy)));
     }
 
     [Test]
@@ -161,8 +161,8 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
           .Verifiable();
 
       _reverseMappingResolverMock
-          .Setup(mock => mock.GetMetaDataMembers(typeof (ContactWithInheritanceHierarchy)))
-          .Returns(_metaModel.GetMetaType(typeof (ContactWithInheritanceHierarchy.SupplierContact)).DataMembers.ToArray())
+          .Setup(mock => mock.GetMetaDataMembers(typeof(ContactWithInheritanceHierarchy)))
+          .Returns(_metaModel.GetMetaType(typeof(ContactWithInheritanceHierarchy.SupplierContact)).DataMembers.ToArray())
           .Verifiable();
 
       var rowWrapper = new RowWrapper(_readerMock.Object, _reverseMappingResolverMock.Object);
@@ -213,8 +213,8 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
           .Verifiable();
 
       _reverseMappingResolverMock
-          .Setup(mock => mock.GetMetaDataMembers(typeof (ContactWithInheritanceHierarchy)))
-          .Returns(_metaModel.GetMetaType(typeof (ContactWithInheritanceHierarchy.EmployeeContact)).DataMembers.ToArray())
+          .Setup(mock => mock.GetMetaDataMembers(typeof(ContactWithInheritanceHierarchy)))
+          .Returns(_metaModel.GetMetaType(typeof(ContactWithInheritanceHierarchy.EmployeeContact)).DataMembers.ToArray())
           .Verifiable();
 
       var rowWrapper = new RowWrapper(_readerMock.Object, _reverseMappingResolverMock.Object);

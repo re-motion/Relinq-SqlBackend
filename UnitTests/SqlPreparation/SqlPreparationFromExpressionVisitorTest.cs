@@ -76,12 +76,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           _tableGenerator,
           _someOrderingExtractionPolicy);
 
-      Assert.That(result.SqlTable, Is.TypeOf(typeof (SqlTable)));
+      Assert.That(result.SqlTable, Is.TypeOf(typeof(SqlTable)));
 
       var tableInfo = result.SqlTable.TableInfo;
-      Assert.That(tableInfo, Is.TypeOf(typeof (UnresolvedTableInfo)));
+      Assert.That(tableInfo, Is.TypeOf(typeof(UnresolvedTableInfo)));
 
-      Assert.That(tableInfo.ItemType, Is.SameAs(typeof (Cook)));
+      Assert.That(tableInfo.ItemType, Is.SameAs(typeof(Cook)));
     }
 
     [Test]
@@ -90,7 +90,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       // from r in Restaurant => sqlTable 
       // from c in r.Cooks => MemberExpression (QSRExpression (r), "Cooks") => Join: sqlTable.Cooks
 
-      var memberInfo = typeof (Restaurant).GetProperty("Cooks");
+      var memberInfo = typeof(Restaurant).GetProperty("Cooks");
       var memberExpression = Expression.MakeMemberAccess(Expression.Constant(new Restaurant()), memberInfo);
 
       var result = SqlPreparationFromExpressionVisitor.AnalyzeFromExpression(
@@ -102,21 +102,21 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           _tableGenerator,
           _someOrderingExtractionPolicy);
 
-      Assert.That(result.SqlTable.TableInfo, Is.TypeOf(typeof (SqlJoinedTable)));
+      Assert.That(result.SqlTable.TableInfo, Is.TypeOf(typeof(SqlJoinedTable)));
       Assert.That(((SqlJoinedTable) result.SqlTable.TableInfo).JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
 
       var joinInfo = ((SqlJoinedTable) result.SqlTable.TableInfo).JoinInfo;
 
-      Assert.That(joinInfo, Is.TypeOf(typeof (UnresolvedCollectionJoinInfo)));
+      Assert.That(joinInfo, Is.TypeOf(typeof(UnresolvedCollectionJoinInfo)));
 
       Assert.That(((UnresolvedCollectionJoinInfo) joinInfo).MemberInfo, Is.EqualTo(memberInfo));
-      Assert.That(joinInfo.ItemType, Is.SameAs(typeof (Cook)));
+      Assert.That(joinInfo.ItemType, Is.SameAs(typeof(Cook)));
     }
 
     [Test]
     public void GetTableForFromExpression_UnsupportedExpression_Throws ()
     {
-      var customExpression = new CustomExpression(typeof (Cook[]));
+      var customExpression = new CustomExpression(typeof(Cook[]));
       Assert.That(
           () => SqlPreparationFromExpressionVisitor.AnalyzeFromExpression(
               customExpression, _stageMock.Object, _generator, _methodCallTransformerProvider, _context, _tableGenerator, _someOrderingExtractionPolicy),
@@ -127,8 +127,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void VisitEntityRefMemberExpression_ThrowsNotSupportException ()
     {
-      var memberInfo = typeof (Restaurant).GetProperty("Cooks");
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Restaurant));
+      var memberInfo = typeof(Restaurant).GetProperty("Cooks");
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Restaurant));
       var expression = new SqlEntityRefMemberExpression(entityExpression, memberInfo);
 
       Assert.That(
@@ -158,7 +158,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           _tableGenerator,
           OrderingExtractionPolicy.ExtractOrderingsIntoProjection);
 
-      Assert.That(result.SqlTable.TableInfo, Is.InstanceOf(typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(result.SqlTable.TableInfo, Is.InstanceOf(typeof(ResolvedSubStatementTableInfo)));
       Assert.That(((ResolvedSubStatementTableInfo) result.SqlTable.TableInfo).SqlStatement.Orderings.Count, Is.EqualTo(0));
       Assert.That(result.ExtractedOrderings, Is.Not.Empty);
     }
@@ -184,7 +184,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           _tableGenerator,
           OrderingExtractionPolicy.DoNotExtractOrderings);
 
-      Assert.That(result.SqlTable.TableInfo, Is.InstanceOf(typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(result.SqlTable.TableInfo, Is.InstanceOf(typeof(ResolvedSubStatementTableInfo)));
       Assert.That(((ResolvedSubStatementTableInfo) result.SqlTable.TableInfo).SqlStatement.Orderings.Count, Is.EqualTo(0));
       Assert.That(result.ExtractedOrderings, Is.Empty);
     }
@@ -211,13 +211,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           _tableGenerator, 
           _someOrderingExtractionPolicy);
 
-      Assert.That(result.SqlTable.TableInfo, Is.InstanceOf(typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(result.SqlTable.TableInfo, Is.InstanceOf(typeof(ResolvedSubStatementTableInfo)));
     }
 
     [Test]
     public void VisitMemberExpression ()
     {
-      var memberExpression = Expression.MakeMemberAccess(Expression.Constant(new Cook()), typeof (Cook).GetProperty("IllnessDays"));
+      var memberExpression = Expression.MakeMemberAccess(Expression.Constant(new Cook()), typeof(Cook).GetProperty("IllnessDays"));
       var result = SqlPreparationFromExpressionVisitor.AnalyzeFromExpression(
           memberExpression,
           _stageMock.Object,
@@ -227,9 +227,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           _tableGenerator,
           _someOrderingExtractionPolicy);
 
-      Assert.That(result.SqlTable, Is.TypeOf(typeof (SqlTable)));
-      Assert.That(result.SqlTable.TableInfo, Is.TypeOf(typeof (SqlJoinedTable)));
-      Assert.That(((SqlJoinedTable) result.SqlTable.TableInfo).JoinInfo, Is.TypeOf(typeof (UnresolvedCollectionJoinInfo)));
+      Assert.That(result.SqlTable, Is.TypeOf(typeof(SqlTable)));
+      Assert.That(result.SqlTable.TableInfo, Is.TypeOf(typeof(SqlJoinedTable)));
+      Assert.That(((SqlJoinedTable) result.SqlTable.TableInfo).JoinInfo, Is.TypeOf(typeof(UnresolvedCollectionJoinInfo)));
       Assert.That(
           ((UnresolvedCollectionJoinInfo) ((SqlJoinedTable) result.SqlTable.TableInfo).JoinInfo).SourceExpression,
           Is.EqualTo(memberExpression.Expression));
@@ -244,13 +244,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     public void VisitMemberExpression_InnerExpressionIsPrepared ()
     {
       var fakeQuerySource = new Mock<IQuerySource>();
-      fakeQuerySource.Setup(stub => stub.ItemType).Returns(typeof (Cook));
+      fakeQuerySource.Setup(stub => stub.ItemType).Returns(typeof(Cook));
 
-      var replacement = Expression.Constant(null, typeof (Cook));
+      var replacement = Expression.Constant(null, typeof(Cook));
       _context.AddExpressionMapping(new QuerySourceReferenceExpression(fakeQuerySource.Object), replacement);
 
       var memberExpression = Expression.MakeMemberAccess(
-          new QuerySourceReferenceExpression(fakeQuerySource.Object), typeof (Cook).GetProperty("IllnessDays"));
+          new QuerySourceReferenceExpression(fakeQuerySource.Object), typeof(Cook).GetProperty("IllnessDays"));
       var result = SqlPreparationFromExpressionVisitor.AnalyzeFromExpression(
           memberExpression,
           _stageMock.Object,
@@ -268,7 +268,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void VisitSqlTableReferenceExpression_Grouping ()
     {
-      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof (IGrouping<string, int>), "test", "t0"), JoinSemantics.Inner);
+      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(IGrouping<string, int>), "test", "t0"), JoinSemantics.Inner);
       var expression = new SqlTableReferenceExpression(sqlTable);
 
       var result = SqlPreparationFromExpressionVisitor.AnalyzeFromExpression(
@@ -288,9 +288,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedItemSelector, result.ItemSelector);
 
       var tableInfo = result.SqlTable.TableInfo;
-      Assert.That(tableInfo, Is.TypeOf(typeof (UnresolvedGroupReferenceTableInfo)));
+      Assert.That(tableInfo, Is.TypeOf(typeof(UnresolvedGroupReferenceTableInfo)));
       var castTableInfo = (UnresolvedGroupReferenceTableInfo) tableInfo;
-      Assert.That(castTableInfo.ItemType, Is.SameAs(typeof (int)));
+      Assert.That(castTableInfo.ItemType, Is.SameAs(typeof(int)));
       Assert.That(castTableInfo.ReferencedGroupSource, Is.SameAs(sqlTable));
       Assert.That(result.SqlTable.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
     }
@@ -298,8 +298,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void VisitSqlEntityRefMemberExpression ()
     {
-      var memberInfo = typeof (Restaurant).GetProperty("Cooks");
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Restaurant));
+      var memberInfo = typeof(Restaurant).GetProperty("Cooks");
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Restaurant));
       var expression = new SqlEntityRefMemberExpression(entityExpression, memberInfo);
 
       Assert.That(
@@ -311,7 +311,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void VisitSqlEntityConstantExpression ()
     {
-      var expression = new SqlEntityConstantExpression(typeof (Cook), "test", new SqlLiteralExpression(12));
+      var expression = new SqlEntityConstantExpression(typeof(Cook), "test", new SqlLiteralExpression(12));
 
       Assert.That(
           () => SqlPreparationFromExpressionVisitor.AnalyzeFromExpression(
@@ -325,11 +325,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var innerSequenceExpression = Expression.Constant(new[] { new Cook() });
       var joinClause = new JoinClause(
           "x",
-          typeof (Cook[]),
+          typeof(Cook[]),
           innerSequenceExpression,
           Expression.Constant(new Cook()),
           Expression.Constant(new Cook()));
-      var groupJoinClause = new GroupJoinClause("g", typeof (Cook[]), joinClause);
+      var groupJoinClause = new GroupJoinClause("g", typeof(Cook[]), joinClause);
       var querySourceReferenceExpression = new QuerySourceReferenceExpression(groupJoinClause);
       var fakeWhereExpression = Expression.Constant(true);
 
@@ -355,7 +355,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           new SqlTableReferenceExpression(fromExpressionInfo.SqlTable),
           _context.GetExpressionMapping(new QuerySourceReferenceExpression(groupJoinClause.JoinClause)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(fromExpressionInfo.ItemSelector, result);
-      Assert.That(((UnresolvedTableInfo) fromExpressionInfo.SqlTable.TableInfo).ItemType, Is.EqualTo(typeof (Cook)));
+      Assert.That(((UnresolvedTableInfo) fromExpressionInfo.SqlTable.TableInfo).ItemType, Is.EqualTo(typeof(Cook)));
       Assert.That(fromExpressionInfo.WhereCondition, Is.SameAs(fakeWhereExpression));
       Assert.That(fromExpressionInfo.ExtractedOrderings.Count, Is.EqualTo(0));
     }
@@ -363,18 +363,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void VisitQuerySourceReferenceExpression_WithNonNullWhereCondition ()
     {
-      var memberInfo = typeof (Cook).GetProperty("Assistants");
-      var sqlTableReferenceExpression = new SqlTableReferenceExpression(SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook)));
+      var memberInfo = typeof(Cook).GetProperty("Assistants");
+      var sqlTableReferenceExpression = new SqlTableReferenceExpression(SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook)));
       var innerSequenceExpression =
           Expression.MakeMemberAccess(
               sqlTableReferenceExpression, memberInfo);
       var joinClause = new JoinClause(
           "x",
-          typeof (Cook[]),
+          typeof(Cook[]),
           innerSequenceExpression,
           Expression.Constant(new Cook()),
           Expression.Constant(new Cook()));
-      var groupJoinClause = new GroupJoinClause("g", typeof (Cook[]), joinClause);
+      var groupJoinClause = new GroupJoinClause("g", typeof(Cook[]), joinClause);
       var querySourceReferenceExpression = new QuerySourceReferenceExpression(groupJoinClause);
       var fakeWhereExpression = Expression.Constant(true);
 
@@ -396,10 +396,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       Assert.That(visitor.FromExpressionInfo != null); // inline condition because of ReSharper
       var fromExpressionInfo = (FromExpressionInfo) visitor.FromExpressionInfo;
 
-      Assert.That(fromExpressionInfo.WhereCondition, Is.AssignableTo(typeof (BinaryExpression)));
+      Assert.That(fromExpressionInfo.WhereCondition, Is.AssignableTo(typeof(BinaryExpression)));
       Assert.That(fromExpressionInfo.WhereCondition.NodeType, Is.EqualTo(ExpressionType.AndAlso));
       Assert.That(((BinaryExpression) fromExpressionInfo.WhereCondition).Left, Is.TypeOf(typeof(JoinConditionExpression)));
-      Assert.That(((JoinConditionExpression) ((BinaryExpression) fromExpressionInfo.WhereCondition).Left).JoinedTable.JoinInfo, Is.TypeOf(typeof (UnresolvedCollectionJoinInfo)));
+      Assert.That(((JoinConditionExpression) ((BinaryExpression) fromExpressionInfo.WhereCondition).Left).JoinedTable.JoinInfo, Is.TypeOf(typeof(UnresolvedCollectionJoinInfo)));
       Assert.That(
           ((UnresolvedCollectionJoinInfo) ((JoinConditionExpression) ((BinaryExpression) fromExpressionInfo.WhereCondition).Left).JoinedTable.JoinInfo).SourceExpression, Is.SameAs(sqlTableReferenceExpression));
       Assert.That(
@@ -411,13 +411,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void VisitQuerySourceReferenceExpression_WithOrderings_AndExtractOrdingsPolicy ()
     {
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook));
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook));
       var sqlTableReferenceExpression = new SqlTableReferenceExpression(sqlTable);
-      var selectProjection = new NamedExpression("test", Expression.MakeMemberAccess(sqlTableReferenceExpression, typeof (Cook).GetProperty("Name")));
-      var orderingExpression = Expression.MakeMemberAccess(sqlTableReferenceExpression, typeof (Cook).GetProperty("ID"));
+      var selectProjection = new NamedExpression("test", Expression.MakeMemberAccess(sqlTableReferenceExpression, typeof(Cook).GetProperty("Name")));
+      var orderingExpression = Expression.MakeMemberAccess(sqlTableReferenceExpression, typeof(Cook).GetProperty("ID"));
       var sqlStatement = new SqlStatementBuilder
                          {
-                             DataInfo = new StreamedSequenceInfo(typeof (DateTime[]), Expression.Constant(new DateTime(2000, 1, 1))),
+                             DataInfo = new StreamedSequenceInfo(typeof(DateTime[]), Expression.Constant(new DateTime(2000, 1, 1))),
                              SelectProjection = selectProjection,
                              SqlTables = { sqlTable },
                              Orderings =
@@ -430,11 +430,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           
       var joinClause = new JoinClause(
           "x",
-          typeof (Cook[]),
+          typeof(Cook[]),
           innerSequenceExpression,
           Expression.Constant(new Cook()),
           Expression.Constant(new Cook()));
-      var groupJoinClause = new GroupJoinClause("g", typeof (Cook[]), joinClause);
+      var groupJoinClause = new GroupJoinClause("g", typeof(Cook[]), joinClause);
       var querySourceReferenceExpression = new QuerySourceReferenceExpression(groupJoinClause);
 
       _stageMock
@@ -463,32 +463,32 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       Assert.That(fromExpressionInfo.ExtractedOrderings[0].Expression, Is.AssignableTo(typeof(MemberExpression)));
       Assert.That(((MemberExpression) fromExpressionInfo.ExtractedOrderings[0].Expression).Expression, Is.TypeOf(typeof(SqlTableReferenceExpression)));
       Assert.That(
-          ((SqlTableReferenceExpression) ((MemberExpression) fromExpressionInfo.ExtractedOrderings[0].Expression).Expression).SqlTable, Is.TypeOf(typeof (SqlTable)));
+          ((SqlTableReferenceExpression) ((MemberExpression) fromExpressionInfo.ExtractedOrderings[0].Expression).Expression).SqlTable, Is.TypeOf(typeof(SqlTable)));
       Assert.That(
-          ((SqlTable) ((SqlTableReferenceExpression) ((MemberExpression) fromExpressionInfo.ExtractedOrderings[0].Expression).Expression).SqlTable).TableInfo, Is.TypeOf(typeof (ResolvedSubStatementTableInfo)));
+          ((SqlTable) ((SqlTableReferenceExpression) ((MemberExpression) fromExpressionInfo.ExtractedOrderings[0].Expression).Expression).SqlTable).TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
       var resolvedSubStatementtableInfo =
          (ResolvedSubStatementTableInfo) ((SqlTable) ((SqlTableReferenceExpression) ((MemberExpression) fromExpressionInfo.ExtractedOrderings[0].Expression).Expression).SqlTable).TableInfo;
       Assert.That(resolvedSubStatementtableInfo.SqlStatement.SelectProjection, Is.SameAs(fakeSelectExpression));
       Assert.That(resolvedSubStatementtableInfo.SqlStatement.Orderings.Count, Is.EqualTo(0));
       Assert.That(((MemberExpression) fromExpressionInfo.ExtractedOrderings[0].Expression).Member, Is.EqualTo(typeof(KeyValuePair<,>).MakeGenericType(typeof(string), typeof(int)).GetProperty("Value")));
-      Assert.That(fromExpressionInfo.ItemSelector, Is.AssignableTo(typeof (MemberExpression)));
+      Assert.That(fromExpressionInfo.ItemSelector, Is.AssignableTo(typeof(MemberExpression)));
       Assert.That(((MemberExpression) fromExpressionInfo.ItemSelector).Expression, Is.TypeOf(typeof(SqlTableReferenceExpression)));
-      Assert.That(((SqlTableReferenceExpression) ((MemberExpression) fromExpressionInfo.ItemSelector).Expression).SqlTable, Is.TypeOf(typeof (SqlTable)));
+      Assert.That(((SqlTableReferenceExpression) ((MemberExpression) fromExpressionInfo.ItemSelector).Expression).SqlTable, Is.TypeOf(typeof(SqlTable)));
       Assert.That(
-          ((SqlTable) ((SqlTableReferenceExpression) ((MemberExpression) fromExpressionInfo.ItemSelector).Expression).SqlTable).TableInfo, Is.TypeOf(typeof (ResolvedSubStatementTableInfo)));
-      Assert.That(((MemberExpression) fromExpressionInfo.ItemSelector).Member, Is.EqualTo(typeof (KeyValuePair<,>).MakeGenericType(typeof (string), typeof (int)).GetProperty("Key")));
+          ((SqlTable) ((SqlTableReferenceExpression) ((MemberExpression) fromExpressionInfo.ItemSelector).Expression).SqlTable).TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
+      Assert.That(((MemberExpression) fromExpressionInfo.ItemSelector).Member, Is.EqualTo(typeof(KeyValuePair<,>).MakeGenericType(typeof(string), typeof(int)).GetProperty("Key")));
     }
 
     [Test]
     public void VisitQuerySourceReferenceExpression_WithOrderings_AndDoNotExtractOrdingsPolicy ()
     {
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook));
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook));
       var sqlTableReferenceExpression = new SqlTableReferenceExpression(sqlTable);
-      var selectProjection = new NamedExpression("test", Expression.MakeMemberAccess(sqlTableReferenceExpression, typeof (Cook).GetProperty("Name")));
-      var orderingExpression = Expression.MakeMemberAccess(sqlTableReferenceExpression, typeof (Cook).GetProperty("ID"));
+      var selectProjection = new NamedExpression("test", Expression.MakeMemberAccess(sqlTableReferenceExpression, typeof(Cook).GetProperty("Name")));
+      var orderingExpression = Expression.MakeMemberAccess(sqlTableReferenceExpression, typeof(Cook).GetProperty("ID"));
       var sqlStatement = new SqlStatementBuilder
                          {
-                             DataInfo = new StreamedSequenceInfo(typeof (DateTime[]), Expression.Constant(new DateTime(2000, 1, 1))),
+                             DataInfo = new StreamedSequenceInfo(typeof(DateTime[]), Expression.Constant(new DateTime(2000, 1, 1))),
                              SelectProjection = selectProjection,
                              SqlTables = { sqlTable },
                              Orderings =
@@ -500,11 +500,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           
       var joinClause = new JoinClause(
           "x",
-          typeof (Cook[]),
+          typeof(Cook[]),
           innerSequenceExpression,
           Expression.Constant(new Cook()),
           Expression.Constant(new Cook()));
-      var groupJoinClause = new GroupJoinClause("g", typeof (Cook[]), joinClause);
+      var groupJoinClause = new GroupJoinClause("g", typeof(Cook[]), joinClause);
       var querySourceReferenceExpression = new QuerySourceReferenceExpression(groupJoinClause);
 
       _stageMock

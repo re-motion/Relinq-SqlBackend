@@ -32,7 +32,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
     public static readonly MethodInfo[] SupportedMethods =
         new[]
         {
-           MethodCallTransformerUtility.GetStaticMethod(typeof (string), "IsNullOrEmpty", new[]{typeof(string)})
+           MethodCallTransformerUtility.GetStaticMethod(typeof(string), "IsNullOrEmpty", new[]{typeof(string)})
         };
 
     public Expression Transform (MethodCallExpression methodCallExpression)

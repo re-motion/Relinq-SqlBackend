@@ -76,7 +76,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [Test]
     public void ToString_Resolved ()
     {
-      var resolvedJoinInfo = new ResolvedJoinInfo(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), Expression.Constant(true));
+      var resolvedJoinInfo = new ResolvedJoinInfo(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), Expression.Constant(true));
       var expression = new JoinConditionExpression(new SqlJoinedTable(resolvedJoinInfo, JoinSemantics.Left));
 
       var result = expression.ToString();

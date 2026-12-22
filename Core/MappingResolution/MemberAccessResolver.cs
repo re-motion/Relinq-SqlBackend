@@ -175,7 +175,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       // Otherwise, we just ask the _mappingResolver to resolve this member for us.
 
       var type = ReflectionUtility.GetMemberReturnType(_memberInfo);
-      if (typeof (IEnumerable).IsAssignableFrom(type) && type != typeof (string))
+      if (typeof(IEnumerable).IsAssignableFrom(type) && type != typeof(string))
       {
         Assertion.DebugAssert(_memberInfo.DeclaringType != null, "Global members not supported.");
         var message = string.Format(

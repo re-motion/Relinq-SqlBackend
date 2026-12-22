@@ -38,7 +38,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [Test]
     public void Initialization ()
     {
-      Assert.That(_joinInfo.ItemType, Is.EqualTo(typeof (Cook)));  
+      Assert.That(_joinInfo.ItemType, Is.EqualTo(typeof(Cook)));  
     }
 
     [Test]

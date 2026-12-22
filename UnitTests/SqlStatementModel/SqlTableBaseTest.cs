@@ -28,7 +28,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [Test]
     public void GetOrAddJoin_NewEntry ()
     {
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook));
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook));
       var unresolvedJoinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_CookSubstitution();
 
       var joinedTable = sqlTable.GetOrAddLeftJoin(unresolvedJoinInfo, unresolvedJoinInfo.MemberInfo);
@@ -39,8 +39,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [Test]
     public void GetOrAddJoin_GetEntry_Twice ()
     {
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook));
-      var memberInfo = typeof (Cook).GetProperty("FirstName");
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook));
+      var memberInfo = typeof(Cook).GetProperty("FirstName");
       var unresolvedJoinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_CookSubstitution();
 
       var joinedTable1 = sqlTable.GetOrAddLeftJoin(unresolvedJoinInfo, memberInfo);

@@ -34,7 +34,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests
       var deserializedException = Serializer.SerializeAndDeserialize(exception);
 
       Assert.That(deserializedException.Message, Is.EqualTo("message"));
-      Assert.That(deserializedException.InnerException, Is.InstanceOf(typeof (Exception)));
+      Assert.That(deserializedException.InnerException, Is.InstanceOf(typeof(Exception)));
       Assert.That(deserializedException.InnerException.Message, Is.EqualTo("inner"));
     }
   }

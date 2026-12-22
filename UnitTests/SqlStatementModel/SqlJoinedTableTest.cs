@@ -78,7 +78,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     {
       var oldJoinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook();
       var sqlJoinedTable = new SqlJoinedTable(oldJoinInfo, JoinSemantics.Left);
-      var fakeResult = new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c");
+      var fakeResult = new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c");
 
       var visitorMock = new Mock<ITableInfoVisitor>();
       visitorMock
@@ -107,7 +107,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     {
       var joinedTable = new SqlJoinedTable(SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook(), JoinSemantics.Left);
       var joinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook();
-      var memberInfo = typeof (Kitchen).GetProperty("Cook");
+      var memberInfo = typeof(Kitchen).GetProperty("Cook");
       joinedTable.GetOrAddLeftJoin(joinInfo, memberInfo);
 
       var result = joinedTable.ToString();

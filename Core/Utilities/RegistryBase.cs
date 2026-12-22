@@ -30,8 +30,8 @@ namespace Remotion.Linq.SqlBackend.Utilities
   {
     public static TRegistry CreateDefault ()
     {
-      var defaultItemTypes = from t in typeof (TRegistry).Assembly.GetTypes() 
-                             where typeof (TItem).IsAssignableFrom(t) && !t.IsAbstract
+      var defaultItemTypes = from t in typeof(TRegistry).Assembly.GetTypes() 
+                             where typeof(TItem).IsAssignableFrom(t) && !t.IsAbstract
                              select t;
 
       var registry = new TRegistry();

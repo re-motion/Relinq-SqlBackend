@@ -386,16 +386,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void NestedSelectProjection_MemberAccess_ToANewExpression_WithMemberNotInitialized ()
     {
-      var mainFromClause = new MainFromClause("k", typeof (Kitchen), Expression.Constant(Kitchens));
+      var mainFromClause = new MainFromClause("k", typeof(Kitchen), Expression.Constant(Kitchens));
       var querySourceReferenceExpression = new QuerySourceReferenceExpression(mainFromClause);
-      var constructorInfo = TypeForNewExpression.GetConstructor(typeof (int), typeof (int));
+      var constructorInfo = TypeForNewExpression.GetConstructor(typeof(int), typeof(int));
       Trace.Assert(constructorInfo != null);
       var newExpression = Expression.New(
           constructorInfo,
-          new[] { MemberExpression.MakeMemberAccess(querySourceReferenceExpression, typeof (Kitchen).GetProperty("ID")),
-                  MemberExpression.MakeMemberAccess(querySourceReferenceExpression, typeof (Kitchen).GetProperty("RoomNumber")) },
-          new MemberInfo[] { typeof (TypeForNewExpression).GetProperty("A"), typeof (TypeForNewExpression).GetProperty("B") });
-      var selectClause = new SelectClause(MemberExpression.MakeMemberAccess(newExpression, typeof (TypeForNewExpression).GetField("C")));
+          new[] { MemberExpression.MakeMemberAccess(querySourceReferenceExpression, typeof(Kitchen).GetProperty("ID")),
+                  MemberExpression.MakeMemberAccess(querySourceReferenceExpression, typeof(Kitchen).GetProperty("RoomNumber")) },
+          new MemberInfo[] { typeof(TypeForNewExpression).GetProperty("A"), typeof(TypeForNewExpression).GetProperty("B") });
+      var selectClause = new SelectClause(MemberExpression.MakeMemberAccess(newExpression, typeof(TypeForNewExpression).GetField("C")));
       var queryModel = new QueryModel(mainFromClause, selectClause);
       Assert.That(
           () => CheckQuery(queryModel, ""),

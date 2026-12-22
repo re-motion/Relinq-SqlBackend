@@ -26,7 +26,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
   public class TestChoiceResultOperator : ChoiceResultOperatorBase
   {
     public TestChoiceResultOperator (bool returnDefaultWhenEmpty)
-        : base (returnDefaultWhenEmpty)
+        : base(returnDefaultWhenEmpty)
     {
     }
 

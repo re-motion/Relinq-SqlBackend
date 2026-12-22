@@ -48,7 +48,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _resultOperator = new TestChoiceResultOperator(false);
       _statementBuilder = new SqlStatementBuilder();
       _statementBuilder.SelectProjection = Expression.Constant("select");
-      _statementBuilder.DataInfo = new StreamedSequenceInfo(typeof (Cook[]), Expression.Constant(new Cook()));
+      _statementBuilder.DataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook()));
       _generator = new UniqueIdentifierGenerator();
       _stageMock = new Mock<ISqlPreparationStage>();
       _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
@@ -288,11 +288,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     [Test]
     public void UpdateDataInfo ()
     {
-      var streamDataInfo = new StreamedSequenceInfo(typeof (Cook[]), Expression.Constant(new Cook()));
+      var streamDataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook()));
 
       _handler.UpdateDataInfo(_resultOperator, _statementBuilder, streamDataInfo);
 
-      Assert.That(_statementBuilder.DataInfo, Is.TypeOf(typeof (StreamedSingleValueInfo)));
+      Assert.That(_statementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSingleValueInfo)));
     }
 
     private FromExpressionInfo CreateFakeFromExpressionInfo (Ordering[] extractedOrderings)

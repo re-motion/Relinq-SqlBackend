@@ -38,7 +38,7 @@ namespace Remotion.Linq.SqlBackend.Development.UnitTesting
     }
 
     private SqlExpressionTreeComparer (string expectedInitial, string actualInitial)
-        : base (expectedInitial, actualInitial, typeof (SqlCaseExpression.CaseWhenPair))
+        : base(expectedInitial, actualInitial, typeof(SqlCaseExpression.CaseWhenPair))
     {
     }
   }

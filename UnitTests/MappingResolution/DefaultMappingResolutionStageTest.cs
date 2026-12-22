@@ -50,9 +50,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _resolverMock = new Mock<IMappingResolver>();
       _uniqueIdentifierGenerator = new UniqueIdentifierGenerator();
 
-      _unresolvedTableInfo = SqlStatementModelObjectMother.CreateUnresolvedTableInfo(typeof (Cook));
+      _unresolvedTableInfo = SqlStatementModelObjectMother.CreateUnresolvedTableInfo(typeof(Cook));
       _sqlTable = SqlStatementModelObjectMother.CreateSqlTable(_unresolvedTableInfo);
-      _fakeResolvedSimpleTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo(typeof (Cook));
+      _fakeResolvedSimpleTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo(typeof(Cook));
 
       _stage = new DefaultMappingResolutionStage(_resolverMock.Object, _uniqueIdentifierGenerator);
 
@@ -79,7 +79,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       _resolverMock.Verify();
 
-      Assert.That(result, Is.TypeOf(typeof (ConstantExpression)));
+      Assert.That(result, Is.TypeOf(typeof(ConstantExpression)));
       Assert.That(((ConstantExpression) result).Value, Is.EqualTo(0));
     }
 
@@ -98,7 +98,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var result = _stage.ResolveSelectExpression(expression, sqlStatementBuilder, _mappingResolutionContext);
 
       _resolverMock.Verify();
-      var expectedDataInfo = new StreamedSequenceInfo(typeof (IEnumerable<>).MakeGenericType(sqlStatement.DataInfo.DataType), sqlStatement.SelectProjection);
+      var expectedDataInfo = new StreamedSequenceInfo(typeof(IEnumerable<>).MakeGenericType(sqlStatement.DataInfo.DataType), sqlStatement.SelectProjection);
       var expectedSqlStatement = new SqlStatementBuilder(sqlStatement) { DataInfo = expectedDataInfo }.GetSqlStatement();
 
       Assert.That(sqlStatementBuilder.SqlTables.Count, Is.EqualTo(1));
@@ -188,7 +188,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       _resolverMock.Verify();
 
-      Assert.That(result, Is.TypeOf(typeof (ConstantExpression)));
+      Assert.That(result, Is.TypeOf(typeof(ConstantExpression)));
       Assert.That(((ConstantExpression) result).Value, Is.EqualTo(0));
     }
 
@@ -211,7 +211,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       _resolverMock.Verify();
 
-      Assert.That(result, Is.TypeOf(typeof (ConstantExpression)));
+      Assert.That(result, Is.TypeOf(typeof(ConstantExpression)));
       Assert.That(((ConstantExpression) result).Value, Is.EqualTo(0));
     }
 
@@ -234,14 +234,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       _resolverMock.Verify();
 
-      Assert.That(result, Is.TypeOf(typeof (ConstantExpression)));
+      Assert.That(result, Is.TypeOf(typeof(ConstantExpression)));
       Assert.That(((ConstantExpression) result).Value, Is.EqualTo(0));
     }
 
     [Test]
     public void ResolveTableInfo ()
     {
-      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook));
+      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook));
       var fakeResolvedSubStatementTableInfo = new ResolvedSubStatementTableInfo("c", sqlStatement);
 
       _resolverMock
@@ -260,7 +260,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var joinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook();
 
-      var fakeResolvedJoinInfo = SqlStatementModelObjectMother.CreateResolvedJoinInfo(typeof (Cook));
+      var fakeResolvedJoinInfo = SqlStatementModelObjectMother.CreateResolvedJoinInfo(typeof(Cook));
 
       _resolverMock
           .Setup(mock => mock.ResolveJoinInfo(joinInfo, _uniqueIdentifierGenerator))
@@ -299,10 +299,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveSqlStatement ()
     {
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable_WithUnresolvedTableInfo(typeof (Cook));
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable_WithUnresolvedTableInfo(typeof(Cook));
       var tableReferenceExpression = new SqlTableReferenceExpression(new SqlTable(_fakeResolvedSimpleTableInfo, JoinSemantics.Inner));
       var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement(tableReferenceExpression, new[] { sqlTable});
-      var fakeEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var fakeEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
 
       _resolverMock
           .Setup(mock => mock.ResolveTableInfo((UnresolvedTableInfo) ((SqlTable) sqlStatement.SqlTables[0]).TableInfo, _uniqueIdentifierGenerator))
@@ -323,8 +323,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveTableReferenceExpression ()
     {
-      var expression = new SqlTableReferenceExpression(SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo(typeof (Cook)));
-      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var expression = new SqlTableReferenceExpression(SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo(typeof(Cook)));
+      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
 
       _resolverMock
           .Setup(mock => mock.ResolveSimpleTableInfo(expression.SqlTable.GetResolvedTableInfo(), _uniqueIdentifierGenerator))
@@ -340,9 +340,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void ResolveCollectionSourceExpression ()
     {
       var constantExpression = Expression.Constant(new Cook());
-      var expression = Expression.MakeMemberAccess(constantExpression, typeof (Cook).GetProperty("FirstName"));
-      var sqlColumnExpression = new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false);
-      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var expression = Expression.MakeMemberAccess(constantExpression, typeof(Cook).GetProperty("FirstName"));
+      var sqlColumnExpression = new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false);
+      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
 
       _resolverMock
           .Setup(mock => mock.ResolveConstantExpression(constantExpression))
@@ -363,14 +363,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveEntityRefMemberExpression ()
     {
-      var kitchenCookMember = typeof (Kitchen).GetProperty("Cook");
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Kitchen));
+      var kitchenCookMember = typeof(Kitchen).GetProperty("Cook");
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Kitchen));
       var entityRefMemberExpression = new SqlEntityRefMemberExpression(entityExpression, kitchenCookMember);
       var unresolvedJoinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook();
-      var fakeJoinInfo = SqlStatementModelObjectMother.CreateResolvedJoinInfo(typeof (Cook));
-      _mappingResolutionContext.AddSqlEntityMapping(entityExpression, SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook)));
+      var fakeJoinInfo = SqlStatementModelObjectMother.CreateResolvedJoinInfo(typeof(Cook));
+      _mappingResolutionContext.AddSqlEntityMapping(entityExpression, SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook)));
 
-      var fakeEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var fakeEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
 
       _resolverMock
           .Setup(mock => mock.ResolveJoinInfo(It.Is<UnresolvedJoinInfo>(joinInfo => joinInfo.MemberInfo == kitchenCookMember), It.IsAny<UniqueIdentifierGenerator>()))
@@ -395,8 +395,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess ()
     {
-      var sourceExpression = new SqlColumnDefinitionExpression(typeof (Cook), "c", "Substitution", false);
-      var memberInfo = typeof (Cook).GetProperty("Name");
+      var sourceExpression = new SqlColumnDefinitionExpression(typeof(Cook), "c", "Substitution", false);
+      var memberInfo = typeof(Cook).GetProperty("Name");
       var fakeResolvedExpression = new SqlLiteralExpression("Hugo");
 
       _resolverMock
@@ -447,7 +447,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ApplySetOperationReconciliationContext_NotRequiringReconciliation_ReturnsSameEntity ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       var reconciliationContextMock = new Mock<ISetOperationReconciliationContext>(MockBehavior.Strict);
       reconciliationContextMock
           .Setup(mock => mock.IsReconciliationRequired(entityExpression))
@@ -463,11 +463,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ApplySetOperationReconciliationContext_RequiringReconciliation_PlacesColumnsAtReconciledIndices ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), owningTableAlias: "c0");
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), owningTableAlias: "c0");
       var columns = new[]
                         {
-                            SqlStatementModelObjectMother.CreateSqlColumn(typeof (int), "c0", "Padding0"),
-                            SqlStatementModelObjectMother.CreateSqlColumn(typeof (int), "c0", "Padding1"),
+                            SqlStatementModelObjectMother.CreateSqlColumn(typeof(int), "c0", "Padding0"),
+                            SqlStatementModelObjectMother.CreateSqlColumn(typeof(int), "c0", "Padding1"),
                         };
 
       var reconciliationContextMock = new Mock<ISetOperationReconciliationContext>(MockBehavior.Strict);
@@ -493,7 +493,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var result = _stage.ApplyContext(Expression.Constant(false), SqlExpressionContext.PredicateRequired, _mappingResolutionContext);
 
-      Assert.That(result, Is.AssignableTo(typeof (BinaryExpression)));
+      Assert.That(result, Is.AssignableTo(typeof(BinaryExpression)));
       Assert.That(((ConstantExpression) ((BinaryExpression) result).Left).Value, Is.EqualTo(0));
       Assert.That(((SqlLiteralExpression) ((BinaryExpression) result).Right).Value, Is.EqualTo(1));
     }
@@ -509,23 +509,23 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var result = _stage.ApplySelectionContext(sqlStatement, SqlExpressionContext.SingleValueRequired, _mappingResolutionContext);
 
       Assert.That(result, Is.Not.SameAs(sqlStatement));
-      Assert.That(result.SelectProjection, Is.TypeOf(typeof (SqlConvertedBooleanExpression)));
+      Assert.That(result.SelectProjection, Is.TypeOf(typeof(SqlConvertedBooleanExpression)));
     }
 
     [Test]
     public void ApplyContext_TableInfo ()
     {
-      var sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook)))
+      var sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook)))
                          {
                              SelectProjection = Expression.Constant(true),
-                             DataInfo = new StreamedSequenceInfo(typeof (Cook[]), Expression.Constant(new Cook()))
+                             DataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook()))
                          }.GetSqlStatement();
       var tableInfo = new ResolvedSubStatementTableInfo("c", sqlStatement);
 
       var result = _stage.ApplyContext(tableInfo, SqlExpressionContext.ValueRequired, _mappingResolutionContext);
 
       Assert.That(result, Is.Not.SameAs(tableInfo));
-      Assert.That(((ResolvedSubStatementTableInfo) result).SqlStatement.SelectProjection, Is.TypeOf(typeof (SqlConvertedBooleanExpression)));
+      Assert.That(((ResolvedSubStatementTableInfo) result).SqlStatement.SelectProjection, Is.TypeOf(typeof(SqlConvertedBooleanExpression)));
       Assert.That(
           ((ConstantExpression) ((SqlConvertedBooleanExpression) ((ResolvedSubStatementTableInfo) result).SqlStatement.SelectProjection).Expression).
               Value,
@@ -535,10 +535,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ApplyContext_JoinInfo ()
     {
-      var sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook)))
+      var sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook)))
                          {
                              SelectProjection = Expression.Constant(true),
-                             DataInfo = new StreamedSequenceInfo(typeof (Cook[]), Expression.Constant(new Cook()))
+                             DataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook()))
                          }.GetSqlStatement();
       var tableInfo = new ResolvedSubStatementTableInfo("c", sqlStatement);
       var joinInfo = new ResolvedJoinInfo(tableInfo, Expression.Equal(new SqlLiteralExpression(1), new SqlLiteralExpression(1)));
@@ -548,7 +548,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       Assert.That(result, Is.Not.SameAs(joinInfo));
       Assert.That(
           ((ResolvedSubStatementTableInfo) ((ResolvedJoinInfo) result).ForeignTableInfo).SqlStatement.SelectProjection,
-          Is.TypeOf(typeof (SqlConvertedBooleanExpression)));
+          Is.TypeOf(typeof(SqlConvertedBooleanExpression)));
       Assert.That(
           ((ConstantExpression)
            ((SqlConvertedBooleanExpression) ((ResolvedSubStatementTableInfo) ((ResolvedJoinInfo) result).ForeignTableInfo).SqlStatement.SelectProjection)

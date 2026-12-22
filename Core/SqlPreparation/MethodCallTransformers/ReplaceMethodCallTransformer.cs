@@ -32,7 +32,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
     public static readonly MethodInfo[] SupportedMethods =
         new[]
         {
-           MethodCallTransformerUtility.GetInstanceMethod(typeof (string), "Replace", typeof (string), typeof (string))
+           MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "Replace", typeof(string), typeof(string))
          };
 
     public Expression Transform (MethodCallExpression methodCallExpression)

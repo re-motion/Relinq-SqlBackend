@@ -36,15 +36,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [SetUp]
     public void SetUp ()
     {
-      _memberInfo = typeof (Cook).GetProperty("Substitution");
-      _entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), null, "c");
+      _memberInfo = typeof(Cook).GetProperty("Substitution");
+      _entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), null, "c");
       _expression = new SqlEntityRefMemberExpression(_entityExpression, _memberInfo);
     }
 
     [Test]
     public void Initialization_TypeInferredFromMemberType ()
     {
-      Assert.That(_expression.Type, Is.SameAs(typeof (Cook)));
+      Assert.That(_expression.Type, Is.SameAs(typeof(Cook)));
     }
 
     [Test]

@@ -49,8 +49,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess_OnEntity ()
     {
-      var memberInfo = typeof (Cook).GetProperty("Substitution");
-      var sqlEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var memberInfo = typeof(Cook).GetProperty("Substitution");
+      var sqlEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       var fakeResult = Expression.Constant(0);
 
       _resolverMock
@@ -67,8 +67,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess_OnEntity_WithCollectionMember ()
     {
-      var memberInfo = typeof (Cook).GetProperty("Courses");
-      var sqlEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), null, "c");
+      var memberInfo = typeof(Cook).GetProperty("Courses");
+      var sqlEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), null, "c");
       Assert.That(
           () => MemberAccessResolver.ResolveMemberAccess(sqlEntityExpression, memberInfo, _resolverMock.Object, _stageMock.Object, _mappingResolutionContext),
           Throws.InstanceOf<NotSupportedException>()
@@ -79,14 +79,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess_OnEntityRefMemberExpression_NoOptimization ()
     {
-      var memberInfo = typeof (Cook).GetProperty("Substitution");
+      var memberInfo = typeof(Cook).GetProperty("Substitution");
       var entityRefMemberExpression = SqlStatementModelObjectMother.CreateSqlEntityRefMemberExpression();
 
       _resolverMock
           .Setup(mock => mock.TryResolveOptimizedMemberExpression(entityRefMemberExpression, memberInfo))
           .Returns((Expression) null);
 
-      var fakeEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var fakeEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       _stageMock
           .Setup(
               mock => mock.ResolveEntityRefMemberExpression(
@@ -115,7 +115,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess_OnEntityRefMemberExpression_WithSuccessfulOptimization ()
     {
-      var memberInfo = typeof (Cook).GetProperty("Substitution");
+      var memberInfo = typeof(Cook).GetProperty("Substitution");
       var entityRefMemberExpression = SqlStatementModelObjectMother.CreateSqlEntityRefMemberExpression();
 
       var fakeResolvedExpression = ExpressionHelper.CreateExpression();
@@ -140,9 +140,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess_OnUnaryExpression_Convert ()
     {
-      var operand = new SqlColumnDefinitionExpression(typeof (Cook), "c", "ID", false);
-      var convertExpression = Expression.Convert(Expression.Convert(operand, typeof (Chef)), typeof (Chef));
-      var memberInfo = typeof (Chef).GetProperty("LetterOfRecommendation");
+      var operand = new SqlColumnDefinitionExpression(typeof(Cook), "c", "ID", false);
+      var convertExpression = Expression.Convert(Expression.Convert(operand, typeof(Chef)), typeof(Chef));
+      var memberInfo = typeof(Chef).GetProperty("LetterOfRecommendation");
       var fakeResult = Expression.Constant(0);
 
       _resolverMock
@@ -159,9 +159,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess_OnUnaryExpression_NotConvert ()
     {
-      var operand = new SqlColumnDefinitionExpression(typeof (int), "c", "ID", false);
+      var operand = new SqlColumnDefinitionExpression(typeof(int), "c", "ID", false);
       var convertExpression = Expression.Negate(operand);
-      var memberInfo = typeof (Chef).GetProperty("LetterOfRecommendation");
+      var memberInfo = typeof(Chef).GetProperty("LetterOfRecommendation");
       Assert.That(
           () => MemberAccessResolver.ResolveMemberAccess(convertExpression, memberInfo, _resolverMock.Object, _stageMock.Object, _mappingResolutionContext),
           Throws.InstanceOf<NotSupportedException>()
@@ -173,9 +173,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess_OnNamedExpression ()
     {
-      var operand = new SqlColumnDefinitionExpression(typeof (Cook), "c", "ID", false);
+      var operand = new SqlColumnDefinitionExpression(typeof(Cook), "c", "ID", false);
       var namedExpression = new NamedExpression("two", new NamedExpression("one", operand));
-      var memberInfo = typeof (Cook).GetProperty("FirstName");
+      var memberInfo = typeof(Cook).GetProperty("FirstName");
      
       var fakeResult = Expression.Constant(0);
 
@@ -193,13 +193,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess_OnNestedNamedConvertExpressions ()
     {
-      var operand = new SqlColumnDefinitionExpression(typeof (Cook), "c", "ID", false);
+      var operand = new SqlColumnDefinitionExpression(typeof(Cook), "c", "ID", false);
       var innerMostNamedExpression = new NamedExpression("inner", operand);
-      var innerConvertExpression = Expression.Convert(innerMostNamedExpression, typeof (Chef));
+      var innerConvertExpression = Expression.Convert(innerMostNamedExpression, typeof(Chef));
       var outerNamedExpression = new NamedExpression("outer", innerConvertExpression);
-      var outerMostConvertExpression = Expression.Convert(outerNamedExpression, typeof (Cook));
+      var outerMostConvertExpression = Expression.Convert(outerNamedExpression, typeof(Cook));
 
-      var memberInfo = typeof (Cook).GetProperty("FirstName");
+      var memberInfo = typeof(Cook).GetProperty("FirstName");
 
       var fakeResult = Expression.Constant("empty");
 
@@ -217,7 +217,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess_MemberAppliedToConstant ()
     {
-      var memberInfo = typeof (Cook).GetProperty("Substitution");
+      var memberInfo = typeof(Cook).GetProperty("Substitution");
       var expression = Expression.Constant(new Cook());
       var fakeResult = Expression.Constant(0);
 
@@ -233,9 +233,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess_OnColumnExpression ()
     {
-      var memberInfo = typeof (Cook).GetProperty("Substitution");
+      var memberInfo = typeof(Cook).GetProperty("Substitution");
       var constantExpression = Expression.Constant("test");
-      var columnExpression = new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false);
+      var columnExpression = new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false);
 
       _resolverMock
           .Setup(mock => mock.ResolveMemberExpression(columnExpression, memberInfo))
@@ -252,7 +252,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void ResolveMemberAccess_OnGroupingSelectExpression ()
     {
       var expression = SqlStatementModelObjectMother.CreateSqlGroupingSelectExpression();
-      var memberInfo = typeof (IGrouping<string, string>).GetProperty("Key");
+      var memberInfo = typeof(IGrouping<string, string>).GetProperty("Key");
 
       var result = MemberAccessResolver.ResolveMemberAccess(expression, memberInfo, _resolverMock.Object, _stageMock.Object, _mappingResolutionContext);
 
@@ -265,7 +265,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var expression = new SqlGroupingSelectExpression(
           new NamedExpression("k", Expression.Constant("key")), 
           new NamedExpression("e", Expression.Constant("element")));
-      var memberInfo = typeof (IGrouping<string, string>).GetProperty("Key");
+      var memberInfo = typeof(IGrouping<string, string>).GetProperty("Key");
 
       var result = MemberAccessResolver.ResolveMemberAccess(expression, memberInfo, _resolverMock.Object, _stageMock.Object, _mappingResolutionContext);
 
@@ -275,15 +275,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess_OnNewExpression_PropertyInfo ()
     {
-      var constructorInfo = TypeForNewExpression.GetConstructor(typeof (int), typeof (int));
+      var constructorInfo = TypeForNewExpression.GetConstructor(typeof(int), typeof(int));
       var newExpression = Expression.New(
           constructorInfo,
           new[] { new NamedExpression("value", new SqlLiteralExpression(1)), new NamedExpression("value", new SqlLiteralExpression(2)) },
-          typeof (TypeForNewExpression).GetMethod("get_A"), typeof (TypeForNewExpression).GetMethod("get_B"));
+          typeof(TypeForNewExpression).GetMethod("get_A"), typeof(TypeForNewExpression).GetMethod("get_B"));
 
       var result = MemberAccessResolver.ResolveMemberAccess(
           newExpression, 
-          typeof (TypeForNewExpression).GetProperty("B"), 
+          typeof(TypeForNewExpression).GetProperty("B"), 
           _resolverMock.Object, 
           _stageMock.Object,
           _mappingResolutionContext);
@@ -294,15 +294,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess_OnNewExpression_FieldInfo ()
     {
-      var constructorInfo = TypeForNewExpression.GetConstructor(typeof (int), typeof (int));
+      var constructorInfo = TypeForNewExpression.GetConstructor(typeof(int), typeof(int));
       var newExpression = Expression.New(
           constructorInfo,
           new[] { new NamedExpression("value", new SqlLiteralExpression(1)), new NamedExpression("value", new SqlLiteralExpression(2)) },
-          typeof (TypeForNewExpression).GetField("C"), typeof (TypeForNewExpression).GetMethod("get_B"));
+          typeof(TypeForNewExpression).GetField("C"), typeof(TypeForNewExpression).GetMethod("get_B"));
 
       var result = MemberAccessResolver.ResolveMemberAccess(
           newExpression,
-          typeof (TypeForNewExpression).GetField("C"),
+          typeof(TypeForNewExpression).GetField("C"),
           _resolverMock.Object,
           _stageMock.Object,
           _mappingResolutionContext);
@@ -313,14 +313,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess_OnNewExpression_NoMembers ()
     {
-      var constructorInfo = TypeForNewExpression.GetConstructor(typeof (int), typeof (int));
+      var constructorInfo = TypeForNewExpression.GetConstructor(typeof(int), typeof(int));
       var newExpression = Expression.New(
           constructorInfo,
           new[] { new NamedExpression("value", new SqlLiteralExpression(1)), new NamedExpression("value", new SqlLiteralExpression(2)) });
       Assert.That(
           () => MemberAccessResolver.ResolveMemberAccess(
               newExpression,
-              typeof (TypeForNewExpression).GetField("C"),
+              typeof(TypeForNewExpression).GetField("C"),
               _resolverMock.Object,
               _stageMock.Object,
               _mappingResolutionContext),
@@ -333,9 +333,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess_OnUnsupportedExpression ()
     {
-      var operand = new SqlColumnDefinitionExpression(typeof (int), "c", "ID", false);
+      var operand = new SqlColumnDefinitionExpression(typeof(int), "c", "ID", false);
       var convertExpression = Expression.And(operand, operand);
-      var memberInfo = typeof (Chef).GetProperty("LetterOfRecommendation");
+      var memberInfo = typeof(Chef).GetProperty("LetterOfRecommendation");
       Assert.That(
           () => MemberAccessResolver.ResolveMemberAccess(convertExpression, memberInfo, _resolverMock.Object, _stageMock.Object, _mappingResolutionContext),
           Throws.InstanceOf<NotSupportedException>()
@@ -347,8 +347,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess_OnSqlTableReferenceExpression ()
     {
-      var expression = new SqlTableReferenceExpression(SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook)));
-      var memberInfo = typeof (Cook).GetProperty("FirstName");
+      var expression = new SqlTableReferenceExpression(SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook)));
+      var memberInfo = typeof(Cook).GetProperty("FirstName");
       Assert.That(
           () => MemberAccessResolver.ResolveMemberAccess(expression, memberInfo, _resolverMock.Object, _stageMock.Object, _mappingResolutionContext),
           Throws.InstanceOf<NotSupportedException>()
@@ -360,8 +360,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveMemberAccess_OnSqlEntityConstantExpression ()
     {
-      var expression = new SqlEntityConstantExpression(typeof (Cook), new Cook(), Expression.Constant(14));
-      var memberInfo = typeof (Cook).GetProperty("FirstName");
+      var expression = new SqlEntityConstantExpression(typeof(Cook), new Cook(), Expression.Constant(14));
+      var memberInfo = typeof(Cook).GetProperty("FirstName");
       Assert.That(
           () => MemberAccessResolver.ResolveMemberAccess(expression, memberInfo, _resolverMock.Object, _stageMock.Object, _mappingResolutionContext),
           Throws.InstanceOf<NotSupportedException>()

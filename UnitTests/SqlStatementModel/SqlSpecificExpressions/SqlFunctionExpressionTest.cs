@@ -32,7 +32,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     public void SetUp ()
     {
       Expression[] args = { Expression.Constant("test"), Expression.Constant(1), Expression.Constant(2) };
-      _sqlFunctionExpression = new SqlFunctionExpression(typeof (string), "Test", args);
+      _sqlFunctionExpression = new SqlFunctionExpression(typeof(string), "Test", args);
     }
 
     [Test]

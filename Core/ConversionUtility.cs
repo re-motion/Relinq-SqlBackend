@@ -46,8 +46,8 @@ namespace Remotion.Linq.SqlBackend
           left = Expression.Convert(left, right.Type);
         else
         {
-          left = Expression.Convert(left, typeof (object));
-          right = Expression.Convert(right, typeof (object));
+          left = Expression.Convert(left, typeof(object));
+          right = Expression.Convert(right, typeof(object));
         }
       }
 

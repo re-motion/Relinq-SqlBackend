@@ -39,7 +39,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     {
       _expression1 = Expression.Constant("5");
       _expression2 = Expression.Constant("1");
-      _sqlCompositeCustomTextGeneratorExpression = new SqlCompositeCustomTextGeneratorExpression(typeof (Cook), _expression1, _expression2);
+      _sqlCompositeCustomTextGeneratorExpression = new SqlCompositeCustomTextGeneratorExpression(typeof(Cook), _expression1, _expression2);
     }
 
     [Test]

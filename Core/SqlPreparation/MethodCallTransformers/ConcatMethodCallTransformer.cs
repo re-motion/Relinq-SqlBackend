@@ -39,19 +39,19 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
   {
     public static readonly MethodInfo[] SupportedMethods = new[]
       {
-        MethodCallTransformerUtility.GetStaticMethod(typeof (string), "Concat", typeof (object)),
-        MethodCallTransformerUtility.GetStaticMethod(typeof (string), "Concat", typeof (object), typeof (object)),
-        MethodCallTransformerUtility.GetStaticMethod(typeof (string), "Concat", typeof (object), typeof (object), typeof (object)),
-        MethodCallTransformerUtility.GetStaticMethod(typeof (string), "Concat", typeof (string), typeof (string)),
-        MethodCallTransformerUtility.GetStaticMethod(typeof (string), "Concat", typeof (string), typeof (string), typeof (string)),
-        MethodCallTransformerUtility.GetStaticMethod(typeof (string), "Concat", typeof (string), typeof (string), typeof (string), typeof (string)),
-        MethodCallTransformerUtility.GetStaticMethod(typeof (string), "Concat", typeof (object[])),
-        MethodCallTransformerUtility.GetStaticMethod(typeof (string), "Concat", typeof (string[])),
-        MethodCallTransformerUtility.GetStaticMethod(typeof (string), "Concat", typeof (IEnumerable<string>)),
-        typeof (string).GetMethods().Single(mi => mi.Name == "Concat" && mi.IsGenericMethod && mi.GetGenericArguments().Length == 1)
+        MethodCallTransformerUtility.GetStaticMethod(typeof(string), "Concat", typeof(object)),
+        MethodCallTransformerUtility.GetStaticMethod(typeof(string), "Concat", typeof(object), typeof(object)),
+        MethodCallTransformerUtility.GetStaticMethod(typeof(string), "Concat", typeof(object), typeof(object), typeof(object)),
+        MethodCallTransformerUtility.GetStaticMethod(typeof(string), "Concat", typeof(string), typeof(string)),
+        MethodCallTransformerUtility.GetStaticMethod(typeof(string), "Concat", typeof(string), typeof(string), typeof(string)),
+        MethodCallTransformerUtility.GetStaticMethod(typeof(string), "Concat", typeof(string), typeof(string), typeof(string), typeof(string)),
+        MethodCallTransformerUtility.GetStaticMethod(typeof(string), "Concat", typeof(object[])),
+        MethodCallTransformerUtility.GetStaticMethod(typeof(string), "Concat", typeof(string[])),
+        MethodCallTransformerUtility.GetStaticMethod(typeof(string), "Concat", typeof(IEnumerable<string>)),
+        typeof(string).GetMethods().Single(mi => mi.Name == "Concat" && mi.IsGenericMethod && mi.GetGenericArguments().Length == 1)
       };
 
-    private static readonly MethodInfo s_standardConcatMethodInfo = typeof (string).GetMethod("Concat", new[] { typeof (string), typeof (string) });
+    private static readonly MethodInfo s_standardConcatMethodInfo = typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string) });
 
     public Expression Transform (MethodCallExpression methodCallExpression)
     {
@@ -59,15 +59,15 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
 
       var concatenatedItems = GetConcatenatedItems(methodCallExpression);
       return concatenatedItems
-          .Select(a => a.Type == typeof (string) ? a : (Expression) new SqlConvertExpression(typeof (string), a))
+          .Select(a => a.Type == typeof(string) ? a : (Expression) new SqlConvertExpression(typeof(string), a))
           .Aggregate((a1, a2) => Expression.Add(a1, a2, s_standardConcatMethodInfo));
     }
 
     private IEnumerable<Expression> GetConcatenatedItems (MethodCallExpression methodCallExpression)
     {
       if (methodCallExpression.Arguments.Count == 1
-          && (typeof (IEnumerable).IsAssignableFrom(methodCallExpression.Arguments[0].Type)
-              && methodCallExpression.Arguments[0].Type != typeof (string)))
+          && (typeof(IEnumerable).IsAssignableFrom(methodCallExpression.Arguments[0].Type)
+              && methodCallExpression.Arguments[0].Type != typeof(string)))
       {
         ConstantExpression argumentAsConstantExpression;
         NewArrayExpression argumentAsNewArrayExpression;

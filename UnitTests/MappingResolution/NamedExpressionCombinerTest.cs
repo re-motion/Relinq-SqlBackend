@@ -41,7 +41,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void SetUp ()
     {
       _context = new MappingResolutionContext();
-      _typeForNewExpressionConstructor = TypeForNewExpression.GetConstructor(typeof (int));
+      _typeForNewExpressionConstructor = TypeForNewExpression.GetConstructor(typeof(int));
       _namedExpressionCombiner = new NamedExpressionCombiner(_context);
     }
 
@@ -62,7 +62,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       var result = _namedExpressionCombiner.ProcessNames(expression);
 
-      Assert.That(result, Is.TypeOf(typeof (NamedExpression)));
+      Assert.That(result, Is.TypeOf(typeof(NamedExpression)));
       Assert.That(((NamedExpression) result).Name, Is.EqualTo("outer_inner_innermost"));
     }
 
@@ -73,7 +73,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       var result = _namedExpressionCombiner.ProcessNames(expression);
 
-      Assert.That(result, Is.TypeOf(typeof (NamedExpression)));
+      Assert.That(result, Is.TypeOf(typeof(NamedExpression)));
       Assert.That(((NamedExpression) result).Name, Is.EqualTo("outer"));
     }
 
@@ -84,14 +84,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       var result = _namedExpressionCombiner.ProcessNames(expression);
 
-      Assert.That(result, Is.TypeOf(typeof (NamedExpression)));
+      Assert.That(result, Is.TypeOf(typeof(NamedExpression)));
       Assert.That(((NamedExpression) result).Name, Is.EqualTo("inner"));
     }
 
     [Test]
     public void ProcessNames_SqlEntityExpression ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), "test2");
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), "test2");
       var namedExpression = new NamedExpression("test", entityExpression);
 
       var tableRegisteredForEntity = SqlStatementModelObjectMother.CreateSqlTable();
@@ -100,7 +100,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var result = _namedExpressionCombiner.ProcessNames(namedExpression);
 
       Assert.That(result, Is.Not.SameAs(namedExpression));
-      Assert.That(result, Is.TypeOf(typeof (SqlEntityDefinitionExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlEntityDefinitionExpression)));
       Assert.That(((SqlEntityDefinitionExpression) result).Name, Is.EqualTo("test_test2"));
       Assert.That(_context.GetSqlTableForEntityExpression((SqlEntityExpression) result), Is.SameAs(tableRegisteredForEntity));
     }
@@ -111,14 +111,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var expression = Expression.New(
           _typeForNewExpressionConstructor,
           new[] { Expression.Constant(0) },
-          (MemberInfo) typeof (TypeForNewExpression).GetProperty("A"));
+          (MemberInfo) typeof(TypeForNewExpression).GetProperty("A"));
       var namedExpression = new NamedExpression("test", expression);
 
       var result = _namedExpressionCombiner.ProcessNames(namedExpression);
 
-      Assert.That(result, Is.TypeOf(typeof (NewExpression)));
+      Assert.That(result, Is.TypeOf(typeof(NewExpression)));
       Assert.That(((NewExpression) result).Arguments.Count, Is.EqualTo(1));
-      Assert.That(((NewExpression) result).Arguments[0], Is.TypeOf(typeof (NamedExpression)));
+      Assert.That(((NewExpression) result).Arguments[0], Is.TypeOf(typeof(NamedExpression)));
       Assert.That(((NewExpression) result).Members[0].Name, Is.EqualTo("A"));
       Assert.That(((NewExpression) result).Members.Count, Is.EqualTo(1));
     }
@@ -129,13 +129,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var expression = Expression.New(
           _typeForNewExpressionConstructor,
           new[] { new NamedExpression("inner", Expression.Constant(0)) },
-          (MemberInfo) typeof (TypeForNewExpression).GetProperty("A"));
+          (MemberInfo) typeof(TypeForNewExpression).GetProperty("A"));
       var namedExpression = new NamedExpression("outer", expression);
 
       var result = _namedExpressionCombiner.ProcessNames(namedExpression);
 
-      Assert.That(result, Is.TypeOf(typeof (NewExpression)));
-      Assert.That(((NewExpression) result).Arguments[0], Is.TypeOf(typeof (NamedExpression)));
+      Assert.That(result, Is.TypeOf(typeof(NewExpression)));
+      Assert.That(((NewExpression) result).Arguments[0], Is.TypeOf(typeof(NamedExpression)));
       Assert.That(((NamedExpression) ((NewExpression) result).Arguments[0]).Name, Is.EqualTo("outer_inner"));
     }
 
@@ -147,29 +147,29 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       var result = _namedExpressionCombiner.ProcessNames(namedExpression);
 
-      Assert.That(result, Is.TypeOf(typeof (NewExpression)));
+      Assert.That(result, Is.TypeOf(typeof(NewExpression)));
       Assert.That(((NewExpression) result).Arguments.Count, Is.EqualTo(1));
-      Assert.That(((NewExpression) result).Arguments[0], Is.TypeOf(typeof (NamedExpression)));
+      Assert.That(((NewExpression) result).Arguments[0], Is.TypeOf(typeof(NamedExpression)));
       Assert.That(((NewExpression) result).Members, Is.Null);
     }
 
     [Test]
     public void ProcessNames_MethodCallExpression ()
     {
-      var instance = ExpressionHelper.CreateExpression(typeof (int));
-      var argument = ExpressionHelper.CreateExpression(typeof (string));
+      var instance = ExpressionHelper.CreateExpression(typeof(int));
+      var argument = ExpressionHelper.CreateExpression(typeof(string));
       var expression = Expression.Call(instance, MemberInfoFromExpressionUtility.GetMethod(() => 5.ToString("arg")), argument);
       var namedExpression = new NamedExpression("test", expression);
 
       var result = _namedExpressionCombiner.ProcessNames(namedExpression);
 
-      Assert.That(result, Is.AssignableTo(typeof (MethodCallExpression)));
+      Assert.That(result, Is.AssignableTo(typeof(MethodCallExpression)));
       Assert.That(((MethodCallExpression) result).Arguments.Count, Is.EqualTo(1));
-      Assert.That(((MethodCallExpression) result).Arguments[0], Is.TypeOf(typeof (NamedExpression)));
+      Assert.That(((MethodCallExpression) result).Arguments[0], Is.TypeOf(typeof(NamedExpression)));
       Assert.That(((NamedExpression) ((MethodCallExpression) result).Arguments[0]).Name, Is.EqualTo("test"));
       Assert.That(((NamedExpression) ((MethodCallExpression) result).Arguments[0]).Expression, Is.SameAs(argument));
 
-      Assert.That(((MethodCallExpression) result).Object, Is.TypeOf(typeof (NamedExpression)));
+      Assert.That(((MethodCallExpression) result).Object, Is.TypeOf(typeof(NamedExpression)));
       Assert.That(((NamedExpression) ((MethodCallExpression) result).Object).Name, Is.EqualTo("test"));
       Assert.That(((NamedExpression) ((MethodCallExpression) result).Object).Expression, Is.SameAs(instance));
     }
@@ -177,8 +177,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ProcessNames_MethodCallExpression_NamedExpressionsInsideArgumentsCombined ()
     {
-      var instance = ExpressionHelper.CreateExpression(typeof (int));
-      var argument = ExpressionHelper.CreateExpression(typeof (string));
+      var instance = ExpressionHelper.CreateExpression(typeof(int));
+      var argument = ExpressionHelper.CreateExpression(typeof(string));
       var expression = Expression.Call(
           new NamedExpression("inner", instance),
           MemberInfoFromExpressionUtility.GetMethod(() => 5.ToString("arg")),
@@ -187,14 +187,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       var result = _namedExpressionCombiner.ProcessNames(namedExpression);
 
-      Assert.That(result, Is.AssignableTo(typeof (MethodCallExpression)));
+      Assert.That(result, Is.AssignableTo(typeof(MethodCallExpression)));
       Assert.That(((MethodCallExpression) result).Arguments.Count, Is.EqualTo(1));
       
-      Assert.That(((MethodCallExpression) result).Arguments[0], Is.TypeOf(typeof (NamedExpression)));
+      Assert.That(((MethodCallExpression) result).Arguments[0], Is.TypeOf(typeof(NamedExpression)));
       Assert.That(((NamedExpression) ((MethodCallExpression) result).Arguments[0]).Name, Is.EqualTo("outer_inner"));
       Assert.That(((NamedExpression) ((MethodCallExpression) result).Arguments[0]).Expression, Is.SameAs(argument));
  
-      Assert.That(((MethodCallExpression) result).Object, Is.TypeOf(typeof (NamedExpression)));
+      Assert.That(((MethodCallExpression) result).Object, Is.TypeOf(typeof(NamedExpression)));
       Assert.That(((NamedExpression) ((MethodCallExpression) result).Object).Name, Is.EqualTo("outer_inner"));
       Assert.That(((NamedExpression) ((MethodCallExpression) result).Object).Expression, Is.SameAs(instance));
     }
@@ -202,7 +202,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ProcessNames_MethodCallExpression_NoObject ()
     {
-      var argument = ExpressionHelper.CreateExpression(typeof (string));
+      var argument = ExpressionHelper.CreateExpression(typeof(string));
       var expression = Expression.Call(
           MemberInfoFromExpressionUtility.GetMethod(() => int.Parse("arg")),
           argument);
@@ -210,7 +210,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       var result = _namedExpressionCombiner.ProcessNames(namedExpression);
 
-      Assert.That(result, Is.AssignableTo(typeof (MethodCallExpression)));
+      Assert.That(result, Is.AssignableTo(typeof(MethodCallExpression)));
       Assert.That(((MethodCallExpression) result).Arguments.Count, Is.EqualTo(1));
       Assert.That(((MethodCallExpression) result).Object, Is.Null);
     }
@@ -223,7 +223,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var aggregationExpression = new NamedExpression("a0", Expression.Constant("aggregation"));
       var groupingSelectExpression = new SqlGroupingSelectExpression(keyExpression, elementExpression, new[]{aggregationExpression});
       var expression = new NamedExpression("outer", groupingSelectExpression);
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook));
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook));
       _context.AddGroupReferenceMapping(groupingSelectExpression, sqlTable);
 
       var expectedResult = new SqlGroupingSelectExpression(
@@ -240,30 +240,30 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ProcessNames_Convert ()
     {
-      var namedExpression = new NamedExpression("outer", Expression.Convert(new NamedExpression("inner", Expression.Constant(1)), typeof (double)));
+      var namedExpression = new NamedExpression("outer", Expression.Convert(new NamedExpression("inner", Expression.Constant(1)), typeof(double)));
 
       var result = _namedExpressionCombiner.ProcessNames(namedExpression);
 
-      var expectedResult = Expression.Convert(new NamedExpression("outer_inner", Expression.Constant(1)), typeof (double));
+      var expectedResult = Expression.Convert(new NamedExpression("outer_inner", Expression.Constant(1)), typeof(double));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
     [Test]
     public void ProcessNames_Convert_WithMethod ()
     {
-      var convertMethod = typeof (Convert).GetMethod("ToDouble", new[] { typeof (int) });
+      var convertMethod = typeof(Convert).GetMethod("ToDouble", new[] { typeof(int) });
       var namedExpression = new NamedExpression(
           "outer", 
           Expression.Convert(
               new NamedExpression(
                   "inner", 
                   Expression.Constant(1)), 
-              typeof (double), 
+              typeof(double), 
               convertMethod));
 
       var result = _namedExpressionCombiner.ProcessNames(namedExpression);
 
-      var expectedResult = Expression.Convert(new NamedExpression("outer_inner", Expression.Constant(1)), typeof (double), convertMethod);
+      var expectedResult = Expression.Convert(new NamedExpression("outer_inner", Expression.Constant(1)), typeof(double), convertMethod);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
@@ -273,11 +273,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var namedExpression = new NamedExpression(
           "outer", 
           Expression.ConvertChecked(new NamedExpression("inner", Expression.Constant(1)), 
-          typeof (double)));
+          typeof(double)));
 
       var result = _namedExpressionCombiner.ProcessNames(namedExpression);
 
-      var expectedResult = Expression.ConvertChecked(new NamedExpression("outer_inner", Expression.Constant(1)), typeof (double));
+      var expectedResult = Expression.ConvertChecked(new NamedExpression("outer_inner", Expression.Constant(1)), typeof(double));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
   }

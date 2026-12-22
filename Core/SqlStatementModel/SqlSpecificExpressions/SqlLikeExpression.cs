@@ -69,7 +69,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
     private static SqlFunctionExpression Escape (Expression expression, string replacedSequence, string escapeSequence)
     {
       return new SqlFunctionExpression(
-          typeof (string),
+          typeof(string),
           "REPLACE",
           expression,
           new SqlLiteralExpression(replacedSequence),
@@ -93,7 +93,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
       else
       {
         var escapedSearchExpression = SqlLikeExpression.Escape(unescapedSearchText, @"\");
-        var concatMethod = typeof (string).GetMethod("Concat", new[] { typeof (string), typeof (string) });
+        var concatMethod = typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string) });
         var patternWithPrefix =
             !string.IsNullOrEmpty(likePrefix)
                 ? Expression.Add(new SqlLiteralExpression(likePrefix), escapedSearchExpression, concatMethod)

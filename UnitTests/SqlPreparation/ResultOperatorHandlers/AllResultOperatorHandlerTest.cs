@@ -47,7 +47,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _handler = new AllResultOperatorHandler();
       _sqlStatementBuilder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement())
       {
-        DataInfo = new StreamedSequenceInfo(typeof (Cook[]), Expression.Constant(new Cook()))
+        DataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook()))
       };
       _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
     }
@@ -86,8 +86,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       _stageMock.Verify();
 
-      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof (StreamedScalarValueInfo)));
-      Assert.That(((StreamedScalarValueInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof (Boolean)));
+      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedScalarValueInfo)));
+      Assert.That(((StreamedScalarValueInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(Boolean)));
 
       Assert.That(_sqlStatementBuilder.SelectProjection, Is.SameAs(fakePreparedSelectProjection));
     }

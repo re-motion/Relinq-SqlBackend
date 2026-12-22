@@ -32,13 +32,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void SupportedMethods ()
     {
-      Assert.That(EndsWithMethodCallTransformer.SupportedMethods.Contains(typeof (string).GetMethod("EndsWith", new[] { typeof (string)})), Is.True);
+      Assert.That(EndsWithMethodCallTransformer.SupportedMethods.Contains(typeof(string).GetMethod("EndsWith", new[] { typeof(string)})), Is.True);
     }
 
     [Test]
     public void Transform_ArgumentNotNull ()
     {
-      var method = typeof (string).GetMethod("EndsWith", new[] { typeof (string) });
+      var method = typeof(string).GetMethod("EndsWith", new[] { typeof(string) });
       var objectExpression = Expression.Constant("Test");
       var argument1 = Expression.Constant("test");
       var expression = Expression.Call(objectExpression, method, argument1);
@@ -55,7 +55,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void Transform_ArgumentIsNull ()
     {
-      var method = typeof (string).GetMethod("EndsWith", new[] { typeof (string) });
+      var method = typeof(string).GetMethod("EndsWith", new[] { typeof(string) });
       var objectExpression = Expression.Constant("Test");
       var argument1 = Expression.Constant(null, typeof(string));
       var expression = Expression.Call(objectExpression, method, argument1);
@@ -69,25 +69,25 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void Transform_ArgumentIsNotNullAndIsNoConstantValue_ ()
     {
-      var method = typeof (string).GetMethod("StartsWith", new[] { typeof (string) });
+      var method = typeof(string).GetMethod("StartsWith", new[] { typeof(string) });
       var objectExpression = Expression.Constant("Test");
-      var argument1 = Expression.MakeMemberAccess(Expression.Constant(new Cook()), typeof (Cook).GetProperty("Name"));
+      var argument1 = Expression.MakeMemberAccess(Expression.Constant(new Cook()), typeof(Cook).GetProperty("Name"));
       var expression = Expression.Call(objectExpression, method, argument1);
       var transformer = new EndsWithMethodCallTransformer();
 
       var result = transformer.Transform(expression);
 
       Expression rightExpression = new SqlFunctionExpression(
-          typeof (string),
+          typeof(string),
           "REPLACE",
           new SqlFunctionExpression(
-              typeof (string),
+              typeof(string),
               "REPLACE",
                  new SqlFunctionExpression(
-                    typeof (string),
+                    typeof(string),
                     "REPLACE",
                       new SqlFunctionExpression(
-                          typeof (string),
+                          typeof(string),
                           "REPLACE",
                           argument1,
                           new SqlLiteralExpression(@"\"),
@@ -99,7 +99,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
               new SqlLiteralExpression(@"["),
               new SqlLiteralExpression(@"\["));
       rightExpression = Expression.Add(
-          new SqlLiteralExpression("%"), rightExpression, typeof (string).GetMethod("Concat", new[] { typeof (string), typeof (string) }));
+          new SqlLiteralExpression("%"), rightExpression, typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string) }));
       var expectedResult = new SqlLikeExpression(objectExpression, rightExpression, new SqlLiteralExpression(@"\"));
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);

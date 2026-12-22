@@ -37,7 +37,7 @@ namespace JetBrains.Annotations
   {
     [UsedImplicitly]
     public UsedImplicitlyAttribute ()
-        : this (ImplicitUseKindFlags.Default, ImplicitUseTargetFlags.Default) { }
+        : this(ImplicitUseKindFlags.Default, ImplicitUseTargetFlags.Default) { }
 
     [UsedImplicitly]
     public UsedImplicitlyAttribute (ImplicitUseKindFlags useKindFlags, ImplicitUseTargetFlags targetFlags)
@@ -48,11 +48,11 @@ namespace JetBrains.Annotations
 
     [UsedImplicitly]
     public UsedImplicitlyAttribute (ImplicitUseKindFlags useKindFlags)
-        : this (useKindFlags, ImplicitUseTargetFlags.Default) { }
+        : this(useKindFlags, ImplicitUseTargetFlags.Default) { }
 
     [UsedImplicitly]
     public UsedImplicitlyAttribute (ImplicitUseTargetFlags targetFlags)
-        : this (ImplicitUseKindFlags.Default, targetFlags) { }
+        : this(ImplicitUseKindFlags.Default, targetFlags) { }
 
     [UsedImplicitly]
     public ImplicitUseKindFlags UseKindFlags { get; private set; }

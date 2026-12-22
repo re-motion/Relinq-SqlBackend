@@ -102,10 +102,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           row => row.GetValue<bool?>(new ColumnID("value", 0)),
           new CommandParameter("@1", 1));
 
-      var kitchenParameter = Expression.Parameter(typeof (Kitchen), "k");
+      var kitchenParameter = Expression.Parameter(typeof(Kitchen), "k");
       var nullablePredicate =
           Expression.Lambda<Func<Kitchen, bool?>>(
-              Expression.Equal(Expression.Property(kitchenParameter, "LastInspectionScore"), Expression.Constant(0, typeof (int?)), true, null),
+              Expression.Equal(Expression.Property(kitchenParameter, "LastInspectionScore"), Expression.Constant(0, typeof(int?)), true, null),
               kitchenParameter);
       CheckQuery(
           Kitchens.Select(nullablePredicate),
@@ -129,10 +129,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           "SELECT [t0].[ID] AS [value] FROM [KitchenTable] AS [t0] ORDER BY @1 ASC",
           new CommandParameter("@1", 1));
 
-      var kitchenParameter = Expression.Parameter(typeof (Kitchen), "k");
+      var kitchenParameter = Expression.Parameter(typeof(Kitchen), "k");
       var nullablePredicate =
           Expression.Lambda<Func<Kitchen, bool?>>(
-              Expression.Equal(Expression.Property(kitchenParameter, "LastInspectionScore"), Expression.Constant(0, typeof (int?)), true, null),
+              Expression.Equal(Expression.Property(kitchenParameter, "LastInspectionScore"), Expression.Constant(0, typeof(int?)), true, null),
               kitchenParameter);
       CheckQuery(
           Kitchens.OrderBy(nullablePredicate).Select(k => k.ID),
@@ -154,12 +154,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
          "SELECT [t0].[ID] AS [value] FROM [KitchenTable] AS [t0] WHERE (@1 = 1)",
          new CommandParameter("@1", 1));
 
-      var kitchenParameter = Expression.Parameter(typeof (Kitchen), "k");
+      var kitchenParameter = Expression.Parameter(typeof(Kitchen), "k");
       var convertedNullablePredicate =
           Expression.Lambda<Func<Kitchen, bool>>(
             Expression.Convert(
-              Expression.Equal(Expression.Property(kitchenParameter, "LastInspectionScore"), Expression.Constant(0, typeof (int?)), true, null),
-              typeof (bool)),
+              Expression.Equal(Expression.Property(kitchenParameter, "LastInspectionScore"), Expression.Constant(0, typeof(int?)), true, null),
+              typeof(bool)),
               kitchenParameter);
       CheckQuery(
          Kitchens.Where(convertedNullablePredicate).Select(k => k.ID),
@@ -170,7 +170,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void NullableBool_AndAlso_Lifted ()
     {
-      var kitchenParameter = Expression.Parameter(typeof (Kitchen), "k");
+      var kitchenParameter = Expression.Parameter(typeof(Kitchen), "k");
       var conjunction = Expression.AndAlso(
           Expression.Property(kitchenParameter, "PassedLastInspection"), Expression.Property(kitchenParameter, "PassedLastInspection"));
       Assert.That(conjunction.IsLiftedToNull, Is.True);
@@ -181,7 +181,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           + "THEN 1 WHEN NOT (([t0].[PassedLastInspection] = 1) AND ([t0].[PassedLastInspection] = 1)) "
           + "THEN 0 ELSE NULL END) AS [value] FROM [KitchenTable] AS [t0]");
 
-      var predicate = Expression.Lambda<Func<Kitchen, bool>>(Expression.Convert(conjunction, typeof (bool)), kitchenParameter);
+      var predicate = Expression.Lambda<Func<Kitchen, bool>>(Expression.Convert(conjunction, typeof(bool)), kitchenParameter);
       CheckQuery(
          Kitchens.Where(predicate).Select(k => k.ID),
          "SELECT [t0].[ID] AS [value] FROM [KitchenTable] AS [t0] WHERE (([t0].[PassedLastInspection] = 1) AND ([t0].[PassedLastInspection] = 1))");
@@ -190,7 +190,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void NullableBool_And_Lifted ()
     {
-      var kitchenParameter = Expression.Parameter(typeof (Kitchen), "k");
+      var kitchenParameter = Expression.Parameter(typeof(Kitchen), "k");
       var conjunction = Expression.And(
           Expression.Property(kitchenParameter, "PassedLastInspection"), Expression.Property(kitchenParameter, "PassedLastInspection"));
       Assert.That(conjunction.IsLiftedToNull, Is.True);
@@ -201,7 +201,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           + "THEN 1 WHEN NOT (([t0].[PassedLastInspection] = 1) AND ([t0].[PassedLastInspection] = 1)) "
           + "THEN 0 ELSE NULL END) AS [value] FROM [KitchenTable] AS [t0]");
 
-      var predicate = Expression.Lambda<Func<Kitchen, bool>>(Expression.Convert(conjunction, typeof (bool)), kitchenParameter);
+      var predicate = Expression.Lambda<Func<Kitchen, bool>>(Expression.Convert(conjunction, typeof(bool)), kitchenParameter);
       CheckQuery(
          Kitchens.Where(predicate).Select(k => k.ID),
          "SELECT [t0].[ID] AS [value] FROM [KitchenTable] AS [t0] WHERE (([t0].[PassedLastInspection] = 1) AND ([t0].[PassedLastInspection] = 1))");
@@ -210,7 +210,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void NullableBool_OrElse_Lifted ()
     {
-      var kitchenParameter = Expression.Parameter(typeof (Kitchen), "k");
+      var kitchenParameter = Expression.Parameter(typeof(Kitchen), "k");
       var conjunction = Expression.OrElse(
           Expression.Property(kitchenParameter, "PassedLastInspection"), Expression.Property(kitchenParameter, "PassedLastInspection"));
       Assert.That(conjunction.IsLiftedToNull, Is.True);
@@ -221,7 +221,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           + "THEN 1 WHEN NOT (([t0].[PassedLastInspection] = 1) OR ([t0].[PassedLastInspection] = 1)) "
           + "THEN 0 ELSE NULL END) AS [value] FROM [KitchenTable] AS [t0]");
 
-      var predicate = Expression.Lambda<Func<Kitchen, bool>>(Expression.Convert(conjunction, typeof (bool)), kitchenParameter);
+      var predicate = Expression.Lambda<Func<Kitchen, bool>>(Expression.Convert(conjunction, typeof(bool)), kitchenParameter);
       CheckQuery(
          Kitchens.Where(predicate).Select(k => k.ID),
          "SELECT [t0].[ID] AS [value] FROM [KitchenTable] AS [t0] WHERE (([t0].[PassedLastInspection] = 1) OR ([t0].[PassedLastInspection] = 1))");
@@ -230,7 +230,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void NullableBool_Or_Lifted ()
     {
-      var kitchenParameter = Expression.Parameter(typeof (Kitchen), "k");
+      var kitchenParameter = Expression.Parameter(typeof(Kitchen), "k");
       var conjunction = Expression.Or(
           Expression.Property(kitchenParameter, "PassedLastInspection"), Expression.Property(kitchenParameter, "PassedLastInspection"));
       Assert.That(conjunction.IsLiftedToNull, Is.True);
@@ -241,7 +241,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           + "THEN 1 WHEN NOT (([t0].[PassedLastInspection] = 1) OR ([t0].[PassedLastInspection] = 1)) "
           + "THEN 0 ELSE NULL END) AS [value] FROM [KitchenTable] AS [t0]");
 
-      var predicate = Expression.Lambda<Func<Kitchen, bool>>(Expression.Convert(conjunction, typeof (bool)), kitchenParameter);
+      var predicate = Expression.Lambda<Func<Kitchen, bool>>(Expression.Convert(conjunction, typeof(bool)), kitchenParameter);
       CheckQuery(
          Kitchens.Where(predicate).Select(k => k.ID),
          "SELECT [t0].[ID] AS [value] FROM [KitchenTable] AS [t0] WHERE (([t0].[PassedLastInspection] = 1) OR ([t0].[PassedLastInspection] = 1))");
@@ -250,7 +250,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void NullableBool_Not_Lifted ()
     {
-      var kitchenParameter = Expression.Parameter(typeof (Kitchen), "k");
+      var kitchenParameter = Expression.Parameter(typeof(Kitchen), "k");
       var conjunction = Expression.Not(Expression.Property(kitchenParameter, "PassedLastInspection"));
       Assert.That(conjunction.IsLiftedToNull, Is.True);
       var selector = Expression.Lambda<Func<Kitchen, bool?>>(conjunction, kitchenParameter);
@@ -260,7 +260,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           + "THEN 1 WHEN NOT NOT ([t0].[PassedLastInspection] = 1) "
           + "THEN 0 ELSE NULL END) AS [value] FROM [KitchenTable] AS [t0]");
 
-      var predicate = Expression.Lambda<Func<Kitchen, bool>>(Expression.Convert(conjunction, typeof (bool)), kitchenParameter);
+      var predicate = Expression.Lambda<Func<Kitchen, bool>>(Expression.Convert(conjunction, typeof(bool)), kitchenParameter);
       CheckQuery(
          Kitchens.Where(predicate).Select(k => k.ID),
          "SELECT [t0].[ID] AS [value] FROM [KitchenTable] AS [t0] WHERE NOT ([t0].[PassedLastInspection] = 1)");
@@ -277,11 +277,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
 
       // Note: Can't coalesce a constant value, this would be replaced by the partial evaluator.
 
-      var kitchenParameter = Expression.Parameter(typeof (Kitchen), "k");
+      var kitchenParameter = Expression.Parameter(typeof(Kitchen), "k");
       var coalescedNullablePredicate =
           Expression.Lambda<Func<Kitchen, bool>>(
           Expression.Coalesce(
-              Expression.Equal(Expression.Property(kitchenParameter, "LastInspectionScore"), Expression.Constant(0, typeof (int?)), true, null),
+              Expression.Equal(Expression.Property(kitchenParameter, "LastInspectionScore"), Expression.Constant(0, typeof(int?)), true, null),
               Expression.Constant(false)),
               kitchenParameter);
       CheckQuery(
@@ -305,11 +305,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
 
       // Note: Can't coalesce a constant value, this would be replaced by the partial evaluator.
 
-      var kitchenParameter = Expression.Parameter(typeof (Kitchen), "k");
+      var kitchenParameter = Expression.Parameter(typeof(Kitchen), "k");
       var coalescedNullablePredicate =
           Expression.Lambda<Func<Kitchen, bool>>(
           Expression.Coalesce(
-              Expression.Equal(Expression.Property(kitchenParameter, "LastInspectionScore"), Expression.Constant(0, typeof (int?)), true, null),
+              Expression.Equal(Expression.Property(kitchenParameter, "LastInspectionScore"), Expression.Constant(0, typeof(int?)), true, null),
               Expression.Constant(true)),
               kitchenParameter);
       CheckQuery(
@@ -333,11 +333,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
 
       // Note: Can't coalesce a constant value, this would be replaced by the partial evaluator.
 
-      var kitchenParameter = Expression.Parameter(typeof (Kitchen), "k");
+      var kitchenParameter = Expression.Parameter(typeof(Kitchen), "k");
       var coalescedNullablePredicate =
           Expression.Lambda<Func<Kitchen, bool>>(
           Expression.Coalesce(
-              Expression.Equal(Expression.Property(kitchenParameter, "LastInspectionScore"), Expression.Constant(0, typeof (int?)), true, null),
+              Expression.Equal(Expression.Property(kitchenParameter, "LastInspectionScore"), Expression.Constant(0, typeof(int?)), true, null),
               Expression.Constant(false)),
               kitchenParameter);
       CheckQuery(
@@ -359,11 +359,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       
       // Note: Can't coalesce a constant value, this would be replaced by the partial evaluator.
 
-      var kitchenParameter = Expression.Parameter(typeof (Kitchen), "k");
+      var kitchenParameter = Expression.Parameter(typeof(Kitchen), "k");
       var coalescedNullablePredicate =
           Expression.Lambda<Func<Kitchen, bool>>(
           Expression.Coalesce(
-              Expression.Equal(Expression.Property(kitchenParameter, "LastInspectionScore"), Expression.Constant(0, typeof (int?)), true, null),
+              Expression.Equal(Expression.Property(kitchenParameter, "LastInspectionScore"), Expression.Constant(0, typeof(int?)), true, null),
               Expression.Constant(true)),
               kitchenParameter);
       CheckQuery(

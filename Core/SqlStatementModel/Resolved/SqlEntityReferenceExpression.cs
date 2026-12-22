@@ -48,7 +48,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
         string entityName,
         SqlEntityExpression referencedEntity,
         IEnumerable<SqlColumnExpression> columns)
-        : base (itemType, tableAlias, entityName, referencedEntity.IdentityExpressionGenerator)
+        : base(itemType, tableAlias, entityName, referencedEntity.IdentityExpressionGenerator)
     {
       ArgumentUtility.CheckNotNull(nameof(referencedEntity), referencedEntity);
 

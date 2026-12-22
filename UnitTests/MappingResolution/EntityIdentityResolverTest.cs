@@ -55,11 +55,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       _entityIdentityResolver = new EntityIdentityResolver(_stageMock.Object, _resolverMock.Object, _context);
 
-      _entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), primaryKeyType: typeof (int));
-      _entityConstantExpression = new SqlEntityConstantExpression(typeof (Cook), new Cook(), Expression.Constant(0));
+      _entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), primaryKeyType: typeof(int));
+      _entityConstantExpression = new SqlEntityConstantExpression(typeof(Cook), new Cook(), Expression.Constant(0));
       _entityRefMemberExpression = new SqlEntityRefMemberExpression(
-          SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Kitchen)),
-          typeof (Kitchen).GetProperty("Cook"));
+          SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Kitchen)),
+          typeof(Kitchen).GetProperty("Cook"));
     }
 
     [Test]
@@ -73,7 +73,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolvePotentialEntity_Entity_StripsConversions_AndNames ()
     {
-      var result = _entityIdentityResolver.ResolvePotentialEntity(Expression.Convert(_entityExpression, typeof (object)));
+      var result = _entityIdentityResolver.ResolvePotentialEntity(Expression.Convert(_entityExpression, typeof(object)));
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(_entityExpression.GetIdentityExpression(), result);
     }
@@ -81,7 +81,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolvePotentialEntity_Entity_WithIdentityExpressionGeneratorReturningSelf_ThrowsInvalidOperationException ()
     {
-      var expression = new SqlEntityDefinitionExpression(typeof (Cook), "t", "Cook", e => e);
+      var expression = new SqlEntityDefinitionExpression(typeof(Cook), "t", "Cook", e => e);
 
       Assert.That(
           () => _entityIdentityResolver.ResolvePotentialEntity(expression),
@@ -99,7 +99,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolvePotentialEntity_EntityConstant_StripsConversions ()
     {
-      var result = _entityIdentityResolver.ResolvePotentialEntity(Expression.Convert(_entityConstantExpression, typeof (object)));
+      var result = _entityIdentityResolver.ResolvePotentialEntity(Expression.Convert(_entityConstantExpression, typeof(object)));
 
       Assert.That(result, Is.SameAs(_entityConstantExpression.IdentityExpression));
     }
@@ -155,7 +155,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Returns(fakeOptimizedIdentity)
           .Verifiable();
 
-      var result = _entityIdentityResolver.ResolvePotentialEntity(Expression.Convert(_entityRefMemberExpression, typeof (object)));
+      var result = _entityIdentityResolver.ResolvePotentialEntity(Expression.Convert(_entityRefMemberExpression, typeof(object)));
 
       _resolverMock.Verify();
       Assert.That(result, Is.SameAs(fakeOptimizedIdentity));
@@ -169,7 +169,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Returns(_entityRefMemberExpression)
           .Verifiable();
 
-      var expression = Expression.Convert(_entityRefMemberExpression, typeof (object));
+      var expression = Expression.Convert(_entityRefMemberExpression, typeof(object));
 
       var result = _entityIdentityResolver.ResolvePotentialEntity(expression);
       Assert.That(result, Is.SameAs(expression));
@@ -186,7 +186,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       Assert.That(result, Is.TypeOf<SqlSubStatementExpression>());
       var expectedSelectProjection = _entityExpression.GetIdentityExpression();
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedSelectProjection, ((SqlSubStatementExpression) result).SqlStatement.SelectProjection);
-      Assert.That(((SqlSubStatementExpression) result).SqlStatement.DataInfo.DataType, Is.SameAs(typeof (IQueryable<int>)));
+      Assert.That(((SqlSubStatementExpression) result).SqlStatement.DataInfo.DataType, Is.SameAs(typeof(IQueryable<int>)));
     }
 
     [Test]
@@ -216,15 +216,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolvePotentialEntity_Substatement_StripsConversions ()
     {
-      var subStatement = SqlStatementModelObjectMother.CreateSqlStatement(Expression.Convert(_entityExpression, typeof (object)), SqlStatementModelObjectMother.CreateSqlTable());
+      var subStatement = SqlStatementModelObjectMother.CreateSqlStatement(Expression.Convert(_entityExpression, typeof(object)), SqlStatementModelObjectMother.CreateSqlTable());
       var subStatementExpression = new SqlSubStatementExpression(subStatement);
 
-      var result = _entityIdentityResolver.ResolvePotentialEntity(Expression.Convert(subStatementExpression, typeof (object)));
+      var result = _entityIdentityResolver.ResolvePotentialEntity(Expression.Convert(subStatementExpression, typeof(object)));
 
       Assert.That(result, Is.TypeOf<SqlSubStatementExpression>());
       var expectedSelectProjection = _entityExpression.GetIdentityExpression();
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedSelectProjection, ((SqlSubStatementExpression) result).SqlStatement.SelectProjection);
-      Assert.That(((SqlSubStatementExpression) result).SqlStatement.DataInfo.DataType, Is.SameAs(typeof (IQueryable<int>)));
+      Assert.That(((SqlSubStatementExpression) result).SqlStatement.DataInfo.DataType, Is.SameAs(typeof(IQueryable<int>)));
     }
 
     [Test]
@@ -233,7 +233,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var selectProjectionExpression = Expression.Constant(0);
       var subStatement = SqlStatementModelObjectMother.CreateSqlStatement(selectProjectionExpression, SqlStatementModelObjectMother.CreateSqlTable());
       var subStatementExpression = new SqlSubStatementExpression(subStatement);
-      var expression = Expression.Convert(subStatementExpression, typeof (object));
+      var expression = Expression.Convert(subStatementExpression, typeof(object));
 
       var result = _entityIdentityResolver.ResolvePotentialEntity(expression);
 
@@ -243,7 +243,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolvePotentialEntity_NonEntity_ReturnsSameExpression ()
     {
-      var expression = Expression.Convert(Expression.Constant(0), typeof (double));
+      var expression = Expression.Convert(Expression.Constant(0), typeof(double));
 
       var result = _entityIdentityResolver.ResolvePotentialEntity(expression);
 
@@ -271,7 +271,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolvePotentialEntity_ConvertedNamedExpression_WithNoEntity_IsLeftUnchanged ()
     {
-      var expression = Expression.Convert(new NamedExpression("X", Expression.Constant(0)), typeof (object));
+      var expression = Expression.Convert(new NamedExpression("X", Expression.Constant(0)), typeof(object));
 
       var result = _entityIdentityResolver.ResolvePotentialEntity(expression);
 
@@ -292,26 +292,26 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolvePotentialEntityComparison_BinaryExpression_EntitiesAreResolvedToIdentity_LeftOnly_InsertsConversions ()
     {
-      var binary = Expression.Equal(_entityExpression, Expression.Constant(null, typeof (Cook)));
+      var binary = Expression.Equal(_entityExpression, Expression.Constant(null, typeof(Cook)));
 
       var result = _entityIdentityResolver.ResolvePotentialEntityComparison(binary);
 
       var expected = Expression.Equal(
-          Expression.Convert(_entityExpression.GetIdentityExpression(), typeof (object)),
-          Expression.Convert(Expression.Constant(null, typeof (Cook)), typeof (object)));
+          Expression.Convert(_entityExpression.GetIdentityExpression(), typeof(object)),
+          Expression.Convert(Expression.Constant(null, typeof(Cook)), typeof(object)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expected, result);
     }
 
     [Test]
     public void ResolvePotentialEntityComparison_BinaryExpression_EntitiesAreResolvedToIdentity_RightOnly_InsertsConversions ()
     {
-      var binary = Expression.Equal(Expression.Constant(null, typeof (Cook)), _entityExpression);
+      var binary = Expression.Equal(Expression.Constant(null, typeof(Cook)), _entityExpression);
 
       var result = _entityIdentityResolver.ResolvePotentialEntityComparison(binary);
 
       var expected = Expression.Equal(
-          Expression.Convert(Expression.Constant(null, typeof (Cook)), typeof (object)),
-          Expression.Convert(_entityExpression.GetIdentityExpression(), typeof (object)));
+          Expression.Convert(Expression.Constant(null, typeof(Cook)), typeof(object)),
+          Expression.Convert(_entityExpression.GetIdentityExpression(), typeof(object)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expected, result);
     }
 
@@ -351,22 +351,22 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolvePotentialEntityComparison_SqlInExpression_EntitiesAreResolvedToIdentity_LeftOnly ()
     {
-      var sqlInExpression = new SqlInExpression(_entityExpression, Expression.Constant(null, typeof (Cook)));
+      var sqlInExpression = new SqlInExpression(_entityExpression, Expression.Constant(null, typeof(Cook)));
 
       var result = _entityIdentityResolver.ResolvePotentialEntityComparison(sqlInExpression);
 
-      var expected = new SqlInExpression(_entityExpression.GetIdentityExpression(), Expression.Constant(null, typeof (Cook)));
+      var expected = new SqlInExpression(_entityExpression.GetIdentityExpression(), Expression.Constant(null, typeof(Cook)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expected, result);
     }
 
     [Test]
     public void ResolvePotentialEntityComparison_SqlInExpression_EntitiesAreResolvedToIdentity_RightOnly ()
     {
-      var sqlInExpression = new SqlInExpression(Expression.Constant(null, typeof (Cook)), _entityExpression);
+      var sqlInExpression = new SqlInExpression(Expression.Constant(null, typeof(Cook)), _entityExpression);
 
       var result = _entityIdentityResolver.ResolvePotentialEntityComparison(sqlInExpression);
 
-      var expected = new SqlInExpression(Expression.Constant(null, typeof (Cook)), _entityExpression.GetIdentityExpression());
+      var expected = new SqlInExpression(Expression.Constant(null, typeof(Cook)), _entityExpression.GetIdentityExpression());
       SqlExpressionTreeComparer.CheckAreEqualTrees(expected, result);
     }
 

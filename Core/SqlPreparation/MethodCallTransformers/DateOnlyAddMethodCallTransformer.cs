@@ -35,9 +35,9 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
   {
     public static readonly MethodInfo[] SupportedMethods = new[]
       {
-        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateOnly), "AddDays", typeof (int)),
-        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateOnly), "AddMonths", typeof (int)),
-        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateOnly), "AddYears", typeof (int))
+        MethodCallTransformerUtility.GetInstanceMethod(typeof(DateOnly), "AddDays", typeof(int)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof(DateOnly), "AddMonths", typeof(int)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof(DateOnly), "AddYears", typeof(int))
       };
 
     public Expression Transform (MethodCallExpression methodCallExpression)
@@ -61,9 +61,9 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
     private Expression AddUnits (MethodCallExpression methodCallExpression, string unit)
     {
       return new SqlFunctionExpression(
-          typeof (DateOnly),
+          typeof(DateOnly),
           "DATEADD",
-          new SqlCustomTextExpression(unit, typeof (string)),
+          new SqlCustomTextExpression(unit, typeof(string)),
           methodCallExpression.Arguments[0],
           methodCallExpression.Object);
     }

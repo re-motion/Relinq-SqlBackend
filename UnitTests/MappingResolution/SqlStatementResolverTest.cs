@@ -50,9 +50,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       _visitor = new TestableSqlStatementResolver(_stageMock.Object, _mappingResolutionContext);
 
-      _unresolvedTableInfo = SqlStatementModelObjectMother.CreateUnresolvedTableInfo(typeof (Cook));
+      _unresolvedTableInfo = SqlStatementModelObjectMother.CreateUnresolvedTableInfo(typeof(Cook));
       _sqlTable = SqlStatementModelObjectMother.CreateSqlTable(_unresolvedTableInfo);
-      _fakeResolvedSimpleTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo(typeof (Cook));
+      _fakeResolvedSimpleTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo(typeof(Cook));
     }
 
     [Test]
@@ -72,12 +72,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveSqlTable_ResolvesJoinInfo ()
     {
-      var memberInfo = typeof (Kitchen).GetProperty("Cook");
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Kitchen));
+      var memberInfo = typeof(Kitchen).GetProperty("Cook");
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Kitchen));
       var unresolvedJoinInfo = new UnresolvedJoinInfo(entityExpression, memberInfo, JoinCardinality.One);
       var join = _sqlTable.GetOrAddLeftJoin(unresolvedJoinInfo, memberInfo);
 
-      var fakeResolvedJoinInfo = SqlStatementModelObjectMother.CreateResolvedJoinInfo(typeof (Cook));
+      var fakeResolvedJoinInfo = SqlStatementModelObjectMother.CreateResolvedJoinInfo(typeof(Cook));
 
       var sequence = new VerifiableSequence();
       _stageMock
@@ -101,17 +101,17 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveSqlTable_ResolvesJoinInfo_Multiple ()
     {
-      var memberInfo1 = typeof (Kitchen).GetProperty("Cook");
-      var entityExpression1 = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Kitchen));
+      var memberInfo1 = typeof(Kitchen).GetProperty("Cook");
+      var entityExpression1 = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Kitchen));
       var unresolvedJoinInfo1 = new UnresolvedJoinInfo(entityExpression1, memberInfo1, JoinCardinality.One);
-      var memberInfo2 = typeof (Kitchen).GetProperty("Restaurant");
-      var entityExpression2 = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var memberInfo2 = typeof(Kitchen).GetProperty("Restaurant");
+      var entityExpression2 = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       var unresolvedJoinInfo2 = new UnresolvedJoinInfo(entityExpression2, memberInfo2, JoinCardinality.One);
       var join1 = _sqlTable.GetOrAddLeftJoin(unresolvedJoinInfo1, memberInfo1);
       var join2 = _sqlTable.GetOrAddLeftJoin(unresolvedJoinInfo2, memberInfo2);
 
-      var fakeResolvedJoinInfo1 = SqlStatementModelObjectMother.CreateResolvedJoinInfo(typeof (Cook));
-      var fakeResolvedJoinInfo2 = SqlStatementModelObjectMother.CreateResolvedJoinInfo(typeof (Restaurant));
+      var fakeResolvedJoinInfo1 = SqlStatementModelObjectMother.CreateResolvedJoinInfo(typeof(Cook));
+      var fakeResolvedJoinInfo2 = SqlStatementModelObjectMother.CreateResolvedJoinInfo(typeof(Restaurant));
 
       var sequence = new VerifiableSequence();
       _stageMock
@@ -141,23 +141,23 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveSqlTable_ResolvesJoinInfo_Recursive ()
     {
-      var memberInfo1 = typeof (Kitchen).GetProperty("Cook");
-      var entityExpression1 = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Kitchen));
+      var memberInfo1 = typeof(Kitchen).GetProperty("Cook");
+      var entityExpression1 = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Kitchen));
       var unresolvedJoinInfo1 = new UnresolvedJoinInfo(entityExpression1, memberInfo1, JoinCardinality.One);
-      var memberInfo2 = typeof (Cook).GetProperty("Substitution");
-      var entityExpression2 = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var memberInfo2 = typeof(Cook).GetProperty("Substitution");
+      var entityExpression2 = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       var unresolvedJoinInfo2 = new UnresolvedJoinInfo(entityExpression2, memberInfo2, JoinCardinality.One);
-      var memberInfo3 = typeof (Cook).GetProperty("Name");
-      var entityExpression3 = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var memberInfo3 = typeof(Cook).GetProperty("Name");
+      var entityExpression3 = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       var unresolvedJoinInfo3 = new UnresolvedJoinInfo(entityExpression3, memberInfo3, JoinCardinality.One);
       
       var join1 = _sqlTable.GetOrAddLeftJoin(unresolvedJoinInfo1, memberInfo1);
       var join2 = join1.GetOrAddLeftJoin(unresolvedJoinInfo2, memberInfo2);
       var join3 = join1.GetOrAddLeftJoin(unresolvedJoinInfo3, memberInfo3);
 
-      var fakeResolvedJoinInfo1 = SqlStatementModelObjectMother.CreateResolvedJoinInfo(typeof (Cook));
-      var fakeResolvedJoinInfo2 = SqlStatementModelObjectMother.CreateResolvedJoinInfo(typeof (Cook));
-      var fakeResolvedJoinInfo3 = SqlStatementModelObjectMother.CreateResolvedJoinInfo(typeof (string));
+      var fakeResolvedJoinInfo1 = SqlStatementModelObjectMother.CreateResolvedJoinInfo(typeof(Cook));
+      var fakeResolvedJoinInfo2 = SqlStatementModelObjectMother.CreateResolvedJoinInfo(typeof(Cook));
+      var fakeResolvedJoinInfo3 = SqlStatementModelObjectMother.CreateResolvedJoinInfo(typeof(string));
 
       var sequence = new VerifiableSequence();
       _stageMock
@@ -308,7 +308,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var groupExpression = Expression.Constant("group");
       var ordering = new Ordering(Expression.Constant("ordering"), OrderingDirection.Desc);
       var setOperationCombinedStatement = SqlStatementModelObjectMother.CreateSetOperationCombinedStatement();
-      var builder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook)))
+      var builder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook)))
                                 {
                                     SelectProjection = constantExpression,
                                     DataInfo = new StreamedSequenceInfo(typeof(Restaurant[]), constantExpression),
@@ -363,8 +363,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var resolvedSqlStatement = _visitor.ResolveSqlStatement(sqlStatement);
 
       _stageMock.Verify();
-      Assert.That(resolvedSqlStatement.DataInfo, Is.TypeOf(typeof (StreamedSequenceInfo)));
-      Assert.That(((StreamedSequenceInfo) resolvedSqlStatement.DataInfo).DataType, Is.EqualTo(typeof (IQueryable<>).MakeGenericType(typeof(Cook))));
+      Assert.That(resolvedSqlStatement.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
+      Assert.That(((StreamedSequenceInfo) resolvedSqlStatement.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(Cook))));
       Assert.That(resolvedSqlStatement.SelectProjection, Is.SameAs(fakeExpression));
       Assert.That(resolvedSqlStatement.WhereCondition, Is.SameAs(fakeWhereCondition));
       Assert.That(resolvedSqlStatement.TopExpression, Is.SameAs(fakeTopExpression));
@@ -383,7 +383,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var groupExpression = Expression.Constant("group");
       var ordering = new Ordering(Expression.Constant("ordering"), OrderingDirection.Desc);
       var setOperationCombinedStatement = SqlStatementModelObjectMother.CreateSetOperationCombinedStatement();
-      var builder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook)))
+      var builder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook)))
                                 {
                                     SelectProjection = constantExpression,
                                     DataInfo = new StreamedSequenceInfo(typeof(Restaurant[]), constantExpression),
@@ -439,19 +439,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void ResolveSqlStatement_WithSetOperationCombinedStatements_AppliesSetOperationReconciliation ()
     {
       var originalSelectProjection = Expression.Constant(new Cook());
-      var primaryEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), owningTableAlias: "c0");
-      var reconciledPrimaryEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), owningTableAlias: "c0");
+      var primaryEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), owningTableAlias: "c0");
+      var reconciledPrimaryEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), owningTableAlias: "c0");
 
-      var combinedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), owningTableAlias: "c1");
+      var combinedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), owningTableAlias: "c1");
       var combinedSqlStatement1 = SqlStatementModelObjectMother.CreateSqlStatement(combinedEntity);
       var setOperationCombinedStatement1 = new SetOperationCombinedStatement(combinedSqlStatement1, SetOperation.Union);
-      var reconciledCombinedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), owningTableAlias: "c1");
+      var reconciledCombinedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), owningTableAlias: "c1");
 
-      var irrelevantEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), owningTableAlias: "c1");
+      var irrelevantEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), owningTableAlias: "c1");
       var combinedSqlStatement2 = SqlStatementModelObjectMother.CreateSqlStatement(irrelevantEntity);
       var setOperationCombinedStatement2 = new SetOperationCombinedStatement(combinedSqlStatement2, SetOperation.Union);
 
-      var builder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook)))
+      var builder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook)))
                     {
                         SelectProjection = originalSelectProjection,
                         SetOperationCombinedStatements = { setOperationCombinedStatement1, setOperationCombinedStatement2 }

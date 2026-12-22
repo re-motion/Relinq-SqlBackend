@@ -59,18 +59,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       _handler = new SkipResultOperatorHandler();
       
-      _sqlTable = new SqlTable(new UnresolvedTableInfo(typeof (Cook)), JoinSemantics.Inner);
+      _sqlTable = new SqlTable(new UnresolvedTableInfo(typeof(Cook)), JoinSemantics.Inner);
       _selectProjection = new SqlTableReferenceExpression(_sqlTable);
 
       _ordering = new Ordering(Expression.Constant(7), OrderingDirection.Asc);
       _sqlStatementBuilder = new SqlStatementBuilder
       {
         SelectProjection = _selectProjection,
-        DataInfo = new StreamedSequenceInfo(typeof (Cook[]), Expression.Constant(new Cook())),
+        DataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook())),
         SqlTables = { _sqlTable },
       };
 
-      _tupleCtor = _tupleCtor = typeof (KeyValuePair<Cook, int>).GetConstructor(new[] { typeof (Cook), typeof (int) });
+      _tupleCtor = _tupleCtor = typeof(KeyValuePair<Cook, int>).GetConstructor(new[] { typeof(Cook), typeof(int) });
     }
 
     [Test]
@@ -99,7 +99,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       Assert.That(_sqlStatementBuilder.SqlTables.Count, Is.EqualTo(1));
       var sqlTable = _sqlStatementBuilder.SqlTables[0];
-      Assert.That(sqlTable.TableInfo, Is.TypeOf(typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(sqlTable.TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
       Assert.That(sqlTable.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
 
       var subStatementTableInfo = ((ResolvedSubStatementTableInfo) sqlTable.TableInfo);
@@ -174,8 +174,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
 
       var subStatement = GetSubStatement(_sqlStatementBuilder.SqlTables[0]);
-      Assert.That(subStatement.DataInfo, Is.InstanceOf(typeof (StreamedSequenceInfo)));
-      Assert.That(subStatement.DataInfo.DataType, Is.EqualTo(typeof (IQueryable<KeyValuePair<Cook, int>>)));
+      Assert.That(subStatement.DataInfo, Is.InstanceOf(typeof(StreamedSequenceInfo)));
+      Assert.That(subStatement.DataInfo.DataType, Is.EqualTo(typeof(IQueryable<KeyValuePair<Cook, int>>)));
     }
 
     [Test]

@@ -32,14 +32,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     public void SupportedMethods ()
     {
       Assert.That(
-          InsertMethodCallTransformer.SupportedMethods.Contains(typeof (string).GetMethod("Insert", new[] { typeof (int), typeof (string) })),
+          InsertMethodCallTransformer.SupportedMethods.Contains(typeof(string).GetMethod("Insert", new[] { typeof(int), typeof(string) })),
           Is.True);
     }
 
     [Test]
     public void Transform ()
     {
-      var method = typeof (string).GetMethod("Insert", new[] { typeof(int), typeof(string) });
+      var method = typeof(string).GetMethod("Insert", new[] { typeof(int), typeof(string) });
       var objectExpression = Expression.Constant("Test");
       var argument1 = Expression.Constant(3);
       var argument2 = Expression.Constant("what");
@@ -49,9 +49,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
       var result = transformer.Transform(expression);
 
       var expectedTestExpression = Expression.Equal(new SqlLengthExpression(objectExpression), Expression.Add(argument1, new SqlLiteralExpression(1)));
-      var concatMethod = typeof (string).GetMethod("Concat", new[] { typeof (string), typeof (string) });
+      var concatMethod = typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string) });
       var expectedThenExpression = Expression.Add(objectExpression, argument2, concatMethod);
-      var expectedElseExpression = new SqlFunctionExpression(typeof (string), "STUFF", objectExpression, Expression.Add(argument1, new SqlLiteralExpression(1)), new SqlLiteralExpression(0), argument2);
+      var expectedElseExpression = new SqlFunctionExpression(typeof(string), "STUFF", objectExpression, Expression.Add(argument1, new SqlLiteralExpression(1)), new SqlLiteralExpression(0), argument2);
       var expectedResult = Expression.Condition(expectedTestExpression, expectedThenExpression, expectedElseExpression);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }

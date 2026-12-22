@@ -33,8 +33,8 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
   /// </summary>
   public class SqlGeneratingOuterSelectExpressionVisitor : SqlGeneratingSelectExpressionVisitor, ISqlConvertedBooleanExpressionVisitor
   {
-    private static readonly MethodInfo s_getValueMethod = typeof (IDatabaseResultRow).GetMethod("GetValue");
-    private static readonly MethodInfo s_getEntityMethod = typeof (IDatabaseResultRow).GetMethod("GetEntity");
+    private static readonly MethodInfo s_getValueMethod = typeof(IDatabaseResultRow).GetMethod("GetValue");
+    private static readonly MethodInfo s_getEntityMethod = typeof(IDatabaseResultRow).GetMethod("GetEntity");
 
     private readonly SetOperationsMode _setOperationsMode;
 
@@ -51,7 +51,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     }
 
     protected SqlGeneratingOuterSelectExpressionVisitor (ISqlCommandBuilder commandBuilder, ISqlGenerationStage stage, SetOperationsMode setOperationsMode)
-        : base (commandBuilder, stage)
+        : base(commandBuilder, stage)
     {
       _setOperationsMode = setOperationsMode;
     }

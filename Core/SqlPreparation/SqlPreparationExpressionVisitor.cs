@@ -154,7 +154,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
         // If there is no else case, ensure that the resulting type is nullable
         var caseExpressionType =
             newElseCase == null && expression.Type.IsValueType && Nullable.GetUnderlyingType(expression.Type) == null
-                ? typeof (Nullable<>).MakeGenericType(expression.Type)
+                ? typeof(Nullable<>).MakeGenericType(expression.Type)
                 : expression.Type;
         var newSqlCaseExpression = new SqlCaseExpression(caseExpressionType, newCases, newElseCase);
         return Visit(newSqlCaseExpression);
@@ -292,7 +292,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
             .GetType()
             .GetInterfaces()
             .Select(i => i.IsGenericType ? i.GetGenericTypeDefinition() : null)
-            .Any(t => t == typeof (IReadOnlyCollection<>) || t == typeof (ICollection<>));
+            .Any(t => t == typeof(IReadOnlyCollection<>) || t == typeof(ICollection<>));
       }
     }
 

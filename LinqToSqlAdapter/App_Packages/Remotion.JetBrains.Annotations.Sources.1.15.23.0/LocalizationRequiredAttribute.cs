@@ -39,7 +39,7 @@ namespace JetBrains.Annotations
     /// <see cref="Required"/> set to <see langword="true"/>.
     /// </summary>
     public LocalizationRequiredAttribute ()
-        : this (true)
+        : this(true)
     {
     }
 

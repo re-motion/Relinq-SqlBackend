@@ -30,7 +30,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     private readonly ReadOnlyCollection<Expression> _expressions;
 
     public SqlCompositeCustomTextGeneratorExpression (Type expressionType, params Expression[] expressions)
-        : base (expressionType)
+        : base(expressionType)
     {
       _expressions = Array.AsReadOnly(expressions);
     }

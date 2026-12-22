@@ -24,7 +24,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
   public class TestableSqlStatementTextGenerator : SqlStatementTextGenerator
   {
     public TestableSqlStatementTextGenerator (ISqlGenerationStage stage)
-        : base (stage)
+        : base(stage)
     {
     }
 

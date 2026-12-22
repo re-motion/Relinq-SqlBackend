@@ -30,7 +30,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [SetUp]
     public void SetUp ()
     {
-      _columnExpression = new SqlColumnDefinitionExpression(typeof (int), "t", "name", false);
+      _columnExpression = new SqlColumnDefinitionExpression(typeof(int), "t", "name", false);
     }
 
     [Test]
@@ -58,11 +58,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [Test]
     public void Update ()
     {
-      var columnExpression = new SqlColumnDefinitionExpression(typeof (string), "c", "columnName", false);
+      var columnExpression = new SqlColumnDefinitionExpression(typeof(string), "c", "columnName", false);
 
-      var result = columnExpression.Update(typeof (char), "f", "test", false);
+      var result = columnExpression.Update(typeof(char), "f", "test", false);
 
-      var expectedResult = new SqlColumnDefinitionExpression(typeof (char), "f", "test", false);
+      var expectedResult = new SqlColumnDefinitionExpression(typeof(char), "f", "test", false);
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(result, expectedResult);
     }

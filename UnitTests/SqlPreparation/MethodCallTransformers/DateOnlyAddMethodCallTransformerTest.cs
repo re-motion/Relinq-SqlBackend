@@ -59,16 +59,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void Transform_AddDays ()
     {
-      var value = new CustomExpression(typeof (int));
+      var value = new CustomExpression(typeof(int));
       var methodInfo = MemberInfoFromExpressionUtility.GetMethod(() => DateOnly.MinValue.AddDays(5));
       var expression = Expression.Call(_dateOnlyInstance, methodInfo, value);
 
       var result = _transformer.Transform(expression);
 
       var expectedResult = new SqlFunctionExpression(
-          typeof (DateOnly),
+          typeof(DateOnly),
           "DATEADD",
-          new SqlCustomTextExpression("day", typeof (string)),
+          new SqlCustomTextExpression("day", typeof(string)),
           value,
           _dateOnlyInstance);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
@@ -77,16 +77,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void Transform_AddMonths ()
     {
-      var value = new CustomExpression(typeof (int));
+      var value = new CustomExpression(typeof(int));
       var methodInfo = MemberInfoFromExpressionUtility.GetMethod(() => DateOnly.MinValue.AddMonths(0));
       var expression = Expression.Call(_dateOnlyInstance, methodInfo, value);
 
       var result = _transformer.Transform(expression);
 
       var expectedResult = new SqlFunctionExpression(
-          typeof (DateOnly),
+          typeof(DateOnly),
           "DATEADD",
-          new SqlCustomTextExpression("month", typeof (string)),
+          new SqlCustomTextExpression("month", typeof(string)),
           value,
           _dateOnlyInstance);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
@@ -95,16 +95,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void Transform_AddYears ()
     {
-      var value = new CustomExpression(typeof (int));
+      var value = new CustomExpression(typeof(int));
       var methodInfo = MemberInfoFromExpressionUtility.GetMethod(() => DateOnly.MinValue.AddYears(0));
       var expression = Expression.Call(_dateOnlyInstance, methodInfo, value);
 
       var result = _transformer.Transform(expression);
 
       var expectedResult = new SqlFunctionExpression(
-          typeof (DateOnly),
+          typeof(DateOnly),
           "DATEADD",
-          new SqlCustomTextExpression("year", typeof (string)),
+          new SqlCustomTextExpression("year", typeof(string)),
           value,
           _dateOnlyInstance);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);

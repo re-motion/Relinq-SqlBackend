@@ -125,7 +125,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
     {
       var rowNumberExpression = CreateRowNumberExpression(sqlStatementBuilder);
 
-      var tupleType = typeof (KeyValuePair<,>).MakeGenericType(sqlStatementBuilder.SelectProjection.Type, rowNumberExpression.Type);
+      var tupleType = typeof(KeyValuePair<,>).MakeGenericType(sqlStatementBuilder.SelectProjection.Type, rowNumberExpression.Type);
       Expression newSelectProjection = Expression.New(
           tupleType.GetConstructors()[0],
           new[] { sqlStatementBuilder.SelectProjection, rowNumberExpression },

@@ -33,7 +33,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       _columnExpression = SqlComputedColumnExpression.CreateConstant(
           "constant",
-          typeof (int),
+          typeof(int),
           "t",
           "name",
           false);
@@ -66,16 +66,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var columnExpression = SqlComputedColumnExpression.CreateConstant(
           "constant",
-          typeof (string),
+          typeof(string),
           "c",
           "columnName",
           false);
 
-      var result = columnExpression.Update(typeof (char), "f", "test", true);
+      var result = columnExpression.Update(typeof(char), "f", "test", true);
 
       var expectedResult = SqlComputedColumnExpression.CreateConstant(
           "constant",
-          typeof (char),
+          typeof(char),
           "f",
           "test",
           true);
@@ -96,7 +96,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var column = SqlComputedColumnExpression.CreateConstant(
           "constant",
-          typeof (string),
+          typeof(string),
           "f",
           "test",
           false);
@@ -104,7 +104,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
       SqlExpressionTreeComparer.CheckAreEqualTrees(
           column.Value,
           Expression.Constant("constant"));
-      Assert.That(column.Type, Is.EqualTo(typeof (string)));
+      Assert.That(column.Type, Is.EqualTo(typeof(string)));
       Assert.That(column.OwningTableAlias, Is.EqualTo("f"));
       Assert.That(column.ColumnName, Is.EqualTo("test"));
       Assert.That(column.IsPrimaryKey, Is.False);

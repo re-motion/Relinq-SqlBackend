@@ -74,7 +74,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void Initialization ()
     {
-      Assert.That(_visitor.Context, Is.TypeOf(typeof (SqlPreparationContext)));
+      Assert.That(_visitor.Context, Is.TypeOf(typeof(SqlPreparationContext)));
       Assert.That(_visitor.Context, Is.Not.SameAs(_context));
     }
 
@@ -83,10 +83,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       var result = SqlPreparationQueryModelVisitor.TransformQueryModel(
           _queryModel, _context, _defaultStage, _generator, ResultOperatorHandlerRegistry.CreateDefault());
-      Assert.That(result.SelectProjection, Is.TypeOf(typeof (NamedExpression)));
+      Assert.That(result.SelectProjection, Is.TypeOf(typeof(NamedExpression)));
       Assert.That(result.WhereCondition, Is.Null);
       Assert.That(result.SqlTables.Count, Is.EqualTo(1));
-      Assert.That(result.SqlTables[0].TableInfo, Is.InstanceOf(typeof (UnresolvedTableInfo)));
+      Assert.That(result.SqlTables[0].TableInfo, Is.InstanceOf(typeof(UnresolvedTableInfo)));
       Assert.That(result.TopExpression, Is.Null);
       Assert.That(result.IsDistinctQuery, Is.False);
     }
@@ -95,7 +95,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     public void TransformQueryModel_QueryModel_WithAdditionalClauses ()
     {
       var constantExpression = Expression.Constant(new Cook[0]);
-      var additionalFromClause = new AdditionalFromClause("additional", typeof (int), constantExpression);
+      var additionalFromClause = new AdditionalFromClause("additional", typeof(int), constantExpression);
 
       _queryModel.BodyClauses.Add(additionalFromClause);
       _queryModel.BodyClauses.Add(ExpressionHelper.CreateWhereClause());
@@ -123,7 +123,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       _visitorPartialMock.Verify();
 
-      Assert.That(_visitorPartialMock.Object.SqlStatementBuilder.SelectProjection, Is.TypeOf(typeof (NamedExpression)));
+      Assert.That(_visitorPartialMock.Object.SqlStatementBuilder.SelectProjection, Is.TypeOf(typeof(NamedExpression)));
       Assert.That(((NamedExpression) _visitorPartialMock.Object.SqlStatementBuilder.SelectProjection).Name, Is.Null);
       Assert.That(((NamedExpression) _visitorPartialMock.Object.SqlStatementBuilder.SelectProjection).Expression, Is.SameAs(fakeSelectProjection));
     }
@@ -139,17 +139,17 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
               {
                 _visitorPartialMock.Object.SqlStatementBuilder.SelectProjection = Expression.Constant(0);
                 _visitorPartialMock.Object.SqlStatementBuilder.DataInfo =
-                    new StreamedSequenceInfo(typeof (IEnumerable<Cook>), Expression.Constant(null, typeof (Cook)));
+                    new StreamedSequenceInfo(typeof(IEnumerable<Cook>), Expression.Constant(null, typeof(Cook)));
               });
 
-      _queryModel.ResultTypeOverride = typeof (List<>);
+      _queryModel.ResultTypeOverride = typeof(List<>);
 
       _visitorPartialMock.Object.VisitQueryModel(_queryModel);
 
       _visitorPartialMock.Verify();
 
       Assert.That(_visitorPartialMock.Object.SqlStatementBuilder.DataInfo, Is.Not.Null);
-      Assert.That(_visitorPartialMock.Object.SqlStatementBuilder.DataInfo.DataType, Is.SameAs(typeof (List<Cook>)));
+      Assert.That(_visitorPartialMock.Object.SqlStatementBuilder.DataInfo.DataType, Is.SameAs(typeof(List<Cook>)));
     }
 
     [Test]
@@ -160,8 +160,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       _visitor.VisitQueryModel(_queryModel);
 
-      Assert.That(_visitor.SqlStatementBuilder.SelectProjection, Is.TypeOf(typeof (NamedExpression)));
-      Assert.That(((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof (ConstantExpression)));
+      Assert.That(_visitor.SqlStatementBuilder.SelectProjection, Is.TypeOf(typeof(NamedExpression)));
+      Assert.That(((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof(ConstantExpression)));
       
       var constantExpressionInSelectProjection = ((ConstantExpression) ((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression);
       Assert.That(constantExpressionInSelectProjection.Value, Is.EqualTo(constantExpression.Value));
@@ -174,7 +174,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void VisitQueryModel_ConstantExpression_NullCollection ()
     {
-      var constantExpression = Expression.Constant(null, typeof (int[]));
+      var constantExpression = Expression.Constant(null, typeof(int[]));
       _queryModel.MainFromClause.FromExpression = constantExpression;
 
       Assert.That(
@@ -186,13 +186,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void VisitQueryModel_ConstantExpression_Collection_TypeIsEnumerable_ButValueIsCollection ()
     {
-      var constantExpression = Expression.Constant(new[] { "t1", "t2" }, typeof (IEnumerable<string>));
+      var constantExpression = Expression.Constant(new[] { "t1", "t2" }, typeof(IEnumerable<string>));
       _queryModel.MainFromClause.FromExpression = constantExpression;
 
       _visitor.VisitQueryModel(_queryModel);
 
-      Assert.That(_visitor.SqlStatementBuilder.SelectProjection, Is.TypeOf(typeof (NamedExpression)));
-      Assert.That(((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof (ConstantExpression)));
+      Assert.That(_visitor.SqlStatementBuilder.SelectProjection, Is.TypeOf(typeof(NamedExpression)));
+      Assert.That(((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof(ConstantExpression)));
 
       var constantExpressionInSelectProjection = ((ConstantExpression) ((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression);
       Assert.That(constantExpressionInSelectProjection.Value, Is.EqualTo(constantExpression.Value));
@@ -205,13 +205,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void VisitQueryModel_ConstantExpression_Collection_TypeIsEnumerable_AndValueIsEnumerable ()
     {
-      var constantExpression = Expression.Constant(new[] { "t1", "t2" }.Where(_ => true), typeof (IEnumerable<string>));
+      var constantExpression = Expression.Constant(new[] { "t1", "t2" }.Where(_ => true), typeof(IEnumerable<string>));
       _queryModel.MainFromClause.FromExpression = constantExpression;
 
       _visitor.VisitQueryModel(_queryModel);
 
-      Assert.That(_visitor.SqlStatementBuilder.SelectProjection, Is.TypeOf(typeof (NamedExpression)));
-      Assert.That(((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof (ConstantExpression)));
+      Assert.That(_visitor.SqlStatementBuilder.SelectProjection, Is.TypeOf(typeof(NamedExpression)));
+      Assert.That(((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof(ConstantExpression)));
 
       var constantExpressionInSelectProjection = ((ConstantExpression) ((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression);
       Assert.That(constantExpressionInSelectProjection.Value, Is.EqualTo(constantExpression.Value));
@@ -224,13 +224,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void VisitQueryModel_ConstantExpression_Collection_TypeIsNonGenericEnumerable_AndValueIsEnumerable ()
     {
-      var constantExpression = Expression.Constant(new object[] { "t1", "t2" }.Where(_ => true), typeof (IEnumerable));
+      var constantExpression = Expression.Constant(new object[] { "t1", "t2" }.Where(_ => true), typeof(IEnumerable));
       _queryModel.MainFromClause.FromExpression = constantExpression;
 
       _visitor.VisitQueryModel(_queryModel);
 
-      Assert.That(_visitor.SqlStatementBuilder.SelectProjection, Is.TypeOf(typeof (NamedExpression)));
-      Assert.That(((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof (ConstantExpression)));
+      Assert.That(_visitor.SqlStatementBuilder.SelectProjection, Is.TypeOf(typeof(NamedExpression)));
+      Assert.That(((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof(ConstantExpression)));
 
       var constantExpressionInSelectProjection = ((ConstantExpression) ((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression);
       Assert.That(constantExpressionInSelectProjection.Value, Is.EqualTo(constantExpression.Value));
@@ -245,14 +245,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       var constantExpression = Expression.Constant(new[] { "t1", "t2" });
       _queryModel.MainFromClause.FromExpression = constantExpression;
-      _queryModel.MainFromClause.ItemType = typeof (string);
+      _queryModel.MainFromClause.ItemType = typeof(string);
       _queryModel.SelectClause.Selector = new QuerySourceReferenceExpression(_queryModel.MainFromClause);
 
-      _queryModel.ResultTypeOverride = typeof (string[]);
+      _queryModel.ResultTypeOverride = typeof(string[]);
 
       _visitor.VisitQueryModel(_queryModel);
 
-      Assert.That(_visitor.SqlStatementBuilder.DataInfo.DataType, Is.SameAs(typeof (string[])));
+      Assert.That(_visitor.SqlStatementBuilder.DataInfo.DataType, Is.SameAs(typeof(string[])));
     }
 
     [Test]
@@ -260,7 +260,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       var handlerMock = new Mock<IResultOperatorHandler>(MockBehavior.Strict);
       var registry = new ResultOperatorHandlerRegistry();
-      registry.Register(typeof (TestChoiceResultOperator), handlerMock.Object);
+      registry.Register(typeof(TestChoiceResultOperator), handlerMock.Object);
       var queryModelVisitor = new TestableSqlPreparationQueryModelVisitor(_context, _stageMock.Object, _generator, registry);
 
       var constantExpression = Expression.Constant(new[] { "t1", "t2" });
@@ -362,7 +362,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _visitor.SqlStatementBuilder.SqlTables.Add(fakeSqlTableForMainFromClause);
 
       var constantExpression = Expression.Constant(0);
-      var additionalFromClause = new AdditionalFromClause("additional", typeof (int), constantExpression);
+      var additionalFromClause = new AdditionalFromClause("additional", typeof(int), constantExpression);
       _queryModel.BodyClauses.Add(additionalFromClause);
 
       var preparedSqlTable = SqlStatementModelObjectMother.CreateSqlTable();
@@ -493,7 +493,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void VisitSelectClause_CreatesSelectProjection ()
     {
-      var preparedExpression = new SqlTableReferenceExpression(SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook)));
+      var preparedExpression = new SqlTableReferenceExpression(SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook)));
 
       _stageMock
           .Setup(
@@ -507,7 +507,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       _stageMock.Verify();
       Assert.That(_visitor.SqlStatementBuilder.SelectProjection, Is.SameAs(preparedExpression));
-      Assert.That(_visitor.SqlStatementBuilder.DataInfo, Is.TypeOf(typeof (StreamedSequenceInfo)));
+      Assert.That(_visitor.SqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
       Assert.That(((StreamedSequenceInfo) _visitor.SqlStatementBuilder.DataInfo).DataType, Is.EqualTo(_selectClause.GetOutputDataInfo().DataType));
     }
 
@@ -649,7 +649,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var handlerMock = new Mock<IResultOperatorHandler>();
       
       var registry = new ResultOperatorHandlerRegistry();
-      registry.Register(typeof (TestChoiceResultOperator), handlerMock.Object);
+      registry.Register(typeof(TestChoiceResultOperator), handlerMock.Object);
       var queryModelVisitor = new TestableSqlPreparationQueryModelVisitor(_context, _stageMock.Object, _generator, registry);
       var sqlStatementBuilder = queryModelVisitor.SqlStatementBuilder;
 
@@ -703,11 +703,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
                   Func<ITableInfo, SqlTable> tableGenerator,
                   OrderingExtractionPolicy orderingExtractionPolicy) =>
               {
-                var sampleTableInfo = new UnresolvedTableInfo(typeof (Cook));
+                var sampleTableInfo = new UnresolvedTableInfo(typeof(Cook));
 
                 var table = tableGenerator(sampleTableInfo);
 
-                Assert.That(table, Is.TypeOf(typeof (SqlTable)));
+                Assert.That(table, Is.TypeOf(typeof(SqlTable)));
                 Assert.That(table.TableInfo, Is.SameAs(sampleTableInfo));
                 Assert.That(table.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
               })

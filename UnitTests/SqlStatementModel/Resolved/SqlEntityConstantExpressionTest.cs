@@ -35,7 +35,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     public void SetUp ()
     {
       _identityExpression = Expression.Constant(5);
-      _expression = new SqlEntityConstantExpression(typeof (Cook), new object(), _identityExpression);
+      _expression = new SqlEntityConstantExpression(typeof(Cook), new object(), _identityExpression);
     }
 
     [Test]

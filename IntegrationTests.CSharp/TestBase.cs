@@ -66,7 +66,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp
       {
         return method =>
         {
-          var commonNamespacePrefix = typeof (TestBase).Namespace + ".";
+          var commonNamespacePrefix = typeof(TestBase).Namespace + ".";
           var namespaceName = method.DeclaringType.Namespace;
           Assert.That(namespaceName != null);
           var partialResourceNamespace = namespaceName.Remove(0, commonNamespacePrefix.Length) + ".Resources";

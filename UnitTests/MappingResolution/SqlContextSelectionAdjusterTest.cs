@@ -65,7 +65,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitSqlStatement_ExpressionsAndStreamedSequenceDataTypeChanged ()
     {
       var builder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatementWithCook());
-      builder.DataInfo = new StreamedSequenceInfo(typeof (IQueryable<>).MakeGenericType(builder.SelectProjection.Type), builder.SelectProjection);
+      builder.DataInfo = new StreamedSequenceInfo(typeof(IQueryable<>).MakeGenericType(builder.SelectProjection.Type), builder.SelectProjection);
       var sqlStatement = builder.GetSqlStatement();
 
       var fakeResult = Expression.Constant("test");
@@ -80,9 +80,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _stageMock.Verify();
       Assert.That(result, Is.Not.SameAs(sqlStatement));
       Assert.That(result.SelectProjection, Is.SameAs(fakeResult));
-      Assert.That(result.DataInfo, Is.TypeOf(typeof (StreamedSequenceInfo)));
-      Assert.That(((StreamedSequenceInfo) result.DataInfo).ResultItemType, Is.EqualTo(typeof (string)));
-      Assert.That(result.DataInfo.DataType, Is.EqualTo(typeof (IQueryable<>).MakeGenericType(fakeResult.Type)));
+      Assert.That(result.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
+      Assert.That(((StreamedSequenceInfo) result.DataInfo).ResultItemType, Is.EqualTo(typeof(string)));
+      Assert.That(result.DataInfo.DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(fakeResult.Type)));
     }
 
     [Test]
@@ -117,7 +117,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
         IsDistinctQuery = true,
         DataInfo = dataInfo
       };
-      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
+      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner);
       builder.SqlTables.Add(sqlTable);
       var ordering = new Ordering(Expression.Constant("order"),OrderingDirection.Asc);
       builder.Orderings.Add(ordering);

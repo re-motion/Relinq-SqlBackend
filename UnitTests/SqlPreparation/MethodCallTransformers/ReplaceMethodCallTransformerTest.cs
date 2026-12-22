@@ -30,20 +30,20 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void SupportedMethods ()
     {
-      Assert.That(ReplaceMethodCallTransformer.SupportedMethods.Contains(typeof (string).GetMethod("Replace", new[]  { typeof (string), typeof (string)})), Is.True);
+      Assert.That(ReplaceMethodCallTransformer.SupportedMethods.Contains(typeof(string).GetMethod("Replace", new[]  { typeof(string), typeof(string)})), Is.True);
     }
 
     [Test]
     public void Transform ()
     {
-      var method = typeof (string).GetMethod("Replace", new[] { typeof (string), typeof (string) });
+      var method = typeof(string).GetMethod("Replace", new[] { typeof(string), typeof(string) });
       var objectExpression = Expression.Constant("TAst");
       var expression = Expression.Call(objectExpression, method, Expression.Constant("A"), Expression.Constant("B"));
       var transformer = new ReplaceMethodCallTransformer();
       var result = transformer.Transform(expression);
 
-      Assert.That(result, Is.InstanceOf(typeof (SqlFunctionExpression)));
-      Assert.That(result.Type, Is.EqualTo(typeof (string)));
+      Assert.That(result, Is.InstanceOf(typeof(SqlFunctionExpression)));
+      Assert.That(result.Type, Is.EqualTo(typeof(string)));
       Assert.That(((SqlFunctionExpression) result).SqlFunctioName, Is.EqualTo("REPLACE"));
       Assert.That(((SqlFunctionExpression) result).Args[0], Is.EqualTo(objectExpression));
       Assert.That(((SqlFunctionExpression) result).Args.Count, Is.EqualTo(3));
@@ -52,7 +52,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void Transform_InvalidArgumentCount ()
     {
-      var method = typeof (string).GetMethod("ToUpper", new Type[] { });
+      var method = typeof(string).GetMethod("ToUpper", new Type[] { });
       var objectExpression = Expression.Constant("Test");
       var expression = Expression.Call(objectExpression, method);
       var transformer = new ReplaceMethodCallTransformer();

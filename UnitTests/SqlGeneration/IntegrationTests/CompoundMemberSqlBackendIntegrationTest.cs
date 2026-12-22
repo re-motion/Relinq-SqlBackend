@@ -289,12 +289,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           expr =>
           {
             var newExpression = expr as NewExpression;
-            if (newExpression != null && newExpression.Constructor.DeclaringType == typeof (MetaID))
+            if (newExpression != null && newExpression.Constructor.DeclaringType == typeof(MetaID))
             {
               return Expression.New(
                   newExpression.Constructor,
                   newExpression.Arguments,
-                  new[] { typeof (MetaID).GetProperty("Value"), typeof (MetaID).GetProperty("ClassID") });
+                  new[] { typeof(MetaID).GetProperty("Value"), typeof(MetaID).GetProperty("ClassID") });
             }
             return expr;
           });

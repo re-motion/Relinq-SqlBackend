@@ -106,7 +106,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     private SqlStatement ConvertValueStatementToSequenceStatement ()
     {
-      var newDataInfo = new StreamedSequenceInfo(typeof (IEnumerable<>).MakeGenericType(SqlStatement.DataInfo.DataType), SqlStatement.SelectProjection);
+      var newDataInfo = new StreamedSequenceInfo(typeof(IEnumerable<>).MakeGenericType(SqlStatement.DataInfo.DataType), SqlStatement.SelectProjection);
 
       var adjustedStatementBuilder = new SqlStatementBuilder(SqlStatement) { DataInfo = newDataInfo };
       if (SqlStatement.DataInfo is StreamedSingleValueInfo && SqlStatement.SqlTables.Count!=0)

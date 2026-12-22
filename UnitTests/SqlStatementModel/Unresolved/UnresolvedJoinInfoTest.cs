@@ -34,14 +34,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [SetUp]
     public void SetUp ()
     {
-      _entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      _entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
     }
 
     [Test]
     public void Initialization_CardinalityMany_NonEnumerable_Throws ()
     {
       Assert.That(
-          () => new UnresolvedJoinInfo(_entityExpression, typeof (Cook).GetProperty("Substitution"), JoinCardinality.Many),
+          () => new UnresolvedJoinInfo(_entityExpression, typeof(Cook).GetProperty("Substitution"), JoinCardinality.Many),
           Throws.ArgumentException
               .With.ArgumentExceptionMessageEqualTo(
                   "Expected a closed generic type implementing IEnumerable<T>, but found 'Remotion.Linq.SqlBackend.UnitTests.TestDomain.Cook'.",
@@ -51,16 +51,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [Test]
     public void ItemType_CardinalityOne ()
     {
-      var joinInfo = new UnresolvedJoinInfo(_entityExpression, typeof (Cook).GetProperty("Substitution"), JoinCardinality.One);
-      Assert.That(joinInfo.ItemType, Is.SameAs(typeof (Cook)));
+      var joinInfo = new UnresolvedJoinInfo(_entityExpression, typeof(Cook).GetProperty("Substitution"), JoinCardinality.One);
+      Assert.That(joinInfo.ItemType, Is.SameAs(typeof(Cook)));
     }
 
     [Test]
     public void ItemType_CardinalityMany ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Restaurant));
-      var joinInfo = new UnresolvedJoinInfo(entityExpression, typeof (Restaurant).GetProperty("Cooks"), JoinCardinality.Many);
-      Assert.That(joinInfo.ItemType, Is.SameAs(typeof (Cook)));
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Restaurant));
+      var joinInfo = new UnresolvedJoinInfo(entityExpression, typeof(Restaurant).GetProperty("Cooks"), JoinCardinality.Many);
+      Assert.That(joinInfo.ItemType, Is.SameAs(typeof(Cook)));
     }
 
     [Test]

@@ -44,7 +44,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     private readonly List<Expression> _aggregationExpressions;
 
     public SqlGroupingSelectExpression (Expression keyExpression, Expression elementExpression) 
-        : this (keyExpression, elementExpression, new List<Expression>())
+        : this(keyExpression, elementExpression, new List<Expression>())
     {
     }
 
@@ -54,7 +54,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
       ArgumentUtility.CheckNotNull(nameof(elementExpression), elementExpression);
       ArgumentUtility.CheckNotNull(nameof(aggregationExpressions), aggregationExpressions);
 
-      _type = typeof (IGrouping<,>).MakeGenericType(keyExpression.Type,elementExpression.Type);
+      _type = typeof(IGrouping<,>).MakeGenericType(keyExpression.Type,elementExpression.Type);
       _keyExpression = keyExpression;
       _elementExpression = elementExpression;
       _aggregationExpressions = aggregationExpressions.ToList();

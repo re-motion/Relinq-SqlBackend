@@ -32,7 +32,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     private ITableInfo _tableInfo;
 
     public SqlTable (ITableInfo tableInfo, JoinSemantics joinSemantics)
-        : base (tableInfo.ItemType, joinSemantics)
+        : base(tableInfo.ItemType, joinSemantics)
     {
       ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
       

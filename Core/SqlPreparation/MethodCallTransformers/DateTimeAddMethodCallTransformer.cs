@@ -42,15 +42,15 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
   {
     public static readonly MethodInfo[] SupportedMethods = new[]
       {
-        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "Add", typeof (TimeSpan)),
-        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "AddDays", typeof (double)),
-        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "AddHours", typeof (double)),
-        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "AddMilliseconds", typeof (double)),
-        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "AddMinutes", typeof (double)),
-        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "AddMonths", typeof (int)),
-        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "AddSeconds", typeof (double)),
-        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "AddTicks", typeof (long)),
-        MethodCallTransformerUtility.GetInstanceMethod(typeof (DateTime), "AddYears", typeof (int))
+        MethodCallTransformerUtility.GetInstanceMethod(typeof(DateTime), "Add", typeof(TimeSpan)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof(DateTime), "AddDays", typeof(double)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof(DateTime), "AddHours", typeof(double)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof(DateTime), "AddMilliseconds", typeof(double)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof(DateTime), "AddMinutes", typeof(double)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof(DateTime), "AddMonths", typeof(int)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof(DateTime), "AddSeconds", typeof(double)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof(DateTime), "AddTicks", typeof(long)),
+        MethodCallTransformerUtility.GetInstanceMethod(typeof(DateTime), "AddYears", typeof(int))
       };
 
     public Expression Transform (MethodCallExpression methodCallExpression)
@@ -112,7 +112,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
     private Expression AddTimeSpan (TimeSpan timeSpan, Expression dateTime)
     {
       // Add a timespan constant by using its ticks value as a long constant.
-      var ticks = Expression.Constant(timeSpan.Ticks, typeof (long));
+      var ticks = Expression.Constant(timeSpan.Ticks, typeof(long));
       return AddTicks(ticks, dateTime);
     }
 
@@ -126,8 +126,8 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
     private Expression AddMilliseconds (Expression milliseconds, Expression dateTime)
     {
       // Convert milliseconds value to long first (truncating).
-      if (milliseconds.Type != typeof (long))
-        milliseconds = new SqlConvertExpression(typeof (long), milliseconds);
+      if (milliseconds.Type != typeof(long))
+        milliseconds = new SqlConvertExpression(typeof(long), milliseconds);
 
       // Add milliseconds in two steps: extract the days and add them as a "day" value, then add the remaining milliseconds as a "milliseconds" value.
       // This two-step part is required because SQL Server can only add 32-bit INTs using DATEADD, no BIGINTs. The milliseconds in a day (86,400,000) 
@@ -141,9 +141,9 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
     private Expression AddUnits (Expression value, string unit, Expression dateTime)
     {
       return new SqlFunctionExpression(
-          typeof (DateTime),
+          typeof(DateTime),
           "DATEADD",
-          new SqlCustomTextExpression(unit, typeof (string)),
+          new SqlCustomTextExpression(unit, typeof(string)),
           value,
           dateTime);
     }

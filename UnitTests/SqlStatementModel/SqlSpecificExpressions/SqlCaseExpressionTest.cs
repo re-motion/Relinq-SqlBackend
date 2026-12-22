@@ -44,18 +44,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     public void SetUp ()
     {
       _predicate1 = Expression.Constant(true);
-      _predicate2 = Expression.Constant(false, typeof (bool?));
+      _predicate2 = Expression.Constant(false, typeof(bool?));
       _value1 = Expression.Constant(17);
       _value2 = Expression.Constant(4);
-      _nullableValue1 = Expression.Constant(47, typeof (int?));
+      _nullableValue1 = Expression.Constant(47, typeof(int?));
       _elseValue = Expression.Constant(42);
 
       _caseExpressionWithElse = new SqlCaseExpression(
-          typeof (int),
+          typeof(int),
           new[] { new SqlCaseExpression.CaseWhenPair(_predicate1, _value1), new SqlCaseExpression.CaseWhenPair(_predicate2, _value2) },
           _elseValue);
       _caseExpressionWithoutElse = new SqlCaseExpression(
-          typeof (int?),
+          typeof(int?),
           new[] { new SqlCaseExpression.CaseWhenPair(_predicate1, _nullableValue1), new SqlCaseExpression.CaseWhenPair(_predicate2, _value2) },
           null);
     }
@@ -68,23 +68,23 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
       Assert.That(_caseExpressionWithElse.Cases[1].When, Is.SameAs(_predicate2));
       Assert.That(_caseExpressionWithElse.Cases[1].Then, Is.SameAs(_value2));
       Assert.That(_caseExpressionWithElse.ElseCase, Is.SameAs(_elseValue));
-      Assert.That(_caseExpressionWithElse.Type, Is.SameAs(typeof (int)));
+      Assert.That(_caseExpressionWithElse.Type, Is.SameAs(typeof(int)));
 
       Assert.That(_caseExpressionWithoutElse.ElseCase, Is.Null);
-      Assert.That(_caseExpressionWithoutElse.Type, Is.SameAs(typeof (int?)));
+      Assert.That(_caseExpressionWithoutElse.Type, Is.SameAs(typeof(int?)));
     }
 
     [Test]
     public void Initialization_NoElseWithNonNullableType ()
     {
       Assert.That(
-          () => new SqlCaseExpression(typeof (int), _caseExpressionWithElse.Cases, null),
+          () => new SqlCaseExpression(typeof(int), _caseExpressionWithElse.Cases, null),
           Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(
               "When no ELSE case is given, the expression's result type must be nullable.", "type"));
 
-      Assert.That(() => new SqlCaseExpression(typeof (int?), _caseExpressionWithoutElse.Cases, null), Throws.Nothing);
+      Assert.That(() => new SqlCaseExpression(typeof(int?), _caseExpressionWithoutElse.Cases, null), Throws.Nothing);
       Assert.That(
-          () => new SqlCaseExpression(typeof (string), new[] { new SqlCaseExpression.CaseWhenPair(_predicate1, Expression.Constant("x")) }, null),
+          () => new SqlCaseExpression(typeof(string), new[] { new SqlCaseExpression.CaseWhenPair(_predicate1, Expression.Constant("x")) }, null),
           Throws.Nothing);
     }
 
@@ -96,24 +96,24 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
           Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(
               "The WHEN expression's type must be boolean.", "when"));
       Assert.That(
-          () => new SqlCaseExpression(typeof (int), new[] { new SqlCaseExpression.CaseWhenPair(_predicate1, Expression.Constant("x")) }, _elseValue),
+          () => new SqlCaseExpression(typeof(int), new[] { new SqlCaseExpression.CaseWhenPair(_predicate1, Expression.Constant("x")) }, _elseValue),
           Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(
               "The THEN expressions' types must match the expression type.", "cases"));
       Assert.That(
-          () => new SqlCaseExpression(typeof (int), new[] { new SqlCaseExpression.CaseWhenPair(_predicate1, _value1) }, Expression.Constant("a")),
+          () => new SqlCaseExpression(typeof(int), new[] { new SqlCaseExpression.CaseWhenPair(_predicate1, _value1) }, Expression.Constant("a")),
           Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(
               "The ELSE expression's type must match the expression type.", "elseCase"));
 
       Assert.That(
-          () => new SqlCaseExpression(typeof (int?), new[] { new SqlCaseExpression.CaseWhenPair(_predicate1, _value1) }, _elseValue), Throws.Nothing);
+          () => new SqlCaseExpression(typeof(int?), new[] { new SqlCaseExpression.CaseWhenPair(_predicate1, _value1) }, _elseValue), Throws.Nothing);
       Assert.That(
-          () => new SqlCaseExpression(typeof (int?), new[] { new SqlCaseExpression.CaseWhenPair(_predicate1, _value1) }, null), Throws.Nothing);
+          () => new SqlCaseExpression(typeof(int?), new[] { new SqlCaseExpression.CaseWhenPair(_predicate1, _value1) }, null), Throws.Nothing);
     }
 
     [Test]
     public void CreateIfThenElse ()
     {
-      var result = SqlCaseExpression.CreateIfThenElse(typeof (int), _predicate1, _value1, _value2);
+      var result = SqlCaseExpression.CreateIfThenElse(typeof(int), _predicate1, _value1, _value2);
 
       Assert.That(result.Cases, Has.Count.EqualTo(1));
       Assert.That(result.Cases[0].When, Is.SameAs(_predicate1));
@@ -124,14 +124,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     [Test]
     public void CreateIfThenElseNull ()
     {
-      var result = SqlCaseExpression.CreateIfThenElseNull(typeof (int?), _predicate1, _value1, _value2);
+      var result = SqlCaseExpression.CreateIfThenElseNull(typeof(int?), _predicate1, _value1, _value2);
 
       Assert.That(result.Cases, Has.Count.EqualTo(2));
       Assert.That(result.Cases[0].When, Is.SameAs(_predicate1));
       Assert.That(result.Cases[0].Then, Is.SameAs(_value1));
       SqlExpressionTreeComparer.CheckAreEqualTrees(result.Cases[1].When, Expression.Not(_predicate1));
       Assert.That(result.Cases[1].Then, Is.SameAs(_value2));
-      SqlExpressionTreeComparer.CheckAreEqualTrees(result.ElseCase, Expression.Constant(null, typeof (int?)));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(result.ElseCase, Expression.Constant(null, typeof(int?)));
     }
 
     [Test]

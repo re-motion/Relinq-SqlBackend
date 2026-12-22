@@ -204,10 +204,10 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
           var convertedBooleanExpressionOperand = newOperand as SqlConvertedBooleanExpression;
           if (convertedBooleanExpressionOperand != null)
           {
-            if (expression.Type == typeof (bool))
-              return new SqlConvertedBooleanExpression(Expression.Convert(convertedBooleanExpressionOperand.Expression, typeof (int)));
-            else if (expression.Type == typeof (bool?))
-              return new SqlConvertedBooleanExpression(Expression.Convert(convertedBooleanExpressionOperand.Expression, typeof (int?)));
+            if (expression.Type == typeof(bool))
+              return new SqlConvertedBooleanExpression(Expression.Convert(convertedBooleanExpressionOperand.Expression, typeof(int)));
+            else if (expression.Type == typeof(bool?))
+              return new SqlConvertedBooleanExpression(Expression.Convert(convertedBooleanExpressionOperand.Expression, typeof(int?)));
           }
         }
 
@@ -498,7 +498,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       var convertedBooleanExpression = newExpression as SqlConvertedBooleanExpression;
       if (convertedBooleanExpression != null)
       {
-        var isNullableExpression = convertedBooleanExpression.Expression.Type == typeof (int?);
+        var isNullableExpression = convertedBooleanExpression.Expression.Type == typeof(int?);
         return Expression.Equal(convertedBooleanExpression.Expression, new SqlLiteralExpression(1, isNullableExpression), isNullableExpression, null);
       }
 
@@ -537,10 +537,10 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     private Expression CreateValueExpressionForPredicate (Expression predicate)
     {
       // If the predicate is nullable, we have three cases (true, false, null). Otherweise, we just have two cases.
-      if (predicate.Type == typeof (bool?))
-        return SqlCaseExpression.CreateIfThenElseNull(typeof (int?), predicate, new SqlLiteralExpression(1), new SqlLiteralExpression(0));
+      if (predicate.Type == typeof(bool?))
+        return SqlCaseExpression.CreateIfThenElseNull(typeof(int?), predicate, new SqlLiteralExpression(1), new SqlLiteralExpression(0));
       else
-        return SqlCaseExpression.CreateIfThenElse(typeof (int), predicate, new SqlLiteralExpression(1), new SqlLiteralExpression(0));
+        return SqlCaseExpression.CreateIfThenElse(typeof(int), predicate, new SqlLiteralExpression(1), new SqlLiteralExpression(0));
     }
   }
 }

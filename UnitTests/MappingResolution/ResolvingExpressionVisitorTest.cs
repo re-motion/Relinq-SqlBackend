@@ -51,7 +51,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       _stageMock = new Mock<IMappingResolutionStage>(MockBehavior.Strict);
       _resolverMock = new Mock<IMappingResolver>(MockBehavior.Strict);
-      _sqlTable = SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo(typeof (Cook));
+      _sqlTable = SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo(typeof(Cook));
       _mappingResolutionContext = new MappingResolutionContext();
       _generator = new UniqueIdentifierGenerator();
       _entityIdentityResolverMock = new Mock<IEntityIdentityResolver>(MockBehavior.Strict);
@@ -149,8 +149,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitMemberExpression ()
     {
-      var memberInfo = typeof (Cook).GetProperty("ID");
-      var expression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var memberInfo = typeof(Cook).GetProperty("ID");
+      var expression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       var memberExpression = Expression.MakeMemberAccess(expression, memberInfo);
 
       var fakeResolvedExpression = new SqlLiteralExpression(1);
@@ -168,11 +168,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitMemberExpression_ResolvesSourceExpression ()
     {
-      var memberInfo = typeof (Cook).GetProperty("ID");
-      var expression = Expression.Constant(null, typeof (Cook));
+      var memberInfo = typeof(Cook).GetProperty("ID");
+      var expression = Expression.Constant(null, typeof(Cook));
       var memberExpression = Expression.MakeMemberAccess(expression, memberInfo);
 
-      var fakeResolvedSourceExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var fakeResolvedSourceExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       _resolverMock
           .Setup(mock => mock.ResolveConstantExpression(expression))
           .Returns(fakeResolvedSourceExpression)
@@ -193,8 +193,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitMemberExpression_RevisitsResult ()
     {
-      var memberInfo = typeof (Cook).GetProperty("ID");
-      var expression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var memberInfo = typeof(Cook).GetProperty("ID");
+      var expression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       var memberExpression = Expression.MakeMemberAccess(expression, memberInfo);
 
       var fakeResult1 = Expression.Constant(1);
@@ -218,7 +218,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void UnknownExpression ()
     {
-      var unknownExpression = new CustomExpression(typeof (int));
+      var unknownExpression = new CustomExpression(typeof(int));
       var result = _visitor.Visit(unknownExpression);
 
       Assert.That(result, Is.SameAs(unknownExpression));
@@ -277,14 +277,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void VisitTypeBinaryExpression ()
     {
       var expression = Expression.Constant("select");
-      var typeBinaryExpression = Expression.TypeIs(expression, typeof (Chef));
+      var typeBinaryExpression = Expression.TypeIs(expression, typeof(Chef));
       var resolvedTypeExpression = Expression.Constant("resolved");
       var resolvedRevisitedResult = new SqlLiteralExpression(0);
 
       _resolverMock.Setup(mock => mock.ResolveConstantExpression(expression))
           .Returns(expression)
           .Verifiable();
-      _resolverMock.Setup(mock => mock.ResolveTypeCheck(expression, typeof (Chef)))
+      _resolverMock.Setup(mock => mock.ResolveTypeCheck(expression, typeof(Chef)))
           .Returns(resolvedTypeExpression)
           .Verifiable();
       _resolverMock.Setup(mock => mock.ResolveConstantExpression(resolvedTypeExpression))
@@ -375,9 +375,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void VisitJoinConditionExpression ()
     {
-      var resolvedTableInfo = new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c");
-      var leftKey = new SqlColumnDefinitionExpression(typeof (Cook), "c", "ID", false);
-      var rightKey = new SqlColumnDefinitionExpression(typeof (Cook), "a", "FK", false);
+      var resolvedTableInfo = new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c");
+      var leftKey = new SqlColumnDefinitionExpression(typeof(Cook), "c", "ID", false);
+      var rightKey = new SqlColumnDefinitionExpression(typeof(Cook), "a", "FK", false);
       var joinInfo = new ResolvedJoinInfo(resolvedTableInfo, Expression.Equal(leftKey, rightKey));
       var sqlTable = new SqlJoinedTable(joinInfo, JoinSemantics.Left);
       var joinConditionExpression = new JoinConditionExpression(sqlTable);
@@ -773,15 +773,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void ResolveExpression_OptimizesEntityRefMemberComparisons ()
     {
       // This test proves that the first stage (without resolving SqlEntityRefMemberExpressions) is executed.
-      var memberInfo = typeof (Kitchen).GetProperty("Cook");
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Kitchen));
-      var fakeOptimizedRefIdentity = new SqlColumnDefinitionExpression(typeof (int), "c", "KitchenID", false);
+      var memberInfo = typeof(Kitchen).GetProperty("Cook");
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Kitchen));
+      var fakeOptimizedRefIdentity = new SqlColumnDefinitionExpression(typeof(int), "c", "KitchenID", false);
       var entityRefMemberExpression = new SqlEntityRefMemberExpression(entityExpression, memberInfo);
       _resolverMock
           .Setup(stub => stub.TryResolveOptimizedIdentity(entityRefMemberExpression))
           .Returns(fakeOptimizedRefIdentity);
 
-      var entity = CreateEntityExpressionWithIdentity(typeof (Cook), typeof (int));
+      var entity = CreateEntityExpressionWithIdentity(typeof(Cook), typeof(int));
       var binary = Expression.Equal(entityRefMemberExpression, entity);
 
       var result = ResolvingExpressionVisitor.ResolveExpression(binary, _resolverMock.Object, _stageMock.Object, _mappingResolutionContext, _generator);
@@ -794,11 +794,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void ResolveExpression_ResolvesSqlEntityRefMemberExpressions ()
     {
       // This test proves that the second stage (resolving SqlEntityRefMemberExpressions) is executed.
-      var memberInfo = typeof (Cook).GetProperty("Kitchen");
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var memberInfo = typeof(Cook).GetProperty("Kitchen");
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       var entityRefMemberExpression = new SqlEntityRefMemberExpression(entityExpression, memberInfo);
 
-      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Kitchen));
+      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Kitchen));
       _stageMock
           .Setup(
               mock => mock.ResolveEntityRefMemberExpression(
@@ -826,7 +826,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       return (ResolvingExpressionVisitor)
              Activator.CreateInstance(
-                 typeof (ResolvingExpressionVisitor),
+                 typeof(ResolvingExpressionVisitor),
                  BindingFlags.Instance | BindingFlags.NonPublic,
                  null,
                  new object[]

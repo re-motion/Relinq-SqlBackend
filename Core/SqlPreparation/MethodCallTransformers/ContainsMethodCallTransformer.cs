@@ -31,7 +31,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
     public static readonly MethodInfo[] SupportedMethods =
         new[]
         {
-            MethodCallTransformerUtility.GetInstanceMethod(typeof (string), "Contains", typeof (string))
+            MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "Contains", typeof(string))
         };
 
     public Expression Transform (MethodCallExpression methodCallExpression)

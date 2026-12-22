@@ -70,7 +70,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
         ISqlPreparationContext context,
         Func<ITableInfo, SqlTable> tableGenerator, 
         OrderingExtractionPolicy orderingExtractionPolicy)
-        : base (context, stage, provider)
+        : base(context, stage, provider)
     {
       ArgumentUtility.CheckNotNull(nameof(generator), generator);
       ArgumentUtility.CheckNotNull(nameof(tableGenerator), tableGenerator);

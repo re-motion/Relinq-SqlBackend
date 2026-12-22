@@ -34,7 +34,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
       var visitorMock = baseMock
           .As<ISqlCustomTextGeneratorExpressionVisitor>();
 
-      var customTextGeneratorExpression = new TestableSqlCustomTextGeneratorExpression(typeof (Cook));
+      var customTextGeneratorExpression = new TestableSqlCustomTextGeneratorExpression(typeof(Cook));
 
       visitorMock
           .Setup(mock => mock.VisitSqlCustomTextGenerator(customTextGeneratorExpression))

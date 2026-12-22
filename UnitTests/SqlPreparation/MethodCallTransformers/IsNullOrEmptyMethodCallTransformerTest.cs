@@ -31,13 +31,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void SupportedMethods ()
     {
-      Assert.That(IsNullOrEmptyMethodCallTransformer.SupportedMethods.Contains(typeof (string).GetMethod( "IsNullOrEmpty", new[]{typeof(string)})));
+      Assert.That(IsNullOrEmptyMethodCallTransformer.SupportedMethods.Contains(typeof(string).GetMethod( "IsNullOrEmpty", new[]{typeof(string)})));
     }
 
     [Test]
     public void Transform ()
     {
-      var method = typeof (string).GetMethod("IsNullOrEmpty", new[] { typeof(string) });
+      var method = typeof(string).GetMethod("IsNullOrEmpty", new[] { typeof(string) });
       var objectExpression = Expression.Constant("Test");
       var expression = Expression.Call(method, objectExpression);
       var transformer = new IsNullOrEmptyMethodCallTransformer();

@@ -42,7 +42,7 @@ namespace Remotion.Linq.SqlBackend.IntegrationTests.MediumTrust
               })
           .ToArray();
 
-      var testFixtureResults = SandboxTestRunner.RunTestFixturesInSandbox(new[] { typeof (UnmappedItemExceptionTest) }, permissions, null);
+      var testFixtureResults = SandboxTestRunner.RunTestFixturesInSandbox(new[] { typeof(UnmappedItemExceptionTest) }, permissions, null);
       var testResults = testFixtureResults.SelectMany(r => r.TestResults).ToArray();
 
       foreach (var testResult in testResults)

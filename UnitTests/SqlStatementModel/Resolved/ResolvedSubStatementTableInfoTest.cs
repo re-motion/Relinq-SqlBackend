@@ -37,10 +37,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [SetUp]
     public void SetUp ()
     {
-      _sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook)))
+      _sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook)))
                          {
                              SelectProjection = new NamedExpression("test", Expression.Constant(5)),
-                             DataInfo = new StreamedSequenceInfo(typeof (int[]), Expression.Constant(0))
+                             DataInfo = new StreamedSequenceInfo(typeof(int[]), Expression.Constant(0))
                          }.GetSqlStatement();
       _tableInfo = new ResolvedSubStatementTableInfo("c", _sqlStatement);
     }
@@ -48,20 +48,20 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [Test]
     public void Initialization_ItemType ()
     {
-      Assert.That(_tableInfo.ItemType, Is.EqualTo(typeof (int)));
+      Assert.That(_tableInfo.ItemType, Is.EqualTo(typeof(int)));
     }
 
     [Test]
     public void Initialization_ItemTypeWithCovariantSubstatement ()
     {
-      var sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook)))
+      var sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook)))
       {
         SelectProjection = new NamedExpression("test", Expression.Constant(5)),
-        DataInfo = new StreamedSequenceInfo(typeof (object[]), Expression.Constant(0))
+        DataInfo = new StreamedSequenceInfo(typeof(object[]), Expression.Constant(0))
       }.GetSqlStatement();
       var tableInfo = new ResolvedSubStatementTableInfo("c", sqlStatement);
 
-      Assert.That(tableInfo.ItemType, Is.EqualTo(typeof (object)));
+      Assert.That(tableInfo.ItemType, Is.EqualTo(typeof(object)));
     }
 
     [Test]
@@ -89,10 +89,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
 
       var result = _tableInfo.ResolveReference(sqlTable, resolverMock.Object, mappingResolutionContext, generator);
 
-      Assert.That(result, Is.TypeOf(typeof (SqlColumnDefinitionExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlColumnDefinitionExpression)));
       Assert.That(((SqlColumnDefinitionExpression) result).ColumnName, Is.EqualTo("test"));
       Assert.That(((SqlColumnDefinitionExpression) result).OwningTableAlias, Is.EqualTo(_tableInfo.TableAlias));
-      Assert.That(result.Type, Is.EqualTo(typeof (int)));
+      Assert.That(result.Type, Is.EqualTo(typeof(int)));
     }
 
      [Test]
@@ -101,7 +101,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
       var sqlStatement = new SqlStatementBuilder()
       {
         SelectProjection = Expression.Constant(new Cook()),
-        DataInfo = new StreamedSequenceInfo(typeof (IQueryable<int>), Expression.Constant(0))
+        DataInfo = new StreamedSequenceInfo(typeof(IQueryable<int>), Expression.Constant(0))
       }.GetSqlStatement();
       var subStatementInfo = new ResolvedSubStatementTableInfo("c", sqlStatement);
 

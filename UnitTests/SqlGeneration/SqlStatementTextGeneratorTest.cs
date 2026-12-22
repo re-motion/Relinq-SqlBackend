@@ -208,7 +208,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void BuildOrderBy_WithSingleOrderByClause ()
     {
-      var columnExpression = new SqlColumnDefinitionExpression(typeof (string), "t", "Name", false);
+      var columnExpression = new SqlColumnDefinitionExpression(typeof(string), "t", "Name", false);
       var orderByClause = new Ordering(columnExpression, OrderingDirection.Asc);
 
       var sqlStatement = SqlStatementModelObjectMother.CreateMinimalSqlStatement(new SqlStatementBuilder { Orderings = { orderByClause } });
@@ -227,11 +227,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void BuildOrderBy_WithMultipleOrderByClauses ()
     {
-      var columnExpression1 = new SqlColumnDefinitionExpression(typeof (string), "t", "ID", false);
+      var columnExpression1 = new SqlColumnDefinitionExpression(typeof(string), "t", "ID", false);
       var orderByClause1 = new Ordering(columnExpression1, OrderingDirection.Asc);
-      var columnExpression2 = new SqlColumnDefinitionExpression(typeof (string), "t", "Name", false);
+      var columnExpression2 = new SqlColumnDefinitionExpression(typeof(string), "t", "Name", false);
       var orderByClause2 = new Ordering(columnExpression2, OrderingDirection.Desc);
-      var columnExpression3 = new SqlColumnDefinitionExpression(typeof (string), "t", "City", false);
+      var columnExpression3 = new SqlColumnDefinitionExpression(typeof(string), "t", "City", false);
       var orderByClause3 = new Ordering(columnExpression3, OrderingDirection.Desc);
 
       var sqlStatement = SqlStatementModelObjectMother.CreateMinimalSqlStatement(new SqlStatementBuilder { Orderings = { orderByClause1, orderByClause2, orderByClause3 } });
@@ -422,7 +422,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void Build_WithOrderByClause ()
     {
-      var columnExpression = new SqlColumnDefinitionExpression(typeof (string), "t", "Name", false);
+      var columnExpression = new SqlColumnDefinitionExpression(typeof(string), "t", "Name", false);
       var ordering = new Ordering(columnExpression, OrderingDirection.Asc);
 
       var sqlStatement = SqlStatementModelObjectMother.CreateMinimalSqlStatement(new SqlStatementBuilder { SqlTables = {_sqlTable }, Orderings = { ordering } });

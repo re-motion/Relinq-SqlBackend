@@ -30,7 +30,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
     private readonly SqlEntityExpression _referencedEntity;
 
     public SqlColumnReferenceExpression (Type type, string tableAlias, string referencedColumnName, bool isPrimaryKey, SqlEntityExpression referencedEntity)
-      : base (type, tableAlias, referencedColumnName, isPrimaryKey)
+      : base(type, tableAlias, referencedColumnName, isPrimaryKey)
     {
       ArgumentUtility.CheckNotNull(nameof(referencedEntity), referencedEntity);
 

@@ -37,26 +37,26 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     public void SetUp ()
     {
       _transformer = new ConcatMethodCallTransformer();
-      _twoStringConcatMethod = typeof (string).GetMethod("Concat", new[] { typeof (string), typeof (string) });
+      _twoStringConcatMethod = typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string) });
     }
 
     [Test]
     public void SupportedMethods ()
     {
       var concatMethods =
-          typeof (string).GetMethods()
+          typeof(string).GetMethods()
                          .Where(mi => mi.Name == "Concat")
                          // Exclude the Concat (object, object, object, object, __arglist) overload.
                          .Where(mi => mi.CallingConvention != CallingConventions.VarArgs)
 #if NET6_0_OR_GREATER
                          // Exclude the Concat (ReadOnlySpan<char>, ...) overloads.
-                         .Where(mi => mi.GetParameters().All(e => e.ParameterType != typeof (ReadOnlySpan<char>)))
+                         .Where(mi => mi.GetParameters().All(e => e.ParameterType != typeof(ReadOnlySpan<char>)))
 #endif
 #if NET9_0_OR_GREATER
                          // Exclude the Concat (ReadOnlySpan<object>, ...) overloads.
-                         .Where(mi => mi.GetParameters().All(e => e.ParameterType != typeof (ReadOnlySpan<object>)))
+                         .Where(mi => mi.GetParameters().All(e => e.ParameterType != typeof(ReadOnlySpan<object>)))
                          // Exclude the Concat (ReadOnlySpan<string>, ...) overloads.
-                         .Where(mi => mi.GetParameters().All(e => e.ParameterType != typeof (ReadOnlySpan<string>)))
+                         .Where(mi => mi.GetParameters().All(e => e.ParameterType != typeof(ReadOnlySpan<string>)))
 #endif
                          .ToArray();
       Assert.That(ConcatMethodCallTransformer.SupportedMethods, Is.EquivalentTo(concatMethods));
@@ -66,11 +66,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     public void Transform_SingleObject ()
     {
       var argument0 = Expression.Constant(new object());
-      var expression = Expression.Call(typeof (string), "Concat", Type.EmptyTypes, argument0);
+      var expression = Expression.Call(typeof(string), "Concat", Type.EmptyTypes, argument0);
 
       var result = _transformer.Transform(expression);
 
-      var expectedExpression = new SqlConvertExpression(typeof (string), argument0);
+      var expectedExpression = new SqlConvertExpression(typeof(string), argument0);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
 
@@ -78,7 +78,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     public void Transform_SingleString ()
     {
       var argument0 = Expression.Constant("test");
-      var expression = Expression.Call(typeof (string), "Concat", Type.EmptyTypes, argument0);
+      var expression = Expression.Call(typeof(string), "Concat", Type.EmptyTypes, argument0);
 
       var result = _transformer.Transform(expression);
 
@@ -90,13 +90,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     {
       var argument0 = Expression.Constant(new object());
       var argument1 = Expression.Constant(new object());
-      var expression = Expression.Call(typeof (string), "Concat", Type.EmptyTypes, argument0, argument1);
+      var expression = Expression.Call(typeof(string), "Concat", Type.EmptyTypes, argument0, argument1);
 
       var result = _transformer.Transform(expression);
 
       var expectedExpression = Expression.Add(
-          new SqlConvertExpression(typeof (string), argument0), 
-          new SqlConvertExpression(typeof (string), argument1),
+          new SqlConvertExpression(typeof(string), argument0), 
+          new SqlConvertExpression(typeof(string), argument1),
           _twoStringConcatMethod);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
@@ -107,17 +107,17 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
       var argument0 = Expression.Constant(new object());
       var argument1 = Expression.Constant(new object());
       var argument2 = Expression.Constant(new object());
-      var expression = Expression.Call(typeof (string), "Concat", Type.EmptyTypes, argument0, argument1, argument2);
+      var expression = Expression.Call(typeof(string), "Concat", Type.EmptyTypes, argument0, argument1, argument2);
 
       var result = _transformer.Transform(expression);
 
       var expectedExpression = 
           Expression.Add(
               Expression.Add(
-                  new SqlConvertExpression(typeof (string), argument0),
-                  new SqlConvertExpression(typeof (string), argument1),
+                  new SqlConvertExpression(typeof(string), argument0),
+                  new SqlConvertExpression(typeof(string), argument1),
                   _twoStringConcatMethod),
-              new SqlConvertExpression(typeof (string), argument2),
+              new SqlConvertExpression(typeof(string), argument2),
               _twoStringConcatMethod);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
@@ -129,7 +129,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
       var argument1 = Expression.Constant("b");
       var argument2 = Expression.Constant("c");
       var expression = Expression.Call(
-          typeof (string).GetMethod("Concat", new[] { typeof (string), typeof (string), typeof (string) }), 
+          typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string), typeof(string) }), 
           argument0, 
           argument1, 
           argument2);
@@ -154,10 +154,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
       var element1 = Expression.Constant(new object());
       var element2 = Expression.Constant("c");
 
-      var argument = Expression.NewArrayInit(typeof (object), element0, element1, element2);
+      var argument = Expression.NewArrayInit(typeof(object), element0, element1, element2);
 
       var expression = Expression.Call(
-          typeof (string).GetMethod("Concat", new[] { typeof (object[]) }),
+          typeof(string).GetMethod("Concat", new[] { typeof(object[]) }),
           argument);
 
       var result = _transformer.Transform(expression);
@@ -166,7 +166,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
           Expression.Add(
               Expression.Add(
                   element0,
-                  new SqlConvertExpression(typeof (string), element1),
+                  new SqlConvertExpression(typeof(string), element1),
                   _twoStringConcatMethod),
               element2,
               _twoStringConcatMethod);
@@ -180,10 +180,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
       var element1 = Expression.Constant("b");
       var element2 = Expression.Constant("c");
       
-      var argument = Expression.NewArrayInit(typeof (string), element0, element1, element2);
+      var argument = Expression.NewArrayInit(typeof(string), element0, element1, element2);
 
       var expression = Expression.Call(
-          typeof (string).GetMethod("Concat", new[] { typeof (string[]) }),
+          typeof(string).GetMethod("Concat", new[] { typeof(string[]) }),
           argument);
 
       var result = _transformer.Transform(expression);
@@ -206,7 +206,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
       var argument = Expression.Constant(elements);
 
       var expression = Expression.Call(
-          typeof (string).GetMethod("Concat", new[] { typeof (string[]) }),
+          typeof(string).GetMethod("Concat", new[] { typeof(string[]) }),
           argument);
 
       var result = _transformer.Transform(expression);
@@ -225,10 +225,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void Transform_NonParseableArray ()
     {
-      var argument = new CustomExpression(typeof (string[]));
+      var argument = new CustomExpression(typeof(string[]));
 
       var expression = Expression.Call(
-          typeof (string).GetMethod("Concat", new[] { typeof (string[]) }),
+          typeof(string).GetMethod("Concat", new[] { typeof(string[]) }),
           argument);
 
       Assert.That(
@@ -243,10 +243,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void Transform_NonParseableEnumerable ()
     {
-      var argument = new CustomExpression(typeof (IEnumerable<string>));
+      var argument = new CustomExpression(typeof(IEnumerable<string>));
 
       var expression = Expression.Call(
-          typeof (string).GetMethod("Concat", new[] { typeof (IEnumerable<string>) }),
+          typeof(string).GetMethod("Concat", new[] { typeof(IEnumerable<string>) }),
           argument);
 
       Assert.That(

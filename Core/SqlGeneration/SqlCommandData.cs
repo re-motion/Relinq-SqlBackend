@@ -83,7 +83,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     /// </returns>
     public Expression<Func<IDatabaseResultRow, T>> GetInMemoryProjection<T> ()
     {
-      var body = typeof (T) == _inMemoryProjectionBody.Type ? _inMemoryProjectionBody : Expression.Convert(_inMemoryProjectionBody, typeof (T));
+      var body = typeof(T) == _inMemoryProjectionBody.Type ? _inMemoryProjectionBody : Expression.Convert(_inMemoryProjectionBody, typeof(T));
       return Expression.Lambda<Func<IDatabaseResultRow, T>>(body, _inMemoryProjectionParameter);
     }
   }

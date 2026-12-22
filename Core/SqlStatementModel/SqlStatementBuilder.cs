@@ -110,7 +110,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
       {
         var sequenceInfo = DataInfo as StreamedSequenceInfo;
         if (sequenceInfo != null)
-          DataInfo = new StreamedSequenceInfo(typeof (IQueryable<>).MakeGenericType(SelectProjection.Type), SelectProjection);
+          DataInfo = new StreamedSequenceInfo(typeof(IQueryable<>).MakeGenericType(SelectProjection.Type), SelectProjection);
 
         var singleValueInfo = DataInfo as StreamedSingleValueInfo;
         if (singleValueInfo != null)

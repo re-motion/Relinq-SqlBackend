@@ -75,7 +75,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _stageMock.Verify();
 
       var tableInfo = result.SqlTable.TableInfo;
-      Assert.That(tableInfo, Is.TypeOf(typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
       var subStatement = ((ResolvedSubStatementTableInfo) tableInfo).SqlStatement;
       Assert.That(subStatement, Is.SameAs(statementWithoutOrderings));
@@ -104,13 +104,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _stageMock.Verify();
 
       var tableInfo = result.SqlTable.TableInfo;
-      Assert.That(tableInfo, Is.TypeOf(typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
       var subStatement = ((ResolvedSubStatementTableInfo) tableInfo).SqlStatement;
-      Assert.That(subStatement.DataInfo, Is.TypeOf(typeof (StreamedSequenceInfo)));
+      Assert.That(subStatement.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
       Assert.That(((StreamedSequenceInfo) subStatement.DataInfo).ItemExpression, Is.SameAs(subStatement.SelectProjection));
       Assert.That(((StreamedSequenceInfo) subStatement.DataInfo).DataType, 
-          Is.SameAs(typeof (IQueryable<KeyValuePair<Cook, KeyValuePair<string, string>>>)));
+          Is.SameAs(typeof(IQueryable<KeyValuePair<Cook, KeyValuePair<string, string>>>)));
 
       var expectedSubStatementBuilder = new SqlStatementBuilder(_statementWithOrderings) 
           { 
@@ -178,9 +178,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void CreateSqlTableForSubStatement_WithOrderings_AndExtractOrderingsPolicy_NewProjection_ContainsOrderings ()
     {
-      var outerTupleCtor = typeof (KeyValuePair<Cook, KeyValuePair<string, string>>).GetConstructor(new[] { typeof (Cook), typeof (KeyValuePair<string, string>) });
+      var outerTupleCtor = typeof(KeyValuePair<Cook, KeyValuePair<string, string>>).GetConstructor(new[] { typeof(Cook), typeof(KeyValuePair<string, string>) });
       Debug.Assert(outerTupleCtor != null);
-      var middleTupleCtor = typeof (KeyValuePair<string, string>).GetConstructor(new[] { typeof (string), typeof (string) });
+      var middleTupleCtor = typeof(KeyValuePair<string, string>).GetConstructor(new[] { typeof(string), typeof(string) });
       Debug.Assert(middleTupleCtor != null);
 
       var _middleTupleKeyGetter = GetTupleMethod(middleTupleCtor, "get_Key");
@@ -243,7 +243,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _stageMock.Verify();
 
       var sqlTable = result.SqlTable;
-      Assert.That(sqlTable.TableInfo, Is.TypeOf(typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(sqlTable.TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
       Assert.That(((ResolvedSubStatementTableInfo) sqlTable.TableInfo).SqlStatement.Orderings.Count, Is.EqualTo(1));
       Assert.That(result.ExtractedOrderings.Count, Is.EqualTo(1));
     }
@@ -279,7 +279,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       Assert.That(result.ExtractedOrderings, Is.Empty);
       
       var tableInfo = result.SqlTable.TableInfo;
-      Assert.That(tableInfo, Is.TypeOf(typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
       var subStatement = ((ResolvedSubStatementTableInfo) tableInfo).SqlStatement;
       Assert.That(subStatement.Orderings, Is.Empty);
@@ -306,7 +306,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       Assert.That(result.ExtractedOrderings, Is.Empty);
       
       var tableInfo = result.SqlTable.TableInfo;
-      Assert.That(tableInfo, Is.TypeOf(typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
       var subStatement = ((ResolvedSubStatementTableInfo) tableInfo).SqlStatement;
       Assert.That(subStatement.Orderings, Is.Not.Empty);

@@ -322,7 +322,7 @@ namespace Remotion.Linq.LinqToSqlAdapter
         case 1:
           return primaryKeyValues.Single();
         case 2:
-          genericTupleType = typeof (CompoundIdentityTuple<,>);
+          genericTupleType = typeof(CompoundIdentityTuple<,>);
           break;
         default:
           throw new NotSupportedException(string.Format("Primary keys with more than 2 members are not supported. ({0})", entityType));

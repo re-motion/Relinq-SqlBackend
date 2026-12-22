@@ -34,15 +34,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       var registry = ResultOperatorHandlerRegistry.CreateDefault();
 
-      Assert.That(registry.GetItem(typeof (CastResultOperator)), Is.TypeOf(typeof (CastResultOperatorHandler)));
-      Assert.That(registry.GetItem(typeof (ContainsResultOperator)), Is.TypeOf(typeof (ContainsResultOperatorHandler)));
-      Assert.That(registry.GetItem(typeof (CountResultOperator)), Is.TypeOf(typeof (CountResultOperatorHandler)));
-      Assert.That(registry.GetItem(typeof (DistinctResultOperator)), Is.TypeOf(typeof (DistinctResultOperatorHandler)));
-      Assert.That(registry.GetItem(typeof (FirstResultOperator)), Is.TypeOf(typeof (FirstResultOperatorHandler)));
-      Assert.That(registry.GetItem(typeof (OfTypeResultOperator)), Is.TypeOf(typeof (OfTypeResultOperatorHandler)));
-      Assert.That(registry.GetItem(typeof (SingleResultOperator)), Is.TypeOf(typeof (SingleResultOperatorHandler)));
-      Assert.That(registry.GetItem(typeof (TakeResultOperator)), Is.TypeOf(typeof (TakeResultOperatorHandler)));
-      Assert.That(registry.GetItem(typeof (AnyResultOperator)), Is.TypeOf(typeof (AnyResultOperatorHandler)));
+      Assert.That(registry.GetItem(typeof(CastResultOperator)), Is.TypeOf(typeof(CastResultOperatorHandler)));
+      Assert.That(registry.GetItem(typeof(ContainsResultOperator)), Is.TypeOf(typeof(ContainsResultOperatorHandler)));
+      Assert.That(registry.GetItem(typeof(CountResultOperator)), Is.TypeOf(typeof(CountResultOperatorHandler)));
+      Assert.That(registry.GetItem(typeof(DistinctResultOperator)), Is.TypeOf(typeof(DistinctResultOperatorHandler)));
+      Assert.That(registry.GetItem(typeof(FirstResultOperator)), Is.TypeOf(typeof(FirstResultOperatorHandler)));
+      Assert.That(registry.GetItem(typeof(OfTypeResultOperator)), Is.TypeOf(typeof(OfTypeResultOperatorHandler)));
+      Assert.That(registry.GetItem(typeof(SingleResultOperator)), Is.TypeOf(typeof(SingleResultOperatorHandler)));
+      Assert.That(registry.GetItem(typeof(TakeResultOperator)), Is.TypeOf(typeof(TakeResultOperatorHandler)));
+      Assert.That(registry.GetItem(typeof(AnyResultOperator)), Is.TypeOf(typeof(AnyResultOperatorHandler)));
     }
 
     [Test]
@@ -50,9 +50,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       var registry = new ResultOperatorHandlerRegistry();
       var handlerMock = new Mock<IResultOperatorHandler>();
-      registry.Register(typeof (CastResultOperator), handlerMock.Object);
+      registry.Register(typeof(CastResultOperator), handlerMock.Object);
 
-      var result = registry.GetItem(typeof (CastResultOperator));
+      var result = registry.GetItem(typeof(CastResultOperator));
 
       Assert.That(result, Is.SameAs(handlerMock.Object));
     }
@@ -62,9 +62,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       var registry = new ResultOperatorHandlerRegistry();
       var handlerMock = new Mock<IResultOperatorHandler>();
-      registry.Register(typeof (ResultOperatorBase), handlerMock.Object);
+      registry.Register(typeof(ResultOperatorBase), handlerMock.Object);
 
-      var result = registry.GetItem(typeof (InheritedResultOperator));
+      var result = registry.GetItem(typeof(InheritedResultOperator));
 
       Assert.That(result, Is.SameAs(handlerMock.Object));
     }
@@ -74,7 +74,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       var registry = new ResultOperatorHandlerRegistry();
 
-      var result = registry.GetItem(typeof (InheritedResultOperator));
+      var result = registry.GetItem(typeof(InheritedResultOperator));
 
       Assert.That(result, Is.Null);
     }

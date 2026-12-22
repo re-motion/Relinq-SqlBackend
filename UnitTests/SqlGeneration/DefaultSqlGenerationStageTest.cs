@@ -44,15 +44,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     {
       var sqlTable = SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo();
       _entityExpression = new SqlEntityDefinitionExpression(
-          typeof (string),
+          typeof(string),
           "t",
           null,
-          e => e.GetColumn(typeof (string), "ID", true),
+          e => e.GetColumn(typeof(string), "ID", true),
           new SqlColumnExpression[]
           {
-              new SqlColumnDefinitionExpression(typeof (string), "t", "ID", true),
-              new SqlColumnDefinitionExpression(typeof (int), "t", "Name", false),
-              new SqlColumnDefinitionExpression(typeof (int), "t", "City", false)
+              new SqlColumnDefinitionExpression(typeof(string), "t", "ID", true),
+              new SqlColumnDefinitionExpression(typeof(int), "t", "Name", false),
+              new SqlColumnDefinitionExpression(typeof(int), "t", "City", false)
           });
 
       _sqlStatement = SqlStatementModelObjectMother.CreateMinimalSqlStatement(
@@ -121,7 +121,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     {
       var sqlStatement =
           new SqlStatementBuilder
-          { DataInfo = new TestStreamedValueInfo(typeof (int)), SelectProjection = _entityExpression, TopExpression = Expression.Constant(5) }.
+          { DataInfo = new TestStreamedValueInfo(typeof(int)), SelectProjection = _entityExpression, TopExpression = Expression.Constant(5) }.
               GetSqlStatement();
 
       var stageMock = new Mock<DefaultSqlGenerationStage>() { CallBase = true };
@@ -183,7 +183,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateTextForSqlStatement ()
     {
       var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement(
-          _entityExpression, new[] { new SqlTable(new ResolvedSimpleTableInfo(typeof (int), "Table", "t"), JoinSemantics.Inner) });
+          _entityExpression, new[] { new SqlTable(new ResolvedSimpleTableInfo(typeof(int), "Table", "t"), JoinSemantics.Inner) });
 
       var stage = new DefaultSqlGenerationStage();
 
@@ -196,7 +196,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateTextForOuterSqlStatement ()
     {
       var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement(
-          _entityExpression, new[] { new SqlTable(new ResolvedSimpleTableInfo(typeof (int), "Table", "t"), JoinSemantics.Inner) });
+          _entityExpression, new[] { new SqlTable(new ResolvedSimpleTableInfo(typeof(int), "Table", "t"), JoinSemantics.Inner) });
 
       var stage = new DefaultSqlGenerationStage();
 
@@ -205,10 +205,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
       Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("SELECT [t].[ID],[t].[Name],[t].[City] FROM [Table] AS [t]"));
 
       var inMemoryProjection = _commandBuilder.GetInMemoryProjectionBody();
-      Assert.That(inMemoryProjection, Is.AssignableTo(typeof (MethodCallExpression)));
+      Assert.That(inMemoryProjection, Is.AssignableTo(typeof(MethodCallExpression)));
 
       var methodCallExpression = (MethodCallExpression) inMemoryProjection;
-      Assert.That(methodCallExpression.Method, Is.EqualTo((typeof (IDatabaseResultRow).GetMethod("GetEntity").MakeGenericMethod(sqlStatement.SelectProjection.Type))));
+      Assert.That(methodCallExpression.Method, Is.EqualTo((typeof(IDatabaseResultRow).GetMethod("GetEntity").MakeGenericMethod(sqlStatement.SelectProjection.Type))));
       Assert.That(methodCallExpression.Arguments.Count, Is.EqualTo(1));
       Assert.That(((ColumnID[]) ((ConstantExpression) methodCallExpression.Arguments[0]).Value)[0].ColumnName, Is.EqualTo("ID"));
       Assert.That(((ColumnID[]) ((ConstantExpression) methodCallExpression.Arguments[0]).Value)[1].ColumnName, Is.EqualTo("Name"));
@@ -218,7 +218,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void GenerateTextForJoinKeyExpression ()
     {
-      var sqlColumnDefinitionExpression = new SqlColumnDefinitionExpression(typeof (int), "c", "ID", false);
+      var sqlColumnDefinitionExpression = new SqlColumnDefinitionExpression(typeof(int), "c", "ID", false);
 
       var stageMock = new Mock<DefaultSqlGenerationStage>() { CallBase = true };
       SetupGenerateTextForNonSelectExpression(stageMock, sqlColumnDefinitionExpression)

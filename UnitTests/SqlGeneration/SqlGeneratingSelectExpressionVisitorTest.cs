@@ -71,7 +71,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitNamedExpression_NameIsNull ()
     {
-      var columnExpression = new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false);
+      var columnExpression = new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false);
       var expression = new NamedExpression(null, columnExpression);
 
       SqlGeneratingSelectExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
@@ -82,7 +82,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitNamedExpression_NameIsNotNull ()
     {
-      var columnExpression = new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false);
+      var columnExpression = new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false);
       var expression = new NamedExpression("test", columnExpression);
 
       SqlGeneratingSelectExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
@@ -94,15 +94,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateSql_VisitSqlEntityExpression_UnnamedEntity ()
     {
       var sqlColumnListExpression = new SqlEntityDefinitionExpression(
-          typeof (string),
+          typeof(string),
           "t",
           null,
           e => e,
           new[]
           {
-              new SqlColumnDefinitionExpression(typeof (string), "t", "ID", true),
-              new SqlColumnDefinitionExpression(typeof (string), "t", "Name", false),
-              new SqlColumnDefinitionExpression(typeof (string), "t", "City", false)
+              new SqlColumnDefinitionExpression(typeof(string), "t", "ID", true),
+              new SqlColumnDefinitionExpression(typeof(string), "t", "Name", false),
+              new SqlColumnDefinitionExpression(typeof(string), "t", "City", false)
           });
       SqlGeneratingSelectExpressionVisitor.GenerateSql(
           sqlColumnListExpression, _commandBuilder, _stageMock.Object);
@@ -114,15 +114,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateSql_VisitSqlEntityExpression_NamedEntity ()
     {
       var sqlColumnListExpression = new SqlEntityDefinitionExpression(
-          typeof (string),
+          typeof(string),
           "t",
           "Test",
           e => e,
           new[]
           {
-              new SqlColumnDefinitionExpression(typeof (string), "t", "ID", true),
-              new SqlColumnDefinitionExpression(typeof (string), "t", "Name", false),
-              new SqlColumnDefinitionExpression(typeof (string), "t", "City", false)
+              new SqlColumnDefinitionExpression(typeof(string), "t", "ID", true),
+              new SqlColumnDefinitionExpression(typeof(string), "t", "Name", false),
+              new SqlColumnDefinitionExpression(typeof(string), "t", "City", false)
           });
       SqlGeneratingSelectExpressionVisitor.GenerateSql(
           sqlColumnListExpression, _commandBuilder, _stageMock.Object);
@@ -135,7 +135,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     {
       var expression = SqlComputedColumnExpression.CreateConstant(
           "constant",
-          typeof (int),
+          typeof(int),
           "s",
           "ID",
           false);
@@ -153,14 +153,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateSql_VisitSqlEntityExpression_UnnamedEntity_ComputedColumn ()
     {
       var sqlColumnListExpression = new SqlEntityDefinitionExpression(
-          typeof (string),
+          typeof(string),
           "t",
           null,
           e => e,
           new SqlColumnExpression[]
           {
-              new SqlColumnDefinitionExpression(typeof (string), "t", "ID", true),
-              SqlComputedColumnExpression.CreateConstant("constant", typeof (string), "t", "Name", false)
+              new SqlColumnDefinitionExpression(typeof(string), "t", "ID", true),
+              SqlComputedColumnExpression.CreateConstant("constant", typeof(string), "t", "Name", false)
           });
       SqlGeneratingSelectExpressionVisitor.GenerateSql(
           sqlColumnListExpression, _commandBuilder, _stageMock.Object);
@@ -172,14 +172,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateSql_VisitSqlEntityExpression_NamedEntity_ComputedColumn ()
     {
       var sqlColumnListExpression = new SqlEntityDefinitionExpression(
-          typeof (string),
+          typeof(string),
           "t",
           "Test",
           e => e,
           new SqlColumnExpression[]
           {
-              new SqlColumnDefinitionExpression(typeof (string), "t", "ID", true),
-              SqlComputedColumnExpression.CreateConstant("constant", typeof (string), "t", "Name", false)
+              new SqlColumnDefinitionExpression(typeof(string), "t", "ID", true),
+              SqlComputedColumnExpression.CreateConstant("constant", typeof(string), "t", "Name", false)
           });
       SqlGeneratingSelectExpressionVisitor.GenerateSql(
           sqlColumnListExpression, _commandBuilder, _stageMock.Object);
@@ -191,13 +191,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateSql_VisitSqlEntityExpression_NamedEntity_StarColumn ()
     {
       var sqlColumnListExpression = new SqlEntityDefinitionExpression(
-          typeof (string),
+          typeof(string),
           "t",
           "Test",
-          e => e.GetColumn(typeof (int), "ID", true),
+          e => e.GetColumn(typeof(int), "ID", true),
           new[]
           {
-              new SqlColumnDefinitionExpression(typeof (string), "t", "*", false)
+              new SqlColumnDefinitionExpression(typeof(string), "t", "*", false)
           });
       SqlGeneratingSelectExpressionVisitor.GenerateSql(sqlColumnListExpression, _commandBuilder, _stageMock.Object);
 
@@ -208,16 +208,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateSql_VisitSqlEntityExpression_UnnamedEntity_ReferencingNamed ()
     {
       var referencedEntity = new SqlEntityDefinitionExpression(
-          typeof (Cook),
+          typeof(Cook),
           "c",
           "Cook",
           e => e,
           new[]
           {
-              new SqlColumnDefinitionExpression(typeof (string), "t", "Name", false),
-              new SqlColumnDefinitionExpression(typeof (string), "t", "City", false)
+              new SqlColumnDefinitionExpression(typeof(string), "t", "Name", false),
+              new SqlColumnDefinitionExpression(typeof(string), "t", "City", false)
           });
-      var entityExpression = new SqlEntityReferenceExpression(typeof (Cook), "c", null, referencedEntity);
+      var entityExpression = new SqlEntityReferenceExpression(typeof(Cook), "c", null, referencedEntity);
 
       SqlGeneratingSelectExpressionVisitor.GenerateSql(entityExpression, _commandBuilder, _stageMock.Object);
 
@@ -228,16 +228,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateSql_VisitSqlEntityExpression_UnnamedEntity_ReferencingUnnamed ()
     {
       var referencedEntity = new SqlEntityDefinitionExpression(
-          typeof (Cook),
+          typeof(Cook),
           "c",
           null,
           e => e,
           new[]
           {
-              new SqlColumnDefinitionExpression(typeof (string), "t", "Name", false),
-              new SqlColumnDefinitionExpression(typeof (string), "t", "City", false)
+              new SqlColumnDefinitionExpression(typeof(string), "t", "Name", false),
+              new SqlColumnDefinitionExpression(typeof(string), "t", "City", false)
           });
-      var entityExpression = new SqlEntityReferenceExpression(typeof (Cook), "c", null, referencedEntity);
+      var entityExpression = new SqlEntityReferenceExpression(typeof(Cook), "c", null, referencedEntity);
 
       SqlGeneratingSelectExpressionVisitor.GenerateSql(entityExpression, _commandBuilder, _stageMock.Object);
 
@@ -248,16 +248,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void GenerateSql_VisitSqlEntityExpression_NamedEntity_ReferencingNamed ()
     {
       var referencedEntity = new SqlEntityDefinitionExpression(
-          typeof (Cook),
+          typeof(Cook),
           "c",
           "Cook",
           e => e,
           new[]
           {
-              new SqlColumnDefinitionExpression(typeof (string), "t", "Name", false),
-              new SqlColumnDefinitionExpression(typeof (string), "t", "City", false)
+              new SqlColumnDefinitionExpression(typeof(string), "t", "Name", false),
+              new SqlColumnDefinitionExpression(typeof(string), "t", "City", false)
           });
-      var entityExpression = new SqlEntityReferenceExpression(typeof (Cook), "c", "ref", referencedEntity);
+      var entityExpression = new SqlEntityReferenceExpression(typeof(Cook), "c", "ref", referencedEntity);
 
       SqlGeneratingSelectExpressionVisitor.GenerateSql(entityExpression, _commandBuilder, _stageMock.Object);
 

@@ -54,9 +54,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var leftArgumentExpression = Expression.Constant(1);
       var rightArgumentExpression1 = Expression.Constant(1);
       var rightArgumentExpression2 = Expression.Constant(2);
-      var leftExpression = Expression.New(TypeForNewExpression.GetConstructor(typeof (int)), leftArgumentExpression);
+      var leftExpression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int)), leftArgumentExpression);
       var rightExpression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int), typeof (int)), rightArgumentExpression1, rightArgumentExpression2);
+          TypeForNewExpression.GetConstructor(typeof(int), typeof(int)), rightArgumentExpression1, rightArgumentExpression2);
       var expression = Expression.Equal(leftExpression, rightExpression);
       Assert.That(
           () => _compoundExpressionComparisonSplitter.SplitPotentialCompoundComparison(expression),
@@ -71,8 +71,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var leftArgumentExpression = Expression.Constant(1);
       var rightArgumentExpression = Expression.Constant(1);
-      var leftExpression = Expression.New(TypeForNewExpression.GetConstructor(typeof (int)), leftArgumentExpression);
-      var rightExpression = Expression.New(TypeForNewExpression.GetConstructor(typeof (int)), rightArgumentExpression);
+      var leftExpression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int)), leftArgumentExpression);
+      var rightExpression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int)), rightArgumentExpression);
       var expression = Expression.Equal(leftExpression, rightExpression);
 
       var result = _compoundExpressionComparisonSplitter.SplitPotentialCompoundComparison(expression);
@@ -89,9 +89,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var rightArgumentExpression1 = Expression.Constant(1);
       var rightArgumentExpression2 = Expression.Constant(2);
       var leftExpression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int), typeof (int)), leftArgumentExpression1, leftArgumentExpression2);
+          TypeForNewExpression.GetConstructor(typeof(int), typeof(int)), leftArgumentExpression1, leftArgumentExpression2);
       var rightExpression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int), typeof (int)), rightArgumentExpression1, rightArgumentExpression2);
+          TypeForNewExpression.GetConstructor(typeof(int), typeof(int)), rightArgumentExpression1, rightArgumentExpression2);
       var expression = Expression.MakeBinary(ExpressionType.Equal, leftExpression, rightExpression);
 
       var result = _compoundExpressionComparisonSplitter.SplitPotentialCompoundComparison(expression);
@@ -110,9 +110,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var rightArgumentExpression1 = Expression.Constant(1);
       var rightArgumentExpression2 = Expression.Constant(2);
       var leftExpression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int), typeof (int)), leftArgumentExpression1, leftArgumentExpression2);
+          TypeForNewExpression.GetConstructor(typeof(int), typeof(int)), leftArgumentExpression1, leftArgumentExpression2);
       var rightExpression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int), typeof (int)), rightArgumentExpression1, rightArgumentExpression2);
+          TypeForNewExpression.GetConstructor(typeof(int), typeof(int)), rightArgumentExpression1, rightArgumentExpression2);
       var expression = Expression.MakeBinary(ExpressionType.NotEqual, leftExpression, rightExpression);
 
       var result = _compoundExpressionComparisonSplitter.SplitPotentialCompoundComparison(expression);
@@ -129,7 +129,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var leftArgumentExpression = Expression.Constant(1);
       var leftExpression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int)), leftArgumentExpression);
+          TypeForNewExpression.GetConstructor(typeof(int)), leftArgumentExpression);
       var newConstantExpression = Expression.Constant(new TypeForNewExpression(0));
       var expression = Expression.Equal(leftExpression, newConstantExpression);
       Assert.That(
@@ -144,15 +144,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void SplitPotentialCompoundComparison_BinaryExpression_NewExpressionOnLeftSideWithOnePropertyInfoMember ()
     {
       var leftArgumentExpression = Expression.Constant(1);
-      var leftArgumentMemberInfo = typeof (TypeForNewExpression).GetProperty("A");
+      var leftArgumentMemberInfo = typeof(TypeForNewExpression).GetProperty("A");
       var leftExpression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int)), new[] { leftArgumentExpression }, leftArgumentMemberInfo);
-      var rightExpression = new CustomExpression(typeof (TypeForNewExpression));
+          TypeForNewExpression.GetConstructor(typeof(int)), new[] { leftArgumentExpression }, leftArgumentMemberInfo);
+      var rightExpression = new CustomExpression(typeof(TypeForNewExpression));
       var expression = Expression.Equal(leftExpression, rightExpression);
 
       var result = _compoundExpressionComparisonSplitter.SplitPotentialCompoundComparison(expression);
 
-      var expectedResult = Expression.Equal(leftArgumentExpression, Expression.MakeMemberAccess(rightExpression, typeof (TypeForNewExpression).GetProperty("A")));
+      var expectedResult = Expression.Equal(leftArgumentExpression, Expression.MakeMemberAccess(rightExpression, typeof(TypeForNewExpression).GetProperty("A")));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
@@ -161,14 +161,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var leftArgumentExpression1 = Expression.Constant(1);
       var leftArgumentExpression2 = Expression.Constant(2);
-      var leftArgumentMemberInfo1 = typeof (TypeForNewExpression).GetProperty("A");
-      var leftArgumentMemberInfo2 = typeof (TypeForNewExpression).GetProperty("B");
+      var leftArgumentMemberInfo1 = typeof(TypeForNewExpression).GetProperty("A");
+      var leftArgumentMemberInfo2 = typeof(TypeForNewExpression).GetProperty("B");
       var leftExpression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int), typeof (int)),
+          TypeForNewExpression.GetConstructor(typeof(int), typeof(int)),
           new[] { leftArgumentExpression1, leftArgumentExpression2 },
           leftArgumentMemberInfo1,
           leftArgumentMemberInfo2);
-      var rightExpression = new CustomExpression(typeof (TypeForNewExpression));
+      var rightExpression = new CustomExpression(typeof(TypeForNewExpression));
       var expression = Expression.Equal(leftExpression, rightExpression);
 
       var result = _compoundExpressionComparisonSplitter.SplitPotentialCompoundComparison(expression);
@@ -176,9 +176,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var expectedResult =
           Expression.AndAlso(
               Expression.Equal(
-                  leftArgumentExpression1, Expression.MakeMemberAccess(rightExpression, typeof (TypeForNewExpression).GetProperty("A"))),
+                  leftArgumentExpression1, Expression.MakeMemberAccess(rightExpression, typeof(TypeForNewExpression).GetProperty("A"))),
               Expression.Equal(
-                  leftArgumentExpression2, Expression.MakeMemberAccess(rightExpression, typeof (TypeForNewExpression).GetProperty("B"))));
+                  leftArgumentExpression2, Expression.MakeMemberAccess(rightExpression, typeof(TypeForNewExpression).GetProperty("B"))));
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
@@ -188,14 +188,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var leftArgumentExpression1 = Expression.Constant(1);
       var leftArgumentExpression2 = Expression.Constant(2);
-      var leftArgumentMemberInfo1 = typeof (TypeForNewExpression).GetProperty("A");
-      var leftArgumentMemberInfo2 = typeof (TypeForNewExpression).GetProperty("B");
+      var leftArgumentMemberInfo1 = typeof(TypeForNewExpression).GetProperty("A");
+      var leftArgumentMemberInfo2 = typeof(TypeForNewExpression).GetProperty("B");
       var leftExpression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int), typeof (int)),
+          TypeForNewExpression.GetConstructor(typeof(int), typeof(int)),
           new[] { leftArgumentExpression1, leftArgumentExpression2 },
           leftArgumentMemberInfo1,
           leftArgumentMemberInfo2);
-      var rightExpression = new CustomExpression(typeof (TypeForNewExpression));
+      var rightExpression = new CustomExpression(typeof(TypeForNewExpression));
       var expression = Expression.NotEqual(leftExpression, rightExpression);
 
       var result = _compoundExpressionComparisonSplitter.SplitPotentialCompoundComparison(expression);
@@ -203,9 +203,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var expectedResult =
           Expression.OrElse(
               Expression.NotEqual(
-                  leftArgumentExpression1, Expression.MakeMemberAccess(rightExpression, typeof (TypeForNewExpression).GetProperty("A"))),
+                  leftArgumentExpression1, Expression.MakeMemberAccess(rightExpression, typeof(TypeForNewExpression).GetProperty("A"))),
               Expression.NotEqual(
-                  leftArgumentExpression2, Expression.MakeMemberAccess(rightExpression, typeof (TypeForNewExpression).GetProperty("B"))));
+                  leftArgumentExpression2, Expression.MakeMemberAccess(rightExpression, typeof(TypeForNewExpression).GetProperty("B"))));
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
@@ -214,16 +214,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void SplitPotentialCompoundComparison_BinaryExpression_NewExpressionOnLeftSideWithOneFieldInfoMembers ()
     {
       var leftArgumentExpression = Expression.Constant(1);
-      var leftArgumentMemberInfo = typeof (TypeForNewExpression).GetField("C");
+      var leftArgumentMemberInfo = typeof(TypeForNewExpression).GetField("C");
       var leftExpression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int)), new[] { leftArgumentExpression }, leftArgumentMemberInfo);
-      var rightExpression = new CustomExpression(typeof (TypeForNewExpression));
+          TypeForNewExpression.GetConstructor(typeof(int)), new[] { leftArgumentExpression }, leftArgumentMemberInfo);
+      var rightExpression = new CustomExpression(typeof(TypeForNewExpression));
       var expression = Expression.Equal(leftExpression, rightExpression);
 
       var result = _compoundExpressionComparisonSplitter.SplitPotentialCompoundComparison(expression);
 
       var expectedResult = Expression.Equal(
-          leftArgumentExpression, Expression.MakeMemberAccess(rightExpression, typeof (TypeForNewExpression).GetField("C")));
+          leftArgumentExpression, Expression.MakeMemberAccess(rightExpression, typeof(TypeForNewExpression).GetField("C")));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
@@ -231,10 +231,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void SplitPotentialCompoundComparison_BinaryExpression_NewExpressionOnLeftSideWithOneMethodInfoMembers ()
     {
       var leftArgumentExpression = Expression.Constant(1);
-      var leftArgumentMemberInfo = typeof (TypeForNewExpression).GetProperty("A");
+      var leftArgumentMemberInfo = typeof(TypeForNewExpression).GetProperty("A");
       var leftExpression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int)), new[] { leftArgumentExpression }, new[] { leftArgumentMemberInfo });
-      var rightExpression = new CustomExpression(typeof (TypeForNewExpression));
+          TypeForNewExpression.GetConstructor(typeof(int)), new[] { leftArgumentExpression }, new[] { leftArgumentMemberInfo });
+      var rightExpression = new CustomExpression(typeof(TypeForNewExpression));
       var expression = Expression.Equal(leftExpression, rightExpression);
 
       var result = _compoundExpressionComparisonSplitter.SplitPotentialCompoundComparison(expression);
@@ -248,14 +248,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var leftArgumentExpression1 = Expression.Constant(1);
       var leftArgumentExpression2 = Expression.Constant(2);
-      var leftArgumentMemberInfo1 = typeof (TypeForNewExpression).GetProperty("A");
-      var leftArgumentMemberInfo2 = typeof (TypeForNewExpression).GetProperty("B");
+      var leftArgumentMemberInfo1 = typeof(TypeForNewExpression).GetProperty("A");
+      var leftArgumentMemberInfo2 = typeof(TypeForNewExpression).GetProperty("B");
       var leftExpression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int), typeof (int)),
+          TypeForNewExpression.GetConstructor(typeof(int), typeof(int)),
           new[] { leftArgumentExpression1, leftArgumentExpression2 },
           leftArgumentMemberInfo1,
           leftArgumentMemberInfo2);
-      var rightExpression = new CustomExpression(typeof (TypeForNewExpression));
+      var rightExpression = new CustomExpression(typeof(TypeForNewExpression));
       var expression = Expression.Equal(leftExpression, rightExpression);
 
       var result = _compoundExpressionComparisonSplitter.SplitPotentialCompoundComparison(expression);
@@ -271,7 +271,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var rightArgumentExpression = Expression.Constant(1);
       var rightExpression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int)), rightArgumentExpression);
+          TypeForNewExpression.GetConstructor(typeof(int)), rightArgumentExpression);
       var newConstantExpression = Expression.Constant(new TypeForNewExpression(0));
       var expression = Expression.Equal(newConstantExpression, rightExpression);
       Assert.That(
@@ -286,15 +286,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void SplitPotentialCompoundComparison_BinaryExpression_NewExpressionOnRightSideWithOnePropertyInfoMember ()
     {
       var rightArgumentExpression = Expression.Constant(1);
-      var rightArgumentMemberInfo = typeof (TypeForNewExpression).GetProperty("A");
+      var rightArgumentMemberInfo = typeof(TypeForNewExpression).GetProperty("A");
       var rightExpression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int)), new[] { rightArgumentExpression }, rightArgumentMemberInfo);
-      var leftExpression = new CustomExpression(typeof (TypeForNewExpression));
+          TypeForNewExpression.GetConstructor(typeof(int)), new[] { rightArgumentExpression }, rightArgumentMemberInfo);
+      var leftExpression = new CustomExpression(typeof(TypeForNewExpression));
       var expression = Expression.Equal(leftExpression, rightExpression);
 
       var result = _compoundExpressionComparisonSplitter.SplitPotentialCompoundComparison(expression);
 
-      var expectedResult = Expression.Equal(rightArgumentExpression, Expression.MakeMemberAccess(leftExpression, typeof (TypeForNewExpression).GetProperty("A")));
+      var expectedResult = Expression.Equal(rightArgumentExpression, Expression.MakeMemberAccess(leftExpression, typeof(TypeForNewExpression).GetProperty("A")));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
@@ -302,10 +302,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void SplitPotentialCompoundComparison_BinaryExpression_MethodIsRemoved ()
     {
       MethodInfo method = ((Func<int?, int?, bool>) SplitPotentialCompoundComparison_BinaryExpression_MethodIsRemoved_operator).Method;
-      var leftArgumentExpression = Expression.Constant(1, typeof (int));
-      var rightArgumentExpression = Expression.Constant(1, typeof (int));
-      var leftExpression = Expression.New(typeof (Nullable<>).MakeGenericType(typeof (int)).GetConstructors()[0], leftArgumentExpression);
-      var rightExpression = Expression.New(typeof (Nullable<>).MakeGenericType(typeof (int)).GetConstructors()[0], rightArgumentExpression);
+      var leftArgumentExpression = Expression.Constant(1, typeof(int));
+      var rightArgumentExpression = Expression.Constant(1, typeof(int));
+      var leftExpression = Expression.New(typeof(Nullable<>).MakeGenericType(typeof(int)).GetConstructors()[0], leftArgumentExpression);
+      var rightExpression = Expression.New(typeof(Nullable<>).MakeGenericType(typeof(int)).GetConstructors()[0], rightArgumentExpression);
       BinaryExpression expression = Expression.MakeBinary(ExpressionType.Equal, leftExpression, rightExpression, true, method);
 
       Assert.That(expression.Method, Is.Not.Null);
@@ -334,7 +334,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var arg1 = Expression.Constant(1);
       var arg2 = Expression.Constant(2);
-      var newExpression = Expression.New(TypeForNewExpression.GetConstructor(typeof (int), typeof (int)), new[] { arg1, arg2 });
+      var newExpression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int), typeof(int)), new[] { arg1, arg2 });
       var sqlIsNullExpression = new SqlIsNullExpression(newExpression);
 
       var result = _compoundExpressionComparisonSplitter.SplitPotentialCompoundComparison(sqlIsNullExpression);
@@ -347,7 +347,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void SplitPotentialCompoundComparison_SqlIsNullExpression_ExpandsNewExpression_ByCheckingAllArguments_OnlyOneArgument ()
     {
       var arg1 = Expression.Constant(1);
-      var newExpression = Expression.New(TypeForNewExpression.GetConstructor(typeof (int)), new[] { arg1 });
+      var newExpression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int)), new[] { arg1 });
       var sqlIsNullExpression = new SqlIsNullExpression(newExpression);
 
       var result = _compoundExpressionComparisonSplitter.SplitPotentialCompoundComparison(sqlIsNullExpression);
@@ -384,7 +384,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var arg1 = Expression.Constant(1);
       var arg2 = Expression.Constant(2);
-      var newExpression = Expression.New(TypeForNewExpression.GetConstructor(typeof (int), typeof (int)), new[] { arg1, arg2 });
+      var newExpression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int), typeof(int)), new[] { arg1, arg2 });
       var sqlIsNotNullExpression = new SqlIsNotNullExpression(newExpression);
 
       var result = _compoundExpressionComparisonSplitter.SplitPotentialCompoundComparison(sqlIsNotNullExpression);
@@ -397,7 +397,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void SplitPotentialCompoundComparison_SqlIsNotNullExpression_ExpandsNewExpression_ByCheckingAllArguments_OnlyOneArgument ()
     {
       var arg1 = Expression.Constant(1);
-      var newExpression = Expression.New(TypeForNewExpression.GetConstructor(typeof (int)), new[] { arg1 });
+      var newExpression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int)), new[] { arg1 });
       var sqlIsNotNullExpression = new SqlIsNotNullExpression(newExpression);
 
       var result = _compoundExpressionComparisonSplitter.SplitPotentialCompoundComparison(sqlIsNotNullExpression);

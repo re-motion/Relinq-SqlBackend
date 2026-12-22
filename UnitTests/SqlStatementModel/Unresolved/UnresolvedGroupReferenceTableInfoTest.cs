@@ -34,20 +34,20 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [SetUp]
     public void SetUp ()
     {
-      _referencedGroupSource = SqlStatementModelObjectMother.CreateSqlTable(typeof (IGrouping<int, string>));
+      _referencedGroupSource = SqlStatementModelObjectMother.CreateSqlTable(typeof(IGrouping<int, string>));
       _tableInfo = new UnresolvedGroupReferenceTableInfo(_referencedGroupSource);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That(_tableInfo.ItemType, Is.EqualTo(typeof (string)));
+      Assert.That(_tableInfo.ItemType, Is.EqualTo(typeof(string)));
     }
 
     [Test]
     public void Initialization_ThrowsWhenNoSequenceType ()
     {
-      var invalidGroupSource = SqlStatementModelObjectMother.CreateSqlTable(typeof (int));
+      var invalidGroupSource = SqlStatementModelObjectMother.CreateSqlTable(typeof(int));
 
       Assert.That(
           () => new UnresolvedGroupReferenceTableInfo(invalidGroupSource),
@@ -69,7 +69,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [Test]
     public void Initialize ()
     {
-      Assert.That(_tableInfo.ItemType, Is.SameAs(typeof (string)));
+      Assert.That(_tableInfo.ItemType, Is.SameAs(typeof(string)));
     }
 
     [Test]

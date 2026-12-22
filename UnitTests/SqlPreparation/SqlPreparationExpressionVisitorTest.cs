@@ -82,15 +82,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       var result = SqlPreparationExpressionVisitor.TranslateExpression(_cookQuerySourceReferenceExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
-      Assert.That(result, Is.TypeOf(typeof (SqlTableReferenceExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlTableReferenceExpression)));
       Assert.That(((SqlTableReferenceExpression) result).SqlTable, Is.SameAs(_sqlTable));
-      Assert.That(result.Type, Is.SameAs(typeof (Cook)));
+      Assert.That(result.Type, Is.SameAs(typeof(Cook)));
     }
 
     [Test]
     public void VisitNotSupportedExpression_ThrowsNotImplentedException ()
     {
-      var expression = new CustomExpression(typeof (int));
+      var expression = new CustomExpression(typeof(int));
       var result = SqlPreparationExpressionVisitor.TranslateExpression(expression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
       Assert.That(result, Is.EqualTo(expression));
@@ -136,7 +136,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(expression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
-      Assert.That(result, Is.TypeOf(typeof (SqlSubStatementExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlSubStatementExpression)));
       Assert.That(((SqlSubStatementExpression) result).SqlStatement, Is.SameAs(fakeSqlStatement));
     }
 
@@ -150,7 +150,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var fakeSqlStatementBuilder = new SqlStatementBuilder(sqlStatement)
                                     {
                                         SelectProjection =
-                                            new AggregationExpression(typeof (int), sqlStatement.SelectProjection, AggregationModifier.Count)
+                                            new AggregationExpression(typeof(int), sqlStatement.SelectProjection, AggregationModifier.Count)
                                     };
 
       var fakeSqlStatement = fakeSqlStatementBuilder.GetSqlStatement();
@@ -162,7 +162,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(expression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
-      Assert.That(result, Is.TypeOf(typeof (SqlSubStatementExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlSubStatementExpression)));
       Assert.That(((SqlSubStatementExpression) result).SqlStatement, Is.SameAs(fakeSqlStatement));
       Assert.That(
           ((AggregationExpression) ((SqlSubStatementExpression) result).SqlStatement.SelectProjection).AggregationModifier,
@@ -189,7 +189,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(expression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
-      Assert.That(result, Is.TypeOf(typeof (SqlSubStatementExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlSubStatementExpression)));
       Assert.That(((SqlSubStatementExpression) result).SqlStatement, Is.SameAs(fakeSqlStatement));
       Assert.That(((SqlSubStatementExpression) result).SqlStatement.IsDistinctQuery, Is.True);
     }
@@ -205,7 +205,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
                                         TopExpression = null
                                     };
       fakeSqlStatementBuilder.Orderings.Add(new Ordering(Expression.Constant("order"), OrderingDirection.Asc));
-      fakeSqlStatementBuilder.SqlTables.Add(SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook)));
+      fakeSqlStatementBuilder.SqlTables.Add(SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook)));
       var fakeSqlStatement = fakeSqlStatementBuilder.GetSqlStatement();
       fakeSqlStatementBuilder.Orderings.Clear();
       var expectedStatement = fakeSqlStatementBuilder.GetSqlStatement();
@@ -217,7 +217,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(expression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
-      Assert.That(result, Is.TypeOf(typeof (SqlSubStatementExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlSubStatementExpression)));
       Assert.That(((SqlSubStatementExpression) result).SqlStatement, Is.EqualTo(expectedStatement));
     }
 
@@ -249,7 +249,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var result = SqlPreparationExpressionVisitor.TranslateExpression(subStatementExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
       Assert.That(result, Is.Not.SameAs(subStatementExpression));
-      Assert.That(result, Is.TypeOf(typeof (SqlSubStatementExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlSubStatementExpression)));
       Assert.That(((SqlSubStatementExpression) result).SqlStatement, Is.EqualTo(expectedStatement));
     }
 
@@ -296,7 +296,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var elseValue = Expression.Constant(new TypeWithMember<int>(3));
 
       var caseExpression = new SqlCaseExpression(
-          typeof (TypeWithMember<int>),
+          typeof(TypeWithMember<int>),
           new[] { new SqlCaseExpression.CaseWhenPair(testPredicate1, value1), new SqlCaseExpression.CaseWhenPair(testPredicate2, value2) },
           elseValue);
       var memberExpression = Expression.Property(caseExpression, "Property");
@@ -304,7 +304,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var result = SqlPreparationExpressionVisitor.TranslateExpression(memberExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
       var expectedResult = new SqlCaseExpression(
-          typeof (int),
+          typeof(int),
           new[]
           {
               new SqlCaseExpression.CaseWhenPair(testPredicate1, Expression.Property(value1, "Property")),
@@ -348,13 +348,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var value = Expression.Constant("value1");
       var elseValue = Expression.Constant("value2");
 
-      var caseExpression = new SqlCaseExpression(typeof (string), new[] { new SqlCaseExpression.CaseWhenPair(predicate, value) }, elseValue);
+      var caseExpression = new SqlCaseExpression(typeof(string), new[] { new SqlCaseExpression.CaseWhenPair(predicate, value) }, elseValue);
       var memberExpression = Expression.Property(caseExpression, "Length");
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(memberExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
       var expectedResult = new SqlCaseExpression(
-          typeof (int),
+          typeof(int),
           new[] { new SqlCaseExpression.CaseWhenPair(predicate, new SqlLengthExpression(value)) },
           new SqlLengthExpression(elseValue));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
@@ -371,7 +371,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var result = SqlPreparationExpressionVisitor.TranslateExpression(memberExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
       var expectedResult = SqlCaseExpression.CreateIfThenElse(
-          typeof (int),
+          typeof(int),
           new SqlIsNotNullExpression(coalesceExpression.Left),
           Expression.Property(coalesceExpression.Left, "Property"),
           Expression.Property(coalesceExpression.Right, "Property"));
@@ -390,7 +390,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var result = SqlPreparationExpressionVisitor.TranslateExpression(memberExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
       var expectedResult = SqlCaseExpression.CreateIfThenElse(
-          typeof (int),
+          typeof(int),
           new SqlIsNotNullExpression(coalesceExpression.Left), 
           new SqlLengthExpression(coalesceExpression.Left), 
           new SqlLengthExpression(coalesceExpression.Right));
@@ -403,8 +403,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       var selectProjection = Expression.Constant(new Cook());
       var fakeStatement = SqlStatementModelObjectMother.CreateSqlStatement(
-          new NamedExpression("test", selectProjection), new SqlTable(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"),JoinSemantics.Left));
-      var memberInfo = typeof (Cook).GetProperty("Name");
+          new NamedExpression("test", selectProjection), new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"),JoinSemantics.Left));
+      var memberInfo = typeof(Cook).GetProperty("Name");
       var queryModel = ExpressionHelper.CreateQueryModel<Cook>();
       queryModel.ResultOperators.Add(new FirstResultOperator(false));
       var expression = new SubQueryExpression(queryModel);
@@ -419,11 +419,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       _stageMock.Verify();
 
-      Assert.That(result, Is.TypeOf(typeof (SqlSubStatementExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlSubStatementExpression)));
       var expectedSelectProjection = new NamedExpression("test", Expression.MakeMemberAccess(selectProjection, memberInfo));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedSelectProjection, ((SqlSubStatementExpression) result).SqlStatement.SelectProjection);
-      Assert.That(((SqlSubStatementExpression) result).SqlStatement.DataInfo, Is.TypeOf(typeof (StreamedSequenceInfo)));
-      Assert.That(((SqlSubStatementExpression) result).SqlStatement.DataInfo.DataType, Is.EqualTo(typeof (IQueryable<>).MakeGenericType(typeof(string))));
+      Assert.That(((SqlSubStatementExpression) result).SqlStatement.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
+      Assert.That(((SqlSubStatementExpression) result).SqlStatement.DataInfo.DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(string))));
     }
 
     [Test]
@@ -441,9 +441,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var binaryExpression = Expression.Equal(_cookQuerySourceReferenceExpression, _cookQuerySourceReferenceExpression);
       var result = SqlPreparationExpressionVisitor.TranslateExpression(binaryExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
-      Assert.That(result, Is.AssignableTo(typeof (BinaryExpression)));
-      Assert.That(((BinaryExpression) result).Left, Is.TypeOf(typeof (SqlTableReferenceExpression)));
-      Assert.That(((BinaryExpression) result).Right, Is.TypeOf(typeof (SqlTableReferenceExpression)));
+      Assert.That(result, Is.AssignableTo(typeof(BinaryExpression)));
+      Assert.That(((BinaryExpression) result).Left, Is.TypeOf(typeof(SqlTableReferenceExpression)));
+      Assert.That(((BinaryExpression) result).Right, Is.TypeOf(typeof(SqlTableReferenceExpression)));
     }
 
     [Test]
@@ -454,8 +454,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(binaryExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
-      Assert.That(result, Is.TypeOf(typeof (SqlIsNullExpression)));
-      Assert.That(((SqlIsNullExpression) result).Expression, Is.TypeOf(typeof (SqlTableReferenceExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlIsNullExpression)));
+      Assert.That(((SqlIsNullExpression) result).Expression, Is.TypeOf(typeof(SqlTableReferenceExpression)));
     }
 
     [Test]
@@ -467,7 +467,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(binaryExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
-      Assert.That(result, Is.TypeOf(typeof (SqlIsNullExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlIsNullExpression)));
       Assert.That(((SqlIsNullExpression) result).Expression, Is.SameAs(leftExpression));
     }
 
@@ -480,7 +480,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(binaryExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
-      Assert.That(result, Is.TypeOf(typeof (SqlIsNotNullExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlIsNotNullExpression)));
       Assert.That(((SqlIsNotNullExpression) result).Expression, Is.SameAs(rightExpression));
     }
 
@@ -493,7 +493,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(binaryExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
-      Assert.That(result, Is.TypeOf(typeof (SqlIsNotNullExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlIsNotNullExpression)));
       Assert.That(((SqlIsNotNullExpression) result).Expression, Is.SameAs(leftExpression));
     }
 
@@ -505,9 +505,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(binaryExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
-      Assert.That(result, Is.AssignableTo(typeof (BinaryExpression)));
-      Assert.That(((BinaryExpression) result).Left, Is.TypeOf(typeof (SqlTableReferenceExpression)));
-      Assert.That(((BinaryExpression) result).Right, Is.TypeOf(typeof (ConstantExpression)));
+      Assert.That(result, Is.AssignableTo(typeof(BinaryExpression)));
+      Assert.That(((BinaryExpression) result).Left, Is.TypeOf(typeof(SqlTableReferenceExpression)));
+      Assert.That(((BinaryExpression) result).Right, Is.TypeOf(typeof(ConstantExpression)));
     }
 
     [Test]
@@ -518,9 +518,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(binaryExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
-      Assert.That(result, Is.AssignableTo(typeof (BinaryExpression)));
-      Assert.That(((BinaryExpression) result).Left, Is.TypeOf(typeof (ConstantExpression)));
-      Assert.That(((BinaryExpression) result).Right, Is.TypeOf(typeof (SqlTableReferenceExpression)));
+      Assert.That(result, Is.AssignableTo(typeof(BinaryExpression)));
+      Assert.That(((BinaryExpression) result).Left, Is.TypeOf(typeof(ConstantExpression)));
+      Assert.That(((BinaryExpression) result).Right, Is.TypeOf(typeof(SqlTableReferenceExpression)));
     }
 
     [Test]
@@ -533,9 +533,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(conditionalExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
-      Assert.That(result, Is.TypeOf(typeof (SqlCaseExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlCaseExpression)));
       var sqlCaseExpression = (SqlCaseExpression) result;
-      Assert.That(sqlCaseExpression.Type, Is.SameAs(typeof (string)));
+      Assert.That(sqlCaseExpression.Type, Is.SameAs(typeof(string)));
       Assert.That(sqlCaseExpression.Cases, Has.Count.EqualTo(1));
       Assert.That(sqlCaseExpression.Cases[0].When, Is.EqualTo(testPredicate));
       Assert.That(sqlCaseExpression.Cases[0].Then, Is.EqualTo(ifTrueExpression));
@@ -545,14 +545,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void VisitConditionalExpression_VisitsSubExpressions ()
     {
-      var testPredicate = Expression.Equal(Expression.Constant("test"), Expression.Constant(null, typeof (string)));
-      var ifTrueExpression = Expression.Equal(Expression.Constant("test"), Expression.Constant(null, typeof (string)));
-      var ifFalseExpression = Expression.Equal(Expression.Constant("test"), Expression.Constant(null, typeof (string)));
+      var testPredicate = Expression.Equal(Expression.Constant("test"), Expression.Constant(null, typeof(string)));
+      var ifTrueExpression = Expression.Equal(Expression.Constant("test"), Expression.Constant(null, typeof(string)));
+      var ifFalseExpression = Expression.Equal(Expression.Constant("test"), Expression.Constant(null, typeof(string)));
       var conditionalExpression = Expression.Condition(testPredicate, ifTrueExpression, ifFalseExpression);
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(conditionalExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
-      Assert.That(result, Is.TypeOf(typeof (SqlCaseExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlCaseExpression)));
       var sqlCaseExpression = (SqlCaseExpression) result;
       Assert.That(sqlCaseExpression.Cases, Has.Count.EqualTo(1));
       Assert.That(sqlCaseExpression.Cases[0].When, Is.TypeOf<SqlIsNullExpression>());
@@ -573,20 +573,20 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var result = SqlPreparationExpressionVisitor.TranslateExpression(binaryExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
       var expectedResult = Expression.Equal(
-          leftExpression, SqlCaseExpression.CreateIfThenElse(typeof (string), testPredicate, ifTrueExpression, ifFalseExpression));
+          leftExpression, SqlCaseExpression.CreateIfThenElse(typeof(string), testPredicate, ifTrueExpression, ifFalseExpression));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
     [Test]
     public void VisitMethodCallExpression ()
     {
-      var method = typeof (string).GetMethod("ToUpper", new Type[] { });
+      var method = typeof(string).GetMethod("ToUpper", new Type[] { });
       var constantExpression = Expression.Constant("Test");
       var methodCallExpression = Expression.Call(constantExpression, method);
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(methodCallExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
-      Assert.That(result, Is.TypeOf(typeof (SqlFunctionExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlFunctionExpression)));
       Assert.That(((SqlFunctionExpression) result).SqlFunctioName, Is.EqualTo("UPPER"));
       Assert.That(((SqlFunctionExpression) result).Args[0], Is.SameAs(constantExpression));
       Assert.That(((SqlFunctionExpression) result).Args.Count, Is.EqualTo(1));
@@ -599,14 +599,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           Expression.Constant(0), 
           MemberInfoFromExpressionUtility.GetMethod(() => 0.ToString("", null)), 
           Expression.Constant(""),
-          Expression.Constant(null, typeof (IFormatProvider)));
+          Expression.Constant(null, typeof(IFormatProvider)));
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(methodCallExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
       var expected = Expression.Call(
           new NamedExpression("Object", Expression.Constant(0)), 
           MemberInfoFromExpressionUtility.GetMethod(() => 0.ToString("", null)), 
-          new[] { new NamedExpression("Arg0", Expression.Constant("")), new NamedExpression("Arg1", Expression.Constant(null, typeof (IFormatProvider))) });
+          new[] { new NamedExpression("Arg0", Expression.Constant("")), new NamedExpression("Arg1", Expression.Constant(null, typeof(IFormatProvider))) });
       SqlExpressionTreeComparer.CheckAreEqualTrees(expected, result);
     }
 
@@ -629,7 +629,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Ignore ("RMLNSQSQL-152: IMethodCallTransformer.Transform can cause infinite loop when returning the same object")]
     public void VisitMethodCallExpression_ExpressionPropertiesVisitedBeforeTransformation ()
     {
-      var method = MethodCallTransformerUtility.GetInstanceMethod(typeof (object), "ToString");
+      var method = MethodCallTransformerUtility.GetInstanceMethod(typeof(object), "ToString");
       var methodCallExpression = Expression.Call(_cookQuerySourceReferenceExpression, method);
 
       var transformerMock = new Mock<IMethodCallTransformer>();
@@ -649,7 +649,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void VisitMethodCallExpression_ExpressionPropertiesVisitedAfterTransformation ()
     {
-      var method = MethodCallTransformerUtility.GetInstanceMethod(typeof (object), "ToString");
+      var method = MethodCallTransformerUtility.GetInstanceMethod(typeof(object), "ToString");
       var methodCallExpression = Expression.Call(_cookQuerySourceReferenceExpression, method);
 
       var transformerMock = new Mock<IMethodCallTransformer>();
@@ -663,7 +663,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(methodCallExpression, _context, _stageMock.Object, registry);
 
-      Assert.That(result, Is.TypeOf(typeof (SqlTableReferenceExpression)));
+      Assert.That(result, Is.TypeOf(typeof(SqlTableReferenceExpression)));
       transformerMock.Verify();
     }
 
@@ -671,17 +671,17 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     public void VisitNewExpression ()
     {
       var expression = Expression.New(
-          TypeForNewExpression.GetConstructor(typeof (int)),
+          TypeForNewExpression.GetConstructor(typeof(int)),
           new[] { Expression.Constant(0) },
-          (MemberInfo) typeof (TypeForNewExpression).GetProperty("A"));
+          (MemberInfo) typeof(TypeForNewExpression).GetProperty("A"));
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(expression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
       Assert.That(result, Is.Not.Null);
-      Assert.That(result, Is.TypeOf(typeof (NewExpression)));
+      Assert.That(result, Is.TypeOf(typeof(NewExpression)));
       Assert.That(result, Is.Not.SameAs(expression));
       Assert.That(((NewExpression) result).Arguments.Count, Is.EqualTo(1));
-      Assert.That(((NewExpression) result).Arguments[0], Is.TypeOf(typeof (NamedExpression)));
+      Assert.That(((NewExpression) result).Arguments[0], Is.TypeOf(typeof(NamedExpression)));
       Assert.That(((NewExpression) result).Members[0].Name, Is.EqualTo("A"));
       Assert.That(((NewExpression) result).Members.Count, Is.EqualTo(1));
       Assert.That(((NamedExpression) ((NewExpression) result).Arguments[0]).Name, Is.EqualTo("A"));
@@ -690,15 +690,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void VisitNewExpression_NoMembers ()
     {
-      var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof (int)), new[] { Expression.Constant(0) });
+      var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int)), new[] { Expression.Constant(0) });
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(expression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
       Assert.That(result, Is.Not.Null);
-      Assert.That(result, Is.TypeOf(typeof (NewExpression)));
+      Assert.That(result, Is.TypeOf(typeof(NewExpression)));
       Assert.That(result, Is.Not.SameAs(expression));
       Assert.That(((NewExpression) result).Arguments.Count, Is.EqualTo(1));
-      Assert.That(((NewExpression) result).Arguments[0], Is.TypeOf(typeof (NamedExpression)));
+      Assert.That(((NewExpression) result).Arguments[0], Is.TypeOf(typeof(NamedExpression)));
       Assert.That(((NewExpression) result).Members, Is.Null);
       Assert.That(((NamedExpression) ((NewExpression) result).Arguments[0]).Name, Is.EqualTo("m0"));
     }
@@ -786,7 +786,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     private MemberExpression CreateMemberExpressionWithInnerSqlCaseExpression<TMemberType> (Expression when, Expression then, Expression elseCase)
     {
       var valueTypeCaseExpression = new SqlCaseExpression(
-          typeof (TypeWithMember<TMemberType>),
+          typeof(TypeWithMember<TMemberType>),
           new[] { new SqlCaseExpression.CaseWhenPair(when, then) },
           elseCase);
       var valueTypeMemberExpression = Expression.Property(valueTypeCaseExpression, "Property");
@@ -796,7 +796,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     private SqlCaseExpression CreateSqlCaseExpressionWithInnerMemberExpressionNoElse<TCaseType> (Expression when, Expression thenWithProperty)
     {
       return new SqlCaseExpression(
-          typeof (TCaseType),
+          typeof(TCaseType),
           new[] { new SqlCaseExpression.CaseWhenPair(when, Expression.Property(thenWithProperty, "Property")) },
           null);
     }
@@ -806,7 +806,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       private readonly T _t;
 
       [UsedImplicitly]
-      public T Field = default (T);
+      public T Field = default(T);
 
       public TypeWithMember (T t)
       {

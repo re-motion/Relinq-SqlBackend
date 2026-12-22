@@ -31,7 +31,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [SetUp]
     public void SetUp ()
     {
-      _sqlCustomTextExpression = new SqlCustomTextExpression("test", typeof (string));
+      _sqlCustomTextExpression = new SqlCustomTextExpression("test", typeof(string));
     }
 
 

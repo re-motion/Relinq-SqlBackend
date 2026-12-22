@@ -40,7 +40,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [Test]
     public void Initialization ()
     {
-      Assert.That(_aggregationEpression.Type, Is.EqualTo(typeof (int)));
+      Assert.That(_aggregationEpression.Type, Is.EqualTo(typeof(int)));
     }
 
     [Test]

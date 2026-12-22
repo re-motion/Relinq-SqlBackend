@@ -35,8 +35,8 @@ namespace Remotion.Linq.SqlBackend.IntegrationTests.MediumTrust
           .Concat(new[] { new ReflectionPermission(ReflectionPermissionFlag.MemberAccess) })
           .ToArray();
 
-      var types = (from t in typeof (MediumTrustSqlBackendIntegrationTest).Assembly.GetTypes()
-                   where (t.Namespace?.StartsWith(typeof (AdditionalFromClausesSqlBackendIntegrationTest).Namespace) ?? false)
+      var types = (from t in typeof(MediumTrustSqlBackendIntegrationTest).Assembly.GetTypes()
+                   where (t.Namespace?.StartsWith(typeof(AdditionalFromClausesSqlBackendIntegrationTest).Namespace) ?? false)
                        && !t.IsAbstract && t.IsDefined(typeof(TestFixtureAttribute), false)
                    select t).ToArray();
 

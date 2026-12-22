@@ -44,16 +44,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var innerExpression = Expression.Constant(1);
       var convertedExpression = new SqlConvertedBooleanExpression(innerExpression);
-      Assert.That(convertedExpression.Type, Is.SameAs(typeof (bool)));
+      Assert.That(convertedExpression.Type, Is.SameAs(typeof(bool)));
       Assert.That(convertedExpression.Expression, Is.SameAs(innerExpression));
     }
 
     [Test]
     public void Initialization_NullableBoolean ()
     {
-      var innerExpression = Expression.Constant(1, typeof (int?));
+      var innerExpression = Expression.Constant(1, typeof(int?));
       var convertedExpression = new SqlConvertedBooleanExpression(innerExpression);
-      Assert.That(convertedExpression.Type, Is.SameAs(typeof (bool?)));
+      Assert.That(convertedExpression.Type, Is.SameAs(typeof(bool?)));
       Assert.That(convertedExpression.Expression, Is.SameAs(innerExpression));
     }
 
@@ -129,20 +129,20 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
 
       var result = convertedExpression.Reduce();
 
-      var expectedResult = Expression.Convert(innerExpression, typeof (bool), typeof (Convert).GetMethod("ToBoolean", new[] { typeof (int) }));
+      var expectedResult = Expression.Convert(innerExpression, typeof(bool), typeof(Convert).GetMethod("ToBoolean", new[] { typeof(int) }));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
     [Test]
     public void Reduce_Nullable ()
     {
-      var innerExpression = Expression.Constant(1, typeof (int?));
+      var innerExpression = Expression.Constant(1, typeof(int?));
       var convertedExpression = new SqlConvertedBooleanExpression(innerExpression);
 
       var result = convertedExpression.Reduce();
 
       var expectedResult = Expression.Convert(
-          innerExpression, typeof (bool?), typeof (BooleanUtility).GetMethod("ConvertNullableIntToNullableBool", new[] { typeof (int?) }));
+          innerExpression, typeof(bool?), typeof(BooleanUtility).GetMethod("ConvertNullableIntToNullableBool", new[] { typeof(int?) }));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 

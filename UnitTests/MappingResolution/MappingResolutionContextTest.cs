@@ -38,9 +38,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void SetUp ()
     {
       _context = new MappingResolutionContext();
-      _entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), null, "c");
+      _entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), null, "c");
       _groupingSelectExpression = new SqlGroupingSelectExpression(Expression.Constant("key"), Expression.Constant("element"));
-      _sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
+      _sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner);
     }
 
     [Test]
@@ -76,8 +76,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void UpdateEntityAndAddMapping ()
     {
-      var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook));
+      var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook));
       _context.AddSqlEntityMapping(entity, sqlTable);
 
       var result = (SqlEntityDefinitionExpression) _context.UpdateEntityAndAddMapping(entity, entity.Type, "newAlias", "newName");
@@ -160,7 +160,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void RemoveNamesAndUpdateMapping_Entity ()
     {
       var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(name: "X");
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook));
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook));
       _context.AddSqlEntityMapping(entity, sqlTable);
 
       var result = _context.RemoveNamesAndUpdateMapping(entity);
@@ -177,7 +177,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void RemoveNamesAndUpdateMapping_NameAroundEntity ()
     {
       var entity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(name: "X");
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook));
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook));
       _context.AddSqlEntityMapping(entity, sqlTable);
 
       var result = _context.RemoveNamesAndUpdateMapping(new NamedExpression("X", entity));

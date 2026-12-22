@@ -43,7 +43,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     [Test]
     public void Initialization ()
     {
-      Assert.That(_expression.Type, Is.EqualTo(typeof (bool)));
+      Assert.That(_expression.Type, Is.EqualTo(typeof(bool)));
     }
 
     [Test]

@@ -27,29 +27,29 @@ namespace Remotion.Linq.SqlBackend.UnitTests
     [Test]
     public void IsBooleanType ()
     {
-      Assert.That(BooleanUtility.IsBooleanType(typeof (bool)), Is.True);
-      Assert.That(BooleanUtility.IsBooleanType(typeof (bool?)), Is.True);
-      Assert.That(BooleanUtility.IsBooleanType(typeof (int)), Is.False);
-      Assert.That(BooleanUtility.IsBooleanType(typeof (int?)), Is.False);
+      Assert.That(BooleanUtility.IsBooleanType(typeof(bool)), Is.True);
+      Assert.That(BooleanUtility.IsBooleanType(typeof(bool?)), Is.True);
+      Assert.That(BooleanUtility.IsBooleanType(typeof(int)), Is.False);
+      Assert.That(BooleanUtility.IsBooleanType(typeof(int?)), Is.False);
     }
 
     [Test]
     public void GetMatchingIntType ()
     {
-      Assert.That(BooleanUtility.GetMatchingIntType(typeof (bool)), Is.EqualTo(typeof (int)));
-      Assert.That(BooleanUtility.GetMatchingIntType(typeof (bool?)), Is.EqualTo(typeof (int?)));
+      Assert.That(BooleanUtility.GetMatchingIntType(typeof(bool)), Is.EqualTo(typeof(int)));
+      Assert.That(BooleanUtility.GetMatchingIntType(typeof(bool?)), Is.EqualTo(typeof(int?)));
       Assert.That(
-          () => BooleanUtility.GetMatchingIntType(typeof (int)),
+          () => BooleanUtility.GetMatchingIntType(typeof(int)),
           Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo("Type must be Boolean or Nullable<Boolean>.", "type"));
     }
 
     [Test]
     public void GetMatchingBoolType ()
     {
-      Assert.That(BooleanUtility.GetMatchingBoolType(typeof (int)), Is.EqualTo(typeof (bool)));
-      Assert.That(BooleanUtility.GetMatchingBoolType(typeof (int?)), Is.EqualTo(typeof (bool?)));
+      Assert.That(BooleanUtility.GetMatchingBoolType(typeof(int)), Is.EqualTo(typeof(bool)));
+      Assert.That(BooleanUtility.GetMatchingBoolType(typeof(int?)), Is.EqualTo(typeof(bool?)));
       Assert.That(
-          () => BooleanUtility.GetMatchingBoolType(typeof (bool)),
+          () => BooleanUtility.GetMatchingBoolType(typeof(bool)),
           Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo("Type must be Int32 or Nullable<Int32>.", "type"));
     }
 
@@ -65,13 +65,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests
     public void GetIntToBoolConversionMethod ()
     {
       Assert.That(
-          BooleanUtility.GetIntToBoolConversionMethod(typeof (int)),
-          Is.Not.Null.And.EqualTo(typeof (Convert).GetMethod("ToBoolean", new[] { typeof (int) })));
+          BooleanUtility.GetIntToBoolConversionMethod(typeof(int)),
+          Is.Not.Null.And.EqualTo(typeof(Convert).GetMethod("ToBoolean", new[] { typeof(int) })));
       Assert.That(
-          BooleanUtility.GetIntToBoolConversionMethod(typeof (int?)),
-          Is.Not.Null.And.EqualTo(typeof (BooleanUtility).GetMethod("ConvertNullableIntToNullableBool", new[] { typeof (int?) })));
+          BooleanUtility.GetIntToBoolConversionMethod(typeof(int?)),
+          Is.Not.Null.And.EqualTo(typeof(BooleanUtility).GetMethod("ConvertNullableIntToNullableBool", new[] { typeof(int?) })));
       Assert.That(
-          () => BooleanUtility.GetIntToBoolConversionMethod(typeof (bool)),
+          () => BooleanUtility.GetIntToBoolConversionMethod(typeof(bool)),
           Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo("Type must be Int32 or Nullable<Int32>.", "intType"));
     }
   }

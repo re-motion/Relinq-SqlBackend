@@ -30,8 +30,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void UnaryPlus ()
     {
-      var parameter = Expression.Parameter(typeof (Cook), "c");
-      var weight = Expression.MakeMemberAccess(parameter, typeof (Cook).GetProperty("Weight"));
+      var parameter = Expression.Parameter(typeof(Cook), "c");
+      var weight = Expression.MakeMemberAccess(parameter, typeof(Cook).GetProperty("Weight"));
       var selector = Expression.Lambda<Func<Cook, double>>(Expression.UnaryPlus(weight), parameter);
       var query = Cooks.Select(selector); // from c in Cooks select +c.Weight - C# compiler optimizes '+' away
 

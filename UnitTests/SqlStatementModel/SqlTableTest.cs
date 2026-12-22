@@ -35,15 +35,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [SetUp]
     public void SetUp ()
     {
-      _oldTableInfo = new ResolvedSimpleTableInfo(typeof (int), "table1", "t");
-      _newTableInfo = new ResolvedSimpleTableInfo(typeof (string), "table2", "s");
+      _oldTableInfo = new ResolvedSimpleTableInfo(typeof(int), "table1", "t");
+      _newTableInfo = new ResolvedSimpleTableInfo(typeof(string), "table2", "s");
       _sqlTable = new SqlTable(_oldTableInfo, JoinSemantics.Inner);
     }
 
     [Test]
     public void SameType ()
     {
-      var newTableInfo = new ResolvedSimpleTableInfo(typeof (int), "table2", "s");
+      var newTableInfo = new ResolvedSimpleTableInfo(typeof(int), "table2", "s");
       _sqlTable.TableInfo = newTableInfo;
 
       Assert.That(_sqlTable.TableInfo.ItemType, Is.EqualTo(newTableInfo.ItemType));
@@ -89,7 +89,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void ToString_WithJoins ()
     {
       var joinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook();
-      var memberInfo = typeof (Kitchen).GetProperty("Cook");
+      var memberInfo = typeof(Kitchen).GetProperty("Cook");
       _sqlTable.GetOrAddLeftJoin(joinInfo, memberInfo);
 
       var result = _sqlTable.ToString();

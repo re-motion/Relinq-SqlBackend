@@ -33,7 +33,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
   {
     public Type SupportedResultOperatorType
     {
-      get { return typeof (T); }
+      get { return typeof(T); }
     }
 
     public abstract void HandleResultOperator (

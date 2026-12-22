@@ -41,7 +41,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       var selectProjection = Expression.Constant("select");
       var whereCondition = Expression.Constant(true);
       var topExpression = Expression.Constant("top");
-      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
+      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner);
       var ordering = new Ordering(Expression.Constant("order"), OrderingDirection.Desc);
       var rowNumberSelector = Expression.Constant("selector");
       var currentRowNumberOffset = Expression.Constant(1);
@@ -49,7 +49,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       var setOperationCombinedStatement = SqlStatementModelObjectMother.CreateSetOperationCombinedStatement();
 
       var sqlStatement = new SqlStatement(
-          new TestStreamedValueInfo(typeof (int)),
+          new TestStreamedValueInfo(typeof(int)),
           selectProjection,
           new[] { sqlTable },
           whereCondition,
@@ -98,7 +98,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void GetSqlStatement ()
     {
       var statementBuilder = new SqlStatementBuilder();
-      statementBuilder.DataInfo = new TestStreamedValueInfo(typeof (int));
+      statementBuilder.DataInfo = new TestStreamedValueInfo(typeof(int));
 
       var constantExpression = Expression.Constant("test");
       statementBuilder.SelectProjection = constantExpression;
@@ -127,7 +127,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void GetSqlStatement_NoSelectProjection ()
     {
       var statementBuilder = new SqlStatementBuilder();
-      statementBuilder.DataInfo = new TestStreamedValueInfo(typeof (int));
+      statementBuilder.DataInfo = new TestStreamedValueInfo(typeof(int));
       statementBuilder.SelectProjection = null;
       Assert.That(
           () => statementBuilder.GetSqlStatement(),
@@ -137,12 +137,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [Test]
     public void GetSqlStatement_CheckProperties ()
     {
-      var dataInfo = new TestStreamedValueInfo(typeof (Cook));
+      var dataInfo = new TestStreamedValueInfo(typeof(Cook));
       var topExpression = ExpressionHelper.CreateExpression();
       var isDistinctQuery = BooleanObjectMother.GetRandomBoolean();
-      var selectProjection = new AggregationExpression(typeof (int), Expression.Constant(1), AggregationModifier.Min);
+      var selectProjection = new AggregationExpression(typeof(int), Expression.Constant(1), AggregationModifier.Min);
       var whereCondition = Expression.Constant(true);
-      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
+      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner);
       var ordering = new Ordering(Expression.Constant("order"), OrderingDirection.Desc);
       var rowNumberSelector = Expression.Constant("selector");
       var currentRowNumberOffset = Expression.Constant(1);
@@ -184,11 +184,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     {
       var statementBuilder = new SqlStatementBuilder
                              {
-                                 DataInfo = new TestStreamedValueInfo(typeof (Cook)),
+                                 DataInfo = new TestStreamedValueInfo(typeof(Cook)),
                                  TopExpression =  ExpressionHelper.CreateExpression(),
                                  IsDistinctQuery = true,
                                  SelectProjection = new AggregationExpression(typeof(int), Expression.Constant(1),AggregationModifier.Min),
-                                 SqlTables = { new SqlTable(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), JoinSemantics.Inner) },
+                                 SqlTables = { new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner) },
                                  WhereCondition = Expression.Constant(true),
                                  RowNumberSelector = Expression.Constant("selector"),
                                  CurrentRowNumberOffset = Expression.Constant(1),
@@ -247,14 +247,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     {
       var statementBuilder = new SqlStatementBuilder();
 
-      var previousSelectProjection = Expression.Constant(typeof (Restaurant));
-      statementBuilder.DataInfo = new StreamedSequenceInfo(typeof (IQueryable<>).MakeGenericType(typeof (Restaurant)), Expression.Constant(new Restaurant()));
-      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false);
+      var previousSelectProjection = Expression.Constant(typeof(Restaurant));
+      statementBuilder.DataInfo = new StreamedSequenceInfo(typeof(IQueryable<>).MakeGenericType(typeof(Restaurant)), Expression.Constant(new Restaurant()));
+      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false);
 
       statementBuilder.RecalculateDataInfo(previousSelectProjection);
 
-      Assert.That(statementBuilder.DataInfo, Is.TypeOf(typeof (StreamedSequenceInfo)));
-      Assert.That(((StreamedSequenceInfo) statementBuilder.DataInfo).DataType, Is.EqualTo(typeof (IQueryable<>).MakeGenericType(typeof(string))));
+      Assert.That(statementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
+      Assert.That(((StreamedSequenceInfo) statementBuilder.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(string))));
     }
 
     [Test]
@@ -264,12 +264,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
 
       var previousSelectProjection = Expression.Constant("test");
       statementBuilder.DataInfo = new StreamedSingleValueInfo(typeof(string), false);
-      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression(typeof (int), "c", "Length", false);
+      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression(typeof(int), "c", "Length", false);
 
       statementBuilder.RecalculateDataInfo(previousSelectProjection);
 
-      Assert.That(statementBuilder.DataInfo, Is.TypeOf(typeof (StreamedSingleValueInfo)));
-      Assert.That(((StreamedSingleValueInfo) statementBuilder.DataInfo).DataType, Is.EqualTo(typeof (int)));
+      Assert.That(statementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSingleValueInfo)));
+      Assert.That(((StreamedSingleValueInfo) statementBuilder.DataInfo).DataType, Is.EqualTo(typeof(int)));
     }
 
     [Test]
@@ -279,12 +279,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
 
       var previousSelectProjection = Expression.Constant("test");
       statementBuilder.DataInfo = new StreamedScalarValueInfo(typeof(string));
-      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression(typeof (int), "c", "Length", false);
+      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression(typeof(int), "c", "Length", false);
 
       statementBuilder.RecalculateDataInfo(previousSelectProjection);
 
-      Assert.That(statementBuilder.DataInfo, Is.TypeOf(typeof (StreamedScalarValueInfo)));
-      Assert.That(((StreamedScalarValueInfo) statementBuilder.DataInfo).DataType, Is.EqualTo(typeof (string)));
+      Assert.That(statementBuilder.DataInfo, Is.TypeOf(typeof(StreamedScalarValueInfo)));
+      Assert.That(((StreamedScalarValueInfo) statementBuilder.DataInfo).DataType, Is.EqualTo(typeof(string)));
     }
 
     [Test]
@@ -295,7 +295,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       var previousSelectProjection = Expression.Constant("test");
       var originalDataInfo = new TestStreamedValueInfo(typeof(string));
       statementBuilder.DataInfo = originalDataInfo;
-      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression(typeof (int), "c", "Length", false);
+      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression(typeof(int), "c", "Length", false);
 
       statementBuilder.RecalculateDataInfo(previousSelectProjection);
 
@@ -310,7 +310,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       var previousSelectProjection = Expression.Constant("test");
       var originalDataInfo = new StreamedSingleValueInfo(typeof(string), false);
       statementBuilder.DataInfo = originalDataInfo;
-      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression(typeof (string), "c", "Length", false);
+      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression(typeof(string), "c", "Length", false);
 
       statementBuilder.RecalculateDataInfo(previousSelectProjection);
 
@@ -320,10 +320,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [Test]
     public void ToString_AllProperties ()
     {
-      var dataInfo = new TestStreamedValueInfo(typeof (int));
+      var dataInfo = new TestStreamedValueInfo(typeof(int));
       var selectProjection = Expression.Constant(1);
-      var sqlTable1 = new SqlTable(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
-      var sqlTable2 = new SqlTable(new ResolvedSimpleTableInfo(typeof (Kitchen), "KitchenTable", "k"), JoinSemantics.Left);
+      var sqlTable1 = new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner);
+      var sqlTable2 = new SqlTable(new ResolvedSimpleTableInfo(typeof(Kitchen), "KitchenTable", "k"), JoinSemantics.Left);
       var ordering = new Ordering(Expression.Constant("ordering"), OrderingDirection.Asc);
       var whereCondition = Expression.Constant(true);
       var topExpression = Expression.Constant(10);
@@ -355,9 +355,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [Test]
     public void ToString_SingleTable ()
     {
-      var dataInfo = new TestStreamedValueInfo(typeof (int));
+      var dataInfo = new TestStreamedValueInfo(typeof(int));
       var selectProjection = Expression.Constant(1);
-      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
+      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner);
 
       var builder = new SqlStatementBuilder
       {

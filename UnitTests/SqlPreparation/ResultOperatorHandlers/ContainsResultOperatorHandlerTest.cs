@@ -60,15 +60,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       var resultOperator = new ContainsResultOperator(itemExpression);
       var sqlStatement = _sqlStatementBuilder.GetSqlStatement();
 
-      var preparedExpression = Expression.Constant(new Cook(), typeof (Cook));
+      var preparedExpression = Expression.Constant(new Cook(), typeof(Cook));
       _stageMock.Setup(mock => mock.PrepareResultOperatorItemExpression(itemExpression, _context)).Returns(preparedExpression).Verifiable();
       
       _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, _generator, _stageMock.Object, _context);
 
       _stageMock.Verify();
       
-      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof (StreamedScalarValueInfo)));
-      Assert.That(((StreamedScalarValueInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof (Boolean)));
+      Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedScalarValueInfo)));
+      Assert.That(((StreamedScalarValueInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(Boolean)));
       
       var expectedExpression = new SqlInExpression(preparedExpression, new SqlSubStatementExpression(sqlStatement));
       

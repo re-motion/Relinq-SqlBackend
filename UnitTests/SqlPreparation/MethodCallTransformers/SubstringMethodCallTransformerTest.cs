@@ -31,14 +31,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void SupportedMethods ()
     {
-      Assert.That(SubstringMethodCallTransformer.SupportedMethods.Contains(typeof (string).GetMethod("Substring", new[] { typeof (int) })), Is.True);
-      Assert.That(SubstringMethodCallTransformer.SupportedMethods.Contains(typeof (string).GetMethod("Substring", new[] { typeof (int), typeof (int)})), Is.True);
+      Assert.That(SubstringMethodCallTransformer.SupportedMethods.Contains(typeof(string).GetMethod("Substring", new[] { typeof(int) })), Is.True);
+      Assert.That(SubstringMethodCallTransformer.SupportedMethods.Contains(typeof(string).GetMethod("Substring", new[] { typeof(int), typeof(int)})), Is.True);
     }
 
     [Test]
     public void Transform_WithOneArgument ()
     {
-      var method = typeof (string).GetMethod("Substring", new[] { typeof (int) });
+      var method = typeof(string).GetMethod("Substring", new[] { typeof(int) });
       var objectExpression = Expression.Constant("Test");
       var expression = Expression.Call(objectExpression, method, Expression.Constant(1));
 
@@ -59,7 +59,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void Transform_WithTwoArgument ()
     {
-      var method = typeof (string).GetMethod("Substring", new[] { typeof (int), typeof (int) });
+      var method = typeof(string).GetMethod("Substring", new[] { typeof(int), typeof(int) });
       var objectExpression = Expression.Constant("Test");
       var expression = Expression.Call(objectExpression, method, Expression.Constant(1), Expression.Constant(3));
 

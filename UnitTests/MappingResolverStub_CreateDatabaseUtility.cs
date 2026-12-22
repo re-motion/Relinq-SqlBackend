@@ -84,12 +84,12 @@ LOG ON (
       var sb = new StringBuilder();
       sb.AppendFormat("USE [{0}]", databaseName);
       sb.AppendLine();
-      AppendCreateTableScript(sb, typeof (Chef));
-      AppendCreateTableScript(sb, typeof (Company));
-      AppendCreateTableScript(sb, typeof (Knife));
-      AppendCreateTableScript(sb, typeof (Cook));
-      AppendCreateTableScript(sb, typeof (Kitchen));
-      AppendCreateTableScript(sb, typeof (Restaurant));
+      AppendCreateTableScript(sb, typeof(Chef));
+      AppendCreateTableScript(sb, typeof(Company));
+      AppendCreateTableScript(sb, typeof(Knife));
+      AppendCreateTableScript(sb, typeof(Cook));
+      AppendCreateTableScript(sb, typeof(Kitchen));
+      AppendCreateTableScript(sb, typeof(Restaurant));
       return sb.ToString();
     }
 

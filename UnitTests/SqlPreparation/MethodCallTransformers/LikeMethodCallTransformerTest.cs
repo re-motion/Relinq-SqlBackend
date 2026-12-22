@@ -32,7 +32,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void SupportedMethods ()
     {
-      Assert.That(LikeMethodCallTransformer.SupportedMethods.Contains(typeof (StringExtensions).GetMethod("SqlLike", new[] { typeof (string), typeof (string)})), Is.True);
+      Assert.That(LikeMethodCallTransformer.SupportedMethods.Contains(typeof(StringExtensions).GetMethod("SqlLike", new[] { typeof(string), typeof(string)})), Is.True);
     }
 
     [Test]

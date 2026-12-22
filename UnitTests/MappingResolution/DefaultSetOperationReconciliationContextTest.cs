@@ -44,24 +44,24 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void SetUp ()
     {
       _baseEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(
-          typeof (Cook),
+          typeof(Cook),
           name: "cook",
           owningTableAlias: "c0",
           dataColumns: new[]
                        {
-                           new SqlColumnDefinitionExpression(typeof (string), "c0", "Name", false),
-                           new SqlColumnDefinitionExpression(typeof (int), "c0", "Age", false)
+                           new SqlColumnDefinitionExpression(typeof(string), "c0", "Name", false),
+                           new SqlColumnDefinitionExpression(typeof(int), "c0", "Age", false)
                        });
 
       _subEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(
-          typeof (Chef),
+          typeof(Chef),
           name: "chef",
           owningTableAlias: "c1",
           dataColumns: new[]
                        {
-                           new SqlColumnDefinitionExpression(typeof (string), "c1", "Name", false),
-                           new SqlColumnDefinitionExpression(typeof (int), "c1", "Age", false),
-                           new SqlColumnDefinitionExpression(typeof (DateTime), "c1", "LastEducation", false)
+                           new SqlColumnDefinitionExpression(typeof(string), "c1", "Name", false),
+                           new SqlColumnDefinitionExpression(typeof(int), "c1", "Age", false),
+                           new SqlColumnDefinitionExpression(typeof(DateTime), "c1", "LastEducation", false)
                        });
 
       _baseIdColumn = _baseEntity.Columns[0];
@@ -129,7 +129,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var columnEntry = new DefaultSetOperationReconciliationContext.ColumnEntry(_baseEntity, _baseNameColumn);
 
       Assert.That(
-          () => new DefaultSetOperationReconciliationContext.Column(_baseNameColumn.ColumnName, typeof (Chef), new[] { columnEntry }),
+          () => new DefaultSetOperationReconciliationContext.Column(_baseNameColumn.ColumnName, typeof(Chef), new[] { columnEntry }),
           Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(
               "The column type 'Remotion.Linq.SqlBackend.UnitTests.TestDomain.Chef' does not match up"
               + " with the type of previous columns 'System.String'.",
@@ -195,7 +195,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void IsReconciliationRequired_EntityNotPartOfTheSetOperation_ReturnsFalse ()
     {
-      var unrelatedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), owningTableAlias: "c2");
+      var unrelatedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), owningTableAlias: "c2");
 
       var context = CreateBuilderForInheritanceScenario().Build();
 
@@ -214,7 +214,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       Assert.That(result[0], Is.EqualTo(_baseIdColumn));
       Assert.That(result[1], Is.EqualTo(_baseNameColumn));
       Assert.That(result[2], Is.EqualTo(_baseAgeColumn));
-      AssertIsNullColumn(result[3], typeof (DateTime), "LastEducation", _baseEntity.TableAlias);
+      AssertIsNullColumn(result[3], typeof(DateTime), "LastEducation", _baseEntity.TableAlias);
     }
 
     private DefaultSetOperationReconciliationContext.Builder CreateBuilderForInheritanceScenario ()

@@ -31,7 +31,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
     public static readonly MethodInfo[] SupportedMethods =
         new[]
         {
-            MethodCallTransformerUtility.GetInstanceMethod(typeof (string), "Insert", new[] { typeof (int), typeof (string) })
+            MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "Insert", new[] { typeof(int), typeof(string) })
         };
 
     public Expression Transform (MethodCallExpression methodCallExpression)
@@ -45,7 +45,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
       var insertionIndexExpression = Expression.Add(methodCallExpression.Arguments[0], new SqlLiteralExpression(1));
       var testExpression = Expression.Equal(new SqlLengthExpression(methodCallExpression.Object), insertionIndexExpression);
 
-      var concatMethod = typeof (string).GetMethod("Concat", new[] { typeof (string), typeof (string) });
+      var concatMethod = typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string) });
       var thenExpression = Expression.Add(methodCallExpression.Object, methodCallExpression.Arguments[1], concatMethod);
 
       var elseExpression = new SqlFunctionExpression(

@@ -39,23 +39,23 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [SetUp]
     public void SetUp ()
     {
-      _columnExpression1 = new SqlColumnDefinitionExpression(typeof (int), "t", "ID", true);
-      _columnExpression2 = new SqlColumnDefinitionExpression(typeof (int), "t", "Name", false);
-      _columnExpression3 = new SqlColumnDefinitionExpression(typeof (int), "t", "City", false);
+      _columnExpression1 = new SqlColumnDefinitionExpression(typeof(int), "t", "ID", true);
+      _columnExpression2 = new SqlColumnDefinitionExpression(typeof(int), "t", "Name", false);
+      _columnExpression3 = new SqlColumnDefinitionExpression(typeof(int), "t", "City", false);
       _orginalColumns = new[] { _columnExpression1, _columnExpression2, _columnExpression3 };
-      _entityExpression = new SqlEntityDefinitionExpression(typeof (Cook), "t", null, e => e.GetColumn(typeof (int), "ID", true), _orginalColumns);
+      _entityExpression = new SqlEntityDefinitionExpression(typeof(Cook), "t", null, e => e.GetColumn(typeof(int), "ID", true), _orginalColumns);
       _originalColumnsReadonly = _entityExpression.Columns;
     }
 
     [Test]
     public void GetColumn ()
     {
-      var column = _entityExpression.GetColumn(typeof (int), "Test", false);
+      var column = _entityExpression.GetColumn(typeof(int), "Test", false);
 
       Assert.That(column.OwningTableAlias, Is.EqualTo("t"));
       Assert.That(column.ColumnName, Is.EqualTo("Test"));
       Assert.That(column.IsPrimaryKey, Is.False);
-      Assert.That(column.Type, Is.EqualTo(typeof (int)));
+      Assert.That(column.Type, Is.EqualTo(typeof(int)));
     }
 
     [Test]
@@ -89,7 +89,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [Test]
     public void VisitChildren_ChangeColumn ()
     {
-      var newColumnExpression = new SqlColumnDefinitionExpression(typeof (string), "o", "Test", false);
+      var newColumnExpression = new SqlColumnDefinitionExpression(typeof(string), "o", "Test", false);
 
       var visitorMock = new Mock<ExpressionVisitor>();
       var expectedColumns = new[] { _columnExpression1, newColumnExpression, _columnExpression3 };
@@ -110,15 +110,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var columns = new[]
                    {
-                       new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false),
-                       new SqlColumnDefinitionExpression(typeof (string), "c", "FirstName", false)
+                       new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false),
+                       new SqlColumnDefinitionExpression(typeof(string), "c", "FirstName", false)
                    };
 
-      var entityExpression = new SqlEntityDefinitionExpression(typeof (Cook), "c", null, e => e.GetColumn(typeof (int), "ID", true), columns);
+      var entityExpression = new SqlEntityDefinitionExpression(typeof(Cook), "c", null, e => e.GetColumn(typeof(int), "ID", true), columns);
 
       var result = entityExpression.CreateReference("c1", typeof(Cook));
 
-      var expectedResult = new SqlEntityReferenceExpression(typeof (Cook), "c1", null, entityExpression);
+      var expectedResult = new SqlEntityReferenceExpression(typeof(Cook), "c1", null, entityExpression);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
@@ -127,15 +127,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var columns = new[]
                    {
-                       new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false),
-                       new SqlColumnDefinitionExpression(typeof (string), "c", "FirstName", false)
+                       new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false),
+                       new SqlColumnDefinitionExpression(typeof(string), "c", "FirstName", false)
                    };
 
-      var entityExpression = new SqlEntityDefinitionExpression(typeof (Cook), "c", null, e => e.GetColumn(typeof (int), "ID", true), columns);
+      var entityExpression = new SqlEntityDefinitionExpression(typeof(Cook), "c", null, e => e.GetColumn(typeof(int), "ID", true), columns);
 
-      var result = entityExpression.Update(typeof (Kitchen), "f", null);
+      var result = entityExpression.Update(typeof(Kitchen), "f", null);
 
-      var expectedResult = new SqlEntityDefinitionExpression(typeof (Kitchen), "f", null, entityExpression.IdentityExpressionGenerator, columns);
+      var expectedResult = new SqlEntityDefinitionExpression(typeof(Kitchen), "f", null, entityExpression.IdentityExpressionGenerator, columns);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
@@ -144,14 +144,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var newColumns = new[]
                        {
-                           new SqlColumnDefinitionExpression(typeof (string), "t", "NewColumn1", false),
-                           new SqlColumnDefinitionExpression(typeof (int), "t", "NewColumn2", false)
+                           new SqlColumnDefinitionExpression(typeof(string), "t", "NewColumn1", false),
+                           new SqlColumnDefinitionExpression(typeof(int), "t", "NewColumn2", false)
                        };
 
       var result = _entityExpression.UpdateColumns(newColumns);
 
       var expectedResult = new SqlEntityDefinitionExpression(
-          typeof (Cook),
+          typeof(Cook),
           "t",
           null,
           _entityExpression.IdentityExpressionGenerator,
@@ -172,7 +172,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [Test]
     public void ToString_NamedEntity ()
     {
-      var namedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook), "e1", "t");
+      var namedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), "e1", "t");
       var result = namedEntity.ToString();
 
       Assert.That(result, Is.EqualTo("[t] AS [e1]"));

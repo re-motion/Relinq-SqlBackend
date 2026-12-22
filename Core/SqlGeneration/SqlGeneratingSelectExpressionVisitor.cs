@@ -48,7 +48,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     {
       ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      if (expression.Type != typeof (string) && !(expression is SqlGroupingSelectExpression) && typeof (IEnumerable).IsAssignableFrom(expression.Type))
+      if (expression.Type != typeof(string) && !(expression is SqlGroupingSelectExpression) && typeof(IEnumerable).IsAssignableFrom(expression.Type))
       {
         var message = 
             "Queries selecting collections are not supported because SQL is not well-suited to returning collections. You can use "
@@ -67,7 +67,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     }
 
     protected SqlGeneratingSelectExpressionVisitor (ISqlCommandBuilder commandBuilder, ISqlGenerationStage stage)
-        : base (commandBuilder, stage)
+        : base(commandBuilder, stage)
     {
     }
 

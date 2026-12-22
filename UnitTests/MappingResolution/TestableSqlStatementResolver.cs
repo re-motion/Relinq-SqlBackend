@@ -25,7 +25,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
   public class TestableSqlStatementResolver : SqlStatementResolver
   {
     public TestableSqlStatementResolver (IMappingResolutionStage stage, IMappingResolutionContext context)
-        : base (stage, context)
+        : base(stage, context)
     {
     }
 

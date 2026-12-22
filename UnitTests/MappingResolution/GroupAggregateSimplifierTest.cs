@@ -52,12 +52,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [SetUp]
     public void SetUp ()
     {
-      _dataInfo = new StreamedScalarValueInfo(typeof (int));
+      _dataInfo = new StreamedScalarValueInfo(typeof(int));
 
-      _resolvedElementExpressionReference = new SqlColumnDefinitionExpression(typeof (string), "q0", "element", false);
+      _resolvedElementExpressionReference = new SqlColumnDefinitionExpression(typeof(string), "q0", "element", false);
       _resolvedSelectProjection = new NamedExpression(
           null, 
-          new AggregationExpression(typeof (int), _resolvedElementExpressionReference, AggregationModifier.Min));
+          new AggregationExpression(typeof(int), _resolvedElementExpressionReference, AggregationModifier.Min));
 
       _associatedGroupingSelectExpression = new SqlGroupingSelectExpression(
           new NamedExpression("key", Expression.Constant("k")),
@@ -80,7 +80,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           });
 
       _simplifiableUnresolvedProjection = new AggregationExpression(
-          typeof (int),
+          typeof(int),
           new SqlTableReferenceExpression(_resolvedJoinedGroupingTable),
           AggregationModifier.Count);
 
@@ -102,7 +102,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var sqlStatement = new SqlStatementBuilder(_simplifiableResolvedSqlStatement)
       {
         SelectProjection = new AggregationExpression(
-          typeof (int), new NamedExpression("value", _resolvedElementExpressionReference), AggregationModifier.Min)
+          typeof(int), new NamedExpression("value", _resolvedElementExpressionReference), AggregationModifier.Min)
       }.GetSqlStatement();
 
       Assert.That(_groupAggregateSimplifier.IsSimplifiableGroupAggregate(sqlStatement), Is.True);
@@ -115,7 +115,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       {
         SelectProjection = new NamedExpression(
             null, 
-            new AggregationExpression(typeof (int), _resolvedElementExpressionReference, AggregationModifier.Min))
+            new AggregationExpression(typeof(int), _resolvedElementExpressionReference, AggregationModifier.Min))
       }.GetSqlStatement();
 
       Assert.That(_groupAggregateSimplifier.IsSimplifiableGroupAggregate(sqlStatement), Is.True);
@@ -126,7 +126,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var sqlStatement = new SqlStatementBuilder(_simplifiableResolvedSqlStatement)
       {
-        SelectProjection = new AggregationExpression(typeof (int), Expression.Constant(0), AggregationModifier.Min)
+        SelectProjection = new AggregationExpression(typeof(int), Expression.Constant(0), AggregationModifier.Min)
       }.GetSqlStatement();
 
       Assert.That(_groupAggregateSimplifier.IsSimplifiableGroupAggregate(sqlStatement), Is.True);
@@ -191,7 +191,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var sqlStatementBuilder = new SqlStatementBuilder(_simplifiableResolvedSqlStatement);
       sqlStatementBuilder.SqlTables.Clear();
-      sqlStatementBuilder.SqlTables.Add(SqlStatementModelObjectMother.CreateSqlTable(new ResolvedSimpleTableInfo(typeof (int), "table", "t0")));
+      sqlStatementBuilder.SqlTables.Add(SqlStatementModelObjectMother.CreateSqlTable(new ResolvedSimpleTableInfo(typeof(int), "table", "t0")));
       var sqlStatement = sqlStatementBuilder.GetSqlStatement();
 
       Assert.That(_groupAggregateSimplifier.IsSimplifiableGroupAggregate(sqlStatement), Is.False);
@@ -243,7 +243,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var sqlSubStatementExpression = new SqlSubStatementExpression(_simplifiableResolvedSqlStatement);
 
       var preparedResolvedAggregate = new AggregationExpression(
-          typeof (int),
+          typeof(int),
           new NamedExpression("element", Expression.Constant("e")),
           AggregationModifier.Count);
       _stageMock
@@ -251,7 +251,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Returns(preparedResolvedAggregate)
           .Callback((Expression expressionArgument, IMappingResolutionContext context) => {
             var expectedReplacedAggregate = new AggregationExpression(
-                typeof (int),
+                typeof(int),
                 ((NamedExpression) _associatedGroupingSelectExpression.ElementExpression).Expression,
                 AggregationModifier.Count);
             SqlExpressionTreeComparer.CheckAreEqualTrees(expectedReplacedAggregate, expressionArgument);
@@ -267,7 +267,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           ((NamedExpression) _associatedGroupingSelectExpression.AggregationExpressions[0]).Expression, 
           Is.SameAs(preparedResolvedAggregate));
 
-      var expected = new SqlColumnDefinitionExpression(typeof (int), "q0", "a0", false);
+      var expected = new SqlColumnDefinitionExpression(typeof(int), "q0", "a0", false);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expected, result);
     }
 
@@ -278,7 +278,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var expression = new SqlSubStatementExpression(_simplifiableResolvedSqlStatement);
 
       var nonSimplifiableProjection = new AggregationExpression(
-          typeof (int), 
+          typeof(int), 
           new SqlTableReferenceExpression(SqlStatementModelObjectMother.CreateSqlTable()), AggregationModifier.Count);
       var result = _groupAggregateSimplifier.SimplifyIfPossible(expression, nonSimplifiableProjection);
 

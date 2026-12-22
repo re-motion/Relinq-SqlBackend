@@ -59,7 +59,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     public void ResolveReference ()
     {
       var sqlTable = new SqlTable(_tableInfo, JoinSemantics.Inner);
-      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof (Cook));
+      var fakeResult = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
 
       var generator = new UniqueIdentifierGenerator();
       var resolverMock = new Mock<IMappingResolver>(MockBehavior.Strict);
@@ -80,7 +80,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [Test]
     public new void ToString ()
     {
-      var tableInfo = new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "t0");
+      var tableInfo = new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "t0");
       var result = tableInfo.ToString();
       
       Assert.That(result, Is.EqualTo("[CookTable] [t0]"));

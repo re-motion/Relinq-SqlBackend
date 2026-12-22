@@ -49,7 +49,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _handler = new DefaultIfEmptyResultOperatorHandler();
       _sqlStatementBuilder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement())
                              {
-                                 DataInfo = new StreamedSequenceInfo(typeof (Cook[]), Expression.Constant(new Cook()))
+                                 DataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook()))
                              };
       _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
     }
@@ -65,7 +65,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       Assert.That(_sqlStatementBuilder.SqlTables[0].JoinSemantics, Is.EqualTo(JoinSemantics.Left));
       
       var tableInfo = _sqlStatementBuilder.SqlTables[0].TableInfo;
-      Assert.That(tableInfo, Is.TypeOf(typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
       Assert.That(_context.GetExpressionMapping(((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).ItemExpression), Is.Not.Null);
     }
   }

@@ -43,10 +43,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _stage = CreateDefaultSqlPreparationStage();
       _handler = new ConcatResultOperatorHandler();
 
-      var selectProjection = ExpressionHelper.CreateExpression(typeof (int));
+      var selectProjection = ExpressionHelper.CreateExpression(typeof(int));
       _sqlStatementBuilder = new SqlStatementBuilder
                              {
-                                 DataInfo = new StreamedSequenceInfo(typeof (int[]), selectProjection),
+                                 DataInfo = new StreamedSequenceInfo(typeof(int[]), selectProjection),
                                  SelectProjection = selectProjection
                              };
       _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
@@ -66,7 +66,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     private static ConcatResultOperator CreateValidResultOperator ()
     {
       var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement(Expression.Constant(0));
-      return new ConcatResultOperator("x", typeof (int), new SqlSubStatementExpression(sqlStatement));
+      return new ConcatResultOperator("x", typeof(int), new SqlSubStatementExpression(sqlStatement));
     }
   }
 }

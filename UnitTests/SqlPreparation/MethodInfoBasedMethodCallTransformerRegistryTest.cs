@@ -39,7 +39,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [SetUp]
     public void SetUp ()
     {
-      _methodInfo = typeof (string).GetMethod("Concat", new[] { typeof (string), typeof (string) });
+      _methodInfo = typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string) });
       _methodCallTransformerRegistry = new MethodInfoBasedMethodCallTransformerRegistry();
       _transformerStub = new Mock<IMethodCallTransformer>();
     }
@@ -49,15 +49,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       MethodInfoBasedMethodCallTransformerRegistry registry = MethodInfoBasedMethodCallTransformerRegistry.CreateDefault();
 
-      AssertAllMethodsRegistered(registry, typeof (ContainsMethodCallTransformer));
-      AssertAllMethodsRegistered(registry, typeof (EndsWithMethodCallTransformer));
-      AssertAllMethodsRegistered(registry, typeof (IndexOfMethodCallTransformer));
-      AssertAllMethodsRegistered(registry, typeof (LowerMethodCallTransformer));
-      AssertAllMethodsRegistered(registry, typeof (RemoveMethodCallTransformer));
-      AssertAllMethodsRegistered(registry, typeof (ReplaceMethodCallTransformer));
-      AssertAllMethodsRegistered(registry, typeof (StartsWithMethodCallTransformer));
-      AssertAllMethodsRegistered(registry, typeof (SubstringMethodCallTransformer));
-      AssertAllMethodsRegistered(registry, typeof (UpperMethodCallTransformer));
+      AssertAllMethodsRegistered(registry, typeof(ContainsMethodCallTransformer));
+      AssertAllMethodsRegistered(registry, typeof(EndsWithMethodCallTransformer));
+      AssertAllMethodsRegistered(registry, typeof(IndexOfMethodCallTransformer));
+      AssertAllMethodsRegistered(registry, typeof(LowerMethodCallTransformer));
+      AssertAllMethodsRegistered(registry, typeof(RemoveMethodCallTransformer));
+      AssertAllMethodsRegistered(registry, typeof(ReplaceMethodCallTransformer));
+      AssertAllMethodsRegistered(registry, typeof(StartsWithMethodCallTransformer));
+      AssertAllMethodsRegistered(registry, typeof(SubstringMethodCallTransformer));
+      AssertAllMethodsRegistered(registry, typeof(UpperMethodCallTransformer));
     }
 
     [Test]
@@ -85,7 +85,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void Register_SeveralMethodInfos ()
     {
-      var methodInfo = typeof (string).GetMethod("EndsWith", new[] { typeof (string) });
+      var methodInfo = typeof(string).GetMethod("EndsWith", new[] { typeof(string) });
       IEnumerable<MethodInfo> methodInfos = new List<MethodInfo> { _methodInfo, methodInfo };
       _methodCallTransformerRegistry.Register(methodInfos, _transformerStub.Object);
 
@@ -143,11 +143,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void GetTransformer_ForGenericMethodInfo ()
     {
-      var genericMethodDefinition = (from m in typeof (Queryable).GetMethods()
+      var genericMethodDefinition = (from m in typeof(Queryable).GetMethods()
                                      where m.Name == "Distinct" && m.GetParameters().Length == 1
                                      select m).Single();
-      var closedGenericMethod = genericMethodDefinition.MakeGenericMethod(typeof (Cook));
-      var methodCallExpression = Expression.Call(closedGenericMethod, Expression.Constant(null, typeof (IQueryable<>).MakeGenericType(typeof (Cook))));
+      var closedGenericMethod = genericMethodDefinition.MakeGenericMethod(typeof(Cook));
+      var methodCallExpression = Expression.Call(closedGenericMethod, Expression.Constant(null, typeof(IQueryable<>).MakeGenericType(typeof(Cook))));
 
       _methodCallTransformerRegistry.Register(genericMethodDefinition, _transformerStub.Object);
 
@@ -159,10 +159,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     [Test]
     public void GetItem_ForGenericMethodInfo ()
     {
-      var genericMethodDefinition = (from m in typeof (Queryable).GetMethods()
+      var genericMethodDefinition = (from m in typeof(Queryable).GetMethods()
                                      where m.Name == "Distinct" && m.GetParameters().Length == 1
                                      select m).Single();
-      var closedGenericMethod = genericMethodDefinition.MakeGenericMethod(typeof (Cook));
+      var closedGenericMethod = genericMethodDefinition.MakeGenericMethod(typeof(Cook));
 
       _methodCallTransformerRegistry.Register(genericMethodDefinition, _transformerStub.Object);
 

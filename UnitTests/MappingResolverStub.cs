@@ -52,7 +52,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests
 
     public ResolvedJoinInfo ResolveJoinInfo (UnresolvedJoinInfo joinInfo, UniqueIdentifierGenerator generator)
     {
-      if (joinInfo.MemberInfo.DeclaringType == typeof (Cook))
+      if (joinInfo.MemberInfo.DeclaringType == typeof(Cook))
       {
         switch (joinInfo.MemberInfo.Name)
         {
@@ -60,89 +60,89 @@ namespace Remotion.Linq.SqlBackend.UnitTests
             return CreateResolvedJoinInfo(
                 joinInfo.OriginatingEntity,
                 "ID",
-                typeof (int),
+                typeof(int),
                 true,
                 CreateResolvedTableInfo(joinInfo.ItemType, generator),
                 "SubstitutedID",
-                typeof (int),
+                typeof(int),
                 false);
           case "Substituted":
             return CreateResolvedJoinInfo(
                 joinInfo.OriginatingEntity,
                 "SubstitutedID",
-                typeof (int),
+                typeof(int),
                 false,
                 CreateResolvedTableInfo(joinInfo.ItemType, generator),
                 "ID",
-                typeof (int),
+                typeof(int),
                 true);
           case "Assistants":
             return CreateResolvedJoinInfo(
                 joinInfo.OriginatingEntity,
                 "ID",
-                typeof (int),
+                typeof(int),
                 true,
                 CreateResolvedTableInfo(joinInfo.ItemType, generator),
                 "AssistedID",
-                typeof (int),
+                typeof(int),
                 false);
           case "Kitchen":
             return CreateResolvedJoinInfo(
                 joinInfo.OriginatingEntity,
                 "KitchenID",
-                typeof (int),
+                typeof(int),
                 false,
                 CreateResolvedTableInfo(joinInfo.ItemType, generator),
                 "ID",
-                typeof (int),
+                typeof(int),
                 true);
           case "Knife":
             var joinedTableInfo = CreateResolvedTableInfo(joinInfo.ItemType, generator);
-            var leftKey = ResolveMemberExpression(joinInfo.OriginatingEntity, typeof (Cook).GetProperty("KnifeID"));
+            var leftKey = ResolveMemberExpression(joinInfo.OriginatingEntity, typeof(Cook).GetProperty("KnifeID"));
             var rightKey = ResolveSimpleTableInfo(joinedTableInfo, generator).GetIdentityExpression();
             return new ResolvedJoinInfo(joinedTableInfo, Expression.Equal(leftKey, rightKey));
         }
       }
-      else if (joinInfo.MemberInfo.DeclaringType == typeof (Kitchen))
+      else if (joinInfo.MemberInfo.DeclaringType == typeof(Kitchen))
       {
         switch (joinInfo.MemberInfo.Name)
         {
           case "Cook":
             return CreateResolvedJoinInfo(
                 joinInfo.OriginatingEntity,
-                "ID", typeof (int), true, CreateResolvedTableInfo(joinInfo.ItemType, generator), "KitchenID", typeof (int), false);
+                "ID", typeof(int), true, CreateResolvedTableInfo(joinInfo.ItemType, generator), "KitchenID", typeof(int), false);
           case "Restaurant":
             return CreateResolvedJoinInfo(
                 joinInfo.OriginatingEntity,
-                "RestaurantID", typeof (int), false, CreateResolvedTableInfo(joinInfo.ItemType, generator), "ID", typeof (int), true);
+                "RestaurantID", typeof(int), false, CreateResolvedTableInfo(joinInfo.ItemType, generator), "ID", typeof(int), true);
         }
       }
-      else if (joinInfo.MemberInfo.DeclaringType == typeof (Restaurant))
+      else if (joinInfo.MemberInfo.DeclaringType == typeof(Restaurant))
       {
         switch (joinInfo.MemberInfo.Name)
         {
           case "SubKitchen":
             return CreateResolvedJoinInfo(
                 joinInfo.OriginatingEntity,
-                "ID", typeof (int), true, CreateResolvedTableInfo(joinInfo.ItemType, generator), "RestaurantID", typeof (int), false);
+                "ID", typeof(int), true, CreateResolvedTableInfo(joinInfo.ItemType, generator), "RestaurantID", typeof(int), false);
           case "Cooks":
             return CreateResolvedJoinInfo(
                 joinInfo.OriginatingEntity,
-                "ID", typeof (int), true, CreateResolvedTableInfo(joinInfo.ItemType, generator), "RestaurantID", typeof (int), false);
+                "ID", typeof(int), true, CreateResolvedTableInfo(joinInfo.ItemType, generator), "RestaurantID", typeof(int), false);
           case "CompanyIfAny":
             return CreateResolvedJoinInfo(
                 joinInfo.OriginatingEntity,
                 "CompanyID",
-                typeof (int?), 
+                typeof(int?), 
                 false, 
                 CreateResolvedTableInfo(joinInfo.ItemType, generator), 
                 "ID", 
-                typeof (int), 
+                typeof(int), 
                 true);
 
         }
       }
-      else if (joinInfo.MemberInfo.DeclaringType == typeof (Company))
+      else if (joinInfo.MemberInfo.DeclaringType == typeof(Company))
       {
         switch (joinInfo.MemberInfo.Name)
         {
@@ -150,7 +150,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests
             return CreateResolvedJoinInfo(
                 joinInfo.OriginatingEntity,
                 "ID",
-                typeof (int), true, CreateResolvedTableInfo(joinInfo.ItemType, generator), "CompanyID", typeof (int?), false);
+                typeof(int), true, CreateResolvedTableInfo(joinInfo.ItemType, generator), "CompanyID", typeof(int?), false);
         }
       }
 
@@ -161,119 +161,119 @@ namespace Remotion.Linq.SqlBackend.UnitTests
         IResolvedTableInfo tableInfo, UniqueIdentifierGenerator generator)
     {
       Type type = tableInfo.ItemType;
-      if (type == typeof (Cook))
+      if (type == typeof(Cook))
       {
         return new SqlEntityDefinitionExpression(
             tableInfo.ItemType,
             tableInfo.TableAlias, null,
-            e => e.GetColumn(typeof (int), "ID", true),
+            e => e.GetColumn(typeof(int), "ID", true),
             new[]
             {
-                CreateColumn(typeof (int), tableInfo.TableAlias, "ID", true),
-                CreateColumn(typeof (string), tableInfo.TableAlias, "FirstName", false),
-                CreateColumn(typeof (string), tableInfo.TableAlias, "Name", false),
-                CreateColumn(typeof (bool), tableInfo.TableAlias, "IsStarredCook", false),
-                CreateColumn(typeof (bool), tableInfo.TableAlias, "IsFullTimeCook", false),
-                CreateColumn(typeof (int), tableInfo.TableAlias, "SubstitutedID", false),
-                CreateColumn(typeof (int), tableInfo.TableAlias, "KitchenID", false),
-                CreateColumn(typeof (int), tableInfo.TableAlias, "KnifeID", false),
-                CreateColumn(typeof (string), tableInfo.TableAlias, "KnifeClassID", false),
-                CreateColumn(typeof (CookRating), tableInfo.TableAlias, "CookRating", false)
+                CreateColumn(typeof(int), tableInfo.TableAlias, "ID", true),
+                CreateColumn(typeof(string), tableInfo.TableAlias, "FirstName", false),
+                CreateColumn(typeof(string), tableInfo.TableAlias, "Name", false),
+                CreateColumn(typeof(bool), tableInfo.TableAlias, "IsStarredCook", false),
+                CreateColumn(typeof(bool), tableInfo.TableAlias, "IsFullTimeCook", false),
+                CreateColumn(typeof(int), tableInfo.TableAlias, "SubstitutedID", false),
+                CreateColumn(typeof(int), tableInfo.TableAlias, "KitchenID", false),
+                CreateColumn(typeof(int), tableInfo.TableAlias, "KnifeID", false),
+                CreateColumn(typeof(string), tableInfo.TableAlias, "KnifeClassID", false),
+                CreateColumn(typeof(CookRating), tableInfo.TableAlias, "CookRating", false)
             });
       }
-      else if (type == typeof (Kitchen))
+      else if (type == typeof(Kitchen))
       {
         return new SqlEntityDefinitionExpression(
             tableInfo.ItemType,
             tableInfo.TableAlias, null,
-            e => e.GetColumn(typeof (int), "ID", true),
+            e => e.GetColumn(typeof(int), "ID", true),
             new[]
             {
-                CreateColumn(typeof (int), tableInfo.TableAlias, "ID", true),
-                CreateColumn(typeof (string), tableInfo.TableAlias, "Name", false),
-                CreateColumn(typeof (int), tableInfo.TableAlias, "RestaurantID", false),
-                CreateColumn(typeof (DateTime?), tableInfo.TableAlias, "LastCleaningDay", false),
-                CreateColumn(typeof (bool?), tableInfo.TableAlias, "PassedLastInspection", false),
-                CreateColumn(typeof (int?), tableInfo.TableAlias, "LastInspectionScore", false)
+                CreateColumn(typeof(int), tableInfo.TableAlias, "ID", true),
+                CreateColumn(typeof(string), tableInfo.TableAlias, "Name", false),
+                CreateColumn(typeof(int), tableInfo.TableAlias, "RestaurantID", false),
+                CreateColumn(typeof(DateTime?), tableInfo.TableAlias, "LastCleaningDay", false),
+                CreateColumn(typeof(bool?), tableInfo.TableAlias, "PassedLastInspection", false),
+                CreateColumn(typeof(int?), tableInfo.TableAlias, "LastInspectionScore", false)
             });
       }
-      else if (type == typeof (Restaurant))
+      else if (type == typeof(Restaurant))
       {
         return new SqlEntityDefinitionExpression(
             tableInfo.ItemType,
             tableInfo.TableAlias, null,
-            e => e.GetColumn(typeof (int), "ID", true),
+            e => e.GetColumn(typeof(int), "ID", true),
             new[]
             {
-                CreateColumn(typeof (int), tableInfo.TableAlias, "ID", true),
-                CreateColumn(typeof (int), tableInfo.TableAlias, "CompanyID", false)
+                CreateColumn(typeof(int), tableInfo.TableAlias, "ID", true),
+                CreateColumn(typeof(int), tableInfo.TableAlias, "CompanyID", false)
             });
       }
-      else if (type == typeof (Chef))
+      else if (type == typeof(Chef))
       {
         return new SqlEntityDefinitionExpression(
             tableInfo.ItemType,
             tableInfo.TableAlias, null,
-            e => e.GetColumn(typeof (int), "ID", true),
+            e => e.GetColumn(typeof(int), "ID", true),
             new[]
             {
-                CreateColumn(typeof (int), tableInfo.TableAlias, "ID", true),
-                CreateColumn(typeof (string), tableInfo.TableAlias, "FirstName", false),
-                CreateColumn(typeof (string), tableInfo.TableAlias, "Name", false),
-                CreateColumn(typeof (bool), tableInfo.TableAlias, "IsStarredCook", false),
-                CreateColumn(typeof (bool), tableInfo.TableAlias, "IsFullTimeCook", false),
-                CreateColumn(typeof (int), tableInfo.TableAlias, "SubstitutedID", false),
-                CreateColumn(typeof (int), tableInfo.TableAlias, "KitchenID", false),
-                CreateColumn(typeof (int), tableInfo.TableAlias, "KnifeID", false),
-                CreateColumn(typeof (string), tableInfo.TableAlias, "KnifeClassID", false),
-                CreateColumn(typeof (CookRating), tableInfo.TableAlias, "CookRating", false),
-                CreateColumn(typeof (string), tableInfo.TableAlias, "LetterOfRecommendation", false)
+                CreateColumn(typeof(int), tableInfo.TableAlias, "ID", true),
+                CreateColumn(typeof(string), tableInfo.TableAlias, "FirstName", false),
+                CreateColumn(typeof(string), tableInfo.TableAlias, "Name", false),
+                CreateColumn(typeof(bool), tableInfo.TableAlias, "IsStarredCook", false),
+                CreateColumn(typeof(bool), tableInfo.TableAlias, "IsFullTimeCook", false),
+                CreateColumn(typeof(int), tableInfo.TableAlias, "SubstitutedID", false),
+                CreateColumn(typeof(int), tableInfo.TableAlias, "KitchenID", false),
+                CreateColumn(typeof(int), tableInfo.TableAlias, "KnifeID", false),
+                CreateColumn(typeof(string), tableInfo.TableAlias, "KnifeClassID", false),
+                CreateColumn(typeof(CookRating), tableInfo.TableAlias, "CookRating", false),
+                CreateColumn(typeof(string), tableInfo.TableAlias, "LetterOfRecommendation", false)
             });
       }
-      else if (type == typeof (Server))
+      else if (type == typeof(Server))
       {
         return new SqlEntityDefinitionExpression(
             tableInfo.ItemType,
             tableInfo.TableAlias, null,
-            e => e.GetColumn(typeof (int), "ID", true),
+            e => e.GetColumn(typeof(int), "ID", true),
             new[]
             {
-                CreateColumn(typeof (int), tableInfo.TableAlias, "ID", true),
-                CreateColumn(typeof (string), tableInfo.TableAlias, "FirstName", false),
-                CreateColumn(typeof (string), tableInfo.TableAlias, "Name", false),
-                CreateColumn(typeof (bool), tableInfo.TableAlias, "IsStarredCook", false),
-                CreateColumn(typeof (bool), tableInfo.TableAlias, "IsFullTimeCook", false),
-                CreateColumn(typeof (int), tableInfo.TableAlias, "SubstitutedID", false),
-                CreateColumn(typeof (int), tableInfo.TableAlias, "KitchenID", false),
-                CreateColumn(typeof (int), tableInfo.TableAlias, "KnifeID", false),
-                CreateColumn(typeof (string), tableInfo.TableAlias, "KnifeClassID", false),
-                CreateColumn(typeof (CookRating), tableInfo.TableAlias, "CookRating", false),
-                CreateColumn(typeof (double), tableInfo.TableAlias, "WalkingSpeed", false)
+                CreateColumn(typeof(int), tableInfo.TableAlias, "ID", true),
+                CreateColumn(typeof(string), tableInfo.TableAlias, "FirstName", false),
+                CreateColumn(typeof(string), tableInfo.TableAlias, "Name", false),
+                CreateColumn(typeof(bool), tableInfo.TableAlias, "IsStarredCook", false),
+                CreateColumn(typeof(bool), tableInfo.TableAlias, "IsFullTimeCook", false),
+                CreateColumn(typeof(int), tableInfo.TableAlias, "SubstitutedID", false),
+                CreateColumn(typeof(int), tableInfo.TableAlias, "KitchenID", false),
+                CreateColumn(typeof(int), tableInfo.TableAlias, "KnifeID", false),
+                CreateColumn(typeof(string), tableInfo.TableAlias, "KnifeClassID", false),
+                CreateColumn(typeof(CookRating), tableInfo.TableAlias, "CookRating", false),
+                CreateColumn(typeof(double), tableInfo.TableAlias, "WalkingSpeed", false)
             });
       }
-      else if (type == typeof (Company))
+      else if (type == typeof(Company))
       {
         return new SqlEntityDefinitionExpression(
             tableInfo.ItemType,
             tableInfo.TableAlias, null,
-            e => e.GetColumn(typeof (int), "ID", true),
+            e => e.GetColumn(typeof(int), "ID", true),
             new[]
             {
-                CreateColumn(typeof (int), tableInfo.TableAlias, "ID", true),
-                CreateColumn(typeof (DateTime), tableInfo.TableAlias, "DateOfIncorporation", false)
+                CreateColumn(typeof(int), tableInfo.TableAlias, "ID", true),
+                CreateColumn(typeof(DateTime), tableInfo.TableAlias, "DateOfIncorporation", false)
             });
       }
-      else if (type == typeof (Knife))
+      else if (type == typeof(Knife))
       {
         return new SqlEntityDefinitionExpression(
             tableInfo.ItemType,
             tableInfo.TableAlias, null,
-            e => CreateMetaIDExpression(e.GetColumn(typeof (int), "ID", true), e.GetColumn(typeof (string), "ClassID", true)),
+            e => CreateMetaIDExpression(e.GetColumn(typeof(int), "ID", true), e.GetColumn(typeof(string), "ClassID", true)),
             new[]
             {
-                CreateColumn(typeof (int), tableInfo.TableAlias, "ID", true),
-                CreateColumn(typeof (string), tableInfo.TableAlias, "ClassID", true),
-                CreateColumn(typeof (double), tableInfo.TableAlias, "Sharpness", false)
+                CreateColumn(typeof(int), tableInfo.TableAlias, "ID", true),
+                CreateColumn(typeof(string), tableInfo.TableAlias, "ClassID", true),
+                CreateColumn(typeof(double), tableInfo.TableAlias, "Sharpness", false)
             });
       }
       throw new UnmappedItemException(string.Format("Type '{0}' is not supported by the MappingResolverStub.", type.Name));
@@ -282,7 +282,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests
     public virtual Expression ResolveMemberExpression (SqlEntityExpression originatingEntity, MemberInfo memberInfo)
     {
       var memberType = ReflectionUtility.GetMemberReturnType(memberInfo);
-      if (memberInfo.DeclaringType == typeof (Cook))
+      if (memberInfo.DeclaringType == typeof(Cook))
       {
         switch (memberInfo.Name)
         {
@@ -297,18 +297,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests
             return originatingEntity.GetColumn(memberType, memberInfo.Name, false);
           case "KnifeID":
             return CreateMetaIDExpression(
-                originatingEntity.GetColumn(typeof (int), "KnifeID", false), 
-                originatingEntity.GetColumn(typeof (string), "KnifeClassID", false));
+                originatingEntity.GetColumn(typeof(int), "KnifeID", false), 
+                originatingEntity.GetColumn(typeof(string), "KnifeClassID", false));
           case "Substitution":
           case "Substituted":
           case "Kitchen":
           case "Knife":
             return new SqlEntityRefMemberExpression(originatingEntity, memberInfo);
           case "CookRating":
-            return originatingEntity.GetColumn(typeof (CookRating), "CookRating", false);
+            return originatingEntity.GetColumn(typeof(CookRating), "CookRating", false);
         }
       }
-      else if (memberInfo.DeclaringType == typeof (ISpecificCook))
+      else if (memberInfo.DeclaringType == typeof(ISpecificCook))
       {
         switch (memberInfo.Name)
         {
@@ -316,7 +316,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests
             return originatingEntity.GetColumn(memberType, memberInfo.Name, false);
         }
       }
-      else if (memberInfo.DeclaringType == typeof (Chef))
+      else if (memberInfo.DeclaringType == typeof(Chef))
       {
         switch (memberInfo.Name)
         {
@@ -324,7 +324,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests
             return originatingEntity.GetColumn(memberType, memberInfo.Name, false);
         }
       }
-      else if (memberInfo.DeclaringType == typeof (Server))
+      else if (memberInfo.DeclaringType == typeof(Server))
       {
         switch (memberInfo.Name)
         {
@@ -332,7 +332,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests
             return originatingEntity.GetColumn(memberType, memberInfo.Name, false);
         }
       }
-      else if (memberInfo.DeclaringType == typeof (Kitchen))
+      else if (memberInfo.DeclaringType == typeof(Kitchen))
       {
         switch (memberInfo.Name)
         {
@@ -349,7 +349,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests
             return new SqlEntityRefMemberExpression(originatingEntity, memberInfo);
         }
       }
-      else if (memberInfo.DeclaringType == typeof (Restaurant))
+      else if (memberInfo.DeclaringType == typeof(Restaurant))
       {
         switch (memberInfo.Name)
         {
@@ -360,7 +360,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests
             return new SqlEntityRefMemberExpression(originatingEntity, memberInfo);
         }
       }
-      else if (memberInfo.DeclaringType == typeof (Company))
+      else if (memberInfo.DeclaringType == typeof(Company))
       {
         switch (memberInfo.Name)
         {
@@ -370,14 +370,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests
             return originatingEntity.GetColumn(memberType, memberInfo.Name, false);
         }
       }
-      else if (memberInfo.DeclaringType == typeof (Knife))
+      else if (memberInfo.DeclaringType == typeof(Knife))
       {
         switch (memberInfo.Name)
         {
           case "ID":
             return CreateMetaIDExpression(
-                originatingEntity.GetColumn(typeof (int), "ID", true), 
-                originatingEntity.GetColumn(typeof (string), "ClassID", true));
+                originatingEntity.GetColumn(typeof(int), "ID", true), 
+                originatingEntity.GetColumn(typeof(string), "ClassID", true));
           case "Sharpness":
             return originatingEntity.GetColumn(memberType, memberInfo.Name, false);
         }
@@ -394,11 +394,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests
     public Expression ResolveConstantExpression (ConstantExpression constantExpression)
     {
       if (constantExpression.Value is Cook)
-        return new SqlEntityConstantExpression(typeof (Cook), constantExpression.Value, Expression.Constant(((Cook) constantExpression.Value).ID, typeof (int)));
+        return new SqlEntityConstantExpression(typeof(Cook), constantExpression.Value, Expression.Constant(((Cook) constantExpression.Value).ID, typeof(int)));
       else if (constantExpression.Value is Company)
-        return new SqlEntityConstantExpression(typeof (Company), constantExpression.Value, Expression.Constant(((Company) constantExpression.Value).ID, typeof (int)));
+        return new SqlEntityConstantExpression(typeof(Company), constantExpression.Value, Expression.Constant(((Company) constantExpression.Value).ID, typeof(int)));
       else if (constantExpression.Value is Knife)
-        return new SqlEntityConstantExpression(typeof (Knife), constantExpression.Value, Expression.Constant(((Knife) constantExpression.Value).ID, typeof (MetaID)));
+        return new SqlEntityConstantExpression(typeof(Knife), constantExpression.Value, Expression.Constant(((Knife) constantExpression.Value).ID, typeof(MetaID)));
       else
         return constantExpression;
     }
@@ -407,16 +407,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests
     {
        if (desiredType.IsAssignableFrom(checkedExpression.Type))
          return Expression.Constant(true);
-       else if (desiredType == typeof (Chef) && checkedExpression.Type == typeof (Cook))
-         return Expression.MakeMemberAccess(checkedExpression, typeof (Cook).GetProperty("IsStarredCook"));
+       else if (desiredType == typeof(Chef) && checkedExpression.Type == typeof(Cook))
+         return Expression.MakeMemberAccess(checkedExpression, typeof(Cook).GetProperty("IsStarredCook"));
        else
          throw new UnmappedItemException("Cannot resolve type for checkedExpression: " + checkedExpression.Type.Name);
     }
 
     public Expression TryResolveOptimizedIdentity (SqlEntityRefMemberExpression entityRefMemberExpression)
     {
-      if (entityRefMemberExpression.MemberInfo.DeclaringType == typeof (Cook) && entityRefMemberExpression.MemberInfo.Name == "Knife")
-        return ResolveMemberExpression(entityRefMemberExpression.OriginatingEntity, typeof (Cook).GetProperty("KnifeID"));
+      if (entityRefMemberExpression.MemberInfo.DeclaringType == typeof(Cook) && entityRefMemberExpression.MemberInfo.Name == "Knife")
+        return ResolveMemberExpression(entityRefMemberExpression.OriginatingEntity, typeof(Cook).GetProperty("KnifeID"));
 
       // Prepare a join, then check if the foreign key column is on the left side => this is the identity. (Otherwise, return null.)
 
@@ -492,9 +492,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests
 
     private static Expression CreateMetaIDExpression (Expression valueExpression, Expression classIDColumn)
     {
-      var metaIDCtor = typeof (MetaID).GetConstructor(new[] { typeof (int), typeof (string) });
+      var metaIDCtor = typeof(MetaID).GetConstructor(new[] { typeof(int), typeof(string) });
       Trace.Assert(metaIDCtor != null);
-      var newExpression = Expression.New(metaIDCtor, new[] { valueExpression, classIDColumn }, new[] { typeof (MetaID).GetProperty("Value"), typeof (MetaID).GetProperty("ClassID") });
+      var newExpression = Expression.New(metaIDCtor, new[] { valueExpression, classIDColumn }, new[] { typeof(MetaID).GetProperty("Value"), typeof(MetaID).GetProperty("ClassID") });
       
       return NamedExpression.CreateNewExpressionWithNamedArguments(newExpression);
     }

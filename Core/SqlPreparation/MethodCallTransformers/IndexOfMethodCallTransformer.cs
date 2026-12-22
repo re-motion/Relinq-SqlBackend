@@ -29,12 +29,12 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
     public static readonly MethodInfo[] SupportedMethods =
         new[]
         {
-            MethodCallTransformerUtility.GetInstanceMethod(typeof (string), "IndexOf", typeof (string)),
-            MethodCallTransformerUtility.GetInstanceMethod(typeof (string), "IndexOf", typeof (char)),
-            MethodCallTransformerUtility.GetInstanceMethod(typeof (string), "IndexOf", typeof (string), typeof (int)),
-            MethodCallTransformerUtility.GetInstanceMethod(typeof (string), "IndexOf", typeof (char), typeof (int)),
-            MethodCallTransformerUtility.GetInstanceMethod(typeof (string), "IndexOf", typeof (string), typeof (int), typeof (int)),
-            MethodCallTransformerUtility.GetInstanceMethod(typeof (string), "IndexOf", typeof (char), typeof (int), typeof (int))
+            MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "IndexOf", typeof(string)),
+            MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "IndexOf", typeof(char)),
+            MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "IndexOf", typeof(string), typeof(int)),
+            MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "IndexOf", typeof(char), typeof(int)),
+            MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "IndexOf", typeof(string), typeof(int), typeof(int)),
+            MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "IndexOf", typeof(char), typeof(int), typeof(int))
         };
 
     public Expression Transform (MethodCallExpression methodCallExpression)
@@ -83,7 +83,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
 
         var startAddCountExpression = Expression.Add(methodCallExpression.Arguments[1], methodCallExpression.Arguments[2]);
         var substringExpression = new SqlFunctionExpression(
-            typeof (string), "SUBSTRING", methodCallExpression.Object, new SqlLiteralExpression(1), startAddCountExpression);
+            typeof(string), "SUBSTRING", methodCallExpression.Object, new SqlLiteralExpression(1), startAddCountExpression);
 
         var charIndexExpression = new SqlFunctionExpression(
             methodCallExpression.Type, "CHARINDEX", methodCallExpression.Arguments[0], substringExpression, startIndexExpression);

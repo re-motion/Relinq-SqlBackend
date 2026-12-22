@@ -49,17 +49,17 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       _stageMock = new Mock<IMappingResolutionStage>();
       _resolverMock = new Mock<IMappingResolver>();
-      _unresolvedTableInfo = SqlStatementModelObjectMother.CreateUnresolvedTableInfo(typeof (Cook));
-      _resolvedTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo(typeof (Cook));
+      _unresolvedTableInfo = SqlStatementModelObjectMother.CreateUnresolvedTableInfo(typeof(Cook));
+      _resolvedTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo(typeof(Cook));
       _generator = new UniqueIdentifierGenerator();
-      _sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof (Cook));
+      _sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook));
       _mappingResolutionContext = new MappingResolutionContext();
     }
 
     [Test]
     public void ResolveTableInfo_Unresolved ()
     {
-      var resolvedTableInfo = new ResolvedSimpleTableInfo(typeof (int), "Table", "t");
+      var resolvedTableInfo = new ResolvedSimpleTableInfo(typeof(int), "Table", "t");
       _resolverMock.Setup(mock => mock.ResolveTableInfo(_unresolvedTableInfo, _generator)).Returns(resolvedTableInfo).Verifiable();
 
       var result = ResolvingTableInfoVisitor.ResolveTableInfo(resolvedTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
@@ -158,7 +158,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveTableInfo_SimpleTableInfo ()
     {
-      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof (Cook), "CookTable", "c");
+      var simpleTableInfo = new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c");
 
       var result = ResolvingTableInfoVisitor.ResolveTableInfo(simpleTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
 
@@ -186,12 +186,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveTableInfo_GroupReferenceTableInfo ()
     {
-      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof (Cook));
+      var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook));
       var groupingSelect = new SqlGroupingSelectExpression(
-          Expression.MakeMemberAccess(new SqlTableReferenceExpression(sqlTable), typeof (Cook).GetProperty("Name")),
-          Expression.MakeMemberAccess(new SqlTableReferenceExpression(sqlTable), typeof (Cook).GetProperty("ID")));
+          Expression.MakeMemberAccess(new SqlTableReferenceExpression(sqlTable), typeof(Cook).GetProperty("Name")),
+          Expression.MakeMemberAccess(new SqlTableReferenceExpression(sqlTable), typeof(Cook).GetProperty("ID")));
       var dataInfo = new StreamedSequenceInfo(
-          typeof (IEnumerable<>).MakeGenericType(groupingSelect.Type), 
+          typeof(IEnumerable<>).MakeGenericType(groupingSelect.Type), 
           Expression.Constant(null, groupingSelect.Type));
       var whereCondition = Expression.Constant(false);
       var groupByExpression = groupingSelect.KeyExpression;
@@ -206,7 +206,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var groupSource = SqlStatementModelObjectMother.CreateSqlTable(new ResolvedSubStatementTableInfo("q0", groupingSubStatement));
       var tableInfo = new UnresolvedGroupReferenceTableInfo(groupSource);
 
-      var expectedKeyViaElement = Expression.MakeMemberAccess(new SqlTableReferenceExpression(sqlTable), typeof (Cook).GetProperty("Name"));
+      var expectedKeyViaElement = Expression.MakeMemberAccess(new SqlTableReferenceExpression(sqlTable), typeof(Cook).GetProperty("Name"));
       var expectedKeyViaGroupSource = Expression.MakeMemberAccess(new SqlTableReferenceExpression(groupSource), groupSource.ItemType.GetProperty("Key"));
       
       var expectedResultWhereCondition =
@@ -227,7 +227,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       _stageMock.Verify();
 
-      Assert.That(result, Is.TypeOf(typeof (ResolvedJoinedGroupingTableInfo)));
+      Assert.That(result, Is.TypeOf(typeof(ResolvedJoinedGroupingTableInfo)));
 
       var castResult = ((ResolvedJoinedGroupingTableInfo) result);
       
@@ -247,11 +247,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           resultSqlStatement.WhereCondition);
 
       var expectedResultSelectProjection =
-          Expression.MakeMemberAccess(new SqlTableReferenceExpression(resultSqlStatement.SqlTables[0]), typeof (Cook).GetProperty("ID"));
+          Expression.MakeMemberAccess(new SqlTableReferenceExpression(resultSqlStatement.SqlTables[0]), typeof(Cook).GetProperty("ID"));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResultSelectProjection, resultSqlStatement.SelectProjection);
 
-      Assert.That(resultSqlStatement.DataInfo, Is.TypeOf(typeof (StreamedSequenceInfo)));
-      Assert.That(resultSqlStatement.DataInfo.DataType, Is.SameAs(typeof (IQueryable<int>)));
+      Assert.That(resultSqlStatement.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
+      Assert.That(resultSqlStatement.DataInfo.DataType, Is.SameAs(typeof(IQueryable<int>)));
 
       var expectedItemExpression = resultSqlStatement.SelectProjection;
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedItemExpression, ((StreamedSequenceInfo) resultSqlStatement.DataInfo).ItemExpression);
@@ -260,7 +260,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ResolveTableInfo_GroupReferenceTableInfo_NoSubStatement ()
     {
-      var groupSource = SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo(typeof (IEnumerable<Cook>));
+      var groupSource = SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo(typeof(IEnumerable<Cook>));
       var tableInfo = new UnresolvedGroupReferenceTableInfo(groupSource);
       Assert.That(
           () => ResolvingTableInfoVisitor.ResolveTableInfo(tableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext),

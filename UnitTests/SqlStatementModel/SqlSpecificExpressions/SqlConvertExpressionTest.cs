@@ -33,29 +33,29 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     [SetUp]
     public void SetUp ()
     {
-      _convertExpresion = new SqlConvertExpression(typeof (int), Expression.Constant("1"));
+      _convertExpresion = new SqlConvertExpression(typeof(int), Expression.Constant("1"));
     }
 
     [Test]
     public void GetSqlTypeName_ForType ()
     {
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (string)), Is.EqualTo("NVARCHAR(MAX)"));
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (int)), Is.EqualTo("INT"));
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (int?)), Is.EqualTo("INT"));
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (bool)), Is.EqualTo("BIT"));
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (bool?)), Is.EqualTo("BIT"));
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (long)), Is.EqualTo("BIGINT"));
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (long?)), Is.EqualTo("BIGINT"));
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (DateTime)), Is.EqualTo("DATETIME"));
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (DateTime?)), Is.EqualTo("DATETIME"));
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (decimal)), Is.EqualTo("DECIMAL"));
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (decimal?)), Is.EqualTo("DECIMAL"));
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (double)), Is.EqualTo("FLOAT"));
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (double?)), Is.EqualTo("FLOAT"));
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (short)), Is.EqualTo("SMALLINT"));
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (short?)), Is.EqualTo("SMALLINT"));
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (Guid)), Is.EqualTo("UNIQUEIDENTIFIER"));
-      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof (Guid?)), Is.EqualTo("UNIQUEIDENTIFIER"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(string)), Is.EqualTo("NVARCHAR(MAX)"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(int)), Is.EqualTo("INT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(int?)), Is.EqualTo("INT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(bool)), Is.EqualTo("BIT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(bool?)), Is.EqualTo("BIT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(long)), Is.EqualTo("BIGINT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(long?)), Is.EqualTo("BIGINT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(DateTime)), Is.EqualTo("DATETIME"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(DateTime?)), Is.EqualTo("DATETIME"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(decimal)), Is.EqualTo("DECIMAL"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(decimal?)), Is.EqualTo("DECIMAL"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(double)), Is.EqualTo("FLOAT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(double?)), Is.EqualTo("FLOAT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(short)), Is.EqualTo("SMALLINT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(short?)), Is.EqualTo("SMALLINT"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(Guid)), Is.EqualTo("UNIQUEIDENTIFIER"));
+      Assert.That(SqlConvertExpression.GetSqlTypeName(typeof(Guid?)), Is.EqualTo("UNIQUEIDENTIFIER"));
     }
 
     [Test]
@@ -68,7 +68,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     [Test]
     public void GetSqlTypeName_NullableValueType ()
     {
-      var convertExpresion = new SqlConvertExpression(typeof (int?), Expression.Constant("1"));
+      var convertExpresion = new SqlConvertExpression(typeof(int?), Expression.Constant("1"));
       var result = convertExpresion.GetSqlTypeName();
       Assert.That(result, Is.EqualTo("INT"));
     }
@@ -76,7 +76,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     [Test]
     public void GetSqlTypeName_KeyNotFound_ThrowsException ()
     {
-      var convertExpression = new SqlConvertExpression(typeof (Cook), Expression.Constant("1"));
+      var convertExpression = new SqlConvertExpression(typeof(Cook), Expression.Constant("1"));
 
       Assert.That(
           () => convertExpression.GetSqlTypeName(),
@@ -87,16 +87,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     [Test]
     public void GetSqlTypeName_AllMappedTypes ()
     {
-      CheckSqlTypeName(typeof (string), "NVARCHAR(MAX)");
-      CheckSqlTypeName(typeof (int), "INT");
-      CheckSqlTypeName(typeof (bool), "BIT");
-      CheckSqlTypeName(typeof (long), "BIGINT");
-      CheckSqlTypeName(typeof (char), "CHAR");
-      CheckSqlTypeName(typeof (DateTime), "DATETIME");
-      CheckSqlTypeName(typeof (decimal), "DECIMAL");
-      CheckSqlTypeName(typeof (double), "FLOAT");
-      CheckSqlTypeName(typeof (short), "SMALLINT");
-      CheckSqlTypeName(typeof (Guid), "UNIQUEIDENTIFIER");
+      CheckSqlTypeName(typeof(string), "NVARCHAR(MAX)");
+      CheckSqlTypeName(typeof(int), "INT");
+      CheckSqlTypeName(typeof(bool), "BIT");
+      CheckSqlTypeName(typeof(long), "BIGINT");
+      CheckSqlTypeName(typeof(char), "CHAR");
+      CheckSqlTypeName(typeof(DateTime), "DATETIME");
+      CheckSqlTypeName(typeof(decimal), "DECIMAL");
+      CheckSqlTypeName(typeof(double), "FLOAT");
+      CheckSqlTypeName(typeof(short), "SMALLINT");
+      CheckSqlTypeName(typeof(Guid), "UNIQUEIDENTIFIER");
     }
 
     [Test]

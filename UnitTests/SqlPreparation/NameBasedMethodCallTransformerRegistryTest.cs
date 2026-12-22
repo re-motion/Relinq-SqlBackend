@@ -37,7 +37,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     public void SetUp ()
     {
       _methodName = "Concat";
-      _methodInfo = typeof (string).GetMethod("Concat", new[] { typeof (string), typeof (string) });
+      _methodInfo = typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string) });
       _methodCallTransformerRegistry = new NameBasedMethodCallTransformerRegistry();
       _transformerStub = new Mock<IMethodCallTransformer>();
     }
@@ -48,7 +48,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       NameBasedMethodCallTransformerRegistry registry = NameBasedMethodCallTransformerRegistry.CreateDefault();
       registry.Register("Test", new TestNameBasedMethodCallTransformer());
 
-      AssertAllMethodsRegistered(registry, typeof (TestNameBasedMethodCallTransformer));
+      AssertAllMethodsRegistered(registry, typeof(TestNameBasedMethodCallTransformer));
     }
 
     [Test]

@@ -31,7 +31,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [SetUp]
     public void SetUp ()
     {
-      _rowParameter = Expression.Parameter(typeof (IDatabaseResultRow), "row");
+      _rowParameter = Expression.Parameter(typeof(IDatabaseResultRow), "row");
     }
 
     [Test]
@@ -54,7 +54,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
 
       var result = sqlCommandData.GetInMemoryProjection<object>();
 
-      var expectedExpression = Expression.Lambda<Func<IDatabaseResultRow, object>>(Expression.Convert(body, typeof (object)), _rowParameter);
+      var expectedExpression = Expression.Lambda<Func<IDatabaseResultRow, object>>(Expression.Convert(body, typeof(object)), _rowParameter);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
   }

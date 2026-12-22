@@ -32,13 +32,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void VBCompareStringExpression ()
     {
-      var parameterExpression = Expression.Parameter(typeof (Cook), "c");
+      var parameterExpression = Expression.Parameter(typeof(Cook), "c");
       var vbCompareStringExpression =
           Expression.Equal(
               Expression.Call(
-                  typeof (Operators).GetMethod("CompareString"), 
+                  typeof(Operators).GetMethod("CompareString"), 
                   Expression.Constant("string1"), 
-                  Expression.MakeMemberAccess(parameterExpression, typeof (Cook).GetProperty("Name")), 
+                  Expression.MakeMemberAccess(parameterExpression, typeof(Cook).GetProperty("Name")), 
                   Expression.Constant(true)),
               Expression.Constant(0));
       var query = Cooks
@@ -54,11 +54,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void InformationIsNothingCall ()
     {
-      var parameterExpression = Expression.Parameter(typeof (Cook), "c");
+      var parameterExpression = Expression.Parameter(typeof(Cook), "c");
       var vbCompareStringExpression =
             Expression.Call(
-                typeof (Information).GetMethod("IsNothing"),
-                Expression.MakeMemberAccess(parameterExpression, typeof (Cook).GetProperty("Name")));
+                typeof(Information).GetMethod("IsNothing"),
+                Expression.MakeMemberAccess(parameterExpression, typeof(Cook).GetProperty("Name")));
       var query = Cooks
           .Where(Expression.Lambda<Func<Cook, bool>>(vbCompareStringExpression, parameterExpression))
           .Select(c => c.Name);

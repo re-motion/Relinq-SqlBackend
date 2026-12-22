@@ -39,33 +39,33 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     {
       var intExpression = new SqlLiteralExpression(10);
       Assert.That(intExpression.Value, Is.EqualTo(10));
-      Assert.That(intExpression.Type, Is.EqualTo(typeof (int)));
+      Assert.That(intExpression.Type, Is.EqualTo(typeof(int)));
 
       var nullableIntExpression = new SqlLiteralExpression(10, true);
       Assert.That(nullableIntExpression.Value, Is.EqualTo(10));
-      Assert.That(nullableIntExpression.Type, Is.EqualTo(typeof (int?)));
+      Assert.That(nullableIntExpression.Type, Is.EqualTo(typeof(int?)));
 
       var longExpression = new SqlLiteralExpression(10L);
       Assert.That(longExpression.Value, Is.EqualTo(10L));
-      Assert.That(longExpression.Type, Is.EqualTo(typeof (long)));
+      Assert.That(longExpression.Type, Is.EqualTo(typeof(long)));
 
       var nullableLongExpression = new SqlLiteralExpression(10L, true);
       Assert.That(nullableLongExpression.Value, Is.EqualTo(10L));
-      Assert.That(nullableLongExpression.Type, Is.EqualTo(typeof (long?)));
+      Assert.That(nullableLongExpression.Type, Is.EqualTo(typeof(long?)));
 
       var stringExpression = new SqlLiteralExpression("a");
       Assert.That(stringExpression.Value, Is.EqualTo("a"));
-      Assert.That(stringExpression.Type, Is.EqualTo(typeof (string)));
+      Assert.That(stringExpression.Type, Is.EqualTo(typeof(string)));
 
       Assert.That(() => new SqlLiteralExpression(null), Throws.TypeOf<ArgumentNullException>());
 
       var doubleExpression = new SqlLiteralExpression(10.12);
       Assert.That(doubleExpression.Value, Is.EqualTo(10.12));
-      Assert.That(doubleExpression.Type, Is.EqualTo(typeof (double)));
+      Assert.That(doubleExpression.Type, Is.EqualTo(typeof(double)));
 
       var nullableDoubleExpression = new SqlLiteralExpression(10.12, true);
       Assert.That(nullableDoubleExpression.Value, Is.EqualTo(10.12));
-      Assert.That(nullableDoubleExpression.Type, Is.EqualTo(typeof (double?)));
+      Assert.That(nullableDoubleExpression.Type, Is.EqualTo(typeof(double?)));
     }
 
     [Test]

@@ -32,7 +32,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [SetUp]
     public void SetUp ()
     {
-      _tableInfo = SqlStatementModelObjectMother.CreateUnresolvedTableInfo(typeof (Cook));
+      _tableInfo = SqlStatementModelObjectMother.CreateUnresolvedTableInfo(typeof(Cook));
     }
 
     [Test]

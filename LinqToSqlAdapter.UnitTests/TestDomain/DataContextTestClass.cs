@@ -33,7 +33,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
     }
 
     public DataContextTestClass (string connection)
-      : base (connection, mappingSource)
+      : base(connection, mappingSource)
     {
     }
 
@@ -218,7 +218,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
               _CustomerID = value.CustomerID;
             }
             else
-              _CustomerID = default (string);
+              _CustomerID = default(string);
             //this.SendPropertyChanged ("Customer");
           }
         }

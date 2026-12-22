@@ -50,7 +50,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _handler = new GroupResultOperatorHandler();
       _sqlStatementBuilder = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement())
                              {
-                                 DataInfo = new StreamedSequenceInfo(typeof (Cook[]), Expression.Constant(new Cook()))
+                                 DataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook()))
                              };
       _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
     }
@@ -84,7 +84,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       Assert.That(
           _sqlStatementBuilder.DataInfo.DataType,
-          Is.EqualTo(typeof (IQueryable<>).MakeGenericType(typeof (IGrouping<,>).MakeGenericType(typeof (string), typeof (string)))));
+          Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(IGrouping<,>).MakeGenericType(typeof(string), typeof(string)))));
     }
 
     [Test]
@@ -126,7 +126,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       var groupByExpression = Expression.Constant("group");
       _sqlStatementBuilder.GroupByExpression = groupByExpression;
 
-      var keySelector = new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false);
+      var keySelector = new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false);
       var elementSelector = Expression.Constant("elementSelector");
       var resultOperator = new GroupResultOperator("itemName", keySelector, elementSelector);
 
@@ -142,7 +142,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     {
       _sqlStatementBuilder.SetOperationCombinedStatements.Add(SqlStatementModelObjectMother.CreateSetOperationCombinedStatement());
 
-      var keySelector = new SqlColumnDefinitionExpression(typeof (string), "c", "Name", false);
+      var keySelector = new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false);
       var elementSelector = Expression.Constant("elementSelector");
       var resultOperator = new GroupResultOperator("itemName", keySelector, elementSelector);
 
@@ -178,11 +178,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       Assert.That(_sqlStatementBuilder.SqlTables.Count, Is.EqualTo(2));
       Assert.That(_sqlStatementBuilder.SqlTables[1], Is.TypeOf(typeof(SqlTable)));
-      Assert.That(_sqlStatementBuilder.SqlTables[1].TableInfo, Is.TypeOf(typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(_sqlStatementBuilder.SqlTables[1].TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
       var groupKeyTableTableInfo = (ResolvedSubStatementTableInfo) _sqlStatementBuilder.SqlTables[1].TableInfo;
       var expectedStatement = new SqlStatementBuilder(sqlStatement) 
-        { DataInfo = new StreamedSequenceInfo(typeof (IEnumerable<int>), sqlStatement.SelectProjection) }
+        { DataInfo = new StreamedSequenceInfo(typeof(IEnumerable<int>), sqlStatement.SelectProjection) }
         .GetSqlStatement();
       Assert.That(groupKeyTableTableInfo.SqlStatement, Is.EqualTo(expectedStatement));
 
@@ -215,8 +215,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       _stageMock.Verify();
       Assert.That(_sqlStatementBuilder.SqlTables.Count, Is.EqualTo(2));
-      Assert.That(_sqlStatementBuilder.SqlTables[1], Is.TypeOf(typeof (SqlTable)));
-      Assert.That(_sqlStatementBuilder.SqlTables[1].TableInfo, Is.TypeOf(typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(_sqlStatementBuilder.SqlTables[1], Is.TypeOf(typeof(SqlTable)));
+      Assert.That(_sqlStatementBuilder.SqlTables[1].TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
       
       var groupKeyTableTableInfo = (ResolvedSubStatementTableInfo) _sqlStatementBuilder.SqlTables[1].TableInfo;
       var expectedSelectExpression = new NamedExpression(null, preparedConstantKeySelector);
@@ -224,7 +224,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       
       var expectedStatement = new SqlStatementBuilder 
         {
-          DataInfo = new StreamedSequenceInfo(typeof (IEnumerable<string>), groupKeyTableTableInfo.SqlStatement.SelectProjection),
+          DataInfo = new StreamedSequenceInfo(typeof(IEnumerable<string>), groupKeyTableTableInfo.SqlStatement.SelectProjection),
           SelectProjection = groupKeyTableTableInfo.SqlStatement.SelectProjection
         }
         .GetSqlStatement();

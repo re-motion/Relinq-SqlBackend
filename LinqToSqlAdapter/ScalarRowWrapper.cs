@@ -38,7 +38,7 @@ namespace Remotion.Linq.LinqToSqlAdapter
     public T GetValue<T> (ColumnID id)
     {
       if (_dataReader.IsDBNull(id.Position))
-        return default (T);
+        return default(T);
 
       if (id.Position != 0)
         throw new ArgumentException("Only Columns with the position 0 are valid Scalar Columns!");

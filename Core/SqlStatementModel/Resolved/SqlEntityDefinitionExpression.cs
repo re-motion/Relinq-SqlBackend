@@ -36,7 +36,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
         string entityName, 
         Func<SqlEntityExpression, Expression> identityExpressionGenerator, 
         params SqlColumnExpression[] projectionColumns)
-      : base (entityType, tableAlias, entityName, identityExpressionGenerator)
+      : base(entityType, tableAlias, entityName, identityExpressionGenerator)
     {
       ArgumentUtility.CheckNotNull(nameof(projectionColumns), projectionColumns);
 

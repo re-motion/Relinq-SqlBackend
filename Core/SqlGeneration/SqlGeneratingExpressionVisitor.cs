@@ -119,9 +119,9 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     protected override Expression VisitConstant (ConstantExpression expression)
     {
-      Assertion.DebugAssert(expression.Type != typeof (bool), "Boolean constants should have been removed by SqlContextExpressionVisitor.");
+      Assertion.DebugAssert(expression.Type != typeof(bool), "Boolean constants should have been removed by SqlContextExpressionVisitor.");
       Assertion.DebugAssert(
-          !typeof (ICollection).IsAssignableFrom(expression.Type),
+          !typeof(ICollection).IsAssignableFrom(expression.Type),
           "Collections should have been replaced with SqlCollectionExpressions by SqlPreparationExpressionVisitor.");
 
       if (expression.Value == null)
@@ -141,7 +141,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     {
       ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      if (expression.Type == typeof (string))
+      if (expression.Type == typeof(string))
         _commandBuilder.AppendStringLiteral((string) expression.Value);
       else
         _commandBuilder.Append(Convert.ToString(expression.Value, CultureInfo.InvariantCulture));
@@ -251,13 +251,13 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
       // Since the SQL LEN function ignores trailing blanks, we add one character and subtract 1 from the result.
       // LEN (x + '#') - 1
 
-      var concatMethod = typeof (string).GetMethod("Concat", new[] { typeof (object), typeof (object) });
+      var concatMethod = typeof(string).GetMethod("Concat", new[] { typeof(object), typeof(object) });
       var extendedString = Expression.Add(
-          expression.Expression.Type == typeof (char) ? Expression.Convert(expression.Expression, typeof (object)) : expression.Expression,
+          expression.Expression.Type == typeof(char) ? Expression.Convert(expression.Expression, typeof(object)) : expression.Expression,
           new SqlLiteralExpression("#"),
           concatMethod);
 
-      var newExpression = Expression.Subtract(new SqlFunctionExpression(typeof (int), "LEN", extendedString), new SqlLiteralExpression(1));
+      var newExpression = Expression.Subtract(new SqlFunctionExpression(typeof(int), "LEN", extendedString), new SqlLiteralExpression(1));
       return Visit(newExpression);
     }
 

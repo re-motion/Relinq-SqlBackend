@@ -39,7 +39,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
 
       // from x in (subQuery) where x.ID == null select x
       var outerMainFromClause = new MainFromClause("x", typeof(Cook), new SubQueryExpression(subQuery));
-      var outerWhereClause = new WhereClause(Expression.Equal(Expression.MakeMemberAccess(new QuerySourceReferenceExpression(outerMainFromClause), typeof (Cook).GetProperty("ID")), Expression.Constant(1)));
+      var outerWhereClause = new WhereClause(Expression.Equal(Expression.MakeMemberAccess(new QuerySourceReferenceExpression(outerMainFromClause), typeof(Cook).GetProperty("ID")), Expression.Constant(1)));
       var outerSelectClause = new SelectClause(new QuerySourceReferenceExpression(outerMainFromClause));
       var outerQuery = new QueryModel(outerMainFromClause, outerSelectClause);
       outerQuery.BodyClauses.Add(outerWhereClause);

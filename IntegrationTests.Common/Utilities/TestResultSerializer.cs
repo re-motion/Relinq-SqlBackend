@@ -60,7 +60,7 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
     /// <param name="spacer">String to be used for indention</param>
     /// <param name="level">level of indention</param>
     public TestResultSerializer (TextWriter textWriter, string spacer, int level)
-      : this (textWriter, spacer, level, delegate { return true; } )
+      : this(textWriter, spacer, level, delegate { return true; } )
     {}
 
     /// <summary>
@@ -69,7 +69,7 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
     /// <param name="textWriter">TextWriter to which serialisation outpu will be written</param>
     /// <param name="memberFilter">function that evaluates to true for members that will be serialized</param>
     public TestResultSerializer (TextWriter textWriter, Func<MemberInfo, bool> memberFilter)
-      : this (textWriter, DefaultSpacer, 0, memberFilter)
+      : this(textWriter, DefaultSpacer, 0, memberFilter)
     { }
 
     /// <summary>
@@ -77,7 +77,7 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
     /// </summary>
     /// <param name="textWriter">TextWriter to which serialisation outpu will be written</param>
     public TestResultSerializer (TextWriter textWriter)
-      : this (textWriter, DefaultSpacer, 0)
+      : this(textWriter, DefaultSpacer, 0)
     {}
 
     public void Serialize (object value)
@@ -202,7 +202,7 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
 
     private static bool IsAnonymousType (Type type)
     {
-      return type.IsDefined(typeof (CompilerGeneratedAttribute), false);
+      return type.IsDefined(typeof(CompilerGeneratedAttribute), false);
     }
 
     private static string MakeAnonymousTypeID (Type type)
