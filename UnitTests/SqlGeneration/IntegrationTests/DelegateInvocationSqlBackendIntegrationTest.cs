@@ -31,7 +31,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void InvocationExpression_Inline ()
     {
       CheckQuery(
-          Cooks.Where(c => ((Func<Cook, bool>) (c1 => c1.Name != null))(c)).Select(c => c.FirstName),
+          Cooks.Where(c => ((Func<Cook, bool>)(c1 => c1.Name != null))(c)).Select(c => c.FirstName),
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[Name] IS NOT NULL)");
     }
 

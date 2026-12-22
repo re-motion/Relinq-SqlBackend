@@ -77,7 +77,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
         if (!(obj is Customer))
           return false;
 
-        return Equals((Customer) obj);
+        return Equals((Customer)obj);
       }
 
       private bool Equals (Customer customer)

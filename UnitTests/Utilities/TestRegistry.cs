@@ -32,7 +32,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.Utilities
     {
       foreach (var itemType in itemTypes)
       {
-        var handler = (ITestRegistry) Activator.CreateInstance(itemType);
+        var handler = (ITestRegistry)Activator.CreateInstance(itemType);
         Register(itemType, handler);
       }
     }

@@ -42,7 +42,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       ArgumentUtility.CheckNotNull(nameof(context), context);
 
       var visitor = new ResolvingTableInfoVisitor(resolver, generator, stage, context);
-      return (IResolvedTableInfo) tableInfo.Accept(visitor);
+      return (IResolvedTableInfo)tableInfo.Accept(visitor);
     }
 
     protected ResolvingTableInfoVisitor (IMappingResolver resolver, UniqueIdentifierGenerator generator, IMappingResolutionStage stage, IMappingResolutionContext context)

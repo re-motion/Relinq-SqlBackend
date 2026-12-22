@@ -90,14 +90,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       Assert.That(result1, Is.SameAs(expressionOfCorrectType));
 
       var expectedResult2 = new ReducibleExtensionExpression(
-          Expression.Equal(((SqlConvertedBooleanExpression) expressionOfIncorrectType.Expression).Expression, new SqlLiteralExpression(1)));
+          Expression.Equal(((SqlConvertedBooleanExpression)expressionOfIncorrectType.Expression).Expression, new SqlLiteralExpression(1)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult2, result2);
     }
 
     [Test]
     public void Visit_Null_Ignored ()
     {
-      var result = _valueRequiredVisitor.Visit((Expression) null);
+      var result = _valueRequiredVisitor.Visit((Expression)null);
       Assert.That(result, Is.Null);
     }
 
@@ -231,7 +231,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var expression = new CustomExpression(typeof(string));
 
-      var visitor = new TestableSqlContextExpressionVisitor((SqlExpressionContext) (-1), _stageMock.Object, _mappingResolutionContext);
+      var visitor = new TestableSqlContextExpressionVisitor((SqlExpressionContext)(-1), _stageMock.Object, _mappingResolutionContext);
       Assert.That(
           () => visitor.Visit(expression),
           Throws.InvalidOperationException
@@ -737,7 +737,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       Assert.That(result, Is.Not.SameAs(unaryExpression));
       Assert.That(result.NodeType, Is.EqualTo(ExpressionType.Convert));
-      Assert.That(((UnaryExpression) result).Operand, Is.TypeOf<SqlConvertedBooleanExpression>());
+      Assert.That(((UnaryExpression)result).Operand, Is.TypeOf<SqlConvertedBooleanExpression>());
     }
 
     [Test]
@@ -871,7 +871,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var result = _valueRequiredVisitor.VisitSqlSubStatement(sqlSubStatementExpression);
 
       Assert.That(result, Is.TypeOf(typeof(SqlSubStatementExpression)));
-      Assert.That(((SqlSubStatementExpression) result).SqlStatement, Is.Not.SameAs(sqlStatement));
+      Assert.That(((SqlSubStatementExpression)result).SqlStatement, Is.Not.SameAs(sqlStatement));
       _stageMock.Verify();
     }
 
@@ -882,7 +882,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var expression = Expression.New(
           TypeForNewExpression.GetConstructor(typeof(Cook)),
           new[] { argument },
-          (MemberInfo) typeof(TypeForNewExpression).GetProperty("D"));
+          (MemberInfo)typeof(TypeForNewExpression).GetProperty("D"));
 
       var result = _valueRequiredVisitor.VisitNew(expression);
 
@@ -895,7 +895,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var expression = Expression.New(
           TypeForNewExpression.GetConstructor(typeof(bool)),
           new[] { Expression.Constant(false) },
-          (MemberInfo) typeof(TypeForNewExpression).GetProperty("E"));
+          (MemberInfo)typeof(TypeForNewExpression).GetProperty("E"));
 
       var result = _valueRequiredVisitor.VisitNew(expression);
 
@@ -933,7 +933,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var instance = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       var argument = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Restaurant));
-      var expression = Expression.Call(instance, MemberInfoFromExpressionUtility.GetMethod(() => ((Cook) null).GetSubKitchenCook(null)), argument);
+      var expression = Expression.Call(instance, MemberInfoFromExpressionUtility.GetMethod(() => ((Cook)null).GetSubKitchenCook(null)), argument);
 
       var result = _singleValueRequiredVisitor.VisitMethodCall(expression);
 
@@ -995,7 +995,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var result = _singleValueRequiredVisitor.VisitSqlGroupingSelect(expression);
 
       Assert.That(result, Is.SameAs(expression));
-      Assert.That(_mappingResolutionContext.GetReferencedGroupSource(((SqlGroupingSelectExpression) result)), Is.SameAs(sqlTable));
+      Assert.That(_mappingResolutionContext.GetReferencedGroupSource(((SqlGroupingSelectExpression)result)), Is.SameAs(sqlTable));
     }
 
     [Test]
@@ -1009,7 +1009,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook));
       _mappingResolutionContext.AddGroupReferenceMapping(expression, sqlTable);
 
-      var result = (SqlGroupingSelectExpression) _singleValueRequiredVisitor.VisitSqlGroupingSelect(expression);
+      var result = (SqlGroupingSelectExpression)_singleValueRequiredVisitor.VisitSqlGroupingSelect(expression);
 
       Assert.That(result, Is.Not.SameAs(expression));
 
@@ -1161,7 +1161,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       var result = _predicateRequiredVisitor.VisitSqlRowNumber(expression);
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult.Orderings[0].Expression, ((SqlRowNumberExpression) result).Orderings[0].Expression);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult.Orderings[0].Expression, ((SqlRowNumberExpression)result).Orderings[0].Expression);
     }
 
     [Test]

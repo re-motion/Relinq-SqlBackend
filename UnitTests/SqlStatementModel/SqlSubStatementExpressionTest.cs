@@ -100,7 +100,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       Assert.That(result.TableInfo.GetResolvedTableInfo().TableAlias, Is.EqualTo("q0"));
       Assert.That(result.TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
-      var newSubStatement = ((ResolvedSubStatementTableInfo) result.TableInfo).SqlStatement;
+      var newSubStatement = ((ResolvedSubStatementTableInfo)result.TableInfo).SqlStatement;
       var expectedSubStatement = new SqlStatementBuilder(sqlStatement)
       {
         DataInfo = new StreamedSequenceInfo(typeof(IEnumerable<Cook>), sqlStatement.SelectProjection)
@@ -123,7 +123,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       Assert.That(result.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
       Assert.That(result.TableInfo.GetResolvedTableInfo().TableAlias, Is.EqualTo("q0"));
       Assert.That(result.TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
-      Assert.That(((ResolvedSubStatementTableInfo) result.TableInfo).SqlStatement, Is.EqualTo(sqlStatement));
+      Assert.That(((ResolvedSubStatementTableInfo)result.TableInfo).SqlStatement, Is.EqualTo(sqlStatement));
     }
 
     [Test]
@@ -146,7 +146,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       Assert.That(result.TableInfo.GetResolvedTableInfo().TableAlias, Is.EqualTo("q0"));
       Assert.That(result.TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
-      var newSubStatement = ((ResolvedSubStatementTableInfo) result.TableInfo).SqlStatement;
+      var newSubStatement = ((ResolvedSubStatementTableInfo)result.TableInfo).SqlStatement;
       var expectedSubStatement = new SqlStatementBuilder(sqlStatement)
       {
         DataInfo = new StreamedSequenceInfo(typeof(IEnumerable<Cook>), sqlStatement.SelectProjection),
@@ -177,7 +177,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       Assert.That(result.TableInfo.GetResolvedTableInfo().TableAlias, Is.EqualTo("q0"));
       Assert.That(result.TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
-      var newSubStatement = ((ResolvedSubStatementTableInfo) result.TableInfo).SqlStatement;
+      var newSubStatement = ((ResolvedSubStatementTableInfo)result.TableInfo).SqlStatement;
       Assert.That(newSubStatement.TopExpression, Is.SameAs(topExpression));
     }
 
@@ -201,7 +201,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       Assert.That(result.TableInfo.GetResolvedTableInfo().TableAlias, Is.EqualTo("q0"));
       Assert.That(result.TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
-      var newSubStatement = ((ResolvedSubStatementTableInfo) result.TableInfo).SqlStatement;
+      var newSubStatement = ((ResolvedSubStatementTableInfo)result.TableInfo).SqlStatement;
       var expectedSubStatement = new SqlStatementBuilder(sqlStatement)
       {
         DataInfo = new StreamedSequenceInfo(typeof(IEnumerable<Cook>), sqlStatement.SelectProjection),

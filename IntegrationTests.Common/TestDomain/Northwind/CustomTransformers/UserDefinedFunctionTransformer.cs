@@ -31,7 +31,7 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind.CustomTrans
   {
     public Expression Transform (MethodCallExpression methodCallExpression)
     {
-      var attribute = (FunctionAttribute) methodCallExpression.Method.GetCustomAttributes(typeof(FunctionAttribute), false).Single();
+      var attribute = (FunctionAttribute)methodCallExpression.Method.GetCustomAttributes(typeof(FunctionAttribute), false).Single();
       return new SqlFunctionExpression(methodCallExpression.Type, attribute.Name, methodCallExpression.Arguments.ToArray());
     }
   }

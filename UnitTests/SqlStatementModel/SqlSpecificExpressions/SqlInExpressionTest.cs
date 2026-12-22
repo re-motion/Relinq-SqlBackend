@@ -66,8 +66,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
 
       visitorMock.Verify();
       Assert.That(result, Is.Not.SameAs(_expression));
-      Assert.That(((SqlInExpression) result).LeftExpression, Is.SameAs(newLeftExpression));
-      Assert.That(((SqlInExpression) result).RightExpression, Is.SameAs(newRightExpression));
+      Assert.That(((SqlInExpression)result).LeftExpression, Is.SameAs(newLeftExpression));
+      Assert.That(((SqlInExpression)result).RightExpression, Is.SameAs(newRightExpression));
     }
 
     [Test]

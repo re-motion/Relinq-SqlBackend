@@ -59,11 +59,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _handler.HandleResultOperator(averageResultOperator, sqlStatementBuilder, _generator, _stage, _context);
 
       Assert.That(sqlStatementBuilder.SelectProjection, Is.TypeOf<AggregationExpression>());
-      Assert.That(((AggregationExpression) sqlStatementBuilder.SelectProjection).AggregationModifier, Is.EqualTo(AggregationModifier.Average));
-      Assert.That(((AggregationExpression) sqlStatementBuilder.SelectProjection).Expression, Is.SameAs(previousSelectExpression));
+      Assert.That(((AggregationExpression)sqlStatementBuilder.SelectProjection).AggregationModifier, Is.EqualTo(AggregationModifier.Average));
+      Assert.That(((AggregationExpression)sqlStatementBuilder.SelectProjection).Expression, Is.SameAs(previousSelectExpression));
 
       Assert.That(sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedScalarValueInfo)));
-      Assert.That(((StreamedScalarValueInfo) sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(decimal)));
+      Assert.That(((StreamedScalarValueInfo)sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(decimal)));
     }
 
     [Test]
@@ -79,15 +79,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _handler.HandleResultOperator(averageResultOperator, sqlStatementBuilder, _generator, _stage, _context);
 
       Assert.That(sqlStatementBuilder.SelectProjection, Is.TypeOf<AggregationExpression>());
-      Assert.That(((AggregationExpression) sqlStatementBuilder.SelectProjection).AggregationModifier, Is.EqualTo(AggregationModifier.Average));
-      Assert.That(((AggregationExpression) sqlStatementBuilder.SelectProjection).Expression, Is.TypeOf<SqlConvertExpression>());
+      Assert.That(((AggregationExpression)sqlStatementBuilder.SelectProjection).AggregationModifier, Is.EqualTo(AggregationModifier.Average));
+      Assert.That(((AggregationExpression)sqlStatementBuilder.SelectProjection).Expression, Is.TypeOf<SqlConvertExpression>());
 
-      var sqlConvertExpression = (SqlConvertExpression) ((AggregationExpression) sqlStatementBuilder.SelectProjection).Expression;
+      var sqlConvertExpression = (SqlConvertExpression)((AggregationExpression)sqlStatementBuilder.SelectProjection).Expression;
       Assert.That(sqlConvertExpression.Type, Is.SameAs(typeof(double)));
       Assert.That(sqlConvertExpression.Source, Is.SameAs(previousSelectExpression));
 
       Assert.That(sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedScalarValueInfo)));
-      Assert.That(((StreamedScalarValueInfo) sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(double)));
+      Assert.That(((StreamedScalarValueInfo)sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(double)));
     }
 
     private SqlStatementBuilder CreateSqlStatementBuilder (Type sequenceItemType)

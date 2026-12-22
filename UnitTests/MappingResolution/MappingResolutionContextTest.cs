@@ -80,7 +80,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var sqlTable = SqlStatementModelObjectMother.CreateSqlTable(typeof(Cook));
       _context.AddSqlEntityMapping(entity, sqlTable);
 
-      var result = (SqlEntityDefinitionExpression) _context.UpdateEntityAndAddMapping(entity, entity.Type, "newAlias", "newName");
+      var result = (SqlEntityDefinitionExpression)_context.UpdateEntityAndAddMapping(entity, entity.Type, "newAlias", "newName");
 
       Assert.That(result.TableAlias, Is.EqualTo("newAlias"));
       Assert.That(result.Name, Is.EqualTo("newName"));
@@ -167,10 +167,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       Assert.That(result, Is.TypeOf(entity.GetType()));
       Assert.That(result.Type, Is.SameAs(entity.Type));
-      Assert.That(((SqlEntityExpression) result).TableAlias, Is.EqualTo(entity.TableAlias));
-      Assert.That(((SqlEntityExpression) result).Name, Is.Null);
+      Assert.That(((SqlEntityExpression)result).TableAlias, Is.EqualTo(entity.TableAlias));
+      Assert.That(((SqlEntityExpression)result).Name, Is.Null);
 
-      Assert.That(_context.GetSqlTableForEntityExpression((SqlEntityExpression) result), Is.SameAs(sqlTable));
+      Assert.That(_context.GetSqlTableForEntityExpression((SqlEntityExpression)result), Is.SameAs(sqlTable));
     }
 
     [Test]
@@ -183,8 +183,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var result = _context.RemoveNamesAndUpdateMapping(new NamedExpression("X", entity));
 
       Assert.That(result, Is.TypeOf(entity.GetType()));
-      Assert.That(((SqlEntityExpression) result).Name, Is.Null);
-      Assert.That(_context.GetSqlTableForEntityExpression((SqlEntityExpression) result), Is.SameAs(sqlTable));
+      Assert.That(((SqlEntityExpression)result).Name, Is.Null);
+      Assert.That(_context.GetSqlTableForEntityExpression((SqlEntityExpression)result), Is.SameAs(sqlTable));
     }
   }
 }

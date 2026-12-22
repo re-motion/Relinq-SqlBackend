@@ -56,9 +56,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Meth
     [Test]
     public void Equals_WithNonMatchingTypes ()
     {
-      CheckQuery(from c in Cooks where c.ID.Equals((int?) 10) select c.Name,
+      CheckQuery(from c in Cooks where c.ID.Equals((int?)10) select c.Name,
         "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[ID] = @1)",
-        new CommandParameter("@1", (int?) 10));
+        new CommandParameter("@1", (int?)10));
 
       CheckQuery(from c in Cooks where c.ID.Equals("10") select c.Name,
         "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[ID] = @1)",
@@ -74,7 +74,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Meth
 
       CheckQuery(from c in Cooks where Equals(c.ID, (int?)10) select c.Name,
         "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[ID] = @1)",
-        new CommandParameter("@1", (int?) 10));
+        new CommandParameter("@1", (int?)10));
 
       CheckQuery(from c in Cooks where Equals(c.Substitution, "10") select c.Name,
         "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] LEFT OUTER JOIN [CookTable] AS [t1] ON ([t0].[ID] = [t1].[SubstitutedID]) WHERE ([t1].[ID] = @1)",

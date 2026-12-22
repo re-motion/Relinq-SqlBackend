@@ -50,7 +50,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
 
       visitorMock.Verify();
       Assert.That(result, Is.Not.SameAs(_sqlIsNotNullExpression));
-      Assert.That(((SqlIsNotNullExpression) result).Expression, Is.SameAs(expression));
+      Assert.That(((SqlIsNotNullExpression)result).Expression, Is.SameAs(expression));
     }
 
     [Test]

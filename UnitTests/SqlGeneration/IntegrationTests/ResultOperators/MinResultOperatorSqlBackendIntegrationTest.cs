@@ -31,7 +31,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
       CheckQuery(
           () => (from c in Cooks select c.ID).Min(),
           "SELECT MIN([t0].[ID]) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)));
     }
 
     [Test]

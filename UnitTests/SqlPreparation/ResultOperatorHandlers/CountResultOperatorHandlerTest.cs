@@ -59,9 +59,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       _handler.HandleResultOperator(countResultOperator, _sqlStatementBuilder, _generator, _stageMock, _context);
 
-      Assert.That(((AggregationExpression) _sqlStatementBuilder.SelectProjection).AggregationModifier, Is.EqualTo(AggregationModifier.Count));
+      Assert.That(((AggregationExpression)_sqlStatementBuilder.SelectProjection).AggregationModifier, Is.EqualTo(AggregationModifier.Count));
       Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedScalarValueInfo)));
-      Assert.That(((StreamedScalarValueInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(int)));
+      Assert.That(((StreamedScalarValueInfo)_sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(int)));
     }
 
   }

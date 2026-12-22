@@ -235,7 +235,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
       var expression = Expression.New(
           TypeForNewExpression.GetConstructor(typeof(int)),
           new[] { Expression.Constant(0) },
-          (MemberInfo) typeof(TypeForNewExpression).GetProperty("A"));
+          (MemberInfo)typeof(TypeForNewExpression).GetProperty("A"));
 
       SqlGeneratingExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object);
 

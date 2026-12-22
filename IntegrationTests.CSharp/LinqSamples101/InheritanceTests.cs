@@ -100,7 +100,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     public void LinqToSqlInheritance05 ()
     {
       var cons = from c in DB.Contacts
-                 where c.ContactType == "Customer" && ((CustomerContact) c).City == "London"
+                 where c.ContactType == "Customer" && ((CustomerContact)c).City == "London"
                  select c;
 
       TestExecutor.Execute(cons, MethodBase.GetCurrentMethod());

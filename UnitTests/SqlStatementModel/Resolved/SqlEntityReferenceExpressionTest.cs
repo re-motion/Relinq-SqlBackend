@@ -94,7 +94,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
 
       Assert.That(result, Is.Not.SameAs(entityReferenceExpression));
       Assert.That(result.Columns, Is.EqualTo(newColumns));
-      Assert.That(((SqlEntityReferenceExpression) result).ReferencedEntity, Is.SameAs(_entityDefinitionExpression));
+      Assert.That(((SqlEntityReferenceExpression)result).ReferencedEntity, Is.SameAs(_entityDefinitionExpression));
     }
 
     [Test]

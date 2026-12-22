@@ -74,7 +74,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
             throw new NotSupportedException(message);
           }
 
-          return AddTimeSpan((TimeSpan) constantTimeSpanExpression.Value, methodCallExpression.Object);
+          return AddTimeSpan((TimeSpan)constantTimeSpanExpression.Value, methodCallExpression.Object);
         case "AddDays":
           return AddWithConversion(
               methodCallExpression.Arguments[0], TimeSpan.TicksPerDay / TimeSpan.TicksPerMillisecond, methodCallExpression.Object);

@@ -33,7 +33,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           () => Cooks.Where(c => c.FirstName == "Hugo").Select(c => c.ID).Union(Cooks.Where(c => c.Name == "Boss").Select(c => c.ID)),
           "SELECT [t0].[ID] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] = @1) "
           + "UNION (SELECT [t1].[ID] AS [value] FROM [CookTable] AS [t1] WHERE ([t1].[Name] = @2))",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", "Hugo"),
           new CommandParameter("@2", "Boss"));
 
@@ -44,7 +44,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           "SELECT [t0].[ID] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] = @1) "
           + "UNION (SELECT [t1].[ID] AS [value] FROM [CookTable] AS [t1] WHERE ([t1].[Name] = @2)) "
           + "UNION (SELECT [t2].[ID] AS [value] FROM [CookTable] AS [t2] WHERE ([t2].[ID] = @3))",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", "Hugo"),
           new CommandParameter("@2", "Boss"),
           new CommandParameter("@3", 100));
@@ -58,7 +58,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           "SELECT [t0].[ID] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] = @1) "
           + "UNION (SELECT [t1].[ID] AS [value] FROM [CookTable] AS [t1] WHERE ([t1].[Name] = @2) "
           + "UNION (SELECT [t2].[ID] AS [value] FROM [CookTable] AS [t2] WHERE ([t2].[ID] = @3)))",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", "Hugo"),
           new CommandParameter("@2", "Boss"),
           new CommandParameter("@3", 100));
@@ -71,7 +71,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           () => Cooks.Where(c => c.FirstName == "Hugo").Select(c => c.ID).Concat(Cooks.Where(c => c.Name == "Boss").Select(c => c.ID)),
           "SELECT [t0].[ID] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] = @1) "
           + "UNION ALL (SELECT [t1].[ID] AS [value] FROM [CookTable] AS [t1] WHERE ([t1].[Name] = @2))",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", "Hugo"),
           new CommandParameter("@2", "Boss"));
 
@@ -82,7 +82,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           "SELECT [t0].[ID] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] = @1) "
           + "UNION ALL (SELECT [t1].[ID] AS [value] FROM [CookTable] AS [t1] WHERE ([t1].[Name] = @2)) "
           + "UNION ALL (SELECT [t2].[ID] AS [value] FROM [CookTable] AS [t2] WHERE ([t2].[ID] = @3))",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", "Hugo"),
           new CommandParameter("@2", "Boss"),
           new CommandParameter("@3", 100));
@@ -96,7 +96,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           "SELECT [t0].[ID] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] = @1) "
           + "UNION ALL (SELECT [t1].[ID] AS [value] FROM [CookTable] AS [t1] WHERE ([t1].[Name] = @2) "
           + "UNION ALL (SELECT [t2].[ID] AS [value] FROM [CookTable] AS [t2] WHERE ([t2].[ID] = @3)))",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", "Hugo"),
           new CommandParameter("@2", "Boss"),
           new CommandParameter("@3", 100));
@@ -109,7 +109,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           () => Cooks.Where(c => c.FirstName == "Hugo").Select(c => c.ID).Union(Chefs.Where(c => c.Name == "Boss").Select(c => c.ID)),
           "SELECT [t0].[ID] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] = @1) "
           + "UNION (SELECT [t1].[ID] AS [value] FROM [dbo].[ChefTable] AS [t1] WHERE ([t1].[Name] = @2))",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", "Hugo"),
           new CommandParameter("@2", "Boss"));
 
@@ -117,7 +117,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           () => Cooks.Where(c => c.FirstName == "Hugo").Select(c => c.ID).Union(Kitchens.Where(c => c.Name == "Nino's Kitchen").Select(c => c.ID)),
           "SELECT [t0].[ID] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] = @1) "
           + "UNION (SELECT [t1].[ID] AS [value] FROM [KitchenTable] AS [t1] WHERE ([t1].[Name] = @2))",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", "Hugo"),
           new CommandParameter("@2", "Nino's Kitchen"));
     }
@@ -130,7 +130,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
               .Union(Cooks.Where(c => c.Name == "Boss").OrderBy(c => c.ID).Select(c => c.ID)),
           "SELECT [t0].[ID] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] = @1) "
           + "UNION (SELECT [t1].[ID] AS [value] FROM [CookTable] AS [t1] WHERE ([t1].[Name] = @2))",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", "Hugo"),
           new CommandParameter("@2", "Boss"));
 
@@ -139,7 +139,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
               .Concat(Cooks.Where(c => c.Name == "Boss").OrderBy(c => c.ID).Select(c => c.ID)),
           "SELECT [t0].[ID] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] = @1) "
           + "UNION ALL (SELECT [t1].[ID] AS [value] FROM [CookTable] AS [t1] WHERE ([t1].[Name] = @2))",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", "Hugo"),
           new CommandParameter("@2", "Boss"));
     }
@@ -155,7 +155,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           + "SELECT TOP (3) [t1].[ID] AS [value] FROM [CookTable] AS [t1] WHERE ([t1].[FirstName] = @1) ORDER BY [t1].[ID] ASC "
           + "UNION (SELECT TOP (2) [t2].[ID] AS [value] FROM [CookTable] AS [t2] WHERE ([t2].[Name] = @2) ORDER BY [t2].[ID] ASC)"
           + ") AS [q0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", "Hugo"),
           new CommandParameter("@2", "Boss"));
     }
@@ -238,7 +238,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           "SELECT [q0].[value] AS [Arg0] FROM ("
           + "SELECT [t1].[Name] AS [value] FROM [CookTable] AS [t1] UNION (SELECT [t2].[Name] AS [value] FROM [KitchenTable] AS [t2])"
           + ") AS [q0]",
-          row => (object) InMemoryToUpper(row.GetValue<string>(new ColumnID("Arg0", 0))));
+          row => (object)InMemoryToUpper(row.GetValue<string>(new ColumnID("Arg0", 0))));
     }
 
     private static string InMemoryToUpper (string id)
@@ -274,7 +274,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           + "UNION (SELECT [t3].[ID] AS [value] FROM [CookTable] AS [t3] WHERE ([t3].[Name] = @2))) "
           + "AS [q0] "
           + "WHERE ([t1].[ID] = [q0].[value])",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", "Hugo"),
           new CommandParameter("@2", "Boss"));
 
@@ -290,7 +290,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           + "UNION ALL (SELECT [t3].[ID] AS [value] FROM [CookTable] AS [t3] WHERE ([t3].[Name] = @2))) "
           + "AS [q0] "
           + "WHERE ([t1].[ID] = [q0].[value])",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", "Hugo"),
           new CommandParameter("@2", "Boss"));
     }

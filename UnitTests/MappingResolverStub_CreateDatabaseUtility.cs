@@ -109,7 +109,7 @@ LOG ON (
     {
       var mappingResolver = new MappingResolverStub();
       var generator = new UniqueIdentifierGenerator();
-      var resolvedTableInfo = (ResolvedSimpleTableInfo) mappingResolver.ResolveTableInfo(new UnresolvedTableInfo(entity.GetType()), generator);
+      var resolvedTableInfo = (ResolvedSimpleTableInfo)mappingResolver.ResolveTableInfo(new UnresolvedTableInfo(entity.GetType()), generator);
       var sqlEntityDefinition = mappingResolver.ResolveSimpleTableInfo(resolvedTableInfo, generator);
       var columnData = (from c in sqlEntityDefinition.Columns
                         let columnName = c.ColumnName
@@ -173,7 +173,7 @@ LOG ON (
             newExpression.Arguments.SelectMany(
             (a, i) =>
             {
-              var argumentMemberValue = value != null ? ((PropertyInfo) newExpression.Members[i]).GetValue(value, null) : null;
+              var argumentMemberValue = value != null ? ((PropertyInfo)newExpression.Members[i]).GetValue(value, null) : null;
               return TryResolvePropertyExpression(mappingResolver, a, argumentMemberValue);
             }).ToArray();
       }
@@ -182,7 +182,7 @@ LOG ON (
       if (namedExpression != null)
         return TryResolvePropertyExpression(mappingResolver, namedExpression.Expression, value);
 
-      var memberRefExpression = (SqlEntityRefMemberExpression) expression;
+      var memberRefExpression = (SqlEntityRefMemberExpression)expression;
       var optimizedIdentity = mappingResolver.TryResolveOptimizedIdentity(memberRefExpression);
       if (optimizedIdentity == null)
         return new KeyValuePair<string, object>[0];
@@ -202,11 +202,11 @@ LOG ON (
       switch (underlyingType.Name)
       {
         case "String":
-          return "'" + ((string) columnValue).Replace("'", "''") + "'";
+          return "'" + ((string)columnValue).Replace("'", "''") + "'";
         case "Guid":
           return "'" + columnValue + "'";
         case "DateTime":
-          return "'" + ((DateTime) columnValue).ToString("yyyy-MM-dd") + "'";
+          return "'" + ((DateTime)columnValue).ToString("yyyy-MM-dd") + "'";
         case "Boolean":
           return columnValue.Equals(true) ? "1" : "0";
         default:
@@ -335,7 +335,7 @@ LOG ON (
     {
       var mappingResolver = new MappingResolverStub();
       var generator = new UniqueIdentifierGenerator();
-      var tableInfo = (ResolvedSimpleTableInfo) mappingResolver.ResolveTableInfo(new UnresolvedTableInfo(type), generator);
+      var tableInfo = (ResolvedSimpleTableInfo)mappingResolver.ResolveTableInfo(new UnresolvedTableInfo(type), generator);
       var entity = mappingResolver.ResolveSimpleTableInfo(tableInfo, generator);
 
       var columnDeclarations = from c in entity.Columns

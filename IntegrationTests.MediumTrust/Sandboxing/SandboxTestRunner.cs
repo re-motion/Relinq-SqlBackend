@@ -79,7 +79,7 @@ namespace Remotion.Linq.SqlBackend.IntegrationTests.MediumTrust.Sandboxing
       TestResult result;
       if (IsDefined(testMethod, "NUnit.Framework.ExpectedExceptionAttribute"))
       {
-        var exceptionType = (Type) GetAttribute(testMethod, "NUnit.Framework.ExpectedExceptionAttribute").ConstructorArguments[0].Value;
+        var exceptionType = (Type)GetAttribute(testMethod, "NUnit.Framework.ExpectedExceptionAttribute").ConstructorArguments[0].Value;
         if (!TryInvokeMethod(testMethod, testFixtureInstance, out exception) && exception.GetType() == exceptionType)
           result = TestResult.CreateSucceeded(testMethod);
         else

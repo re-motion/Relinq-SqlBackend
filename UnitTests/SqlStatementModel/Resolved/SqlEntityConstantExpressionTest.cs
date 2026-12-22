@@ -63,7 +63,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
       Assert.That(result, Is.Not.SameAs(_expression));
       Assert.That(result, Is.TypeOf<SqlEntityConstantExpression>());
 
-      var newSqlEntityConstantExpression = ((SqlEntityConstantExpression) result);
+      var newSqlEntityConstantExpression = ((SqlEntityConstantExpression)result);
       Assert.That(newSqlEntityConstantExpression.IdentityExpression, Is.SameAs(newPrimaryKeyExpression));
       Assert.That(newSqlEntityConstantExpression.Value, Is.SameAs(_expression.Value));
       Assert.That(newSqlEntityConstantExpression.Type, Is.SameAs(_expression.Type));

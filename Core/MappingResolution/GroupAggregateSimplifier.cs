@@ -73,7 +73,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     private static AggregationExpression FindAggregationExpression (Expression expression)
     {
       while (expression is NamedExpression)
-        expression = ((NamedExpression) expression).Expression;
+        expression = ((NamedExpression)expression).Expression;
       return expression as AggregationExpression;
     }
 
@@ -87,7 +87,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       var resolvedSqlStatement = subStatementExpression.SqlStatement;
       if (IsSimplifiableGroupAggregate(resolvedSqlStatement))
       {
-        var joinedGroupingTableInfo = (ResolvedJoinedGroupingTableInfo) resolvedSqlStatement.SqlTables[0].GetResolvedTableInfo();
+        var joinedGroupingTableInfo = (ResolvedJoinedGroupingTableInfo)resolvedSqlStatement.SqlTables[0].GetResolvedTableInfo();
 
         // Strip surrounding names so that there won't be a named expression inside the new aggregation
         var elementExpression = _context.RemoveNamesAndUpdateMapping(joinedGroupingTableInfo.AssociatedGroupingSelectExpression.ElementExpression);

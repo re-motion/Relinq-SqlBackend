@@ -252,7 +252,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Callback((Expression expressionArgument, IMappingResolutionContext context) => {
             var expectedReplacedAggregate = new AggregationExpression(
                 typeof(int),
-                ((NamedExpression) _associatedGroupingSelectExpression.ElementExpression).Expression,
+                ((NamedExpression)_associatedGroupingSelectExpression.ElementExpression).Expression,
                 AggregationModifier.Count);
             SqlExpressionTreeComparer.CheckAreEqualTrees(expectedReplacedAggregate, expressionArgument);
           })
@@ -264,7 +264,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       Assert.That(_associatedGroupingSelectExpression.AggregationExpressions.Count, Is.EqualTo(1));
       Assert.That(
-          ((NamedExpression) _associatedGroupingSelectExpression.AggregationExpressions[0]).Expression,
+          ((NamedExpression)_associatedGroupingSelectExpression.AggregationExpressions[0]).Expression,
           Is.SameAs(preparedResolvedAggregate));
 
       var expected = new SqlColumnDefinitionExpression(typeof(int), "q0", "a0", false);

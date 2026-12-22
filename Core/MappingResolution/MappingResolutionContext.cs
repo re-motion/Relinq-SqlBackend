@@ -116,11 +116,11 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       while (expression is NamedExpression)
-        expression = ((NamedExpression) expression).Expression;
+        expression = ((NamedExpression)expression).Expression;
 
       if (expression is SqlEntityExpression)
       {
-        var sqlEntityExpression = (SqlEntityExpression) expression;
+        var sqlEntityExpression = (SqlEntityExpression)expression;
         expression = UpdateEntityAndAddMapping(sqlEntityExpression, sqlEntityExpression.Type, sqlEntityExpression.TableAlias, null);
       }
 

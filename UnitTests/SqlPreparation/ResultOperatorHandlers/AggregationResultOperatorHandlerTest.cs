@@ -58,9 +58,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       _handler.HandleResultOperator(averageResultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stage, _context);
 
-      Assert.That(((AggregationExpression) _sqlStatementBuilder.SelectProjection).AggregationModifier, Is.EqualTo(AggregationModifier.Max));
+      Assert.That(((AggregationExpression)_sqlStatementBuilder.SelectProjection).AggregationModifier, Is.EqualTo(AggregationModifier.Max));
       Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSingleValueInfo)));
-      Assert.That(((StreamedSingleValueInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(int)));
+      Assert.That(((StreamedSingleValueInfo)_sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(int)));
     }
 
     [Test]
@@ -86,9 +86,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       Assert.That(_sqlStatementBuilder.Orderings.Count, Is.EqualTo(0));
       Assert.That(
-          ((ResolvedSubStatementTableInfo) _sqlStatementBuilder.SqlTables[0].TableInfo).SqlStatement.Orderings.Count, Is.EqualTo(1));
+          ((ResolvedSubStatementTableInfo)_sqlStatementBuilder.SqlTables[0].TableInfo).SqlStatement.Orderings.Count, Is.EqualTo(1));
       Assert.That(
-          ((ResolvedSubStatementTableInfo) _sqlStatementBuilder.SqlTables[0].TableInfo).SqlStatement.Orderings[0], Is.SameAs(ordering));
+          ((ResolvedSubStatementTableInfo)_sqlStatementBuilder.SqlTables[0].TableInfo).SqlStatement.Orderings[0], Is.SameAs(ordering));
     }
 
     [Test]

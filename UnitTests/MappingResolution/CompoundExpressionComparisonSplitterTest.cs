@@ -301,7 +301,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void SplitPotentialCompoundComparison_BinaryExpression_MethodIsRemoved ()
     {
-      MethodInfo method = ((Func<int?, int?, bool>) SplitPotentialCompoundComparison_BinaryExpression_MethodIsRemoved_operator).Method;
+      MethodInfo method = ((Func<int?, int?, bool>)SplitPotentialCompoundComparison_BinaryExpression_MethodIsRemoved_operator).Method;
       var leftArgumentExpression = Expression.Constant(1, typeof(int));
       var rightArgumentExpression = Expression.Constant(1, typeof(int));
       var leftExpression = Expression.New(typeof(Nullable<>).MakeGenericType(typeof(int)).GetConstructors()[0], leftArgumentExpression);
@@ -312,7 +312,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       var result = _compoundExpressionComparisonSplitter.SplitPotentialCompoundComparison(expression);
 
-      Assert.That(((BinaryExpression) result).Method, Is.Null);
+      Assert.That(((BinaryExpression)result).Method, Is.Null);
     }
 
     /// <summary>Test operator method, required to be declared as static but C# 6.0 compiler uses instance methods for anonymous methods.</summary>

@@ -86,7 +86,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
 
       visitorMock.Verify();
       Assert.That(result, Is.Not.SameAs(_lengthExpression));
-      Assert.That(((SqlLengthExpression) result).Expression, Is.SameAs(expression));
+      Assert.That(((SqlLengthExpression)result).Expression, Is.SameAs(expression));
     }
 
     [Test]

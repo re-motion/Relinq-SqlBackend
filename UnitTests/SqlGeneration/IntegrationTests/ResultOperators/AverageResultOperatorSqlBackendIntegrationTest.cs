@@ -31,7 +31,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
       CheckQuery(
           () => Cooks.Average(c => c.Weight),
           "SELECT AVG([t0].[Weight]) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<double>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<double>(new ColumnID("value", 0)));
     }
 
     [Test]
@@ -49,7 +49,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
       CheckQuery(
           () => Kitchens.Average(k => k.RoomNumber),
           "SELECT AVG(CONVERT(FLOAT, [t0].[RoomNumber])) AS [value] FROM [KitchenTable] AS [t0]",
-          row => (object) row.GetValue<double>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<double>(new ColumnID("value", 0)));
     }
 
     [Test]
@@ -58,7 +58,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
       CheckQuery(
           () => Kitchens.Average(k => k.LastInspectionScore),
           "SELECT AVG(CONVERT(FLOAT, [t0].[LastInspectionScore])) AS [value] FROM [KitchenTable] AS [t0]",
-          row => (object) row.GetValue<double?>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<double?>(new ColumnID("value", 0)));
     }
   }
 }

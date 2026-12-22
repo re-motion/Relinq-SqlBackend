@@ -43,7 +43,7 @@ namespace Remotion.Linq.LinqToSqlAdapter
       if (id.Position != 0)
         throw new ArgumentException("Only Columns with the position 0 are valid Scalar Columns!");
 
-      return (T) _dataReader.GetValue(id.Position);
+      return (T)_dataReader.GetValue(id.Position);
     }
 
 

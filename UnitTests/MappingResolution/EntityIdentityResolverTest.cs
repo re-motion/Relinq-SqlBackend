@@ -124,7 +124,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       _resolverMock
         .Setup(mock => mock.TryResolveOptimizedIdentity(_entityRefMemberExpression))
-        .Returns((Expression) null)
+        .Returns((Expression)null)
         .Verifiable();
 
       var fakeResolvedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression();
@@ -185,8 +185,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       Assert.That(result, Is.TypeOf<SqlSubStatementExpression>());
       var expectedSelectProjection = _entityExpression.GetIdentityExpression();
-      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedSelectProjection, ((SqlSubStatementExpression) result).SqlStatement.SelectProjection);
-      Assert.That(((SqlSubStatementExpression) result).SqlStatement.DataInfo.DataType, Is.SameAs(typeof(IQueryable<int>)));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedSelectProjection, ((SqlSubStatementExpression)result).SqlStatement.SelectProjection);
+      Assert.That(((SqlSubStatementExpression)result).SqlStatement.DataInfo.DataType, Is.SameAs(typeof(IQueryable<int>)));
     }
 
     [Test]
@@ -223,8 +223,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       Assert.That(result, Is.TypeOf<SqlSubStatementExpression>());
       var expectedSelectProjection = _entityExpression.GetIdentityExpression();
-      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedSelectProjection, ((SqlSubStatementExpression) result).SqlStatement.SelectProjection);
-      Assert.That(((SqlSubStatementExpression) result).SqlStatement.DataInfo.DataType, Is.SameAs(typeof(IQueryable<int>)));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedSelectProjection, ((SqlSubStatementExpression)result).SqlStatement.SelectProjection);
+      Assert.That(((SqlSubStatementExpression)result).SqlStatement.DataInfo.DataType, Is.SameAs(typeof(IQueryable<int>)));
     }
 
     [Test]

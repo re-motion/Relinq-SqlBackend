@@ -98,7 +98,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
       visitorMock.Setup(mock => mock.Visit(_originalColumnsReadonly[1])).Returns(expectedColumns[1]).Verifiable();
       visitorMock.Setup(mock => mock.Visit(_originalColumnsReadonly[2])).Returns(expectedColumns[2]).Verifiable();
 
-      var expression = (SqlEntityExpression) ExtensionExpressionTestHelper.CallVisitChildren(_entityExpression, visitorMock.Object);
+      var expression = (SqlEntityExpression)ExtensionExpressionTestHelper.CallVisitChildren(_entityExpression, visitorMock.Object);
 
       Assert.That(expression, Is.Not.SameAs(_entityExpression));
       Assert.That(expression.Type, Is.SameAs(_entityExpression.Type));

@@ -59,7 +59,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     {
       void ISafeSerializationData.CompleteDeserialization (object obj)
       {
-        UnmappedItemException exception = (UnmappedItemException) obj;
+        UnmappedItemException exception = (UnmappedItemException)obj;
         exception._state = this;
       }
     }

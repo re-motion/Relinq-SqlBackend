@@ -61,7 +61,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       Assert.That(_sqlStatementBuilder.IsDistinctQuery, Is.True);
       Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
-      Assert.That(((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(Cook))));
+      Assert.That(((StreamedSequenceInfo)_sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(Cook))));
     }
 
     [Test]

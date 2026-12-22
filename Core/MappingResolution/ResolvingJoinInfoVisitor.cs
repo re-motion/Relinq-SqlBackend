@@ -47,7 +47,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       ArgumentUtility.CheckNotNull(nameof(context), context);
 
       var visitor = new ResolvingJoinInfoVisitor(resolver, generator, stage, context);
-      return (ResolvedJoinInfo) joinInfo.Accept(visitor);
+      return (ResolvedJoinInfo)joinInfo.Accept(visitor);
     }
 
     protected ResolvingJoinInfoVisitor (

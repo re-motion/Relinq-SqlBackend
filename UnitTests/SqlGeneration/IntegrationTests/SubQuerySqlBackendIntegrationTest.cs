@@ -228,7 +228,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select (from k in Kitchens select k.Name).Count(),
           "SELECT (SELECT COUNT(*) AS [value] FROM [KitchenTable] AS [t1]) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)));
     }
 
     [Test]
@@ -240,7 +240,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           + "FROM [CookTable] AS [t0] CROSS APPLY (SELECT TOP (1) [t1].[ID],[t1].[FirstName],[t1].[Name],[t1].[IsStarredCook],[t1].[IsFullTimeCook],"
           + "[t1].[SubstitutedID],[t1].[KitchenID],[t1].[KnifeID],[t1].[KnifeClassID],[t1].[CookRating] "
           + "FROM [CookTable] AS [t1]) AS [q2]",
-        row => (object) row.GetEntity<Cook>(
+        row => (object)row.GetEntity<Cook>(
             new ColumnID("ID", 0),
             new ColumnID("FirstName", 1),
             new ColumnID("Name", 2),
@@ -257,7 +257,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           + "[q2].[KnifeID],[q2].[KnifeClassID],[q2].[CookRating] "
           + "FROM [CookTable] AS [t0] CROSS APPLY (SELECT TOP (1) [t1].[ID],[t1].[FirstName],[t1].[Name],[t1].[IsStarredCook],[t1].[IsFullTimeCook],"
           + "[t1].[SubstitutedID],[t1].[KitchenID],[t1].[KnifeID],[t1].[KnifeClassID],[t1].[CookRating] FROM [CookTable] AS [t1]) AS [q2]",
-        row => (object) row.GetEntity<Cook>(
+        row => (object)row.GetEntity<Cook>(
             new ColumnID("ID", 0),
             new ColumnID("FirstName", 1),
             new ColumnID("Name", 2),
@@ -276,12 +276,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select (from k in Kitchens select k.Name).First(),
           "SELECT [q2].[value] AS [value] FROM [CookTable] AS [t0] CROSS APPLY (SELECT TOP (1) [t1].[Name] AS [value] FROM [KitchenTable] AS [t1]) AS [q2]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)));
 
       CheckQuery(
           from c in Cooks select (from k in Kitchens select k.Name).Single(),
           "SELECT [q2].[value] AS [value] FROM [CookTable] AS [t0] CROSS APPLY (SELECT TOP (1) [t1].[Name] AS [value] FROM [KitchenTable] AS [t1]) AS [q2]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)));
     }
 
     [Test]
@@ -291,12 +291,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           from c in Cooks select (from k in Kitchens select new { k.Name, N2 = k.Name }).First(),
           "SELECT [q2].[Name] AS [Name],[q2].[N2] AS [N2] FROM [CookTable] AS [t0] "
           + "CROSS APPLY (SELECT TOP (1) [t1].[Name] AS [Name],[t1].[Name] AS [N2] FROM [KitchenTable] AS [t1]) AS [q2]",
-          row => (object) new { Name = row.GetValue<string>(new ColumnID("Name", 0)), N2 = row.GetValue<string>(new ColumnID("N2", 1)) });
+          row => (object)new { Name = row.GetValue<string>(new ColumnID("Name", 0)), N2 = row.GetValue<string>(new ColumnID("N2", 1)) });
 
       CheckQuery(
         from c in Cooks select (from k in Kitchens select new { k.Name }).Single(),
         "SELECT [q2].[Name] AS [Name] FROM [CookTable] AS [t0] CROSS APPLY (SELECT TOP (1) [t1].[Name] AS [Name] FROM [KitchenTable] AS [t1]) AS [q2]",
-          row => (object) new { Name = row.GetValue<string>(new ColumnID("Name", 0)) });
+          row => (object)new { Name = row.GetValue<string>(new ColumnID("Name", 0)) });
     }
 
     [Test]
@@ -354,7 +354,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks
           from chefsAssistant in
-            (from a in c.Assistants select (Chef) a).Take(10)
+            (from a in c.Assistants select (Chef)a).Take(10)
           where chefsAssistant.LetterOfRecommendation != null
           select chefsAssistant.ID,
           "SELECT [q0].[ID] AS [value] "

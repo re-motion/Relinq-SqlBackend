@@ -50,8 +50,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
       visitorMock.Verify();
 
       Assert.That(result, Is.Not.SameAs(_sqlFunctionExpression));
-      Assert.That(((SqlFunctionExpression) result).Args, Is.EqualTo(newArgs));
-      Assert.That(((SqlFunctionExpression) result).SqlFunctioName, Is.EqualTo("Test"));
+      Assert.That(((SqlFunctionExpression)result).Args, Is.EqualTo(newArgs));
+      Assert.That(((SqlFunctionExpression)result).SqlFunctioName, Is.EqualTo("Test"));
     }
 
     [Test]

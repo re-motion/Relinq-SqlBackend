@@ -237,8 +237,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       var expression2 = Expression.Constant(false);
       statementBuilder.AddWhereCondition(expression2);
 
-      Assert.That(((BinaryExpression) statementBuilder.WhereCondition).Left, Is.EqualTo(expression1));
-      Assert.That(((BinaryExpression) statementBuilder.WhereCondition).Right, Is.EqualTo(expression2));
+      Assert.That(((BinaryExpression)statementBuilder.WhereCondition).Left, Is.EqualTo(expression1));
+      Assert.That(((BinaryExpression)statementBuilder.WhereCondition).Right, Is.EqualTo(expression2));
       Assert.That(statementBuilder.WhereCondition.NodeType, Is.EqualTo(ExpressionType.AndAlso));
     }
 
@@ -254,7 +254,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       statementBuilder.RecalculateDataInfo(previousSelectProjection);
 
       Assert.That(statementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
-      Assert.That(((StreamedSequenceInfo) statementBuilder.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(string))));
+      Assert.That(((StreamedSequenceInfo)statementBuilder.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(string))));
     }
 
     [Test]
@@ -269,7 +269,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       statementBuilder.RecalculateDataInfo(previousSelectProjection);
 
       Assert.That(statementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSingleValueInfo)));
-      Assert.That(((StreamedSingleValueInfo) statementBuilder.DataInfo).DataType, Is.EqualTo(typeof(int)));
+      Assert.That(((StreamedSingleValueInfo)statementBuilder.DataInfo).DataType, Is.EqualTo(typeof(int)));
     }
 
     [Test]
@@ -284,7 +284,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       statementBuilder.RecalculateDataInfo(previousSelectProjection);
 
       Assert.That(statementBuilder.DataInfo, Is.TypeOf(typeof(StreamedScalarValueInfo)));
-      Assert.That(((StreamedScalarValueInfo) statementBuilder.DataInfo).DataType, Is.EqualTo(typeof(string)));
+      Assert.That(((StreamedScalarValueInfo)statementBuilder.DataInfo).DataType, Is.EqualTo(typeof(string)));
     }
 
     [Test]

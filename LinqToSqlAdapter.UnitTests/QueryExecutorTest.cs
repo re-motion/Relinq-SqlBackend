@@ -52,7 +52,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
           .Setup(stub => stub.ResolveTableInfo(It.IsAny<UnresolvedTableInfo>(), It.IsAny<UniqueIdentifierGenerator>()))
           .Returns(new ResolvedSimpleTableInfo(typeof(DataContextTestClass.Customer), "CustomerTable", "t0"));
       _resolverStub
-          .Setup(stub => stub.ResolveConstantExpression((ConstantExpression) _selectClause.Selector))
+          .Setup(stub => stub.ResolveConstantExpression((ConstantExpression)_selectClause.Selector))
           .Returns(_selectClause.Selector);
     }
 

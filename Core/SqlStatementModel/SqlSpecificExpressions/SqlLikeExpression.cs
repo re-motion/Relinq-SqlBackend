@@ -86,7 +86,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
           rightExpression = null;
         else
         {
-          var escapedSearchText = SqlLikeExpression.Escape((string) argumentAsConstantExpression.Value, @"\");
+          var escapedSearchText = SqlLikeExpression.Escape((string)argumentAsConstantExpression.Value, @"\");
           rightExpression = Expression.Constant(string.Format("{0}{1}{2}", likePrefix, escapedSearchText, likePostfix));
         }
       }

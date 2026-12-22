@@ -103,13 +103,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           _someOrderingExtractionPolicy);
 
       Assert.That(result.SqlTable.TableInfo, Is.TypeOf(typeof(SqlJoinedTable)));
-      Assert.That(((SqlJoinedTable) result.SqlTable.TableInfo).JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
+      Assert.That(((SqlJoinedTable)result.SqlTable.TableInfo).JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
 
-      var joinInfo = ((SqlJoinedTable) result.SqlTable.TableInfo).JoinInfo;
+      var joinInfo = ((SqlJoinedTable)result.SqlTable.TableInfo).JoinInfo;
 
       Assert.That(joinInfo, Is.TypeOf(typeof(UnresolvedCollectionJoinInfo)));
 
-      Assert.That(((UnresolvedCollectionJoinInfo) joinInfo).MemberInfo, Is.EqualTo(memberInfo));
+      Assert.That(((UnresolvedCollectionJoinInfo)joinInfo).MemberInfo, Is.EqualTo(memberInfo));
       Assert.That(joinInfo.ItemType, Is.SameAs(typeof(Cook)));
     }
 
@@ -159,7 +159,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           OrderingExtractionPolicy.ExtractOrderingsIntoProjection);
 
       Assert.That(result.SqlTable.TableInfo, Is.InstanceOf(typeof(ResolvedSubStatementTableInfo)));
-      Assert.That(((ResolvedSubStatementTableInfo) result.SqlTable.TableInfo).SqlStatement.Orderings.Count, Is.EqualTo(0));
+      Assert.That(((ResolvedSubStatementTableInfo)result.SqlTable.TableInfo).SqlStatement.Orderings.Count, Is.EqualTo(0));
       Assert.That(result.ExtractedOrderings, Is.Not.Empty);
     }
 
@@ -185,7 +185,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           OrderingExtractionPolicy.DoNotExtractOrderings);
 
       Assert.That(result.SqlTable.TableInfo, Is.InstanceOf(typeof(ResolvedSubStatementTableInfo)));
-      Assert.That(((ResolvedSubStatementTableInfo) result.SqlTable.TableInfo).SqlStatement.Orderings.Count, Is.EqualTo(0));
+      Assert.That(((ResolvedSubStatementTableInfo)result.SqlTable.TableInfo).SqlStatement.Orderings.Count, Is.EqualTo(0));
       Assert.That(result.ExtractedOrderings, Is.Empty);
     }
 
@@ -229,14 +229,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       Assert.That(result.SqlTable, Is.TypeOf(typeof(SqlTable)));
       Assert.That(result.SqlTable.TableInfo, Is.TypeOf(typeof(SqlJoinedTable)));
-      Assert.That(((SqlJoinedTable) result.SqlTable.TableInfo).JoinInfo, Is.TypeOf(typeof(UnresolvedCollectionJoinInfo)));
+      Assert.That(((SqlJoinedTable)result.SqlTable.TableInfo).JoinInfo, Is.TypeOf(typeof(UnresolvedCollectionJoinInfo)));
       Assert.That(
-          ((UnresolvedCollectionJoinInfo) ((SqlJoinedTable) result.SqlTable.TableInfo).JoinInfo).SourceExpression,
+          ((UnresolvedCollectionJoinInfo)((SqlJoinedTable)result.SqlTable.TableInfo).JoinInfo).SourceExpression,
           Is.EqualTo(memberExpression.Expression));
       Assert.That(
-          ((UnresolvedCollectionJoinInfo) ((SqlJoinedTable) result.SqlTable.TableInfo).JoinInfo).MemberInfo,
+          ((UnresolvedCollectionJoinInfo)((SqlJoinedTable)result.SqlTable.TableInfo).JoinInfo).MemberInfo,
           Is.EqualTo(memberExpression.Member));
-      var expectedWherecondition = new JoinConditionExpression(((SqlJoinedTable) result.SqlTable.TableInfo));
+      var expectedWherecondition = new JoinConditionExpression(((SqlJoinedTable)result.SqlTable.TableInfo));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedWherecondition, result.WhereCondition);
     }
 
@@ -261,8 +261,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           _someOrderingExtractionPolicy);
 
       var sqlTable = result.SqlTable;
-      var joinedTable = (SqlJoinedTable) sqlTable.TableInfo;
-      Assert.That(((UnresolvedCollectionJoinInfo) joinedTable.JoinInfo).SourceExpression, Is.SameAs(replacement));
+      var joinedTable = (SqlJoinedTable)sqlTable.TableInfo;
+      Assert.That(((UnresolvedCollectionJoinInfo)joinedTable.JoinInfo).SourceExpression, Is.SameAs(replacement));
     }
 
     [Test]
@@ -289,7 +289,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       var tableInfo = result.SqlTable.TableInfo;
       Assert.That(tableInfo, Is.TypeOf(typeof(UnresolvedGroupReferenceTableInfo)));
-      var castTableInfo = (UnresolvedGroupReferenceTableInfo) tableInfo;
+      var castTableInfo = (UnresolvedGroupReferenceTableInfo)tableInfo;
       Assert.That(castTableInfo.ItemType, Is.SameAs(typeof(int)));
       Assert.That(castTableInfo.ReferencedGroupSource, Is.SameAs(sqlTable));
       Assert.That(result.SqlTable.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
@@ -349,13 +349,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _stageMock.Verify();
 
       Debug.Assert(visitor.FromExpressionInfo != null, "_visitor.FromExpressionInfo != null");
-      var fromExpressionInfo = (FromExpressionInfo) visitor.FromExpressionInfo;
+      var fromExpressionInfo = (FromExpressionInfo)visitor.FromExpressionInfo;
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(
           new SqlTableReferenceExpression(fromExpressionInfo.SqlTable),
           _context.GetExpressionMapping(new QuerySourceReferenceExpression(groupJoinClause.JoinClause)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(fromExpressionInfo.ItemSelector, result);
-      Assert.That(((UnresolvedTableInfo) fromExpressionInfo.SqlTable.TableInfo).ItemType, Is.EqualTo(typeof(Cook)));
+      Assert.That(((UnresolvedTableInfo)fromExpressionInfo.SqlTable.TableInfo).ItemType, Is.EqualTo(typeof(Cook)));
       Assert.That(fromExpressionInfo.WhereCondition, Is.SameAs(fakeWhereExpression));
       Assert.That(fromExpressionInfo.ExtractedOrderings.Count, Is.EqualTo(0));
     }
@@ -394,18 +394,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _stageMock.Verify();
 
       Assert.That(visitor.FromExpressionInfo != null); // inline condition because of ReSharper
-      var fromExpressionInfo = (FromExpressionInfo) visitor.FromExpressionInfo;
+      var fromExpressionInfo = (FromExpressionInfo)visitor.FromExpressionInfo;
 
       Assert.That(fromExpressionInfo.WhereCondition, Is.AssignableTo(typeof(BinaryExpression)));
       Assert.That(fromExpressionInfo.WhereCondition.NodeType, Is.EqualTo(ExpressionType.AndAlso));
-      Assert.That(((BinaryExpression) fromExpressionInfo.WhereCondition).Left, Is.TypeOf(typeof(JoinConditionExpression)));
-      Assert.That(((JoinConditionExpression) ((BinaryExpression) fromExpressionInfo.WhereCondition).Left).JoinedTable.JoinInfo, Is.TypeOf(typeof(UnresolvedCollectionJoinInfo)));
+      Assert.That(((BinaryExpression)fromExpressionInfo.WhereCondition).Left, Is.TypeOf(typeof(JoinConditionExpression)));
+      Assert.That(((JoinConditionExpression)((BinaryExpression)fromExpressionInfo.WhereCondition).Left).JoinedTable.JoinInfo, Is.TypeOf(typeof(UnresolvedCollectionJoinInfo)));
       Assert.That(
-          ((UnresolvedCollectionJoinInfo) ((JoinConditionExpression) ((BinaryExpression) fromExpressionInfo.WhereCondition).Left).JoinedTable.JoinInfo).SourceExpression, Is.SameAs(sqlTableReferenceExpression));
+          ((UnresolvedCollectionJoinInfo)((JoinConditionExpression)((BinaryExpression)fromExpressionInfo.WhereCondition).Left).JoinedTable.JoinInfo).SourceExpression, Is.SameAs(sqlTableReferenceExpression));
       Assert.That(
-          ((UnresolvedCollectionJoinInfo) ((JoinConditionExpression) ((BinaryExpression) fromExpressionInfo.WhereCondition).Left).JoinedTable.JoinInfo).MemberInfo, Is.SameAs(memberInfo));
-      Assert.That(((JoinConditionExpression) ((BinaryExpression) fromExpressionInfo.WhereCondition).Left).JoinedTable.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
-      Assert.That(((BinaryExpression) fromExpressionInfo.WhereCondition).Right, Is.SameAs(fakeWhereExpression));
+          ((UnresolvedCollectionJoinInfo)((JoinConditionExpression)((BinaryExpression)fromExpressionInfo.WhereCondition).Left).JoinedTable.JoinInfo).MemberInfo, Is.SameAs(memberInfo));
+      Assert.That(((JoinConditionExpression)((BinaryExpression)fromExpressionInfo.WhereCondition).Left).JoinedTable.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
+      Assert.That(((BinaryExpression)fromExpressionInfo.WhereCondition).Right, Is.SameAs(fakeWhereExpression));
     }
 
     [Test]
@@ -457,26 +457,26 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _stageMock.Verify();
 
       Assert.That(visitor.FromExpressionInfo != null); // inline condition because of ReSharper
-      var fromExpressionInfo = (FromExpressionInfo) visitor.FromExpressionInfo;
+      var fromExpressionInfo = (FromExpressionInfo)visitor.FromExpressionInfo;
 
       Assert.That(fromExpressionInfo.ExtractedOrderings.Count, Is.EqualTo(1));
       Assert.That(fromExpressionInfo.ExtractedOrderings[0].Expression, Is.AssignableTo(typeof(MemberExpression)));
-      Assert.That(((MemberExpression) fromExpressionInfo.ExtractedOrderings[0].Expression).Expression, Is.TypeOf(typeof(SqlTableReferenceExpression)));
+      Assert.That(((MemberExpression)fromExpressionInfo.ExtractedOrderings[0].Expression).Expression, Is.TypeOf(typeof(SqlTableReferenceExpression)));
       Assert.That(
-          ((SqlTableReferenceExpression) ((MemberExpression) fromExpressionInfo.ExtractedOrderings[0].Expression).Expression).SqlTable, Is.TypeOf(typeof(SqlTable)));
+          ((SqlTableReferenceExpression)((MemberExpression)fromExpressionInfo.ExtractedOrderings[0].Expression).Expression).SqlTable, Is.TypeOf(typeof(SqlTable)));
       Assert.That(
-          ((SqlTable) ((SqlTableReferenceExpression) ((MemberExpression) fromExpressionInfo.ExtractedOrderings[0].Expression).Expression).SqlTable).TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
+          ((SqlTable)((SqlTableReferenceExpression)((MemberExpression)fromExpressionInfo.ExtractedOrderings[0].Expression).Expression).SqlTable).TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
       var resolvedSubStatementtableInfo =
-         (ResolvedSubStatementTableInfo) ((SqlTable) ((SqlTableReferenceExpression) ((MemberExpression) fromExpressionInfo.ExtractedOrderings[0].Expression).Expression).SqlTable).TableInfo;
+         (ResolvedSubStatementTableInfo)((SqlTable)((SqlTableReferenceExpression)((MemberExpression)fromExpressionInfo.ExtractedOrderings[0].Expression).Expression).SqlTable).TableInfo;
       Assert.That(resolvedSubStatementtableInfo.SqlStatement.SelectProjection, Is.SameAs(fakeSelectExpression));
       Assert.That(resolvedSubStatementtableInfo.SqlStatement.Orderings.Count, Is.EqualTo(0));
-      Assert.That(((MemberExpression) fromExpressionInfo.ExtractedOrderings[0].Expression).Member, Is.EqualTo(typeof(KeyValuePair<,>).MakeGenericType(typeof(string), typeof(int)).GetProperty("Value")));
+      Assert.That(((MemberExpression)fromExpressionInfo.ExtractedOrderings[0].Expression).Member, Is.EqualTo(typeof(KeyValuePair<,>).MakeGenericType(typeof(string), typeof(int)).GetProperty("Value")));
       Assert.That(fromExpressionInfo.ItemSelector, Is.AssignableTo(typeof(MemberExpression)));
-      Assert.That(((MemberExpression) fromExpressionInfo.ItemSelector).Expression, Is.TypeOf(typeof(SqlTableReferenceExpression)));
-      Assert.That(((SqlTableReferenceExpression) ((MemberExpression) fromExpressionInfo.ItemSelector).Expression).SqlTable, Is.TypeOf(typeof(SqlTable)));
+      Assert.That(((MemberExpression)fromExpressionInfo.ItemSelector).Expression, Is.TypeOf(typeof(SqlTableReferenceExpression)));
+      Assert.That(((SqlTableReferenceExpression)((MemberExpression)fromExpressionInfo.ItemSelector).Expression).SqlTable, Is.TypeOf(typeof(SqlTable)));
       Assert.That(
-          ((SqlTable) ((SqlTableReferenceExpression) ((MemberExpression) fromExpressionInfo.ItemSelector).Expression).SqlTable).TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
-      Assert.That(((MemberExpression) fromExpressionInfo.ItemSelector).Member, Is.EqualTo(typeof(KeyValuePair<,>).MakeGenericType(typeof(string), typeof(int)).GetProperty("Key")));
+          ((SqlTable)((SqlTableReferenceExpression)((MemberExpression)fromExpressionInfo.ItemSelector).Expression).SqlTable).TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
+      Assert.That(((MemberExpression)fromExpressionInfo.ItemSelector).Member, Is.EqualTo(typeof(KeyValuePair<,>).MakeGenericType(typeof(string), typeof(int)).GetProperty("Key")));
     }
 
     [Test]
@@ -523,7 +523,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _stageMock.Verify();
 
       Assert.That(visitor.FromExpressionInfo != null); // inline condition because of ReSharper
-      var fromExpressionInfo = (FromExpressionInfo) visitor.FromExpressionInfo;
+      var fromExpressionInfo = (FromExpressionInfo)visitor.FromExpressionInfo;
 
       Assert.That(fromExpressionInfo.ExtractedOrderings, Is.Empty);
     }

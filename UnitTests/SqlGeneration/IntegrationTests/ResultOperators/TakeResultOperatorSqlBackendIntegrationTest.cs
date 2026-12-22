@@ -31,7 +31,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
       CheckQuery(
           () => (from c in Cooks select c.FirstName).Take(5),
           "SELECT TOP (5) [t0].[FirstName] AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)));
     }
 
     [Test]
@@ -43,7 +43,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           + "LEFT OUTER JOIN [RestaurantTable] AS [t2] ON ([t1].[RestaurantID] = [t2].[ID]) "
           + "CROSS APPLY (SELECT TOP ([t1].[RoomNumber]) [t3].[ID] AS [value] "
           + "FROM [CookTable] AS [t3] WHERE ([t2].[ID] = [t3].[RestaurantID])) AS [q0]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)));
     }
 
     [Test]
@@ -52,7 +52,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
       CheckQuery(
           () => ((from c in Cooks select c.FirstName).Take((from k in Kitchens select k).Count())),
           "SELECT TOP ((SELECT COUNT(*) AS [value] FROM [KitchenTable] AS [t1])) [t0].[FirstName] AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)));
     }
   }
 }

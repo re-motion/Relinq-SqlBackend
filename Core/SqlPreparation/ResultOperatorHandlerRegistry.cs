@@ -58,7 +58,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
     {
       foreach (var handlerType in itemTypes)
       {
-        var handler = (IResultOperatorHandler) Activator.CreateInstance(handlerType);
+        var handler = (IResultOperatorHandler)Activator.CreateInstance(handlerType);
         Register(handler.SupportedResultOperatorType, handler);
       }
     }

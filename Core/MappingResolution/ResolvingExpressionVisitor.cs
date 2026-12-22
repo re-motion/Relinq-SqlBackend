@@ -193,7 +193,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     {
       ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var baseVisitedExpression = (BinaryExpression) base.VisitBinary(expression);
+      var baseVisitedExpression = (BinaryExpression)base.VisitBinary(expression);
 
       var binaryExpressionWithEntityComparisonResolved = _entityIdentityResolver.ResolvePotentialEntityComparison(baseVisitedExpression);
       var result = _compoundComparisonSplitter.SplitPotentialCompoundComparison(binaryExpressionWithEntityComparisonResolved);
@@ -237,7 +237,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     {
       ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var baseVisitedExpression =  (NamedExpression) VisitExtension(expression);
+      var baseVisitedExpression =  (NamedExpression)VisitExtension(expression);
 
       var result = _namedExpressionCombiner.ProcessNames(baseVisitedExpression);
 
@@ -251,7 +251,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     {
       ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var baseVisitedExpression = (SqlExistsExpression) VisitExtension(expression);
+      var baseVisitedExpression = (SqlExistsExpression)VisitExtension(expression);
 
       // Within an EXISTS query, an entity can be replaced by its IdentityExpression, so try to simplify it.
       var newInnerExpression = _entityIdentityResolver.ResolvePotentialEntity(baseVisitedExpression.Expression);
@@ -266,7 +266,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     {
       ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var baseVisitedExpression = (SqlInExpression) VisitExtension(expression);
+      var baseVisitedExpression = (SqlInExpression)VisitExtension(expression);
 
       var expressionWithSimplifiedEntities = _entityIdentityResolver.ResolvePotentialEntityComparison(baseVisitedExpression);
 
@@ -280,7 +280,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     {
       ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var baseVisitedExpression = (SqlIsNullExpression) VisitExtension(expression);
+      var baseVisitedExpression = (SqlIsNullExpression)VisitExtension(expression);
 
       var expressionWithEntityComparisonResolved = _entityIdentityResolver.ResolvePotentialEntityComparison(baseVisitedExpression);
       var result = _compoundComparisonSplitter.SplitPotentialCompoundComparison(expressionWithEntityComparisonResolved);
@@ -295,7 +295,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     {
       ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var baseVisitedExpression = (SqlIsNotNullExpression) VisitExtension(expression);
+      var baseVisitedExpression = (SqlIsNotNullExpression)VisitExtension(expression);
 
       var expressionWithEntityComparisonResolved = _entityIdentityResolver.ResolvePotentialEntityComparison(baseVisitedExpression);
       var result = _compoundComparisonSplitter.SplitPotentialCompoundComparison(expressionWithEntityComparisonResolved);

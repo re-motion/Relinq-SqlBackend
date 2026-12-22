@@ -76,7 +76,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
           return Expression.Constant(false);
 
         return innerExpressionAsNewExpression.Arguments
-            .Select(arg => (Expression) new SqlIsNullExpression(arg))
+            .Select(arg => (Expression)new SqlIsNullExpression(arg))
             .Aggregate(Expression.AndAlso);
       }
 
@@ -94,7 +94,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
           return Expression.Constant(true);
 
         return innerExpressionAsNewExpression.Arguments
-            .Select(arg => (Expression) new SqlIsNotNullExpression(arg))
+            .Select(arg => (Expression)new SqlIsNotNullExpression(arg))
             .Aggregate(Expression.OrElse);
       }
 
@@ -114,7 +114,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       }
 
       return leftNewExpression.Arguments
-          .Select((left, i) => (Expression) Expression.MakeBinary(expressionType, left, rightNewExpression.Arguments[i]))
+          .Select((left, i) => (Expression)Expression.MakeBinary(expressionType, left, rightNewExpression.Arguments[i]))
           .Aggregate((previous, current) => CombineComparisons(previous, current, expressionType, leftNewExpression, rightNewExpression));
     }
 
@@ -133,7 +133,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       }
 
       var combinedComparison = newExpression.Arguments
-          .Select((arg, i) => (Expression) Expression.MakeBinary(expressionType, arg, GetMemberExpression(newExpression.Members[i], otherExpression)))
+          .Select((arg, i) => (Expression)Expression.MakeBinary(expressionType, arg, GetMemberExpression(newExpression.Members[i], otherExpression)))
           .Aggregate((previous, current) => CombineComparisons(previous, current, expressionType, newExpression, otherExpression));
       //TODO RMLNQSQL-91: check if the filter needs to actually filter like it does during building the querymodel
       return PartialEvaluatingExpressionVisitor.EvaluateIndependentSubtrees(combinedComparison, new NullEvaluatableExpressionFilter());
@@ -142,7 +142,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     private Expression GetMemberExpression (MemberInfo memberInfo, Expression instance)
     {
       if (memberInfo.MemberType == MemberTypes.Method)
-        return Expression.Call(instance, (MethodInfo) memberInfo);
+        return Expression.Call(instance, (MethodInfo)memberInfo);
       else
         return Expression.MakeMemberAccess(instance, memberInfo);
     }

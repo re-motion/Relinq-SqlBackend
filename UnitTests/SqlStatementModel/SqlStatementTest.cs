@@ -669,7 +669,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       var result = sqlStatement.CreateExpression();
 
       Assert.That(result, Is.TypeOf(typeof(SqlSubStatementExpression)));
-      Assert.That(((SqlSubStatementExpression) result).SqlStatement, Is.SameAs(sqlStatement));
+      Assert.That(((SqlSubStatementExpression)result).SqlStatement, Is.SameAs(sqlStatement));
     }
 
     [Test]
@@ -697,7 +697,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       var result = sqlStatement.CreateExpression();
 
       Assert.That(result, Is.TypeOf(typeof(SqlSubStatementExpression)));
-      Assert.That(((SqlSubStatementExpression) result).SqlStatement, Is.SameAs(sqlStatement));
+      Assert.That(((SqlSubStatementExpression)result).SqlStatement, Is.SameAs(sqlStatement));
     }
 
     [Test]

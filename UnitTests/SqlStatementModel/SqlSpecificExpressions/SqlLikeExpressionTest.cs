@@ -193,9 +193,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
 
       visitorMock.Verify();
       Assert.That(result, Is.Not.SameAs(_likeExpression));
-      Assert.That(((SqlLikeExpression) result).Left, Is.SameAs(_likeExpression.Left));
-      Assert.That(((SqlLikeExpression) result).Right, Is.SameAs(newRightExpression));
-      Assert.That(((SqlLikeExpression) result).EscapeExpression, Is.SameAs(_likeExpression.EscapeExpression));
+      Assert.That(((SqlLikeExpression)result).Left, Is.SameAs(_likeExpression.Left));
+      Assert.That(((SqlLikeExpression)result).Right, Is.SameAs(newRightExpression));
+      Assert.That(((SqlLikeExpression)result).EscapeExpression, Is.SameAs(_likeExpression.EscapeExpression));
     }
 
     [Test]
@@ -221,9 +221,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
 
       visitorMock.Verify();
       Assert.That(result, Is.Not.SameAs(_likeExpression));
-      Assert.That(((SqlLikeExpression) result).Left, Is.SameAs(newLeftExpression));
-      Assert.That(((SqlLikeExpression) result).Right, Is.SameAs(_likeExpression.Right));
-      Assert.That(((SqlLikeExpression) result).EscapeExpression, Is.SameAs(_likeExpression.EscapeExpression));
+      Assert.That(((SqlLikeExpression)result).Left, Is.SameAs(newLeftExpression));
+      Assert.That(((SqlLikeExpression)result).Right, Is.SameAs(_likeExpression.Right));
+      Assert.That(((SqlLikeExpression)result).EscapeExpression, Is.SameAs(_likeExpression.EscapeExpression));
     }
 
     [Test]
@@ -249,9 +249,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
 
       visitorMock.Verify();
       Assert.That(result, Is.Not.SameAs(_likeExpression));
-      Assert.That(((SqlLikeExpression) result).Left, Is.SameAs(_likeExpression.Left));
-      Assert.That(((SqlLikeExpression) result).Right, Is.SameAs(_likeExpression.Right));
-      Assert.That(((SqlLikeExpression) result).EscapeExpression, Is.SameAs(newEscapeExpression));
+      Assert.That(((SqlLikeExpression)result).Left, Is.SameAs(_likeExpression.Left));
+      Assert.That(((SqlLikeExpression)result).Right, Is.SameAs(_likeExpression.Right));
+      Assert.That(((SqlLikeExpression)result).EscapeExpression, Is.SameAs(newEscapeExpression));
     }
 
     [Test]

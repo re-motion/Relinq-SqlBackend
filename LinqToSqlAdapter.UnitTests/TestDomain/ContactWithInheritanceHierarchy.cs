@@ -58,7 +58,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
       {
         if (obj == null || GetType() != obj.GetType())
           return false;
-        if (_HomePage != ((SupplierContact) obj).HomePage)
+        if (_HomePage != ((SupplierContact)obj).HomePage)
           return false;
 
         return base.Equals(obj);
@@ -94,10 +94,10 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
         if (obj == null || GetType() != obj.GetType())
           return false;
 
-        if (_Password != ((EmployeeContact) obj).Password)
+        if (_Password != ((EmployeeContact)obj).Password)
           return false;
 
-        if (_Photo != ((EmployeeContact) obj).Photo)
+        if (_Photo != ((EmployeeContact)obj).Photo)
           return false;
 
         return base.Equals(obj);
@@ -119,11 +119,11 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
       if (obj == null || GetType() != obj.GetType())
         return false;
 
-      if (_ContactID != ((ContactWithInheritanceHierarchy) obj)._ContactID)
+      if (_ContactID != ((ContactWithInheritanceHierarchy)obj)._ContactID)
         return false;
 
 
-      if (_ContactType != ((ContactWithInheritanceHierarchy) obj)._ContactType)
+      if (_ContactType != ((ContactWithInheritanceHierarchy)obj)._ContactType)
         return false;
       return true;
     }

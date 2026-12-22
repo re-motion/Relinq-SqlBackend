@@ -102,7 +102,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       Assert.That(sqlTable.TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
       Assert.That(sqlTable.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
 
-      var subStatementTableInfo = ((ResolvedSubStatementTableInfo) sqlTable.TableInfo);
+      var subStatementTableInfo = ((ResolvedSubStatementTableInfo)sqlTable.TableInfo);
       Assert.That(subStatementTableInfo.SqlStatement.SelectProjection, Is.SameAs(fakePreparedProjection));
       Assert.That(subStatementTableInfo.TableAlias, Is.EqualTo("q0"));
     }
@@ -121,8 +121,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
           .Callback(
               (Expression expression, ISqlPreparationContext context) =>
               {
-                var selectProjection = (NewExpression) expression;
-                var rowNumberExpression = (SqlRowNumberExpression) selectProjection.Arguments[1];
+                var selectProjection = (NewExpression)expression;
+                var rowNumberExpression = (SqlRowNumberExpression)selectProjection.Arguments[1];
                 var ordering = rowNumberExpression.Orderings[0];
                 SqlExpressionTreeComparer.CheckAreEqualTrees(ordering.Expression, Expression.Constant(1));
               })
@@ -279,7 +279,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     [Test]
     public void HandleResultOperator_AddsMappingForItemExpression ()
     {
-      var originalItemExpression = ((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).ItemExpression;
+      var originalItemExpression = ((StreamedSequenceInfo)_sqlStatementBuilder.DataInfo).ItemExpression;
 
       var resultOperator = new SkipResultOperator(Expression.Constant(10));
       StubStageMock_PrepareSelectExpression();
@@ -307,7 +307,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
     private SqlStatement GetSubStatement (SqlTableBase sqlTableBase)
     {
-      return ((ResolvedSubStatementTableInfo) ((SqlTable) sqlTableBase).TableInfo).SqlStatement;
+      return ((ResolvedSubStatementTableInfo)((SqlTable)sqlTableBase).TableInfo).SqlStatement;
     }
 
     private MethodInfo GetTupleMethod (string name)

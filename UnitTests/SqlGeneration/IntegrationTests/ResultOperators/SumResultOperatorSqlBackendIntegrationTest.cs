@@ -31,7 +31,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
       CheckQuery(
           () => Kitchens.Sum(k => k.RoomNumber),
           "SELECT SUM([t0].[RoomNumber]) AS [value] FROM [KitchenTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)));
     }
 
     [Test]

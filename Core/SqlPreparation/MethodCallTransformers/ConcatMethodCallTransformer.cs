@@ -59,7 +59,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
 
       var concatenatedItems = GetConcatenatedItems(methodCallExpression);
       return concatenatedItems
-          .Select(a => a.Type == typeof(string) ? a : (Expression) new SqlConvertExpression(typeof(string), a))
+          .Select(a => a.Type == typeof(string) ? a : (Expression)new SqlConvertExpression(typeof(string), a))
           .Aggregate((a1, a2) => Expression.Add(a1, a2, s_standardConcatMethodInfo));
     }
 
@@ -78,7 +78,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
         }
         else if ((argumentAsConstantExpression = methodCallExpression.Arguments[0] as ConstantExpression) != null)
         {
-          return ((object[]) argumentAsConstantExpression.Value).Select(element => (Expression) Expression.Constant(element));
+          return ((object[])argumentAsConstantExpression.Value).Select(element => (Expression)Expression.Constant(element));
         }
         else
         {

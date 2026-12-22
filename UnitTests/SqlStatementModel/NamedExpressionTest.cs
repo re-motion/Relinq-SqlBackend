@@ -90,8 +90,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
 
       visitorMock.Verify();
       Assert.That(result, Is.Not.SameAs(_namedExpression));
-      Assert.That(((NamedExpression) result).Expression, Is.SameAs(newExpression));
-      Assert.That(((NamedExpression) result).Name, Is.EqualTo("test"));
+      Assert.That(((NamedExpression)result).Expression, Is.SameAs(newExpression));
+      Assert.That(((NamedExpression)result).Name, Is.EqualTo("test"));
     }
 
     [Test]
@@ -120,7 +120,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void CreateNewExpressionWithNamedArguments_WithMembers ()
     {
       var innerExpression = Expression.Constant(0);
-      var memberInfo = (MemberInfo) typeof(TypeForNewExpression).GetProperty("A");
+      var memberInfo = (MemberInfo)typeof(TypeForNewExpression).GetProperty("A");
       var expression = Expression.New(
           TypeForNewExpression.GetConstructor(typeof(int)),
           new[] { innerExpression },
@@ -138,7 +138,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void CreateNewExpressionWithNamedArguments_WithGetter ()
     {
       var innerExpression = Expression.Constant(0);
-      var memberInfo = (MemberInfo) typeof(TypeForNewExpression).GetProperty("A").GetGetMethod();
+      var memberInfo = (MemberInfo)typeof(TypeForNewExpression).GetProperty("A").GetGetMethod();
       var expression = Expression.New(
           TypeForNewExpression.GetConstructor(typeof(int)),
           new[] { innerExpression },
@@ -156,7 +156,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void CreateNewExpressionWithNamedArguments_WithPropertyCalledGet ()
     {
       var innerExpression = Expression.Constant(0);
-      var memberInfo = (MemberInfo) typeof(TypeForNewExpression).GetProperty("get_");
+      var memberInfo = (MemberInfo)typeof(TypeForNewExpression).GetProperty("get_");
       var expression = Expression.New(
           TypeForNewExpression.GetConstructor(typeof(int)),
           new[] { innerExpression },
@@ -200,7 +200,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void CreateNewExpressionWithNamedArguments_ArgumentsAlreadyNamedCorrectly_WithMembers ()
     {
       var innerExpression = new NamedExpression("A", Expression.Constant(0));
-      var memberInfo = (MemberInfo) typeof(TypeForNewExpression).GetProperty("A");
+      var memberInfo = (MemberInfo)typeof(TypeForNewExpression).GetProperty("A");
       var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int)), new[] { innerExpression }, memberInfo);
 
       var result = NamedExpression.CreateNewExpressionWithNamedArguments(expression);
@@ -212,7 +212,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void CreateNewExpressionWithNamedArguments_ArgumentsAlreadyNamedCorrectly_WithGetters ()
     {
       var innerExpression = new NamedExpression("A", Expression.Constant(0));
-      var memberInfo = (MemberInfo) typeof(TypeForNewExpression).GetProperty("A").GetGetMethod();
+      var memberInfo = (MemberInfo)typeof(TypeForNewExpression).GetProperty("A").GetGetMethod();
       var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int)), new[] { innerExpression }, memberInfo);
 
       var result = NamedExpression.CreateNewExpressionWithNamedArguments(expression);
@@ -223,7 +223,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [Test]
     public void CreateNewExpressionWithNamedArguments_DedicatedArguments ()
     {
-      var memberInfo = (MemberInfo) typeof(TypeForNewExpression).GetProperty("A");
+      var memberInfo = (MemberInfo)typeof(TypeForNewExpression).GetProperty("A");
       var originalArgument = ExpressionHelper.CreateExpression(typeof(int));
       var expression = Expression.New(TypeForNewExpression.GetConstructor(typeof(int)), new[] { originalArgument }, memberInfo);
 

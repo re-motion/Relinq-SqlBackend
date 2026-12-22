@@ -122,7 +122,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     {
       _readerMock
           .Setup(mock => mock.GetValue(2))
-          .Returns((object) null)
+          .Returns((object)null)
           .Verifiable(); //return value of discriminator column
       _reverseMappingResolverMock
           .Setup(mock => mock.GetMetaDataMembers(typeof(ContactWithInheritanceHierarchy)))

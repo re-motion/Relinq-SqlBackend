@@ -323,8 +323,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Verifiable();
 
       // Result is revisited
-      _resolverMock.Setup(mock => mock.ResolveConstantExpression((ConstantExpression) fakeSplitComparison.Left)).Returns(fakeSplitComparison.Left).Verifiable();
-      _resolverMock.Setup(mock => mock.ResolveConstantExpression((ConstantExpression) fakeSplitComparison.Right)).Returns(fakeSplitComparison.Right).Verifiable();
+      _resolverMock.Setup(mock => mock.ResolveConstantExpression((ConstantExpression)fakeSplitComparison.Left)).Returns(fakeSplitComparison.Left).Verifiable();
+      _resolverMock.Setup(mock => mock.ResolveConstantExpression((ConstantExpression)fakeSplitComparison.Right)).Returns(fakeSplitComparison.Right).Verifiable();
       _entityIdentityResolverMock.Setup(mock => mock.ResolvePotentialEntityComparison(fakeSplitComparison)).Returns(fakeSplitComparison).Verifiable();
       _compoundComparisonSplitterMock.Setup(mock => mock.SplitPotentialCompoundComparison(fakeSplitComparison)).Returns(fakeSplitComparison).Verifiable();
 
@@ -368,8 +368,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _compoundComparisonSplitterMock.Verify();
 
       Assert.That(result, Is.AssignableTo<BinaryExpression>());
-      Assert.That(((BinaryExpression) result).Left, Is.SameAs(fakeResolvedLeft));
-      Assert.That(((BinaryExpression) result).Right, Is.SameAs(fakeResolvedRight));
+      Assert.That(((BinaryExpression)result).Left, Is.SameAs(fakeResolvedLeft));
+      Assert.That(((BinaryExpression)result).Right, Is.SameAs(fakeResolvedRight));
     }
 
     [Test]
@@ -418,7 +418,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       // Result is revisited.
       var fakeResolvedInnerExpression2 = new SqlLiteralExpression(3);
       _resolverMock
-          .Setup(mock => mock.ResolveConstantExpression((ConstantExpression) fakeCombinedExpression.Expression))
+          .Setup(mock => mock.ResolveConstantExpression((ConstantExpression)fakeCombinedExpression.Expression))
           .Returns(fakeResolvedInnerExpression2)
           .Verifiable();
       _namedExpressionCombinerMock
@@ -432,8 +432,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _namedExpressionCombinerMock.Verify();
 
       Assert.That(result, Is.TypeOf<NamedExpression>());
-      Assert.That(((NamedExpression) result).Name, Is.EqualTo("Name2"));
-      Assert.That(((NamedExpression) result).Expression, Is.SameAs(fakeResolvedInnerExpression2));
+      Assert.That(((NamedExpression)result).Name, Is.EqualTo("Name2"));
+      Assert.That(((NamedExpression)result).Expression, Is.SameAs(fakeResolvedInnerExpression2));
     }
 
     [Test]
@@ -458,8 +458,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _namedExpressionCombinerMock.Verify();
 
       Assert.That(result, Is.TypeOf<NamedExpression>());
-      Assert.That(((NamedExpression) result).Name, Is.EqualTo("Name"));
-      Assert.That(((NamedExpression) result).Expression, Is.SameAs(fakeResolvedInnerExpression));
+      Assert.That(((NamedExpression)result).Name, Is.EqualTo("Name"));
+      Assert.That(((NamedExpression)result).Expression, Is.SameAs(fakeResolvedInnerExpression));
     }
 
     [Test]
@@ -487,7 +487,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _entityIdentityResolverMock.Verify();
 
       Assert.That(result, Is.TypeOf<SqlExistsExpression>());
-      Assert.That(((SqlExistsExpression) result).Expression, Is.SameAs(fakeResolvedEntityIdentity));
+      Assert.That(((SqlExistsExpression)result).Expression, Is.SameAs(fakeResolvedEntityIdentity));
     }
 
     [Test]
@@ -512,7 +512,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _entityIdentityResolverMock.Verify();
 
       Assert.That(result, Is.TypeOf<SqlExistsExpression>());
-      Assert.That(((SqlExistsExpression) result).Expression, Is.SameAs(fakeResolvedInner));
+      Assert.That(((SqlExistsExpression)result).Expression, Is.SameAs(fakeResolvedInner));
     }
 
     [Test]
@@ -537,11 +537,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       // Result is revisited
       _resolverMock
-          .Setup(mock => mock.ResolveConstantExpression((ConstantExpression) fakeResolvedInExpression.LeftExpression))
+          .Setup(mock => mock.ResolveConstantExpression((ConstantExpression)fakeResolvedInExpression.LeftExpression))
           .Returns(fakeResolvedInExpression.LeftExpression)
           .Verifiable();
       _resolverMock
-          .Setup(mock => mock.ResolveConstantExpression((ConstantExpression) fakeResolvedInExpression.RightExpression))
+          .Setup(mock => mock.ResolveConstantExpression((ConstantExpression)fakeResolvedInExpression.RightExpression))
           .Returns(fakeResolvedInExpression.RightExpression)
           .Verifiable();
       _entityIdentityResolverMock
@@ -582,8 +582,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _entityIdentityResolverMock.Verify();
 
       Assert.That(result, Is.TypeOf<SqlInExpression>());
-      Assert.That(((SqlInExpression) result).LeftExpression, Is.SameAs(fakeResolvedLeft));
-      Assert.That(((SqlInExpression) result).RightExpression, Is.SameAs(fakeResolvedRight));
+      Assert.That(((SqlInExpression)result).LeftExpression, Is.SameAs(fakeResolvedLeft));
+      Assert.That(((SqlInExpression)result).RightExpression, Is.SameAs(fakeResolvedRight));
     }
 
     [Test]
@@ -609,7 +609,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       // Result is revisited
       _resolverMock
-          .Setup(mock => mock.ResolveConstantExpression((ConstantExpression) fakeSplitCompoundComparison.Expression))
+          .Setup(mock => mock.ResolveConstantExpression((ConstantExpression)fakeSplitCompoundComparison.Expression))
           .Returns(fakeSplitCompoundComparison.Expression)
           .Verifiable();
       _entityIdentityResolverMock
@@ -657,7 +657,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _compoundComparisonSplitterMock.Verify();
 
       Assert.That(result, Is.TypeOf<SqlIsNullExpression>());
-      Assert.That(((SqlIsNullExpression) result).Expression, Is.SameAs(fakeResolvedInner));
+      Assert.That(((SqlIsNullExpression)result).Expression, Is.SameAs(fakeResolvedInner));
     }
 
     [Test]
@@ -683,7 +683,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       // Result is revisited
       _resolverMock
-          .Setup(mock => mock.ResolveConstantExpression((ConstantExpression) fakeSplitCompoundComparison.Expression))
+          .Setup(mock => mock.ResolveConstantExpression((ConstantExpression)fakeSplitCompoundComparison.Expression))
           .Returns(fakeSplitCompoundComparison.Expression)
           .Verifiable();
       _entityIdentityResolverMock
@@ -731,7 +731,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _compoundComparisonSplitterMock.Verify();
 
       Assert.That(result, Is.TypeOf<SqlIsNotNullExpression>());
-      Assert.That(((SqlIsNotNullExpression) result).Expression, Is.SameAs(fakeResolvedInner));
+      Assert.That(((SqlIsNotNullExpression)result).Expression, Is.SameAs(fakeResolvedInner));
     }
 
     [Test]
@@ -824,8 +824,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
     private ResolvingExpressionVisitor CreateVisitor (bool resolveEntityRefMemberExpressions)
     {
-      return (ResolvingExpressionVisitor)
-             Activator.CreateInstance(
+      return (ResolvingExpressionVisitor)Activator.CreateInstance(
                  typeof(ResolvingExpressionVisitor),
                  BindingFlags.Instance | BindingFlags.NonPublic,
                  null,

@@ -114,7 +114,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       visitorMock.Verify();
       Assert.That(expression, Is.Not.SameAs(_sqlGroupingSelectExpression));
       Assert.That(expression, Is.TypeOf(typeof(SqlGroupingSelectExpression)));
-      Assert.That(((SqlGroupingSelectExpression) expression).AggregationExpressions, Is.EqualTo(new Expression[] { newAggregationExpression }));
+      Assert.That(((SqlGroupingSelectExpression)expression).AggregationExpressions, Is.EqualTo(new Expression[] { newAggregationExpression }));
     }
 
     [Test]
@@ -133,8 +133,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
 
       visitorMock.Verify();
       Assert.That(expression, Is.Not.SameAs(_sqlGroupingSelectExpression));
-      Assert.That(((SqlGroupingSelectExpression) expression).KeyExpression, Is.SameAs(newKeyExpression));
-      Assert.That(((SqlGroupingSelectExpression) expression).ElementExpression, Is.SameAs(_elementExpression));
+      Assert.That(((SqlGroupingSelectExpression)expression).KeyExpression, Is.SameAs(newKeyExpression));
+      Assert.That(((SqlGroupingSelectExpression)expression).ElementExpression, Is.SameAs(_elementExpression));
     }
 
     [Test]
@@ -153,8 +153,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
 
       visitorMock.Verify();
       Assert.That(expression, Is.Not.SameAs(_sqlGroupingSelectExpression));
-      Assert.That(((SqlGroupingSelectExpression) expression).KeyExpression, Is.SameAs(_keyExpression));
-      Assert.That(((SqlGroupingSelectExpression) expression).ElementExpression, Is.SameAs(newElementExpression));
+      Assert.That(((SqlGroupingSelectExpression)expression).KeyExpression, Is.SameAs(_keyExpression));
+      Assert.That(((SqlGroupingSelectExpression)expression).ElementExpression, Is.SameAs(newElementExpression));
     }
 
     [Test]

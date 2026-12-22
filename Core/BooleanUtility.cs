@@ -56,7 +56,7 @@ namespace Remotion.Linq.SqlBackend
 
     public static bool? ConvertNullableIntToNullableBool (int? nullableValue)
     {
-      return nullableValue.HasValue ? (bool?) Convert.ToBoolean(nullableValue.Value) : null;
+      return nullableValue.HasValue ? (bool?)Convert.ToBoolean(nullableValue.Value) : null;
     }
 
     public static MethodInfo GetIntToBoolConversionMethod (Type intType)

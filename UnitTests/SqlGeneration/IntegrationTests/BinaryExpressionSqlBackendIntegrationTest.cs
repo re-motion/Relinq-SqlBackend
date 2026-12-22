@@ -168,7 +168,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select c.FirstName ?? "hugo",
           "SELECT (COALESCE ([t0].[FirstName], @1)) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)),
           new CommandParameter("@1", "hugo")
           );
     }
@@ -183,7 +183,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
               + "CASE WHEN [t0].[ID] IS NOT NULL THEN [t0].[ID] ELSE [t1].[ID] END, "
               + "CASE WHEN [t0].[ID] IS NOT NULL THEN [t0].[Name] ELSE [t1].[Name] END "
               + "FROM [CookTable] AS [t0] LEFT OUTER JOIN [CookTable] AS [t1] ON ([t0].[ID] = [t1].[SubstitutedID])",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)),
           new CommandParameter("@1", "hugo")
           );
     }
@@ -194,19 +194,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select c.FirstName + "Test",
           "SELECT ([t0].[FirstName] + @1) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)),
           new CommandParameter("@1", "Test")
           );
       CheckQuery(
           from c in Cooks select c.FirstName + 10,
           "SELECT ([t0].[FirstName] + @1) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
       CheckQuery(
           from c in Cooks select c.FirstName + " " + c.Name,
           "SELECT (([t0].[FirstName] + @1) + [t0].[Name]) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)),
           new CommandParameter("@1", " ")
           );
     }
@@ -217,31 +217,31 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select c.ID + 10,
           "SELECT ([t0].[ID] + @1) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
       CheckQuery(
           from c in Cooks select c.ID - 10,
           "SELECT ([t0].[ID] - @1) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
       CheckQuery(
           from c in Cooks select c.ID * 10,
           "SELECT ([t0].[ID] * @1) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
       CheckQuery(
           from c in Cooks select c.ID / 10,
           "SELECT ([t0].[ID] / @1) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
       CheckQuery(
           from c in Cooks select c.ID % 10,
           "SELECT ([t0].[ID] % @1) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
     }
@@ -252,19 +252,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select checked(c.ID + 10),
           "SELECT ([t0].[ID] + @1) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
       CheckQuery(
           from c in Cooks select checked(c.ID - 10),
           "SELECT ([t0].[ID] - @1) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
       CheckQuery(
           from c in Cooks select checked(c.ID * 10),
           "SELECT ([t0].[ID] * @1) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
     }
@@ -275,19 +275,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select unchecked(c.ID + 10),
           "SELECT ([t0].[ID] + @1) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
       CheckQuery(
           from c in Cooks select unchecked(c.ID - 10),
           "SELECT ([t0].[ID] - @1) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
       CheckQuery(
           from c in Cooks select unchecked(c.ID * 10),
           "SELECT ([t0].[ID] * @1) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
     }
@@ -303,7 +303,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           query,
           "SELECT (POWER ([t0].[Weight], @1)) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<double>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<double>(new ColumnID("value", 0)),
           new CommandParameter("@1", 3.0)
           );
     }
@@ -314,19 +314,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select c.ID & 10,
           "SELECT ([t0].[ID] & @1) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
       CheckQuery(
           from c in Cooks select c.ID | 10,
           "SELECT ([t0].[ID] | @1) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
       CheckQuery(
           from c in Cooks select c.ID ^ 10,
           "SELECT ([t0].[ID] ^ @1) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10)
           );
     }
@@ -337,18 +337,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks where c.IsFullTimeCook & c.IsStarredCook select c.ID,
           "SELECT [t0].[ID] AS [value] FROM [CookTable] AS [t0] WHERE (([t0].[IsFullTimeCook] = 1) AND ([t0].[IsStarredCook] = 1))",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0))
+          row => (object)row.GetValue<int>(new ColumnID("value", 0))
           );
       CheckQuery(
           from c in Cooks where c.IsFullTimeCook | c.IsStarredCook select c.ID,
           "SELECT [t0].[ID] AS [value] FROM [CookTable] AS [t0] WHERE (([t0].[IsFullTimeCook] = 1) OR ([t0].[IsStarredCook] = 1))",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0))
+          row => (object)row.GetValue<int>(new ColumnID("value", 0))
           );
       CheckQuery(
           from c in Cooks where c.IsFullTimeCook ^ c.IsStarredCook select c.ID,
           "SELECT [t0].[ID] AS [value] FROM [CookTable] AS [t0] "
           + "WHERE (((([t0].[IsFullTimeCook] = 1) AND NOT ([t0].[IsStarredCook] = 1)) OR (NOT ([t0].[IsFullTimeCook] = 1) AND ([t0].[IsStarredCook] = 1))))",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0))
+          row => (object)row.GetValue<int>(new ColumnID("value", 0))
           );
     }
 
@@ -421,7 +421,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void Equals_EntityComparison_WithCast ()
     {
       CheckQuery(
-          from k in Kitchens where ((Chef) k.Cook) == k.Restaurant.SubKitchen.Cook select k.Name,
+          from k in Kitchens where ((Chef)k.Cook) == k.Restaurant.SubKitchen.Cook select k.Name,
           "SELECT [t0].[Name] AS [value] FROM [KitchenTable] AS [t0] " +
           "LEFT OUTER JOIN [RestaurantTable] AS [t1] ON ([t0].[RestaurantID] = [t1].[ID]) " +
           "LEFT OUTER JOIN [KitchenTable] AS [t2] ON ([t1].[ID] = [t2].[RestaurantID]) " +

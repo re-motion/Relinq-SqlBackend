@@ -92,8 +92,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var result = SqlContextJoinInfoVisitor.ApplyContext(resolvedJoinInfo, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
-      Assert.That(((ResolvedJoinInfo) result).ForeignTableInfo, Is.SameAs(fakeTableInfo));
-      Assert.That(((ResolvedJoinInfo) result).JoinCondition, Is.SameAs(resolvedJoinInfo.JoinCondition));
+      Assert.That(((ResolvedJoinInfo)result).ForeignTableInfo, Is.SameAs(fakeTableInfo));
+      Assert.That(((ResolvedJoinInfo)result).JoinCondition, Is.SameAs(resolvedJoinInfo.JoinCondition));
     }
   }
 }

@@ -91,7 +91,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Returns(_sqlStatement)
           .Verifiable();
 
-      var result = (ResolvedSubStatementTableInfo) ResolvingTableInfoVisitor.ResolveTableInfo(sqlSubStatementTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
+      var result = (ResolvedSubStatementTableInfo)ResolvingTableInfoVisitor.ResolveTableInfo(sqlSubStatementTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
       Assert.That(result, Is.SameAs(sqlSubStatementTableInfo));
@@ -109,7 +109,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Returns(_sqlStatement)
           .Verifiable();
 
-      var result = (ResolvedSubStatementTableInfo) ResolvingTableInfoVisitor.ResolveTableInfo(sqlSubStatementTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
+      var result = (ResolvedSubStatementTableInfo)ResolvingTableInfoVisitor.ResolveTableInfo(sqlSubStatementTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
       Assert.That(result, Is.Not.SameAs(sqlSubStatementTableInfo));
@@ -127,7 +127,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Returns(_sqlStatement)
           .Verifiable();
 
-      var result = (ResolvedJoinedGroupingTableInfo) ResolvingTableInfoVisitor.ResolveTableInfo(sqlJoinedGroupingTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
+      var result = (ResolvedJoinedGroupingTableInfo)ResolvingTableInfoVisitor.ResolveTableInfo(sqlJoinedGroupingTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
       Assert.That(result, Is.SameAs(sqlJoinedGroupingTableInfo));
@@ -145,7 +145,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Returns(_sqlStatement)
           .Verifiable();
 
-      var result = (ResolvedJoinedGroupingTableInfo) ResolvingTableInfoVisitor.ResolveTableInfo(sqlJoinedGroupingTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
+      var result = (ResolvedJoinedGroupingTableInfo)ResolvingTableInfoVisitor.ResolveTableInfo(sqlJoinedGroupingTableInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
       Assert.That(result, Is.Not.SameAs(sqlJoinedGroupingTableInfo));
@@ -229,7 +229,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       Assert.That(result, Is.TypeOf(typeof(ResolvedJoinedGroupingTableInfo)));
 
-      var castResult = ((ResolvedJoinedGroupingTableInfo) result);
+      var castResult = ((ResolvedJoinedGroupingTableInfo)result);
 
       var resultGroupingSelector = castResult.AssociatedGroupingSelectExpression;
       Assert.That(resultGroupingSelector, Is.SameAs(groupingSelect));
@@ -254,7 +254,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       Assert.That(resultSqlStatement.DataInfo.DataType, Is.SameAs(typeof(IQueryable<int>)));
 
       var expectedItemExpression = resultSqlStatement.SelectProjection;
-      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedItemExpression, ((StreamedSequenceInfo) resultSqlStatement.DataInfo).ItemExpression);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedItemExpression, ((StreamedSequenceInfo)resultSqlStatement.DataInfo).ItemExpression);
     }
 
     [Test]

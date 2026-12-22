@@ -32,11 +32,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
       CheckQuery(
           () => (from c in Cooks select c.FirstName).First(),
           "SELECT TOP (1) [t0].[FirstName] AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)));
       CheckQuery(
           () => (from c in Cooks select c.FirstName).FirstOrDefault(),
           "SELECT TOP (1) [t0].[FirstName] AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)));
     }
 
     [Test]
@@ -45,11 +45,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
       CheckQuery(
           () => (from c in Cooks select c.FirstName).First(fn => fn != null),
           "SELECT TOP (1) [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] IS NOT NULL)",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)));
       CheckQuery(
           () => (from c in Cooks select c.FirstName).FirstOrDefault(fn => fn != null),
           "SELECT TOP (1) [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] IS NOT NULL)",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)));
     }
 
     [Test]

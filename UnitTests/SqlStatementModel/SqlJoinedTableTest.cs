@@ -86,7 +86,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
           .Returns(fakeResult)
           .Verifiable();
 
-      var result = ((ITableInfo) sqlJoinedTable).Accept(visitorMock.Object);
+      var result = ((ITableInfo)sqlJoinedTable).Accept(visitorMock.Object);
 
       visitorMock.Verify();
       Assert.That(result, Is.SameAs(fakeResult));

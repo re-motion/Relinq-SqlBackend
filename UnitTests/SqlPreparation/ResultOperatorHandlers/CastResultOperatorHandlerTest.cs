@@ -63,9 +63,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       Assert.That(_sqlStatementBuilder.SelectProjection, Is.TypeOf(typeof(UnaryExpression)));
       Assert.That(_sqlStatementBuilder.SelectProjection.NodeType, Is.EqualTo(ExpressionType.Convert));
-      Assert.That(((UnaryExpression) _sqlStatementBuilder.SelectProjection).Operand, Is.SameAs(constantExpression));
+      Assert.That(((UnaryExpression)_sqlStatementBuilder.SelectProjection).Operand, Is.SameAs(constantExpression));
       Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
-      Assert.That(((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(Chef))));
+      Assert.That(((StreamedSequenceInfo)_sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(Chef))));
     }
   }
 }

@@ -162,7 +162,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
 
       if (newInnerExpression.NodeType == ExpressionType.Coalesce)
       {
-        var innerExpressionAsBinaryExpression = (BinaryExpression) newInnerExpression;
+        var innerExpressionAsBinaryExpression = (BinaryExpression)newInnerExpression;
         var newConditionalExpression = Expression.Condition(
             new SqlIsNotNullExpression(innerExpressionAsBinaryExpression.Left),
             Expression.MakeMemberAccess(innerExpressionAsBinaryExpression.Left, expression.Member),
@@ -174,7 +174,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
       if (innerExpressionAsSqlSubStatementExpression != null)
       {
         var sqlStatementBuilder = new SqlStatementBuilder(innerExpressionAsSqlSubStatementExpression.SqlStatement);
-        var namedExpression = (NamedExpression) sqlStatementBuilder.SelectProjection;
+        var namedExpression = (NamedExpression)sqlStatementBuilder.SelectProjection;
         sqlStatementBuilder.SelectProjection = new NamedExpression(
             namedExpression.Name, Visit(Expression.MakeMemberAccess(namedExpression.Expression, expression.Member)));
         sqlStatementBuilder.RecalculateDataInfo(innerExpressionAsSqlSubStatementExpression.SqlStatement.SelectProjection);
@@ -237,7 +237,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
       }
 
       var namedInstance = expression.Object != null ? NamedExpression.CreateFromMemberName("Object", Visit(expression.Object)) : null;
-      var namedArguments = expression.Arguments.Select((a, i) => (Expression) NamedExpression.CreateFromMemberName("Arg" + i, Visit(a)));
+      var namedArguments = expression.Arguments.Select((a, i) => (Expression)NamedExpression.CreateFromMemberName("Arg" + i, Visit(a)));
       return Expression.Call(namedInstance, expression.Method, namedArguments);
     }
 

@@ -86,8 +86,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
       var result = _tableInfo.ResolveReference(sqlTable, resolverMock.Object, mappingResolutionContext, generator);
 
       Assert.That(result, Is.TypeOf(typeof(SqlColumnDefinitionExpression)));
-      Assert.That(((SqlColumnDefinitionExpression) result).ColumnName, Is.EqualTo("test"));
-      Assert.That(((SqlColumnDefinitionExpression) result).OwningTableAlias, Is.EqualTo(_tableInfo.TableAlias));
+      Assert.That(((SqlColumnDefinitionExpression)result).ColumnName, Is.EqualTo("test"));
+      Assert.That(((SqlColumnDefinitionExpression)result).OwningTableAlias, Is.EqualTo(_tableInfo.TableAlias));
       Assert.That(result.Type, Is.EqualTo(typeof(int)));
     }
   }

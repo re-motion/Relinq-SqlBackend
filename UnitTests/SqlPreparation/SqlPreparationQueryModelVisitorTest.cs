@@ -124,8 +124,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _visitorPartialMock.Verify();
 
       Assert.That(_visitorPartialMock.Object.SqlStatementBuilder.SelectProjection, Is.TypeOf(typeof(NamedExpression)));
-      Assert.That(((NamedExpression) _visitorPartialMock.Object.SqlStatementBuilder.SelectProjection).Name, Is.Null);
-      Assert.That(((NamedExpression) _visitorPartialMock.Object.SqlStatementBuilder.SelectProjection).Expression, Is.SameAs(fakeSelectProjection));
+      Assert.That(((NamedExpression)_visitorPartialMock.Object.SqlStatementBuilder.SelectProjection).Name, Is.Null);
+      Assert.That(((NamedExpression)_visitorPartialMock.Object.SqlStatementBuilder.SelectProjection).Expression, Is.SameAs(fakeSelectProjection));
     }
 
     [Test]
@@ -161,14 +161,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _visitor.VisitQueryModel(_queryModel);
 
       Assert.That(_visitor.SqlStatementBuilder.SelectProjection, Is.TypeOf(typeof(NamedExpression)));
-      Assert.That(((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof(ConstantExpression)));
+      Assert.That(((NamedExpression)_visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof(ConstantExpression)));
 
-      var constantExpressionInSelectProjection = ((ConstantExpression) ((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression);
+      var constantExpressionInSelectProjection = ((ConstantExpression)((NamedExpression)_visitor.SqlStatementBuilder.SelectProjection).Expression);
       Assert.That(constantExpressionInSelectProjection.Value, Is.EqualTo(constantExpression.Value));
       Assert.That(_visitor.SqlStatementBuilder.SqlTables.Count, Is.EqualTo(0));
 
       var expectedDataInfo = _queryModel.SelectClause.GetOutputDataInfo();
-      Assert.That(((StreamedSequenceInfo) _visitor.SqlStatementBuilder.DataInfo).ItemExpression, Is.SameAs(expectedDataInfo.ItemExpression));
+      Assert.That(((StreamedSequenceInfo)_visitor.SqlStatementBuilder.DataInfo).ItemExpression, Is.SameAs(expectedDataInfo.ItemExpression));
     }
 
     [Test]
@@ -192,14 +192,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _visitor.VisitQueryModel(_queryModel);
 
       Assert.That(_visitor.SqlStatementBuilder.SelectProjection, Is.TypeOf(typeof(NamedExpression)));
-      Assert.That(((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof(ConstantExpression)));
+      Assert.That(((NamedExpression)_visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof(ConstantExpression)));
 
-      var constantExpressionInSelectProjection = ((ConstantExpression) ((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression);
+      var constantExpressionInSelectProjection = ((ConstantExpression)((NamedExpression)_visitor.SqlStatementBuilder.SelectProjection).Expression);
       Assert.That(constantExpressionInSelectProjection.Value, Is.EqualTo(constantExpression.Value));
       Assert.That(_visitor.SqlStatementBuilder.SqlTables.Count, Is.EqualTo(0));
 
       var expectedDataInfo = _queryModel.SelectClause.GetOutputDataInfo();
-      Assert.That(((StreamedSequenceInfo) _visitor.SqlStatementBuilder.DataInfo).ItemExpression, Is.SameAs(expectedDataInfo.ItemExpression));
+      Assert.That(((StreamedSequenceInfo)_visitor.SqlStatementBuilder.DataInfo).ItemExpression, Is.SameAs(expectedDataInfo.ItemExpression));
     }
 
     [Test]
@@ -211,14 +211,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _visitor.VisitQueryModel(_queryModel);
 
       Assert.That(_visitor.SqlStatementBuilder.SelectProjection, Is.TypeOf(typeof(NamedExpression)));
-      Assert.That(((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof(ConstantExpression)));
+      Assert.That(((NamedExpression)_visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof(ConstantExpression)));
 
-      var constantExpressionInSelectProjection = ((ConstantExpression) ((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression);
+      var constantExpressionInSelectProjection = ((ConstantExpression)((NamedExpression)_visitor.SqlStatementBuilder.SelectProjection).Expression);
       Assert.That(constantExpressionInSelectProjection.Value, Is.EqualTo(constantExpression.Value));
       Assert.That(_visitor.SqlStatementBuilder.SqlTables.Count, Is.EqualTo(0));
 
       var expectedDataInfo = _queryModel.SelectClause.GetOutputDataInfo();
-      Assert.That(((StreamedSequenceInfo) _visitor.SqlStatementBuilder.DataInfo).ItemExpression, Is.SameAs(expectedDataInfo.ItemExpression));
+      Assert.That(((StreamedSequenceInfo)_visitor.SqlStatementBuilder.DataInfo).ItemExpression, Is.SameAs(expectedDataInfo.ItemExpression));
     }
 
     [Test]
@@ -230,14 +230,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _visitor.VisitQueryModel(_queryModel);
 
       Assert.That(_visitor.SqlStatementBuilder.SelectProjection, Is.TypeOf(typeof(NamedExpression)));
-      Assert.That(((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof(ConstantExpression)));
+      Assert.That(((NamedExpression)_visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof(ConstantExpression)));
 
-      var constantExpressionInSelectProjection = ((ConstantExpression) ((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression);
+      var constantExpressionInSelectProjection = ((ConstantExpression)((NamedExpression)_visitor.SqlStatementBuilder.SelectProjection).Expression);
       Assert.That(constantExpressionInSelectProjection.Value, Is.EqualTo(constantExpression.Value));
       Assert.That(_visitor.SqlStatementBuilder.SqlTables.Count, Is.EqualTo(0));
 
       var expectedDataInfo = _queryModel.SelectClause.GetOutputDataInfo();
-      Assert.That(((StreamedSequenceInfo) _visitor.SqlStatementBuilder.DataInfo).ItemExpression, Is.SameAs(expectedDataInfo.ItemExpression));
+      Assert.That(((StreamedSequenceInfo)_visitor.SqlStatementBuilder.DataInfo).ItemExpression, Is.SameAs(expectedDataInfo.ItemExpression));
     }
 
     [Test]
@@ -306,7 +306,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       _visitorPartialMock.Verify();
 
-      Assert.That(((NamedExpression) _visitorPartialMock.Object.SqlStatementBuilder.SelectProjection).Expression, Is.SameAs(fakeSelectProjection));
+      Assert.That(((NamedExpression)_visitorPartialMock.Object.SqlStatementBuilder.SelectProjection).Expression, Is.SameAs(fakeSelectProjection));
     }
 
     [Test]
@@ -326,7 +326,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       _visitorPartialMock.Verify();
 
-      Assert.That(((NamedExpression) _visitorPartialMock.Object.SqlStatementBuilder.SelectProjection).Expression, Is.SameAs(fakeSelectProjection));
+      Assert.That(((NamedExpression)_visitorPartialMock.Object.SqlStatementBuilder.SelectProjection).Expression, Is.SameAs(fakeSelectProjection));
     }
 
     [Test]
@@ -351,7 +351,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       Assert.That(_visitor.SqlStatementBuilder.SqlTables, Is.EqualTo(new[] { preparedSqlTable }));
       Assert.That(
-          ((SqlTableReferenceExpression) _visitor.Context.GetExpressionMapping(new QuerySourceReferenceExpression(_mainFromClause))).SqlTable,
+          ((SqlTableReferenceExpression)_visitor.Context.GetExpressionMapping(new QuerySourceReferenceExpression(_mainFromClause))).SqlTable,
           Is.SameAs(preparedSqlTable));
     }
 
@@ -389,7 +389,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       Assert.That(_visitor.SqlStatementBuilder.SqlTables, Is.EqualTo(new[] { fakeSqlTableForMainFromClause, preparedSqlTable }));
       var contextMapping = _visitor.Context.GetExpressionMapping(new QuerySourceReferenceExpression(additionalFromClause));
       Assert.That(contextMapping, Is.Not.Null);
-      Assert.That(((SqlTableReferenceExpression) contextMapping).SqlTable, Is.SameAs(preparedSqlTable));
+      Assert.That(((SqlTableReferenceExpression)contextMapping).SqlTable, Is.SameAs(preparedSqlTable));
     }
 
     [Test]
@@ -486,8 +486,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       _stageMock.Verify();
       Assert.That(_visitor.SqlStatementBuilder.WhereCondition.NodeType, Is.EqualTo(ExpressionType.AndAlso));
-      Assert.That(((BinaryExpression) _visitor.SqlStatementBuilder.WhereCondition).Left, Is.SameAs(preparedExpression1));
-      Assert.That(((BinaryExpression) _visitor.SqlStatementBuilder.WhereCondition).Right, Is.SameAs(preparedExpression2));
+      Assert.That(((BinaryExpression)_visitor.SqlStatementBuilder.WhereCondition).Left, Is.SameAs(preparedExpression1));
+      Assert.That(((BinaryExpression)_visitor.SqlStatementBuilder.WhereCondition).Right, Is.SameAs(preparedExpression2));
     }
 
     [Test]
@@ -508,7 +508,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _stageMock.Verify();
       Assert.That(_visitor.SqlStatementBuilder.SelectProjection, Is.SameAs(preparedExpression));
       Assert.That(_visitor.SqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
-      Assert.That(((StreamedSequenceInfo) _visitor.SqlStatementBuilder.DataInfo).DataType, Is.EqualTo(_selectClause.GetOutputDataInfo().DataType));
+      Assert.That(((StreamedSequenceInfo)_visitor.SqlStatementBuilder.DataInfo).DataType, Is.EqualTo(_selectClause.GetOutputDataInfo().DataType));
     }
 
     [Test]

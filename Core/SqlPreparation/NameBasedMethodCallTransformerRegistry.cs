@@ -48,10 +48,10 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
       var supportedMethodsForTypes = from t in itemTypes
                                      let supportedMethodNamesField = t.GetField("SupportedMethodNames", BindingFlags.Static | BindingFlags.Public)
                                      where supportedMethodNamesField != null
-                                     select new { Generator = t, MethodNames = (IEnumerable<string>) supportedMethodNamesField.GetValue(null) };
+                                     select new { Generator = t, MethodNames = (IEnumerable<string>)supportedMethodNamesField.GetValue(null) };
 
       foreach (var supportedMethodsForType in supportedMethodsForTypes)
-        Register(supportedMethodsForType.MethodNames, (IMethodCallTransformer) Activator.CreateInstance(supportedMethodsForType.Generator));
+        Register(supportedMethodsForType.MethodNames, (IMethodCallTransformer)Activator.CreateInstance(supportedMethodsForType.Generator));
     }
 
   }

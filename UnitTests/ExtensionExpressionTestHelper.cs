@@ -70,12 +70,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests
 
     public static Expression CallAccept (Expression expression, ExpressionVisitor visitor)
     {
-      return (Expression) PrivateInvoke.InvokeNonPublicMethod(expression, "Accept", visitor);
+      return (Expression)PrivateInvoke.InvokeNonPublicMethod(expression, "Accept", visitor);
     }
 
     public static Expression CallVisitChildren (Expression target, ExpressionVisitor visitor)
     {
-      return (Expression) PrivateInvoke.InvokeNonPublicMethod(target, "VisitChildren", visitor);
+      return (Expression)PrivateInvoke.InvokeNonPublicMethod(target, "VisitChildren", visitor);
     }
   }
 }

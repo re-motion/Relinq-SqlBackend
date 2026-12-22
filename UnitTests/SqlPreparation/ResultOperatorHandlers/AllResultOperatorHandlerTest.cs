@@ -64,7 +64,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       _stageMock
           .Setup(mock => mock.PrepareWhereExpression(
-              It.Is<Expression>(e => e.NodeType == ExpressionType.Not && (((UnaryExpression) e).Operand == predicate)),
+              It.Is<Expression>(e => e.NodeType == ExpressionType.Not && (((UnaryExpression)e).Operand == predicate)),
               It.Is<ISqlPreparationContext>(c=>c==_context)))
           .Returns(preparedPredicate)
           .Verifiable();
@@ -87,7 +87,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _stageMock.Verify();
 
       Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedScalarValueInfo)));
-      Assert.That(((StreamedScalarValueInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(Boolean)));
+      Assert.That(((StreamedScalarValueInfo)_sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(Boolean)));
 
       Assert.That(_sqlStatementBuilder.SelectProjection, Is.SameAs(fakePreparedSelectProjection));
     }
@@ -126,9 +126,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
     private SqlStatement GetInnerStatementAfterExistsTransformation (SqlStatementBuilder sqlStatementBuilder)
     {
-      var notExpression = (UnaryExpression) sqlStatementBuilder.SelectProjection;
-      var existsExpression = (SqlExistsExpression) notExpression.Operand;
-      var innerStatementOfExistsExpression = ((SqlSubStatementExpression) existsExpression.Expression).SqlStatement;
+      var notExpression = (UnaryExpression)sqlStatementBuilder.SelectProjection;
+      var existsExpression = (SqlExistsExpression)notExpression.Operand;
+      var innerStatementOfExistsExpression = ((SqlSubStatementExpression)existsExpression.Expression).SqlStatement;
       return innerStatementOfExistsExpression;
     }
   }

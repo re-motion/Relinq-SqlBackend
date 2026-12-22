@@ -34,7 +34,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           "SELECT [t0].[ID],[t0].[FirstName],[t0].[Name],[t0].[IsStarredCook],[t0].[IsFullTimeCook],[t0].[SubstitutedID],[t0].[KitchenID],"
           + "[t0].[KnifeID],[t0].[KnifeClassID],[t0].[CookRating] "
           + "FROM [CookTable] AS [t0]",
-           row => (object) (Chef) row.GetEntity<Cook>(
+           row => (object)(Chef)row.GetEntity<Cook>(
               new ColumnID("ID", 0),
               new ColumnID("FirstName", 1),
               new ColumnID("Name", 2),

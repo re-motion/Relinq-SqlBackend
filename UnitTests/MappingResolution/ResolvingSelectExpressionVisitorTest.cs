@@ -72,7 +72,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _stageMock.Verify();
       _groupAggregateSimplifier.Verify();
       Assert.That(result, Is.TypeOf(typeof(SqlSubStatementExpression)));
-      Assert.That(((SqlSubStatementExpression) result).SqlStatement, Is.SameAs(sqlStatement));
+      Assert.That(((SqlSubStatementExpression)result).SqlStatement, Is.SameAs(sqlStatement));
     }
 
     [Test]
@@ -96,7 +96,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _stageMock.Verify();
       _groupAggregateSimplifier.Verify();
       Assert.That(result, Is.TypeOf(typeof(SqlSubStatementExpression)));
-      Assert.That(((SqlSubStatementExpression) result).SqlStatement, Is.SameAs(sqlStatement));
+      Assert.That(((SqlSubStatementExpression)result).SqlStatement, Is.SameAs(sqlStatement));
     }
 
     [Test]
@@ -125,8 +125,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
                 var expectedStatement =
                     new SqlStatementBuilder(fakeResolvedSqlStatement)
                     { DataInfo = new StreamedSequenceInfo(typeof(IEnumerable<int>), fakeResolvedSqlStatement.SelectProjection) }.GetSqlStatement();
-                sqlTable = (SqlTable) expression.SqlTable;
-                Assert.That(((ResolvedSubStatementTableInfo) sqlTable.TableInfo).SqlStatement, Is.EqualTo(expectedStatement));
+                sqlTable = (SqlTable)expression.SqlTable;
+                Assert.That(((ResolvedSubStatementTableInfo)sqlTable.TableInfo).SqlStatement, Is.EqualTo(expectedStatement));
               })
           .Returns(resolvedReference)
           .Verifiable();
@@ -205,8 +205,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
     private ResolvingSelectExpressionVisitor CreateVisitor (SqlStatementBuilder statementBuilder)
     {
-      return (ResolvingSelectExpressionVisitor)
-             Activator.CreateInstance(
+      return (ResolvingSelectExpressionVisitor)Activator.CreateInstance(
                  typeof(ResolvingSelectExpressionVisitor),
                  BindingFlags.Instance | BindingFlags.NonPublic,
                  null,

@@ -129,7 +129,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
         {
           return entity.Name + "_" + column.ColumnName;
         }
-        else if ((entity is SqlEntityReferenceExpression) && ((SqlEntityReferenceExpression) entity).ReferencedEntity.Name != null)
+        else if ((entity is SqlEntityReferenceExpression) && ((SqlEntityReferenceExpression)entity).ReferencedEntity.Name != null)
         {
           // entity references without a name that point to an entity with a name must assign aliases to their columns;
           // otherwise, their columns would include the referenced entity's name

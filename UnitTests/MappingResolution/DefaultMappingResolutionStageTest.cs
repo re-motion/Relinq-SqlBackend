@@ -80,7 +80,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _resolverMock.Verify();
 
       Assert.That(result, Is.TypeOf(typeof(ConstantExpression)));
-      Assert.That(((ConstantExpression) result).Value, Is.EqualTo(0));
+      Assert.That(((ConstantExpression)result).Value, Is.EqualTo(0));
     }
 
     [Test]
@@ -91,7 +91,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var sqlStatementBuilder = new SqlStatementBuilder();
 
       _resolverMock
-          .Setup(mock => mock.ResolveConstantExpression(((ConstantExpression) sqlStatement.SelectProjection)))
+          .Setup(mock => mock.ResolveConstantExpression(((ConstantExpression)sqlStatement.SelectProjection)))
           .Returns(sqlStatement.SelectProjection)
           .Verifiable();
 
@@ -102,7 +102,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var expectedSqlStatement = new SqlStatementBuilder(sqlStatement) { DataInfo = expectedDataInfo }.GetSqlStatement();
 
       Assert.That(sqlStatementBuilder.SqlTables.Count, Is.EqualTo(1));
-      Assert.That(((ResolvedSubStatementTableInfo) ((SqlTable) sqlStatementBuilder.SqlTables[0]).TableInfo).SqlStatement, Is.EqualTo(expectedSqlStatement));
+      Assert.That(((ResolvedSubStatementTableInfo)((SqlTable)sqlStatementBuilder.SqlTables[0]).TableInfo).SqlStatement, Is.EqualTo(expectedSqlStatement));
       Assert.That(result, Is.SameAs(sqlStatement.SelectProjection));
     }
 
@@ -117,7 +117,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Returns(fakeResult)
           .Verifiable();
       _resolverMock
-          .Setup(mock => mock.ResolveConstantExpression((ConstantExpression) fakeResult.Expression))
+          .Setup(mock => mock.ResolveConstantExpression((ConstantExpression)fakeResult.Expression))
           .Returns(fakeResult.Expression)
           .Verifiable();
 
@@ -125,8 +125,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       _resolverMock.Verify();
 
-      Assert.That(((BinaryExpression) result).Left, Is.SameAs(fakeResult.Expression));
-      Assert.That(((SqlLiteralExpression) ((BinaryExpression) result).Right).Value, Is.EqualTo(1));
+      Assert.That(((BinaryExpression)result).Left, Is.SameAs(fakeResult.Expression));
+      Assert.That(((SqlLiteralExpression)((BinaryExpression)result).Right).Value, Is.EqualTo(1));
     }
 
     [Test]
@@ -189,7 +189,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _resolverMock.Verify();
 
       Assert.That(result, Is.TypeOf(typeof(ConstantExpression)));
-      Assert.That(((ConstantExpression) result).Value, Is.EqualTo(0));
+      Assert.That(((ConstantExpression)result).Value, Is.EqualTo(0));
     }
 
     [Test]
@@ -212,7 +212,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _resolverMock.Verify();
 
       Assert.That(result, Is.TypeOf(typeof(ConstantExpression)));
-      Assert.That(((ConstantExpression) result).Value, Is.EqualTo(0));
+      Assert.That(((ConstantExpression)result).Value, Is.EqualTo(0));
     }
 
     [Test]
@@ -235,7 +235,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _resolverMock.Verify();
 
       Assert.That(result, Is.TypeOf(typeof(ConstantExpression)));
-      Assert.That(((ConstantExpression) result).Value, Is.EqualTo(0));
+      Assert.That(((ConstantExpression)result).Value, Is.EqualTo(0));
     }
 
     [Test]
@@ -305,7 +305,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var fakeEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
 
       _resolverMock
-          .Setup(mock => mock.ResolveTableInfo((UnresolvedTableInfo) ((SqlTable) sqlStatement.SqlTables[0]).TableInfo, _uniqueIdentifierGenerator))
+          .Setup(mock => mock.ResolveTableInfo((UnresolvedTableInfo)((SqlTable)sqlStatement.SqlTables[0]).TableInfo, _uniqueIdentifierGenerator))
           .Returns(_fakeResolvedSimpleTableInfo)
           .Verifiable();
       _resolverMock
@@ -316,7 +316,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var newSqlStatment = _stage.ResolveSqlStatement(sqlStatement, _mappingResolutionContext);
 
       _resolverMock.Verify();
-      Assert.That(((SqlTable) newSqlStatment.SqlTables[0]).TableInfo, Is.SameAs(_fakeResolvedSimpleTableInfo));
+      Assert.That(((SqlTable)newSqlStatment.SqlTables[0]).TableInfo, Is.SameAs(_fakeResolvedSimpleTableInfo));
       Assert.That(newSqlStatment.SelectProjection, Is.SameAs(fakeEntityExpression));
     }
 
@@ -477,7 +477,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Verifiable();
       reconciliationContextMock
           .Setup(mock => mock.GetReconciledColumns(entityExpression))
-          .Returns(() => (SqlColumnExpression[]) columns.Clone())
+          .Returns(() => (SqlColumnExpression[])columns.Clone())
           .Verifiable();
 
       var result = _stage.ApplySetOperationReconciliationContext(entityExpression, reconciliationContextMock.Object);
@@ -494,8 +494,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var result = _stage.ApplyContext(Expression.Constant(false), SqlExpressionContext.PredicateRequired, _mappingResolutionContext);
 
       Assert.That(result, Is.AssignableTo(typeof(BinaryExpression)));
-      Assert.That(((ConstantExpression) ((BinaryExpression) result).Left).Value, Is.EqualTo(0));
-      Assert.That(((SqlLiteralExpression) ((BinaryExpression) result).Right).Value, Is.EqualTo(1));
+      Assert.That(((ConstantExpression)((BinaryExpression)result).Left).Value, Is.EqualTo(0));
+      Assert.That(((SqlLiteralExpression)((BinaryExpression)result).Right).Value, Is.EqualTo(1));
     }
 
     [Test]
@@ -525,9 +525,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var result = _stage.ApplyContext(tableInfo, SqlExpressionContext.ValueRequired, _mappingResolutionContext);
 
       Assert.That(result, Is.Not.SameAs(tableInfo));
-      Assert.That(((ResolvedSubStatementTableInfo) result).SqlStatement.SelectProjection, Is.TypeOf(typeof(SqlConvertedBooleanExpression)));
+      Assert.That(((ResolvedSubStatementTableInfo)result).SqlStatement.SelectProjection, Is.TypeOf(typeof(SqlConvertedBooleanExpression)));
       Assert.That(
-          ((ConstantExpression) ((SqlConvertedBooleanExpression) ((ResolvedSubStatementTableInfo) result).SqlStatement.SelectProjection).Expression).
+          ((ConstantExpression)((SqlConvertedBooleanExpression)((ResolvedSubStatementTableInfo)result).SqlStatement.SelectProjection).Expression).
               Value,
           Is.EqualTo(1));
     }
@@ -547,11 +547,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       Assert.That(result, Is.Not.SameAs(joinInfo));
       Assert.That(
-          ((ResolvedSubStatementTableInfo) ((ResolvedJoinInfo) result).ForeignTableInfo).SqlStatement.SelectProjection,
+          ((ResolvedSubStatementTableInfo)((ResolvedJoinInfo)result).ForeignTableInfo).SqlStatement.SelectProjection,
           Is.TypeOf(typeof(SqlConvertedBooleanExpression)));
       Assert.That(
-          ((ConstantExpression)
-           ((SqlConvertedBooleanExpression) ((ResolvedSubStatementTableInfo) ((ResolvedJoinInfo) result).ForeignTableInfo).SqlStatement.SelectProjection)
+          ((ConstantExpression)((SqlConvertedBooleanExpression)((ResolvedSubStatementTableInfo)((ResolvedJoinInfo)result).ForeignTableInfo).SqlStatement.SelectProjection)
                .Expression).Value,
           Is.EqualTo(1));
     }

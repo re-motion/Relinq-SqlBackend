@@ -357,14 +357,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Verifiable();
       _stageMock
           .Setup(mock => mock.ResolveSetOperationReconciliationContext(It.IsAny<Expression[]>()))
-          .Returns((ISetOperationReconciliationContext) null)
+          .Returns((ISetOperationReconciliationContext)null)
           .Verifiable();
 
       var resolvedSqlStatement = _visitor.ResolveSqlStatement(sqlStatement);
 
       _stageMock.Verify();
       Assert.That(resolvedSqlStatement.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
-      Assert.That(((StreamedSequenceInfo) resolvedSqlStatement.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(Cook))));
+      Assert.That(((StreamedSequenceInfo)resolvedSqlStatement.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(Cook))));
       Assert.That(resolvedSqlStatement.SelectProjection, Is.SameAs(fakeExpression));
       Assert.That(resolvedSqlStatement.WhereCondition, Is.SameAs(fakeWhereCondition));
       Assert.That(resolvedSqlStatement.TopExpression, Is.SameAs(fakeTopExpression));
@@ -417,7 +417,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Verifiable();
       _stageMock
           .Setup(mock => mock.ResolveTableInfo(sqlStatement.SqlTables[0].TableInfo, _mappingResolutionContext))
-          .Returns((IResolvedTableInfo) sqlStatement.SqlTables[0].TableInfo)
+          .Returns((IResolvedTableInfo)sqlStatement.SqlTables[0].TableInfo)
           .Verifiable();
       _stageMock
           .Setup(mock => mock.ResolveSqlStatement(setOperationCombinedStatement.SqlStatement, _mappingResolutionContext))
@@ -425,7 +425,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Verifiable();
       _stageMock
           .Setup(mock => mock.ResolveSetOperationReconciliationContext(It.IsAny<Expression[]>()))
-          .Returns((ISetOperationReconciliationContext) null)
+          .Returns((ISetOperationReconciliationContext)null)
           .Verifiable();
 
       var resolvedSqlStatement = _visitor.ResolveSqlStatement(sqlStatement);
@@ -466,7 +466,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Verifiable();
       _stageMock
           .Setup(mock => mock.ResolveTableInfo(sqlStatement.SqlTables[0].TableInfo, _mappingResolutionContext))
-          .Returns((IResolvedTableInfo) sqlStatement.SqlTables[0].TableInfo)
+          .Returns((IResolvedTableInfo)sqlStatement.SqlTables[0].TableInfo)
           .Verifiable();
       _stageMock
           .Setup(mock => mock.ResolveSqlStatement(setOperationCombinedStatement1.SqlStatement, _mappingResolutionContext))

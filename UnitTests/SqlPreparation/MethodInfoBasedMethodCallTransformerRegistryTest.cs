@@ -200,7 +200,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
     private void AssertAllMethodsRegistered (MethodInfoBasedMethodCallTransformerRegistry registry, Type type)
     {
-      var methodInfos = (MethodInfo[]) type.GetField("SupportedMethods").GetValue(null);
+      var methodInfos = (MethodInfo[])type.GetField("SupportedMethods").GetValue(null);
       Assert.That(methodInfos.Length, Is.GreaterThan(0));
 
       foreach (var methodInfo in methodInfos)

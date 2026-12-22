@@ -110,7 +110,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
     {
       ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var preparedMemberExpression = (MemberExpression) TranslateExpression(expression, Context, Stage, MethodCallTransformerProvider);
+      var preparedMemberExpression = (MemberExpression)TranslateExpression(expression, Context, Stage, MethodCallTransformerProvider);
 
       var joinInfo = new UnresolvedCollectionJoinInfo(preparedMemberExpression.Expression, preparedMemberExpression.Member);
       var joinedTable = new SqlJoinedTable(joinInfo, JoinSemantics.Inner);

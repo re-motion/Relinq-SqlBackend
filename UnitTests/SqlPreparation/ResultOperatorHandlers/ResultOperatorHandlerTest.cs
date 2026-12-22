@@ -81,7 +81,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
                   Func<ITableInfo, SqlTable> _,
                   OrderingExtractionPolicy orderingExtractionPolicy) =>
               {
-                var sqlStatement = ((SqlSubStatementExpression) fromExpression).SqlStatement;
+                var sqlStatement = ((SqlSubStatementExpression)fromExpression).SqlStatement;
                 SqlExpressionTreeComparer.CheckAreEqualTrees(
                     new NamedExpression(null, originalStatement.SelectProjection),
                     sqlStatement.SelectProjection);
@@ -99,7 +99,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       Assert.That(_statementBuilder.SqlTables[0], Is.SameAs(fakeFromExpressionInfo.SqlTable));
       Assert.That(_statementBuilder.SelectProjection, Is.SameAs(fakeFromExpressionInfo.ItemSelector));
 
-      var mappedItemExpression = _context.GetExpressionMapping(((StreamedSequenceInfo) originalStatement.DataInfo).ItemExpression);
+      var mappedItemExpression = _context.GetExpressionMapping(((StreamedSequenceInfo)originalStatement.DataInfo).ItemExpression);
       Assert.That(mappedItemExpression, Is.Not.Null);
       Assert.That(mappedItemExpression, Is.SameAs(fakeFromExpressionInfo.ItemSelector));
     }
@@ -155,7 +155,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       Assert.That(_statementBuilder.TopExpression, Is.Null);
 
       var sqlTable = _statementBuilder.SqlTables[0];
-      Assert.That(((ResolvedSubStatementTableInfo) sqlTable.TableInfo).SqlStatement, Is.EqualTo(originalStatement));
+      Assert.That(((ResolvedSubStatementTableInfo)sqlTable.TableInfo).SqlStatement, Is.EqualTo(originalStatement));
       Assert.That(sqlTable.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
     }
 
@@ -203,7 +203,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       Assert.That(_statementBuilder.GroupByExpression, Is.Null);
 
       var sqlTable = _statementBuilder.SqlTables[0];
-      Assert.That(((ResolvedSubStatementTableInfo) sqlTable.TableInfo).SqlStatement, Is.EqualTo(originalStatement));
+      Assert.That(((ResolvedSubStatementTableInfo)sqlTable.TableInfo).SqlStatement, Is.EqualTo(originalStatement));
       Assert.That(sqlTable.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
     }
 
@@ -231,7 +231,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       Assert.That(_statementBuilder.IsDistinctQuery, Is.False);
 
       var sqlTable = _statementBuilder.SqlTables[0];
-      Assert.That(((ResolvedSubStatementTableInfo) sqlTable.TableInfo).SqlStatement, Is.EqualTo(originalStatement));
+      Assert.That(((ResolvedSubStatementTableInfo)sqlTable.TableInfo).SqlStatement, Is.EqualTo(originalStatement));
       Assert.That(sqlTable.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
     }
 
@@ -271,7 +271,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       Assert.That(_statementBuilder.SetOperationCombinedStatements, Is.Empty);
 
       var sqlTable = _statementBuilder.SqlTables[0];
-      Assert.That(((ResolvedSubStatementTableInfo) sqlTable.TableInfo).SqlStatement, Is.EqualTo(originalStatement));
+      Assert.That(((ResolvedSubStatementTableInfo)sqlTable.TableInfo).SqlStatement, Is.EqualTo(originalStatement));
       Assert.That(sqlTable.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
     }
 

@@ -394,11 +394,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests
     public Expression ResolveConstantExpression (ConstantExpression constantExpression)
     {
       if (constantExpression.Value is Cook)
-        return new SqlEntityConstantExpression(typeof(Cook), constantExpression.Value, Expression.Constant(((Cook) constantExpression.Value).ID, typeof(int)));
+        return new SqlEntityConstantExpression(typeof(Cook), constantExpression.Value, Expression.Constant(((Cook)constantExpression.Value).ID, typeof(int)));
       else if (constantExpression.Value is Company)
-        return new SqlEntityConstantExpression(typeof(Company), constantExpression.Value, Expression.Constant(((Company) constantExpression.Value).ID, typeof(int)));
+        return new SqlEntityConstantExpression(typeof(Company), constantExpression.Value, Expression.Constant(((Company)constantExpression.Value).ID, typeof(int)));
       else if (constantExpression.Value is Knife)
-        return new SqlEntityConstantExpression(typeof(Knife), constantExpression.Value, Expression.Constant(((Knife) constantExpression.Value).ID, typeof(MetaID)));
+        return new SqlEntityConstantExpression(typeof(Knife), constantExpression.Value, Expression.Constant(((Knife)constantExpression.Value).ID, typeof(MetaID)));
       else
         return constantExpression;
     }
@@ -425,12 +425,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests
               new UnresolvedJoinInfo(entityRefMemberExpression.OriginatingEntity, entityRefMemberExpression.MemberInfo, JoinCardinality.One),
               new UniqueIdentifierGenerator());
 
-      var rightKey = ((BinaryExpression) joinInfo.JoinCondition).Right;
+      var rightKey = ((BinaryExpression)joinInfo.JoinCondition).Right;
       while (rightKey.NodeType == ExpressionType.Convert)
-        rightKey = ((UnaryExpression) rightKey).Operand;
+        rightKey = ((UnaryExpression)rightKey).Operand;
 
-      if (((SqlColumnExpression) rightKey).IsPrimaryKey)
-        return ((BinaryExpression) joinInfo.JoinCondition).Left;
+      if (((SqlColumnExpression)rightKey).IsPrimaryKey)
+        return ((BinaryExpression)joinInfo.JoinCondition).Left;
 
       return null;
     }

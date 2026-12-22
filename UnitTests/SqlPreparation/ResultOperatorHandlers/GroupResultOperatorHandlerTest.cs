@@ -180,7 +180,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       Assert.That(_sqlStatementBuilder.SqlTables[1], Is.TypeOf(typeof(SqlTable)));
       Assert.That(_sqlStatementBuilder.SqlTables[1].TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
-      var groupKeyTableTableInfo = (ResolvedSubStatementTableInfo) _sqlStatementBuilder.SqlTables[1].TableInfo;
+      var groupKeyTableTableInfo = (ResolvedSubStatementTableInfo)_sqlStatementBuilder.SqlTables[1].TableInfo;
       var expectedStatement = new SqlStatementBuilder(sqlStatement)
         { DataInfo = new StreamedSequenceInfo(typeof(IEnumerable<int>), sqlStatement.SelectProjection) }
         .GetSqlStatement();
@@ -218,7 +218,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       Assert.That(_sqlStatementBuilder.SqlTables[1], Is.TypeOf(typeof(SqlTable)));
       Assert.That(_sqlStatementBuilder.SqlTables[1].TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
-      var groupKeyTableTableInfo = (ResolvedSubStatementTableInfo) _sqlStatementBuilder.SqlTables[1].TableInfo;
+      var groupKeyTableTableInfo = (ResolvedSubStatementTableInfo)_sqlStatementBuilder.SqlTables[1].TableInfo;
       var expectedSelectExpression = new NamedExpression(null, preparedConstantKeySelector);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedSelectExpression, groupKeyTableTableInfo.SqlStatement.SelectProjection);
 

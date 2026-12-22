@@ -84,7 +84,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       _resolverMock
           .Setup(mock => mock.TryResolveOptimizedMemberExpression(entityRefMemberExpression, memberInfo))
-          .Returns((Expression) null);
+          .Returns((Expression)null);
 
       var fakeEntityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       _stageMock
@@ -269,7 +269,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       var result = MemberAccessResolver.ResolveMemberAccess(expression, memberInfo, _resolverMock.Object, _stageMock.Object, _mappingResolutionContext);
 
-      Assert.That(result, Is.SameAs(((NamedExpression) expression.KeyExpression).Expression));
+      Assert.That(result, Is.SameAs(((NamedExpression)expression.KeyExpression).Expression));
     }
 
     [Test]
@@ -288,7 +288,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           _stageMock.Object,
           _mappingResolutionContext);
 
-      Assert.That(result, Is.SameAs(((NamedExpression) newExpression.Arguments[1]).Expression));
+      Assert.That(result, Is.SameAs(((NamedExpression)newExpression.Arguments[1]).Expression));
     }
 
     [Test]
@@ -307,7 +307,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           _stageMock.Object,
           _mappingResolutionContext);
 
-      Assert.That(result, Is.SameAs(((NamedExpression) newExpression.Arguments[0]).Expression));
+      Assert.That(result, Is.SameAs(((NamedExpression)newExpression.Arguments[0]).Expression));
     }
 
     [Test]

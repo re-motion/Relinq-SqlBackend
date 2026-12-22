@@ -222,7 +222,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
         .Returns(_elseValue)
         .Verifiable();
 
-      var result = (SqlCaseExpression) ExtensionExpressionTestHelper.CallVisitChildren(_caseExpressionWithElse, visitorMock.Object);
+      var result = (SqlCaseExpression)ExtensionExpressionTestHelper.CallVisitChildren(_caseExpressionWithElse, visitorMock.Object);
 
       visitorMock.Verify();
       Assert.That(result, Is.Not.SameAs(_caseExpressionWithElse));
@@ -262,7 +262,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
         .Returns(_elseValue)
         .Verifiable();
 
-      var result = (SqlCaseExpression) ExtensionExpressionTestHelper.CallVisitChildren(_caseExpressionWithElse, visitorMock.Object);
+      var result = (SqlCaseExpression)ExtensionExpressionTestHelper.CallVisitChildren(_caseExpressionWithElse, visitorMock.Object);
 
       visitorMock.Verify();
       Assert.That(result, Is.Not.SameAs(_caseExpressionWithElse));
@@ -302,7 +302,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
         .Returns(newElseValue)
         .Verifiable();
 
-      var result = (SqlCaseExpression) ExtensionExpressionTestHelper.CallVisitChildren(_caseExpressionWithElse, visitorMock.Object);
+      var result = (SqlCaseExpression)ExtensionExpressionTestHelper.CallVisitChildren(_caseExpressionWithElse, visitorMock.Object);
 
       visitorMock.Verify();
       Assert.That(result, Is.Not.SameAs(_caseExpressionWithElse));

@@ -166,7 +166,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         // way in predicate contexts.)
         if (_currentContext == SqlExpressionContext.PredicateRequired
             && expression.Right is ConstantExpression
-            && Equals(((ConstantExpression) expression.Right).Value, false))
+            && Equals(((ConstantExpression)expression.Right).Value, false))
         {
           return Visit(Expression.Convert(expression.Left, expression.Type));
         }
@@ -179,7 +179,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         Assertion.DebugAssert(childContext == SqlExpressionContext.SingleValueRequired);
         Assertion.DebugAssert(left is SqlConvertedBooleanExpression);
         Assertion.DebugAssert(right is SqlConvertedBooleanExpression);
-        var newCoalesceExpression = Expression.Coalesce(((SqlConvertedBooleanExpression) left).Expression, ((SqlConvertedBooleanExpression) right).Expression);
+        var newCoalesceExpression = Expression.Coalesce(((SqlConvertedBooleanExpression)left).Expression, ((SqlConvertedBooleanExpression)right).Expression);
         return new SqlConvertedBooleanExpression(newCoalesceExpression);
       }
 
@@ -303,7 +303,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       var newInnerExpression = Visit(expression.Expression);
       if (newInnerExpression is SqlConvertedBooleanExpression)
       {
-        var convertedBooleanExpression = (SqlConvertedBooleanExpression) newInnerExpression;
+        var convertedBooleanExpression = (SqlConvertedBooleanExpression)newInnerExpression;
         var innerNamedExpression = new NamedExpression(expression.Name, convertedBooleanExpression.Expression);
         return Visit(new SqlConvertedBooleanExpression(innerNamedExpression));
       }

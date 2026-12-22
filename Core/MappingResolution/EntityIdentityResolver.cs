@@ -173,7 +173,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     private Expression StripConversions (Expression expression)
     {
       while (expression.NodeType == ExpressionType.Convert || expression.NodeType == ExpressionType.ConvertChecked)
-        expression = ((UnaryExpression) expression).Operand;
+        expression = ((UnaryExpression)expression).Operand;
       return expression;
     }
   }

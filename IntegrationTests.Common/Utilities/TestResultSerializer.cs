@@ -117,9 +117,9 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
       else if (value is DateTime dateTime && dateTime.ToLongTimeString() == "00:00:00")
         SerializeDateTimeWithNoTime(dateTime);
       else if (value is string)
-        SerializeString((string) value);
+        SerializeString((string)value);
       else if (value is IEnumerable)
-        SerializeEnumerable((IEnumerable) value);
+        SerializeEnumerable((IEnumerable)value);
       else if (value is ValueType)
         _textWriter.WriteLine(value);
       else
@@ -178,10 +178,10 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
       switch (memberInfo.MemberType)
       {
         case MemberTypes.Property:
-          value = ((PropertyInfo) memberInfo).GetValue(instance, null);
+          value = ((PropertyInfo)memberInfo).GetValue(instance, null);
           return true;
         case MemberTypes.Field:
-          value = ((FieldInfo) memberInfo).GetValue(instance);
+          value = ((FieldInfo)memberInfo).GetValue(instance);
           return true;
         default:
           value = null;

@@ -31,12 +31,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void NullableBool_CastToBool ()
     {
       CheckQuery(
-          from k in Kitchens where (bool) k.PassedLastInspection select k.ID,
+          from k in Kitchens where (bool)k.PassedLastInspection select k.ID,
           "SELECT [t0].[ID] AS [value] FROM [KitchenTable] AS [t0] WHERE ([t0].[PassedLastInspection] = 1)");
 
       CheckQuery(
 // ReSharper disable RedundantBoolCompare
-          from k in Kitchens where k.PassedLastInspection != null && ((bool) k.PassedLastInspection) == true select k.ID,
+          from k in Kitchens where k.PassedLastInspection != null && ((bool)k.PassedLastInspection) == true select k.ID,
 // ReSharper restore RedundantBoolCompare
           "SELECT [t0].[ID] AS [value] FROM [KitchenTable] AS [t0] WHERE (([t0].[PassedLastInspection] IS NOT NULL) AND ([t0].[PassedLastInspection] = @1))",
           new CommandParameter("@1", 1));
@@ -46,7 +46,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void Bool_CastToNullableBool ()
     {
       CheckQuery(
-          from k in Kitchens where ((bool?) (k.Name != null)) == true select k.ID,
+          from k in Kitchens where ((bool?)(k.Name != null)) == true select k.ID,
           "SELECT [t0].[ID] AS [value] FROM [KitchenTable] AS [t0] WHERE (CASE WHEN ([t0].[Name] IS NOT NULL) THEN 1 ELSE 0 END = @1)",
           new CommandParameter("@1", 1));
     }
@@ -145,12 +145,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void NullableBool_InWhereClause ()
     {
       CheckQuery(
-         from k in Kitchens where (bool) k.PassedLastInspection select k.ID,
+         from k in Kitchens where (bool)k.PassedLastInspection select k.ID,
          "SELECT [t0].[ID] AS [value] FROM [KitchenTable] AS [t0] WHERE ([t0].[PassedLastInspection] = 1)");
 
       bool? nullableValue = true;
       CheckQuery(
-         from k in Kitchens where (bool) nullableValue select k.ID,
+         from k in Kitchens where (bool)nullableValue select k.ID,
          "SELECT [t0].[ID] AS [value] FROM [KitchenTable] AS [t0] WHERE (@1 = 1)",
          new CommandParameter("@1", 1));
 

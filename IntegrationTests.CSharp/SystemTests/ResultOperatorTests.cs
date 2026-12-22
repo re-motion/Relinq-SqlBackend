@@ -132,7 +132,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       var query =
           (from c in DB.Contacts
             orderby c.ContactID
-            select (IContact) c).First();
+            select (IContact)c).First();
 
       TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
@@ -598,7 +598,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     [Test]
     public void Max_WithNullableInt ()
     {
-      var query = DB.Employees.Max(o => (int?) o.ReportsTo);
+      var query = DB.Employees.Max(o => (int?)o.ReportsTo);
 
       TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
@@ -651,7 +651,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       var query =
           (from o in DB.Orders
             where o.OrderID <= 10255
-            select o).Average(o => (float) o.OrderID);
+            select o).Average(o => (float)o.OrderID);
 
       TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
@@ -715,7 +715,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       var query =
           (from o in DB.Orders
             where o.OrderID == -1
-            select o).Sum(o => (int?) o.OrderID);
+            select o).Sum(o => (int?)o.OrderID);
 
       TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }

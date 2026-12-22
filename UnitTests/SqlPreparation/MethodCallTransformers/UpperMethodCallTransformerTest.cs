@@ -44,8 +44,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
 
       Assert.That(result, Is.InstanceOf(typeof(SqlFunctionExpression)));
       Assert.That(result.Type, Is.EqualTo(typeof(string)));
-      Assert.That(((SqlFunctionExpression) result).SqlFunctioName, Is.EqualTo("UPPER"));
-      Assert.That(((SqlFunctionExpression) result).Args[0], Is.EqualTo(objectExpression));
+      Assert.That(((SqlFunctionExpression)result).SqlFunctioName, Is.EqualTo("UPPER"));
+      Assert.That(((SqlFunctionExpression)result).Args[0], Is.EqualTo(objectExpression));
     }
   }
 }

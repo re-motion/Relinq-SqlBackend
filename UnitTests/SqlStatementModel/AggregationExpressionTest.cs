@@ -74,8 +74,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
 
       visitorMock.Verify();
       Assert.That(result, Is.Not.SameAs(_aggregationEpression));
-      Assert.That(((AggregationExpression) result).Expression, Is.SameAs(newExpression));
-      Assert.That(((AggregationExpression) result).AggregationModifier, Is.EqualTo(AggregationModifier.Max));
+      Assert.That(((AggregationExpression)result).Expression, Is.SameAs(newExpression));
+      Assert.That(((AggregationExpression)result).AggregationModifier, Is.EqualTo(AggregationModifier.Max));
     }
 
     [Test]

@@ -75,7 +75,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var querySourceReferenceExpression = new QuerySourceReferenceExpression(_source);
       _context.AddExpressionMapping(querySourceReferenceExpression, new SqlTableReferenceExpression(_sqlTable));
       Assert.That(
-          ((SqlTableReferenceExpression) _context.GetExpressionMapping(querySourceReferenceExpression)).SqlTable,
+          ((SqlTableReferenceExpression)_context.GetExpressionMapping(querySourceReferenceExpression)).SqlTable,
           Is.SameAs(_sqlTable));
     }
 

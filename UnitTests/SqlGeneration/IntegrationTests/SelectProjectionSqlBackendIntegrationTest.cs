@@ -41,7 +41,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           "SELECT [t0].[ID],[t0].[FirstName],[t0].[Name],[t0].[IsStarredCook],[t0].[IsFullTimeCook],[t0].[SubstitutedID],[t0].[KitchenID],"
           + "[t0].[KnifeID],[t0].[KnifeClassID],[t0].[CookRating] "
           + "FROM [CookTable] AS [t0]",
-          row => (object) row.GetEntity<Cook>(
+          row => (object)row.GetEntity<Cook>(
               new ColumnID("ID", 0),
               new ColumnID("FirstName", 1),
               new ColumnID("Name", 2),
@@ -69,7 +69,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from k in Kitchens select "hugo",
           "SELECT @1 AS [value] FROM [KitchenTable] AS [t0]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)),
           new CommandParameter("@1", "hugo"));
     }
 
@@ -88,7 +88,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           Kitchens.Select<Kitchen, bool?>(k => null),
           "SELECT CONVERT(BIT, NULL) AS [value] FROM [KitchenTable] AS [t0]",
-          row => (object) row.GetValue<bool?>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<bool?>(new ColumnID("value", 0)));
     }
 
     [Test]
@@ -97,7 +97,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from k in Kitchens select true,
           "SELECT CONVERT(BIT, @1) AS [value] FROM [KitchenTable] AS [t0]",
-          row => (object) row.GetValue<bool>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<bool>(new ColumnID("value", 0)),
           new CommandParameter("@1", 1));
     }
 
@@ -107,7 +107,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from k in Kitchens select false,
           "SELECT CONVERT(BIT, @1) AS [value] FROM [KitchenTable] AS [t0]",
-          row => (object) row.GetValue<bool>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<bool>(new ColumnID("value", 0)),
           new CommandParameter("@1", 0));
     }
 
@@ -117,12 +117,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select c.IsStarredCook,
           "SELECT [t0].[IsStarredCook] AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<bool>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<bool>(new ColumnID("value", 0)));
 
       CheckQuery(
           from c in Cooks select c.FirstName != null,
           "SELECT CONVERT(BIT, CASE WHEN ([t0].[FirstName] IS NOT NULL) THEN 1 ELSE 0 END) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<bool>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<bool>(new ColumnID("value", 0)));
     }
 
     [Test]
@@ -132,18 +132,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select c.IsStarredCook,
           "SELECT [t0].[IsStarredCook] AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<bool>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<bool>(new ColumnID("value", 0)));
 
       CheckQuery(
           from c in Cooks select true,
           "SELECT @1 AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<bool>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<bool>(new ColumnID("value", 0)),
           new CommandParameter("@1", 1));
 
       CheckQuery(
           from c in Cooks select c.FirstName != null,
           "SELECT CASE WHEN ([t0].[FirstName] IS NOT NULL) THEN 1 ELSE 0 END AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<int>(new ColumnID("value", 0)));
     }
 
     [Test]
@@ -164,7 +164,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select new { A = c.Name, B = c.ID },
             "SELECT [t0].[Name] AS [A],[t0].[ID] AS [B] FROM [CookTable] AS [t0]",
-            row => (object) new { A = row.GetValue<string>(new ColumnID("A", 0)), B = row.GetValue<int>(new ColumnID("B", 1)) });
+            row => (object)new { A = row.GetValue<string>(new ColumnID("A", 0)), B = row.GetValue<int>(new ColumnID("B", 1)) });
 
     }
 
@@ -176,7 +176,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
             "SELECT [q0].[A] AS [value] FROM ("
             + "SELECT DISTINCT [t1].[Name] AS [A],[t1].[ID] AS [B] FROM [CookTable] AS [t1]) AS [q0] "
             + "WHERE ([q0].[B] <> @1)",
-            row => (object) row.GetValue<string>(new ColumnID("value", 0)),
+            row => (object)row.GetValue<string>(new ColumnID("value", 0)),
             new CommandParameter("@1", 0)
           );
     }
@@ -189,7 +189,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
             "SELECT [q0].[Item1] AS [value] FROM ("
             + "SELECT DISTINCT [t1].[Name] AS [Item1],[t1].[ID] AS [Item2] FROM [CookTable] AS [t1]) AS [q0] "
             + "WHERE ([q0].[Item2] <> @1)",
-            row => (object) row.GetValue<string>(new ColumnID("value", 0)),
+            row => (object)row.GetValue<string>(new ColumnID("value", 0)),
             new CommandParameter("@1", 0)
           );
       CheckQuery(
@@ -197,7 +197,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
             "SELECT [q0].[Key] AS [value] FROM ("
             + "SELECT DISTINCT [t1].[Name] AS [Key],[t1].[ID] AS [Value] FROM [CookTable] AS [t1]) AS [q0] "
             + "WHERE ([q0].[Value] <> @1)",
-            row => (object) row.GetValue<string>(new ColumnID("value", 0)),
+            row => (object)row.GetValue<string>(new ColumnID("value", 0)),
             new CommandParameter("@1", 0)
           );
     }
@@ -217,7 +217,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
             + "[t1].[KnifeID] AS [A_KnifeID],[t1].[KnifeClassID] AS [A_KnifeClassID],[t1].[CookRating] AS [A_CookRating],"
             + "[t1].[ID] AS [B] "
             + "FROM [CookTable] AS [t1]) AS [q0] WHERE ([q0].[B] <> @1)",
-          row => (object) row.GetEntity<Cook>(GetColumnIDsForCook("")),
+          row => (object)row.GetEntity<Cook>(GetColumnIDsForCook("")),
           new CommandParameter("@1", 0)
           );
     }
@@ -245,7 +245,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           "SELECT [q0].[B] AS [value] FROM [KitchenTable] AS [t1] CROSS APPLY "+
           "(SELECT @1 AS [A],[t2].[Name] AS [B],[t2].[Name] AS [C_D] FROM [CookTable] AS [t2]) AS [q0] "+
           "WHERE ([q0].[C_D] IS NOT NULL)",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)),
           new CommandParameter("@1", 10));
     }
 
@@ -262,7 +262,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           + "[t1].[ID] AS [B] "
           + "FROM [CookTable] AS [t1]) AS [q0] "
           + "LEFT OUTER JOIN [CookTable] AS [t2] ON ([q0].[A_ID] = [t2].[SubstitutedID])",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)));
     }
 
     [Test]
@@ -286,7 +286,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           + "[t2].[KnifeID] AS [A_KnifeID],[t2].[KnifeClassID] AS [A_KnifeClassID],[t2].[CookRating] AS [A_CookRating],"
           + "[t2].[ID] AS [B] "
           + "FROM [CookTable] AS [t2]) AS [q0]) AS [q1]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)));
     }
 
     [Test]
@@ -309,7 +309,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           + "[t2].[KnifeID] AS [A_KnifeID],[t2].[KnifeClassID] AS [A_KnifeClassID],[t2].[CookRating] AS [A_CookRating],"
           + "[t2].[ID] AS [B] "
           + "FROM [CookTable] AS [t2]) AS [q0]) AS [q1]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)));
     }
 
     [Test]
@@ -319,13 +319,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           from x in (from y in (from c in Cooks select new { A = c.FirstName, B = c.ID }).Distinct() select y).Distinct() select x.A,
           "SELECT [q1].[A] AS [value] FROM (SELECT DISTINCT [q0].[A] AS [A],[q0].[B] AS [B] "+
           "FROM (SELECT DISTINCT [t2].[FirstName] AS [A],[t2].[ID] AS [B] FROM [CookTable] AS [t2]) AS [q0]) AS [q1]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)));
 
       CheckQuery(
           from x in (from y in (from c in Cooks select new { A = c.FirstName, B = c.ID }).Distinct() select y).Distinct() select x,
           "SELECT [q1].[A] AS [A],[q1].[B] AS [B] FROM (SELECT DISTINCT [q0].[A] AS [A],[q0].[B] AS [B] " +
           "FROM (SELECT DISTINCT [t2].[FirstName] AS [A],[t2].[ID] AS [B] FROM [CookTable] AS [t2]) AS [q0]) AS [q1]",
-          row => (object) new { A = row.GetValue<string>(new ColumnID("A", 0)), B = row.GetValue<int>(new ColumnID("B", 1)) });
+          row => (object)new { A = row.GetValue<string>(new ColumnID("A", 0)), B = row.GetValue<int>(new ColumnID("B", 1)) });
 
       CheckQuery(
           from x in (from y in (from c in Cooks select new { A = c }).Distinct() select y).Distinct() select x,
@@ -342,7 +342,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           + "[t2].[SubstitutedID] AS [A_SubstitutedID],[t2].[KitchenID] AS [A_KitchenID],"
           + "[t2].[KnifeID] AS [A_KnifeID],[t2].[KnifeClassID] AS [A_KnifeClassID],[t2].[CookRating] AS [A_CookRating] "
           + "FROM [CookTable] AS [t2]) AS [q0]) AS [q1]",
-          row => (object) new
+          row => (object)new
                           {
                               A = row.GetEntity<Cook>(
                                   new ColumnID("A_ID", 0),
@@ -361,7 +361,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           from x in (from y in (from c in Cooks select new { A = c.ID }).Distinct() select new { B = y }).Distinct() select x,
           "SELECT [q1].[B_A] AS [B_A] FROM (SELECT DISTINCT [q0].[A] AS [B_A] FROM (SELECT DISTINCT [t2].[ID] AS [A] " +
           "FROM [CookTable] AS [t2]) AS [q0]) AS [q1]",
-          row => (object) new { B = new { A = row.GetValue<int>(new ColumnID("B_A", 0)) } });
+          row => (object)new { B = new { A = row.GetValue<int>(new ColumnID("B_A", 0)) } });
     }
 
     [Test]
@@ -369,7 +369,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     {
       CheckQuery(from k in Kitchens select new TypeForNewExpression(k.ID, k.RoomNumber),
         "SELECT [t0].[ID] AS [m0],[t0].[RoomNumber] AS [m1] FROM [KitchenTable] AS [t0]",
-        row => (object) new TypeForNewExpression(row.GetValue<int>(new ColumnID("m0", 0)), row.GetValue<int>(new ColumnID("m1", 1))));
+        row => (object)new TypeForNewExpression(row.GetValue<int>(new ColumnID("m0", 0)), row.GetValue<int>(new ColumnID("m1", 1))));
     }
 
     [Test]
@@ -411,12 +411,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select new { c.IsStarredCook },
           "SELECT [t0].[IsStarredCook] AS [IsStarredCook] FROM [CookTable] AS [t0]",
-          row => (object) new { IsStarredCook = row.GetValue<bool>(new ColumnID("IsStarredCook", 0)) });
+          row => (object)new { IsStarredCook = row.GetValue<bool>(new ColumnID("IsStarredCook", 0)) });
 
       CheckQuery(
           from c in Cooks select new { c.IsStarredCook, True = true },
           "SELECT [t0].[IsStarredCook] AS [IsStarredCook],CONVERT(BIT, @1) AS [True] FROM [CookTable] AS [t0]",
-          row => (object) new
+          row => (object)new
           {
             IsStarredCook = row.GetValue<bool>(new ColumnID("IsStarredCook", 0)),
             True = row.GetValue<bool>(new ColumnID("True", 1))
@@ -428,7 +428,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           "SELECT [t0].[IsStarredCook] AS [IsStarredCook],"
           + "CONVERT(BIT, @1) AS [True],"
           + "CONVERT(BIT, CASE WHEN ([t0].[FirstName] IS NOT NULL) THEN 1 ELSE 0 END) AS [HasFirstName] FROM [CookTable] AS [t0]",
-          row => (object) new
+          row => (object)new
           {
               IsStarredCook = row.GetValue<bool>(new ColumnID("IsStarredCook", 0)),
               True = row.GetValue<bool>(new ColumnID("True", 1)),
@@ -441,14 +441,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void NestedSelectProjection_WithCastInsideNamedExpression ()
     {
       CheckQuery(
-          from c in Cooks select new { Name = c.Name, ConvertedID = (double) c.ID },
+          from c in Cooks select new { Name = c.Name, ConvertedID = (double)c.ID },
           "SELECT [t0].[Name] AS [Name],[t0].[ID] AS [ConvertedID] FROM [CookTable] AS [t0]",
-          row => (object) new { Name = row.GetValue<string>(new ColumnID("Name", 0)), ConvertedID = (double) row.GetValue<int>(new ColumnID("ConvertedID", 1)) });
+          row => (object)new { Name = row.GetValue<string>(new ColumnID("Name", 0)), ConvertedID = (double)row.GetValue<int>(new ColumnID("ConvertedID", 1)) });
 
       CheckQuery(
-        from c in Cooks select new { Name = c.Name, History = (double) c.ID < 100 ? "Long-time cook" : "New cook" },
+        from c in Cooks select new { Name = c.Name, History = (double)c.ID < 100 ? "Long-time cook" : "New cook" },
           "SELECT [t0].[Name] AS [Name],CASE WHEN ([t0].[ID] < @1) THEN @2 ELSE @3 END AS [History] FROM [CookTable] AS [t0]",
-          row => (object) new { Name = row.GetValue<string>(new ColumnID("Name", 0)), History = row.GetValue<string>(new ColumnID("History", 1)) },
+          row => (object)new { Name = row.GetValue<string>(new ColumnID("Name", 0)), History = row.GetValue<string>(new ColumnID("History", 1)) },
         new CommandParameter("@1", 100.0),
         new CommandParameter("@2", "Long-time cook"),
         new CommandParameter("@3", "New cook"));
@@ -463,33 +463,33 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           + "[t0].[IsFullTimeCook] AS [Arg0_IsFullTimeCook],[t0].[SubstitutedID] AS [Arg0_SubstitutedID],[t0].[KitchenID] AS [Arg0_KitchenID],"
           + "[t0].[KnifeID] AS [Arg0_KnifeID],[t0].[KnifeClassID] AS [Arg0_KnifeClassID],[t0].[CookRating] AS [Arg0_CookRating] "
           + "FROM [CookTable] AS [t0]",
-          row => (object) CustomStaticMethodWithEntity(row.GetEntity<Cook>(GetColumnIDsForCook("Arg0_"))));
+          row => (object)CustomStaticMethodWithEntity(row.GetEntity<Cook>(GetColumnIDsForCook("Arg0_"))));
       CheckQuery(
           from c in Cooks select CustomStaticMethodWithValue(c.ID),
           "SELECT [t0].[ID] AS [Arg0] FROM [CookTable] AS [t0]",
-          row => (object) CustomStaticMethodWithValue(row.GetValue<int>(new ColumnID("Arg0", 0))));
+          row => (object)CustomStaticMethodWithValue(row.GetValue<int>(new ColumnID("Arg0", 0))));
       CheckQuery(
           from c in Cooks select CustomStaticMethodWithBoolResult(c.ID),
           "SELECT [t0].[ID] AS [Arg0] FROM [CookTable] AS [t0]",
-          row => (object) CustomStaticMethodWithBoolResult(row.GetValue<int>(new ColumnID("Arg0", 0))));
+          row => (object)CustomStaticMethodWithBoolResult(row.GetValue<int>(new ColumnID("Arg0", 0))));
       CheckQuery(
           from c in Cooks select CustomStaticMethodWithBoolParameter(c.IsFullTimeCook),
           "SELECT [t0].[IsFullTimeCook] AS [Arg0] FROM [CookTable] AS [t0]",
           row =>
-          (object) CustomStaticMethodWithBoolParameter(row.GetValue<bool>(new ColumnID("Arg0", 0))));
+          (object)CustomStaticMethodWithBoolParameter(row.GetValue<bool>(new ColumnID("Arg0", 0))));
       CheckQuery(
           from c in Cooks select c.ID.GetTypeCode(),
           "SELECT [t0].[ID] AS [Object] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("Object", 0)).GetTypeCode());
+          row => (object)row.GetValue<int>(new ColumnID("Object", 0)).GetTypeCode());
       CheckQuery(
           from c in Cooks select CustomInstanceMethodWithValue(c.ID),
           "SELECT NULL AS [Object],[t0].[ID] AS [Arg0] FROM [CookTable] AS [t0]",
-          row => (object) CustomInstanceMethodWithValue(row.GetValue<int>(new ColumnID("Arg0", 1))));
+          row => (object)CustomInstanceMethodWithValue(row.GetValue<int>(new ColumnID("Arg0", 1))));
       var o = new object();
       CheckQuery(
           from c in Cooks select CustomStaticMethodWithValues(c.ID, o, c.FirstName),
           "SELECT [t0].[ID] AS [Arg0],NULL AS [Arg1],[t0].[FirstName] AS [Arg2] FROM [CookTable] AS [t0]",
-          row => (object) CustomStaticMethodWithValues(row.GetValue<int>(new ColumnID("Arg0", 0)), o, row.GetValue<string>(new ColumnID("Arg2", 2))));
+          row => (object)CustomStaticMethodWithValues(row.GetValue<int>(new ColumnID("Arg0", 0)), o, row.GetValue<string>(new ColumnID("Arg2", 2))));
     }
 
     [Test]
@@ -499,13 +499,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           from c in Cooks select CustomStaticMethodWithoutArguments(),
           "SELECT @1 AS [value] "
           + "FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)),
           new CommandParameter("@1", "precalculated value!"));
 
       CheckQuery(
           from c in Cooks select CustomStaticThrowingMethodWithoutArguments(),
           "SELECT NULL FROM [CookTable] AS [t0]",
-          row => (object) CustomStaticThrowingMethodWithoutArguments(),
+          row => (object)CustomStaticThrowingMethodWithoutArguments(),
           false);
     }
 
@@ -515,18 +515,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select CustomStaticMethodWithValues(42, null, "test"),
           "SELECT @1 AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)),
           new CommandParameter("@1", "precalculated value!"));
 
       CheckQuery(
           from c in Cooks select CustomStaticMethodWithValues(42, null, c.FirstName),
           "SELECT NULL AS [Arg0],NULL AS [Arg1],[t0].[FirstName] AS [Arg2] FROM [CookTable] AS [t0]",
-          row => (object) CustomStaticMethodWithValues(42, null, row.GetValue<string>(new ColumnID("Arg2", 2))));
+          row => (object)CustomStaticMethodWithValues(42, null, row.GetValue<string>(new ColumnID("Arg2", 2))));
 
       CheckQuery(
           from c in Cooks select CustomStaticThrowingMethodWithValue(42),
           "SELECT NULL AS [Arg0] FROM [CookTable] AS [t0]",
-          row => (object) CustomStaticThrowingMethodWithValue(42),
+          row => (object)CustomStaticThrowingMethodWithValue(42),
           false);
     }
 
@@ -543,7 +543,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           + "[t0].[ID] AS [B_Arg0] " +
           "FROM [CookTable] AS [t0]",
           row =>
-          (object) new
+          (object)new
           {
               A = CustomStaticMethodWithEntity(row.GetEntity<Cook>(columnIDsForCook)),
               B = CustomStaticMethodWithValue(row.GetValue<int>(new ColumnID("B_Arg0", columnIDsForCook.Length)))
@@ -554,7 +554,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           "SELECT [t0].[ID] AS [A_Arg0] " +
           "FROM [CookTable] AS [t0]",
           row =>
-          (object) new { A = CustomStaticMethodWithBoolResult(row.GetValue<int>(new ColumnID("A_Arg0", 0))) });
+          (object)new { A = CustomStaticMethodWithBoolResult(row.GetValue<int>(new ColumnID("A_Arg0", 0))) });
     }
 
     [Test]

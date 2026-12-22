@@ -128,7 +128,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
       // ItemExpression, on the other hand, should compare fine because it is inserted by reference into the result operators' expressions during 
       // the front-end's lambda resolution process.)
 
-      var itemExpressionNowInSqlTable = ((StreamedSequenceInfo) dataInfo).ItemExpression;
+      var itemExpressionNowInSqlTable = ((StreamedSequenceInfo)dataInfo).ItemExpression;
       context.AddExpressionMapping(itemExpressionNowInSqlTable, replacement);
     }
 

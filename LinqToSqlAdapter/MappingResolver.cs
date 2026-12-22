@@ -333,7 +333,7 @@ namespace Remotion.Linq.LinqToSqlAdapter
       var tupleConstructionExpression = Expression.New(
           ctor,
           primaryKeyValues,
-          ctor.GetParameters().Select((pi, i) => (MemberInfo) ctor.DeclaringType.GetProperty("Item" + (i + 1))));
+          ctor.GetParameters().Select((pi, i) => (MemberInfo)ctor.DeclaringType.GetProperty("Item" + (i + 1))));
       return NamedExpression.CreateNewExpressionWithNamedArguments(tupleConstructionExpression);
     }
 

@@ -48,12 +48,12 @@ namespace Remotion.Linq.LinqToSqlAdapter
 #if NET6_0_OR_GREATER
       if (typeof(T) == typeof(DateOnly) || typeof(T) == typeof(DateOnly?))
       {
-        var dateTimeValue = (DateTime) _dataReader.GetValue(id.Position);
-        return (T) (object) DateOnly.FromDateTime(dateTimeValue);
+        var dateTimeValue = (DateTime)_dataReader.GetValue(id.Position);
+        return (T)(object)DateOnly.FromDateTime(dateTimeValue);
       }
 #endif
 
-      return (T) _dataReader.GetValue(id.Position);
+      return (T)_dataReader.GetValue(id.Position);
     }
 
 
@@ -88,14 +88,14 @@ namespace Remotion.Linq.LinqToSqlAdapter
         if (value is byte[])
         {
           if (member.Member.Type == typeof(Binary))
-            value = new Binary((byte[]) value);
+            value = new Binary((byte[])value);
         }
 
 #if NET6_0_OR_GREATER
         if (value is DateTime)
         {
           if (member.Member.Type == typeof(DateOnly) || member.Member.Type == typeof(DateOnly?))
-            value = DateOnly.FromDateTime((DateTime) value);
+            value = DateOnly.FromDateTime((DateTime)value);
         }
 #endif
 
@@ -103,7 +103,7 @@ namespace Remotion.Linq.LinqToSqlAdapter
           member.Member.MemberAccessor.SetBoxedValue(ref instance, value);
       }
 
-      return (T) instance;
+      return (T)instance;
     }
   }
 }

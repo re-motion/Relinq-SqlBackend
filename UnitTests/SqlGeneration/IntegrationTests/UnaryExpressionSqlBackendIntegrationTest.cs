@@ -38,7 +38,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           query,
           "SELECT +[t0].[Weight] AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<double>(new ColumnID("value", 0))
+          row => (object)row.GetValue<double>(new ColumnID("value", 0))
           );
     }
 
@@ -48,7 +48,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select -c.ID,
           "SELECT -[t0].[ID] AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0))
+          row => (object)row.GetValue<int>(new ColumnID("value", 0))
           );
     }
 
@@ -76,7 +76,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select !c.IsStarredCook,
           "SELECT CONVERT(BIT, CASE WHEN NOT ([t0].[IsStarredCook] = 1) THEN 1 ELSE 0 END) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<bool>(new ColumnID("value", 0))
+          row => (object)row.GetValue<bool>(new ColumnID("value", 0))
           );
     }
 
@@ -86,7 +86,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select ~c.ID,
           "SELECT ~[t0].[ID] AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int>(new ColumnID("value", 0))
+          row => (object)row.GetValue<int>(new ColumnID("value", 0))
           );
     }
 
@@ -94,7 +94,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void UnaryConvert ()
     {
       CheckQuery(
-          from c in Cooks where ((ISpecificCook) c).SpecificInformation == "test" select c,
+          from c in Cooks where ((ISpecificCook)c).SpecificInformation == "test" select c,
           "SELECT [t0].[ID],[t0].[FirstName],[t0].[Name],[t0].[IsStarredCook],[t0].[IsFullTimeCook],[t0].[SubstitutedID],[t0].[KitchenID],"
           + "[t0].[KnifeID],[t0].[KnifeClassID],[t0].[CookRating] "
           + "FROM [CookTable] AS [t0] WHERE ([t0].[SpecificInformation] = @1)",

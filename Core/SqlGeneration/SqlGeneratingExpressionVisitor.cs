@@ -142,7 +142,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
       ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       if (expression.Type == typeof(string))
-        _commandBuilder.AppendStringLiteral((string) expression.Value);
+        _commandBuilder.AppendStringLiteral((string)expression.Value);
       else
         _commandBuilder.Append(Convert.ToString(expression.Value, CultureInfo.InvariantCulture));
       return expression;

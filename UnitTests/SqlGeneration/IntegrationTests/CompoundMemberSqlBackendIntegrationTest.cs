@@ -34,7 +34,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           from c in Cooks select c.KnifeID,
           "SELECT [t0].[KnifeID] AS [Value],[t0].[KnifeClassID] AS [ClassID] FROM [CookTable] AS [t0]",
           AddNewMetaIDMemberDecoration(
-              row => (object) new MetaID(row.GetValue<int>(new ColumnID("Value", 0)), row.GetValue<string>(new ColumnID("ClassID", 1))))
+              row => (object)new MetaID(row.GetValue<int>(new ColumnID("Value", 0)), row.GetValue<string>(new ColumnID("ClassID", 1))))
           );
     }
 
@@ -46,7 +46,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           "SELECT [q0].[Value] AS [Value],[q0].[ClassID] AS [ClassID] "
           + "FROM (SELECT DISTINCT [t1].[KnifeID] AS [Value],[t1].[KnifeClassID] AS [ClassID] FROM [CookTable] AS [t1]) AS [q0]",
           AddNewMetaIDMemberDecoration(
-              row => (object) new MetaID(row.GetValue<int>(new ColumnID("Value", 0)), row.GetValue<string>(new ColumnID("ClassID", 1)))));
+              row => (object)new MetaID(row.GetValue<int>(new ColumnID("Value", 0)), row.GetValue<string>(new ColumnID("ClassID", 1)))));
     }
 
     [Test]
@@ -55,7 +55,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select c.KnifeID.ClassID,
           "SELECT [t0].[KnifeClassID] AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0))
+          row => (object)row.GetValue<string>(new ColumnID("value", 0))
           );
     }
 
@@ -66,7 +66,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           from m in Cooks.Select(x => x.KnifeID).Distinct() select m.ClassID,
           "SELECT [q0].[ClassID] AS [value] "
           + "FROM (SELECT DISTINCT [t1].[KnifeID] AS [Value],[t1].[KnifeClassID] AS [ClassID] FROM [CookTable] AS [t1]) AS [q0]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)));
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)));
     }
 
     [Test]
@@ -79,8 +79,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           "SELECT [t0].[KnifeID] AS [ID1_Value],[t0].[KnifeClassID] AS [ID1_ClassID],[t1].[KnifeID] AS [ID2_Value],[t1].[KnifeClassID] AS [ID2_ClassID] "
           + "FROM [CookTable] AS [t0] CROSS JOIN [CookTable] AS [t1]",
           AddNewMetaIDMemberDecoration(
-              row => (object)
-                     new
+              row => (object)new
                      {
                          ID1 = new MetaID(row.GetValue<int>(new ColumnID("ID1_Value", 0)), row.GetValue<string>(new ColumnID("ID1_ClassID", 1))),
                          ID2 = new MetaID(row.GetValue<int>(new ColumnID("ID2_Value", 2)), row.GetValue<string>(new ColumnID("ID2_ClassID", 3)))
@@ -163,7 +162,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from k in Knives select k,
           "SELECT [t0].[ID],[t0].[ClassID],[t0].[Sharpness] FROM [KnifeTable] AS [t0]",
-          row => (object) row.GetEntity<Knife>(new ColumnID("ID", 0), new ColumnID("ClassID", 1), new ColumnID("Sharpness", 2)));
+          row => (object)row.GetEntity<Knife>(new ColumnID("ID", 0), new ColumnID("ClassID", 1), new ColumnID("Sharpness", 2)));
     }
 
     [Test]
@@ -173,7 +172,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           from k in Knives select k.ID,
           "SELECT [t0].[ID] AS [Value],[t0].[ClassID] AS [ClassID] FROM [KnifeTable] AS [t0]",
           AddNewMetaIDMemberDecoration(
-            row => (object) new MetaID(row.GetValue<int>(new ColumnID("Value", 0)), row.GetValue<string>(new ColumnID("ClassID", 1)))));
+            row => (object)new MetaID(row.GetValue<int>(new ColumnID("Value", 0)), row.GetValue<string>(new ColumnID("ClassID", 1)))));
     }
 
     [Test]

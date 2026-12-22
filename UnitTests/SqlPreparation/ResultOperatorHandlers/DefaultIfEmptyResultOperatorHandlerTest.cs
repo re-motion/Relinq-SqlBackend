@@ -66,7 +66,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       var tableInfo = _sqlStatementBuilder.SqlTables[0].TableInfo;
       Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
-      Assert.That(_context.GetExpressionMapping(((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).ItemExpression), Is.Not.Null);
+      Assert.That(_context.GetExpressionMapping(((StreamedSequenceInfo)_sqlStatementBuilder.DataInfo).ItemExpression), Is.Not.Null);
     }
   }
 }

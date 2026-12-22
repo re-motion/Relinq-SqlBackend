@@ -57,7 +57,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     {
       var unresolvedTableInfo = new UnresolvedTableInfo(typeof(DataContextTestClass.Customer));
 
-      var resolvedTableInfo = (ResolvedSimpleTableInfo) _mappingResolver.ResolveTableInfo(unresolvedTableInfo, _generator);
+      var resolvedTableInfo = (ResolvedSimpleTableInfo)_mappingResolver.ResolveTableInfo(unresolvedTableInfo, _generator);
 
       Assert.That(resolvedTableInfo.ItemType, Is.EqualTo(typeof(DataContextTestClass.Customer)));
       Assert.That(resolvedTableInfo.TableAlias, Is.EqualTo("t0"));

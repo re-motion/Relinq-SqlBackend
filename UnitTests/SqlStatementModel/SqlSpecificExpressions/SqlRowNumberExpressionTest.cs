@@ -87,10 +87,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
       visitorMock.Verify();
 
       Assert.That(result, Is.Not.SameAs(_sqlRowNumberExpression));
-      Assert.That(((SqlRowNumberExpression) result).Orderings[0].Expression, Is.SameAs(fakeResult));
-      Assert.That(((SqlRowNumberExpression) result).Orderings[0].OrderingDirection, Is.EqualTo(OrderingDirection.Asc));
-      Assert.That(((SqlRowNumberExpression) result).Orderings[1].Expression, Is.SameAs(_orderingExpression2));
-      Assert.That(((SqlRowNumberExpression) result).Orderings[1].OrderingDirection, Is.EqualTo(OrderingDirection.Desc));
+      Assert.That(((SqlRowNumberExpression)result).Orderings[0].Expression, Is.SameAs(fakeResult));
+      Assert.That(((SqlRowNumberExpression)result).Orderings[0].OrderingDirection, Is.EqualTo(OrderingDirection.Asc));
+      Assert.That(((SqlRowNumberExpression)result).Orderings[1].Expression, Is.SameAs(_orderingExpression2));
+      Assert.That(((SqlRowNumberExpression)result).Orderings[1].OrderingDirection, Is.EqualTo(OrderingDirection.Desc));
     }
 
     [Test]

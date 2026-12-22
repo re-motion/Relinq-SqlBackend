@@ -59,7 +59,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       var query =
           from p in DB.Products
           where p.SupplierID != null && (DB.Suppliers.Where(s => s.Country == "UK").Select(s => s.SupplierID)
-              .Union(DB.Suppliers.Where(s => s.Country == "USA").Select(s => s.SupplierID))).Contains((int) p.SupplierID)
+              .Union(DB.Suppliers.Where(s => s.Country == "USA").Select(s => s.SupplierID))).Contains((int)p.SupplierID)
           orderby p.ProductID
           select p;
 
@@ -124,7 +124,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       var query =
           from p in DB.Products
           where p.SupplierID != null && (DB.Suppliers.Where(s => s.Country == "UK").Select(s => s.SupplierID)
-              .Concat(DB.Suppliers.Where(s => s.Country == "USA").Select(s => s.SupplierID))).Contains((int) p.SupplierID)
+              .Concat(DB.Suppliers.Where(s => s.Country == "USA").Select(s => s.SupplierID))).Contains((int)p.SupplierID)
           orderby p.ProductID
           select p;
 

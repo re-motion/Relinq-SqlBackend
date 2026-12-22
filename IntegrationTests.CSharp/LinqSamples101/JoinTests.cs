@@ -194,7 +194,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       var q =
           from o in DB.Orders
           join e in DB.Employees
-              on o.EmployeeID equals (int?) e.EmployeeID into emps
+              on o.EmployeeID equals (int?)e.EmployeeID into emps
           from e in emps
           select new { o.OrderID, e.FirstName };
 

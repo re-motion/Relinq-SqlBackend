@@ -257,7 +257,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       public static T TransformAndRetainType<T> (T expression, Func<Expression, Expression> transformation)
         where T : Expression
       {
-        return (T) new AdHocExpressionVisitor(transformation).Visit(expression);
+        return (T)new AdHocExpressionVisitor(transformation).Visit(expression);
       }
 
       private readonly Func<Expression, Expression> _transformation;

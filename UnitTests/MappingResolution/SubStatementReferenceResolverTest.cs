@@ -63,7 +63,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var newExpression = Expression.New(
           TypeForNewExpression.GetConstructor(typeof(int)),
           new[] { new NamedExpression("const", Expression.Constant(0)) },
-          (MemberInfo) typeof(TypeForNewExpression).GetProperty("A"));
+          (MemberInfo)typeof(TypeForNewExpression).GetProperty("A"));
 
       var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement(newExpression);
 
@@ -116,7 +116,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var result = SubStatementReferenceResolver.ResolveSubStatementReferenceExpression(entityDefinitionExpression, tableInfo, sqlTable, _context);
 
       Assert.That(result, Is.TypeOf(typeof(SqlEntityReferenceExpression)));
-      Assert.That(_context.GetSqlTableForEntityExpression((SqlEntityReferenceExpression) result), Is.SameAs(sqlTable));
+      Assert.That(_context.GetSqlTableForEntityExpression((SqlEntityReferenceExpression)result), Is.SameAs(sqlTable));
 
       var expectedResult = entityDefinitionExpression.CreateReference("q0", tableInfo.SqlStatement.SelectProjection.Type);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
@@ -141,24 +141,24 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       Assert.That(result, Is.TypeOf(typeof(SqlGroupingSelectExpression)));
 
-      var referencedKeyExpression = ((SqlGroupingSelectExpression) result).KeyExpression;
+      var referencedKeyExpression = ((SqlGroupingSelectExpression)result).KeyExpression;
       var expectedReferencedKeyExpression = new NamedExpression("key", new SqlEntityReferenceExpression(
           typeof(Cook),
           "q0",
           null,
-          (SqlEntityExpression) groupingSelectExpression.KeyExpression));
+          (SqlEntityExpression)groupingSelectExpression.KeyExpression));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedReferencedKeyExpression, referencedKeyExpression);
 
-      var referencedElementExpression = ((SqlGroupingSelectExpression) result).ElementExpression;
+      var referencedElementExpression = ((SqlGroupingSelectExpression)result).ElementExpression;
       var expectedReferencedElementExpression = new NamedExpression("element", new SqlColumnDefinitionExpression(typeof(int), "q0", "element", false));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedReferencedElementExpression, referencedElementExpression);
 
-      Assert.That(((SqlGroupingSelectExpression) result).AggregationExpressions.Count, Is.EqualTo(1));
-      var referencedAggregationExpression = ((SqlGroupingSelectExpression) result).AggregationExpressions[0];
+      Assert.That(((SqlGroupingSelectExpression)result).AggregationExpressions.Count, Is.EqualTo(1));
+      var referencedAggregationExpression = ((SqlGroupingSelectExpression)result).AggregationExpressions[0];
       var expectedReferencedAggregationExpression = new NamedExpression("a0", new SqlColumnDefinitionExpression(typeof(int), "q0", "a0", false));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedReferencedAggregationExpression, referencedAggregationExpression);
 
-      Assert.That(_context.GetReferencedGroupSource(((SqlGroupingSelectExpression) result)), Is.SameAs(sqlTable));
+      Assert.That(_context.GetReferencedGroupSource(((SqlGroupingSelectExpression)result)), Is.SameAs(sqlTable));
     }
 
     [Test]
@@ -177,7 +177,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var result = SubStatementReferenceResolver.ResolveSubStatementReferenceExpression(expression, tableInfo, sqlTable, _context);
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(result, exprectedResult);
-      Assert.That(_context.GetReferencedGroupSource(((SqlGroupingSelectExpression) result)), Is.SameAs(sqlTable));
+      Assert.That(_context.GetReferencedGroupSource(((SqlGroupingSelectExpression)result)), Is.SameAs(sqlTable));
     }
 
     [Test]
@@ -224,7 +224,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           referencedExpression, tableInfo, sqlTable, _context);
 
       Assert.That(result.NodeType, Is.EqualTo(ExpressionType.Convert));
-      var entityReference = (SqlEntityExpression) ((UnaryExpression) result).Operand;
+      var entityReference = (SqlEntityExpression)((UnaryExpression)result).Operand;
       Assert.That(_context.GetSqlTableForEntityExpression(entityReference), Is.SameAs(sqlTable));
 
     }

@@ -77,7 +77,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var tableInfo = result.SqlTable.TableInfo;
       Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
-      var subStatement = ((ResolvedSubStatementTableInfo) tableInfo).SqlStatement;
+      var subStatement = ((ResolvedSubStatementTableInfo)tableInfo).SqlStatement;
       Assert.That(subStatement, Is.SameAs(statementWithoutOrderings));
 
       Assert.That(result.WhereCondition, Is.Null);
@@ -106,10 +106,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var tableInfo = result.SqlTable.TableInfo;
       Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
-      var subStatement = ((ResolvedSubStatementTableInfo) tableInfo).SqlStatement;
+      var subStatement = ((ResolvedSubStatementTableInfo)tableInfo).SqlStatement;
       Assert.That(subStatement.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
-      Assert.That(((StreamedSequenceInfo) subStatement.DataInfo).ItemExpression, Is.SameAs(subStatement.SelectProjection));
-      Assert.That(((StreamedSequenceInfo) subStatement.DataInfo).DataType,
+      Assert.That(((StreamedSequenceInfo)subStatement.DataInfo).ItemExpression, Is.SameAs(subStatement.SelectProjection));
+      Assert.That(((StreamedSequenceInfo)subStatement.DataInfo).DataType,
           Is.SameAs(typeof(IQueryable<KeyValuePair<Cook, KeyValuePair<string, string>>>)));
 
       var expectedSubStatementBuilder = new SqlStatementBuilder(_statementWithOrderings)
@@ -244,7 +244,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       var sqlTable = result.SqlTable;
       Assert.That(sqlTable.TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
-      Assert.That(((ResolvedSubStatementTableInfo) sqlTable.TableInfo).SqlStatement.Orderings.Count, Is.EqualTo(1));
+      Assert.That(((ResolvedSubStatementTableInfo)sqlTable.TableInfo).SqlStatement.Orderings.Count, Is.EqualTo(1));
       Assert.That(result.ExtractedOrderings.Count, Is.EqualTo(1));
     }
 
@@ -281,7 +281,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var tableInfo = result.SqlTable.TableInfo;
       Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
-      var subStatement = ((ResolvedSubStatementTableInfo) tableInfo).SqlStatement;
+      var subStatement = ((ResolvedSubStatementTableInfo)tableInfo).SqlStatement;
       Assert.That(subStatement.Orderings, Is.Empty);
       Assert.That(subStatement.SelectProjection, Is.SameAs(_statementWithOrderings.SelectProjection));
     }
@@ -308,7 +308,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var tableInfo = result.SqlTable.TableInfo;
       Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
-      var subStatement = ((ResolvedSubStatementTableInfo) tableInfo).SqlStatement;
+      var subStatement = ((ResolvedSubStatementTableInfo)tableInfo).SqlStatement;
       Assert.That(subStatement.Orderings, Is.Not.Empty);
       Assert.That(subStatement.SelectProjection, Is.SameAs(statementWithOrderingsAndTopExpression.SelectProjection));
     }

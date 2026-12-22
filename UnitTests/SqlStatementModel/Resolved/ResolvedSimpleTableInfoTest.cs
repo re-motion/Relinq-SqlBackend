@@ -74,7 +74,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
 
       resolverMock.Verify();
       Assert.That(result, Is.SameAs(fakeResult));
-      Assert.That(mappingResolutionContext.GetSqlTableForEntityExpression((SqlEntityExpression) result), Is.SameAs(sqlTable));
+      Assert.That(mappingResolutionContext.GetSqlTableForEntityExpression((SqlEntityExpression)result), Is.SameAs(sqlTable));
     }
 
     [Test]

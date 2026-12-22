@@ -44,7 +44,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select c.FirstName == "Hugo" ? "test1" : "test2",
           "SELECT CASE WHEN ([t0].[FirstName] = @1) THEN @2 ELSE @3 END AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<string>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<string>(new ColumnID("value", 0)),
           new CommandParameter("@1", "Hugo"),
           new CommandParameter("@2", "test1"),
           new CommandParameter("@3", "test2"));

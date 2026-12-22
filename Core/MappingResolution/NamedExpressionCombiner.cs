@@ -51,7 +51,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
       if (outerExpression.Expression is NewExpression)
       {
-        var newExpression = (NewExpression) outerExpression.Expression;
+        var newExpression = (NewExpression)outerExpression.Expression;
         var preparedArguments = newExpression.Arguments.Select(expr => ProcessNames(new NamedExpression(outerExpression.Name, expr)));
 
         if (newExpression.Members != null && newExpression.Members.Count>0)
@@ -61,7 +61,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       }
       else if (outerExpression.Expression is MethodCallExpression)
       {
-        var methodCallExpression = (MethodCallExpression) outerExpression.Expression;
+        var methodCallExpression = (MethodCallExpression)outerExpression.Expression;
         var namedInstance = methodCallExpression.Object != null ? new NamedExpression(outerExpression.Name, methodCallExpression.Object) : null;
         var namedArguments = methodCallExpression.Arguments.Select((a, i) => new NamedExpression(outerExpression.Name, a));
         return Expression.Call(
@@ -71,20 +71,20 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       }
       else if (outerExpression.Expression is SqlEntityExpression)
       {
-        var entityExpression = (SqlEntityExpression) outerExpression.Expression;
+        var entityExpression = (SqlEntityExpression)outerExpression.Expression;
         string newName = CombineNames(outerExpression.Name, entityExpression.Name);
 
         return _mappingResolutionContext.UpdateEntityAndAddMapping(entityExpression, entityExpression.Type, entityExpression.TableAlias, newName);
       }
       else if (outerExpression.Expression is NamedExpression)
       {
-        var namedExpression = (NamedExpression) outerExpression.Expression;
+        var namedExpression = (NamedExpression)outerExpression.Expression;
         var newName = CombineNames(outerExpression.Name, namedExpression.Name);
         return ProcessNames(new NamedExpression(newName, namedExpression.Expression));
       }
       else if (outerExpression.Expression is SqlGroupingSelectExpression)
       {
-        var groupingSelectExpression = (SqlGroupingSelectExpression) outerExpression.Expression;
+        var groupingSelectExpression = (SqlGroupingSelectExpression)outerExpression.Expression;
         var newKeyExpression = ProcessNames(new NamedExpression(outerExpression.Name, groupingSelectExpression.KeyExpression));
         var newElementExpression = ProcessNames(new NamedExpression(outerExpression.Name, groupingSelectExpression.ElementExpression));
         var newAggregationExpressions =
@@ -94,7 +94,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       }
       else if (outerExpression.Expression.NodeType == ExpressionType.Convert || outerExpression.Expression.NodeType == ExpressionType.ConvertChecked)
       {
-        var unaryExpression = (UnaryExpression) outerExpression.Expression;
+        var unaryExpression = (UnaryExpression)outerExpression.Expression;
         var innerNamedExpression = new NamedExpression(outerExpression.Name, unaryExpression.Operand);
         return Expression.MakeUnary(
             unaryExpression.NodeType,

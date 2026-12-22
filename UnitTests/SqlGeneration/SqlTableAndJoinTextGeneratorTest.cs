@@ -79,7 +79,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
       joinedTable.JoinInfo = CreateResolvedJoinInfo(typeof(Cook), "t1", "ID", "CookTable", "t2", "FK");
 
       _stageMock
-          .Setup(mock => mock.GenerateTextForJoinCondition(_commandBuilder, ((ResolvedJoinInfo) joinedTable.JoinInfo).JoinCondition))
+          .Setup(mock => mock.GenerateTextForJoinCondition(_commandBuilder, ((ResolvedJoinInfo)joinedTable.JoinInfo).JoinCondition))
           .Callback((ISqlCommandBuilder commandBuilder, Expression expression) => commandBuilder.Append("([t1].[ID] = [t2].[FK])"))
           .Verifiable();
 
@@ -100,11 +100,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
       var joinedTable2 = joinedTable1.GetOrAddLeftJoin(CreateResolvedJoinInfo(typeof(Cook), "t2", "ID2", "CookTable2", "t3", "FK2"), memberInfo2);
 
       _stageMock
-          .Setup(mock => mock.GenerateTextForJoinCondition(_commandBuilder, ((ResolvedJoinInfo) joinedTable1.JoinInfo).JoinCondition))
+          .Setup(mock => mock.GenerateTextForJoinCondition(_commandBuilder, ((ResolvedJoinInfo)joinedTable1.JoinInfo).JoinCondition))
           .Callback((ISqlCommandBuilder commandBuilder, Expression expression) => commandBuilder.Append("X"))
           .Verifiable();
       _stageMock
-          .Setup(mock => mock.GenerateTextForJoinCondition(_commandBuilder, ((ResolvedJoinInfo) joinedTable2.JoinInfo).JoinCondition))
+          .Setup(mock => mock.GenerateTextForJoinCondition(_commandBuilder, ((ResolvedJoinInfo)joinedTable2.JoinInfo).JoinCondition))
           .Callback((ISqlCommandBuilder commandBuilder, Expression expression) => commandBuilder.Append("Y"))
           .Verifiable();
 

@@ -98,7 +98,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
 
       visitorMock.Verify();
       Assert.That(result, Is.Not.SameAs(_sqlConvertedBooleanExpression));
-      Assert.That(((SqlConvertedBooleanExpression) result).Expression, Is.SameAs(newExpression));
+      Assert.That(((SqlConvertedBooleanExpression)result).Expression, Is.SameAs(newExpression));
     }
 
     [Test]

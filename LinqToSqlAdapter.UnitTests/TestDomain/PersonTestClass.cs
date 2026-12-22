@@ -44,9 +44,9 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
       if (obj == null || GetType() != obj.GetType())
         return false;
 
-      if (!((PersonTestClass) obj).First.Equals(First))
+      if (!((PersonTestClass)obj).First.Equals(First))
         return false;
-      if (!((PersonTestClass) obj).Age.Equals(Age))
+      if (!((PersonTestClass)obj).Age.Equals(Age))
         return false;
       return true;
     }

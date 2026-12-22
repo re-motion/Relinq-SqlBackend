@@ -78,9 +78,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       // Data info
       Assert.That(_sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
-      Assert.That(((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(int))));
+      Assert.That(((StreamedSequenceInfo)_sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(int))));
       Assert.That(
-          ((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).ItemExpression,
+          ((StreamedSequenceInfo)_sqlStatementBuilder.DataInfo).ItemExpression,
           Is.EqualTo(new QuerySourceReferenceExpression(resultOperator)));
 
       // Everyone referencing the result operator should reference the (outer) select projection instead.
@@ -141,8 +141,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       // Statement was moved to substatement as is, without affecting select projection (apart from NamedExpression) 
       // and leaving the orderings in place.
-      var subStatement = ((ResolvedSubStatementTableInfo) _sqlStatementBuilder.SqlTables[0].TableInfo).SqlStatement;
-      Assert.That(((NamedExpression) subStatement.SelectProjection).Expression, Is.SameAs(originalSelectProjection));
+      var subStatement = ((ResolvedSubStatementTableInfo)_sqlStatementBuilder.SqlTables[0].TableInfo).SqlStatement;
+      Assert.That(((NamedExpression)subStatement.SelectProjection).Expression, Is.SameAs(originalSelectProjection));
       Assert.That(subStatement.Orderings, Is.EqualTo(new[] { originalOrdering }));
 
       // Outer statement has no orderings.

@@ -129,7 +129,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
       _expressionVisitorMock
           .Setup(stub => stub.Visit(_sqlEntityExpression))
           .Callback((Expression node) => _commandBuilder.Append("[c].[ID]"))
-          .Returns(((SqlEntityExpression) _sqlEntityExpression).GetIdentityExpression());
+          .Returns(((SqlEntityExpression)_sqlEntityExpression).GetIdentityExpression());
 
       _generator = new BinaryExpressionTextGenerator(_commandBuilder, _expressionVisitorMock.Object);
     }

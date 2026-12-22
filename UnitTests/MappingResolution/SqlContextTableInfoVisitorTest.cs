@@ -89,7 +89,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Returns(returnedStatement)
           .Verifiable();
 
-      var result = (ResolvedSubStatementTableInfo) SqlContextTableInfoVisitor.ApplyContext(
+      var result = (ResolvedSubStatementTableInfo)SqlContextTableInfoVisitor.ApplyContext(
           subStatementTableInfo,
           SqlExpressionContext.ValueRequired,
           _stageMock.Object,
@@ -131,7 +131,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Returns(returnedStatement)
           .Verifiable();
 
-      var result = (ResolvedJoinedGroupingTableInfo) SqlContextTableInfoVisitor.ApplyContext(joinedGroupingTableInfo, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingresolutionContext);
+      var result = (ResolvedJoinedGroupingTableInfo)SqlContextTableInfoVisitor.ApplyContext(joinedGroupingTableInfo, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingresolutionContext);
 
       _stageMock.Verify();
       Assert.That(result, Is.Not.SameAs(joinedGroupingTableInfo));
@@ -173,7 +173,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var result = SqlContextTableInfoVisitor.ApplyContext(sqlJoinedTable, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingresolutionContext);
 
       _stageMock.Verify();
-      Assert.That(((SqlJoinedTable) result).JoinInfo, Is.SameAs(fakeJoinInfo));
+      Assert.That(((SqlJoinedTable)result).JoinInfo, Is.SameAs(fakeJoinInfo));
     }
 
     [Test]

@@ -300,7 +300,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       //This Pattern occurs in VBNet when using orderby in Subquery
       var queryResult = DB.Orders.SelectMany(
-          o => (IEnumerable<Customer>) DB.Customers.OrderBy(c => c.City),
+          o => (IEnumerable<Customer>)DB.Customers.OrderBy(c => c.City),
           (o, i) => i);
 
       queryResult.ToArray();
@@ -315,7 +315,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
               (p =>
                   0
                   != DB.Suppliers.Select((s => s.SupplierID))
-                      .Concat(DB.Suppliers.Select((Expression<Func<Supplier, int>>) (s => s.SupplierID)))
+                      .Concat(DB.Suppliers.Select((Expression<Func<Supplier, int>>)(s => s.SupplierID)))
                       .Count()));
 
       query.ToArray();
@@ -330,7 +330,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
               (p =>
                   0
                   != DB.Suppliers.Select((s => s.SupplierID))
-                      .Concat((IEnumerable<int>) DB.Suppliers.Select((s => s.SupplierID)))
+                      .Concat((IEnumerable<int>)DB.Suppliers.Select((s => s.SupplierID)))
                       .Count()));
 
       query.ToArray();

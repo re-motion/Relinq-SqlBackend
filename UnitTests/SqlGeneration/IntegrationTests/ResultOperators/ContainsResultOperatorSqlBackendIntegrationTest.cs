@@ -80,7 +80,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
       CheckQuery(
           ( () => (from s in Cooks select s).Contains(cook)),
           "SELECT CONVERT(BIT, CASE WHEN @1 IN (SELECT [t0].[ID] FROM [CookTable] AS [t0]) THEN 1 ELSE 0 END) AS [value]",
-          row => (object) row.GetValue<bool>(new ColumnID("value", 0)),
+          row => (object)row.GetValue<bool>(new ColumnID("value", 0)),
           new CommandParameter("@1", 23) );
     }
 

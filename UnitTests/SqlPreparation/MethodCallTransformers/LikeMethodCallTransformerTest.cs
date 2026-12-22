@@ -38,7 +38,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void Transform ()
     {
-      MethodCallExpression expression = (MethodCallExpression) ExpressionHelper.MakeExpression<string, bool>(s => s.SqlLike("%es%"));
+      MethodCallExpression expression = (MethodCallExpression)ExpressionHelper.MakeExpression<string, bool>(s => s.SqlLike("%es%"));
 
       var transformer = new LikeMethodCallTransformer();
       var result = transformer.Transform(expression);

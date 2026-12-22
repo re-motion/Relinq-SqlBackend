@@ -113,7 +113,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       ArgumentUtility.CheckNotNull(nameof(context), context);
 
       var resolvedTableInfo = ResolvingTableInfoVisitor.ResolveTableInfo(tableInfo, _resolver, _uniqueIdentifierGenerator, this, context);
-      return (IResolvedTableInfo) ApplyContext(resolvedTableInfo, SqlExpressionContext.ValueRequired, context);
+      return (IResolvedTableInfo)ApplyContext(resolvedTableInfo, SqlExpressionContext.ValueRequired, context);
     }
 
     public virtual ResolvedJoinInfo ResolveJoinInfo (IJoinInfo joinInfo, IMappingResolutionContext context)
@@ -122,7 +122,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       ArgumentUtility.CheckNotNull(nameof(context), context);
 
       var resolvedJoinInfo = ResolvingJoinInfoVisitor.ResolveJoinInfo(joinInfo, _resolver, _uniqueIdentifierGenerator, this, context);
-      return (ResolvedJoinInfo) ApplyContext(resolvedJoinInfo, SqlExpressionContext.ValueRequired, context);
+      return (ResolvedJoinInfo)ApplyContext(resolvedJoinInfo, SqlExpressionContext.ValueRequired, context);
     }
 
     public Expression ResolveJoinCondition (Expression joinCondition, IMappingResolutionContext mappingResolutionContext)
@@ -162,7 +162,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       join.JoinInfo = ResolveJoinInfo(join.JoinInfo, context);
       var sqlTableReferenceExpression = new SqlTableReferenceExpression(join);
 
-      return (SqlEntityExpression) ResolveExpression(sqlTableReferenceExpression, context);
+      return (SqlEntityExpression)ResolveExpression(sqlTableReferenceExpression, context);
     }
 
     public Expression ResolveTableReferenceExpression (SqlTableReferenceExpression expression, IMappingResolutionContext context)
