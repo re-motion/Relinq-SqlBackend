@@ -258,7 +258,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
                   "The 'Union' operation is only supported for combining two query results, but a 'ConstantExpression' was supplied as the second sequence: "
                   + "value(System.Int32[])"));
     }
-    
+
     [Test]
     public void SetOperation_InSubQuery ()
     {
@@ -267,11 +267,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
                 from x in (Cooks.Where(c => c.FirstName == "Hugo").Select(c => c.ID).Union(Cooks.Where(c => c.Name == "Boss").Select(c => c.ID)))
                 where k.ID == x
                 select x,
-          "SELECT [q0].[value] AS [value] " 
-          + "FROM [CookTable] AS [t1] " 
+          "SELECT [q0].[value] AS [value] "
+          + "FROM [CookTable] AS [t1] "
           + "CROSS APPLY ("
           + "SELECT [t2].[ID] AS [value] FROM [CookTable] AS [t2] WHERE ([t2].[FirstName] = @1) "
-          + "UNION (SELECT [t3].[ID] AS [value] FROM [CookTable] AS [t3] WHERE ([t3].[Name] = @2))) " 
+          + "UNION (SELECT [t3].[ID] AS [value] FROM [CookTable] AS [t3] WHERE ([t3].[Name] = @2))) "
           + "AS [q0] "
           + "WHERE ([t1].[ID] = [q0].[value])",
           row => (object) row.GetValue<int>(new ColumnID("value", 0)),
@@ -283,11 +283,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
                 from x in (Cooks.Where(c => c.FirstName == "Hugo").Select(c => c.ID).Concat(Cooks.Where(c => c.Name == "Boss").Select(c => c.ID)))
                 where k.ID == x
                 select x,
-          "SELECT [q0].[value] AS [value] " 
-          + "FROM [CookTable] AS [t1] " 
+          "SELECT [q0].[value] AS [value] "
+          + "FROM [CookTable] AS [t1] "
           + "CROSS APPLY ("
           + "SELECT [t2].[ID] AS [value] FROM [CookTable] AS [t2] WHERE ([t2].[FirstName] = @1) "
-          + "UNION ALL (SELECT [t3].[ID] AS [value] FROM [CookTable] AS [t3] WHERE ([t3].[Name] = @2))) " 
+          + "UNION ALL (SELECT [t3].[ID] AS [value] FROM [CookTable] AS [t3] WHERE ([t3].[Name] = @2))) "
           + "AS [q0] "
           + "WHERE ([t1].[ID] = [q0].[value])",
           row => (object) row.GetValue<int>(new ColumnID("value", 0)),

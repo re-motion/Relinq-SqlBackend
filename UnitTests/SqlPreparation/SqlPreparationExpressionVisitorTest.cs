@@ -391,8 +391,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       var expectedResult = SqlCaseExpression.CreateIfThenElse(
           typeof(int),
-          new SqlIsNotNullExpression(coalesceExpression.Left), 
-          new SqlLengthExpression(coalesceExpression.Left), 
+          new SqlIsNotNullExpression(coalesceExpression.Left),
+          new SqlLengthExpression(coalesceExpression.Left),
           new SqlLengthExpression(coalesceExpression.Right));
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
@@ -596,16 +596,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     public void VisitMethodCallExpression_TransformerNotRegistered_WrapsArgumentsIntoNamedExpressions ()
     {
       var methodCallExpression = Expression.Call(
-          Expression.Constant(0), 
-          MemberInfoFromExpressionUtility.GetMethod(() => 0.ToString("", null)), 
+          Expression.Constant(0),
+          MemberInfoFromExpressionUtility.GetMethod(() => 0.ToString("", null)),
           Expression.Constant(""),
           Expression.Constant(null, typeof(IFormatProvider)));
 
       var result = SqlPreparationExpressionVisitor.TranslateExpression(methodCallExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
       var expected = Expression.Call(
-          new NamedExpression("Object", Expression.Constant(0)), 
-          MemberInfoFromExpressionUtility.GetMethod(() => 0.ToString("", null)), 
+          new NamedExpression("Object", Expression.Constant(0)),
+          MemberInfoFromExpressionUtility.GetMethod(() => 0.ToString("", null)),
           new[] { new NamedExpression("Arg0", Expression.Constant("")), new NamedExpression("Arg1", Expression.Constant(null, typeof(IFormatProvider))) });
       SqlExpressionTreeComparer.CheckAreEqualTrees(expected, result);
     }
@@ -616,7 +616,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var methodCallExpression = Expression.Call(
           MemberInfoFromExpressionUtility.GetMethod(() => int.Parse("")),
           Expression.Constant(""));
-      
+
       var result = SqlPreparationExpressionVisitor.TranslateExpression(methodCallExpression, _context, _stageMock.Object, _methodCallTransformerProvider);
 
       var expected = Expression.Call(
@@ -720,8 +720,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       yield return Mock.Of<IEnumerable>();
       yield return Mock.Of<IEnumerable<object>>();
-    } 
-    
+    }
+
     [Test]
     [TestCaseSource(nameof(GetNonCollectionEnumerableTestCases))]
     public void VisitConstantExpression_WithNonCollectionEnumerable_ThrowsNotSupportedException (IEnumerable value)
@@ -819,6 +819,6 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
         get { return _t; }
       }
     }
-    
+
   }
 }

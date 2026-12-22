@@ -221,7 +221,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
       Assert.That(_visitor.ColumnPosition, Is.EqualTo(0));
 
       var newExpression = Expression.New(
-          typeof(KeyValuePair<string, Cook>).GetConstructor(new[] { typeof(string), typeof(Cook)}), 
+          typeof(KeyValuePair<string, Cook>).GetConstructor(new[] { typeof(string), typeof(Cook)}),
           new Expression[] { _namedNameColumnExpression, _entityExpression });
       _visitor.VisitNew(newExpression);
 
@@ -230,13 +230,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
       var expectedRowParameter = _commandBuilder.InMemoryProjectionRowParameter;
       var expectedProjectionForNamedExpression = GetExpectedProjectionForNamedExpression(expectedRowParameter, "SomeName", 0, typeof(string));
       var expectedProjectionForEntityExpression = GetExpectedProjectionForEntityExpression(expectedRowParameter, 1);
-      
+
       var expectedProjectionForNewExpression = Expression.New(
           typeof(KeyValuePair<string, Cook>).GetConstructor(new[] { typeof(string), typeof(Cook) }),
           new Expression[] { expectedProjectionForNamedExpression, expectedProjectionForEntityExpression });
 
       Assert.That(
-          _commandBuilder.GetCommandText(), 
+          _commandBuilder.GetCommandText(),
           Is.EqualTo("[c].[Name] AS [SomeName],[c].[ID] AS [test_ID],[c].[Name] AS [test_Name],[c].[FirstName] AS [test_FirstName]"));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedProjectionForNewExpression, _commandBuilder.GetInMemoryProjectionBody());
     }
@@ -256,7 +256,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
       var expectedRowParameter = _commandBuilder.InMemoryProjectionRowParameter;
       var expectedProjectionForNamedExpression = GetExpectedProjectionForNamedExpression(expectedRowParameter, "SomeName", 0, typeof(string));
       var expectedProjectionForEntityExpression = GetExpectedProjectionForEntityExpression(expectedRowParameter, 1);
-      
+
       var expectedProjectionForNewExpression = Expression.New(
           keyValueType.GetConstructor(new[] { typeof(string), typeof(Cook) }),
           new Expression[] { expectedProjectionForNamedExpression, expectedProjectionForEntityExpression },
@@ -481,9 +481,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
       return Expression.Call(
           expectedRowParameter,
           typeof(IDatabaseResultRow).GetMethod("GetEntity").MakeGenericMethod(typeof(Cook)),
-          Expression.Constant(new[] { 
-              new ColumnID("test_ID", columnPositionStart), 
-              new ColumnID("test_Name", columnPositionStart + 1), 
+          Expression.Constant(new[] {
+              new ColumnID("test_ID", columnPositionStart),
+              new ColumnID("test_Name", columnPositionStart + 1),
               new ColumnID("test_FirstName", columnPositionStart + 2) }));
     }
 

@@ -100,7 +100,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     {
       ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
       ArgumentUtility.CheckNotNull(nameof(ordering), ordering);
-      
+
       if (ordering.Expression.NodeType == ExpressionType.Constant || ordering.Expression is SqlLiteralExpression)
       {
         commandBuilder.Append("(SELECT ");

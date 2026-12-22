@@ -236,7 +236,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
-    
+
   }
 
   internal class MemberTest

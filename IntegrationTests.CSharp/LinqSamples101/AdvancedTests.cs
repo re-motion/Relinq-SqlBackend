@@ -156,7 +156,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       //cleanup130 (con.ContactID);
 
     }
-    
+
     //void cleanup130 (int contactID)
     //{
     //  SetLogging (false);

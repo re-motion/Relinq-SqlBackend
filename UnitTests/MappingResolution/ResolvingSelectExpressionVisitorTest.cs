@@ -212,15 +212,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
                  null,
                  new object[]
                  {
-                     _resolverMock.Object, 
-                     _stageMock.Object, 
-                     _mappingResolutionContext, 
-                     _generator, 
+                     _resolverMock.Object,
+                     _stageMock.Object,
+                     _mappingResolutionContext,
+                     _generator,
                      new Mock<IEntityIdentityResolver>().Object,
                      new Mock<ICompoundExpressionComparisonSplitter>().Object,
-                     new Mock<INamedExpressionCombiner>().Object, 
-                     _groupAggregateSimplifier.Object, 
-                     false, 
+                     new Mock<INamedExpressionCombiner>().Object,
+                     _groupAggregateSimplifier.Object,
+                     false,
                      statementBuilder
                  },
                  null);

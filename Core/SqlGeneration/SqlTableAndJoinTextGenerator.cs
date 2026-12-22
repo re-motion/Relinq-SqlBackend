@@ -116,7 +116,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
       string[] identifiers = tableInfo.TableName.Split('.');
       var newTableName = string.Join(".", identifiers.Select(idf => "[" + idf + "]").ToArray());
-      
+
       _commandBuilder.Append(newTableName);
       _commandBuilder.Append(" AS ");
       _commandBuilder.AppendIdentifier(tableInfo.TableAlias);

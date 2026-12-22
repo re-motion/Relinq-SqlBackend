@@ -68,7 +68,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
         ISqlPreparationStage stage,
         IMethodCallTransformerProvider provider,
         ISqlPreparationContext context,
-        Func<ITableInfo, SqlTable> tableGenerator, 
+        Func<ITableInfo, SqlTable> tableGenerator,
         OrderingExtractionPolicy orderingExtractionPolicy)
         : base(context, stage, provider)
     {

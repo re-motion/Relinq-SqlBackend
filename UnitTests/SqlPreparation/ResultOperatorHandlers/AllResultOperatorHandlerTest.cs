@@ -64,7 +64,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       _stageMock
           .Setup(mock => mock.PrepareWhereExpression(
-              It.Is<Expression>(e => e.NodeType == ExpressionType.Not && (((UnaryExpression) e).Operand == predicate)), 
+              It.Is<Expression>(e => e.NodeType == ExpressionType.Not && (((UnaryExpression) e).Operand == predicate)),
               It.Is<ISqlPreparationContext>(c=>c==_context)))
           .Returns(preparedPredicate)
           .Verifiable();
@@ -98,7 +98,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _sqlStatementBuilder.GroupByExpression = Expression.Constant("group");
 
       var stage = CreateDefaultSqlPreparationStage();
-      
+
       var predicate = Expression.Constant(true);
       var resultOperator = new AllResultOperator(predicate);
 
@@ -114,7 +114,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _sqlStatementBuilder.SetOperationCombinedStatements.Add(SqlStatementModelObjectMother.CreateSetOperationCombinedStatement());
 
       var stage = CreateDefaultSqlPreparationStage();
-      
+
       var predicate = Expression.Constant(true);
       var resultOperator = new AllResultOperator(predicate);
 

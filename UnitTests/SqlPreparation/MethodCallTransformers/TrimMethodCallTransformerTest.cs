@@ -41,7 +41,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
       var objectExpression = Expression.Constant("Test");
       var expression = Expression.Call(objectExpression, method);
       var transformer = new TrimMethodCallTransformer();
-      
+
       var result = transformer.Transform(expression);
 
       var expectedResult = new SqlFunctionExpression(typeof(string), "LTRIM", new SqlFunctionExpression(typeof(string), "RTRIM", objectExpression));

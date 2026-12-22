@@ -90,7 +90,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
           throw new NotSupportedException(message);
         }
       }
-      else 
+      else
       {
         return methodCallExpression.Arguments;
       }

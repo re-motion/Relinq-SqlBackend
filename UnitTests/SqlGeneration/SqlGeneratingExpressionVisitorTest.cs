@@ -767,8 +767,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
       Assert.That(
           _commandBuilder.GetCommandParameters(), Is.EqualTo(new[]
                                                               {
-                                                                  new CommandParameter("@1", 4), 
-                                                                  new CommandParameter("@2", "Hello"), 
+                                                                  new CommandParameter("@1", 4),
+                                                                  new CommandParameter("@2", "Hello"),
                                                                   new CommandParameter("@3", 42)
                                                               }));
     }

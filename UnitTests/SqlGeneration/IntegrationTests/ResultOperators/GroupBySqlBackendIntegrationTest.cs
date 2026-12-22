@@ -78,7 +78,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
       CheckQuery(
           from r in Restaurants
           from x in (
-            from c in r.Cooks group c by c.Name into cooksByName 
+            from c in r.Cooks group c by c.Name into cooksByName
             select new { RestaurantID = r.ID, Cooks = cooksByName }
           )
           select x.Cooks.Key,
@@ -92,12 +92,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     public void GroupBy_SelectKeyAndAggregate ()
     {
       CheckQuery(
-          from c in Cooks group c.ID by c.Name into cooksByName select new { Name = cooksByName.Key, Count = cooksByName.Count() }, 
+          from c in Cooks group c.ID by c.Name into cooksByName select new { Name = cooksByName.Key, Count = cooksByName.Count() },
           "SELECT [q0].[key] AS [Name],[q0].[a0] AS [Count] FROM ("+
             "SELECT [t1].[Name] AS [key], COUNT(*) AS [a0] FROM [CookTable] AS [t1] "+
             "GROUP BY [t1].[Name]) AS [q0]",
-            row => (object) new { 
-                Name = row.GetValue<string>(new ColumnID("Name", 0)), 
+            row => (object) new {
+                Name = row.GetValue<string>(new ColumnID("Name", 0)),
                 Count = row.GetValue<int>(new ColumnID("Count", 1)) });
     }
 
@@ -117,7 +117,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     public void GroupBy_Min_WithNonTrivialElementExpression ()
     {
       CheckQuery(
-          from c in Cooks group c.Weight by c.Name into cooksByName where cooksByName.Min() > 18 select cooksByName.Key, 
+          from c in Cooks group c.Weight by c.Name into cooksByName where cooksByName.Min() > 18 select cooksByName.Key,
           "SELECT [q0].[key] AS [value] FROM (" +
             "SELECT [t1].[Name] AS [key], MIN([t1].[Weight]) AS [a0] FROM [CookTable] AS [t1] "+
             "GROUP BY [t1].[Name]) AS [q0] "+
@@ -141,7 +141,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     public void GroupBy_Min_WithProjection_AndNestedElements ()
     {
       CheckQuery(
-          from c in Cooks group new { c.ID, c.FirstName } by c.Name into cooksByName 
+          from c in Cooks group new { c.ID, c.FirstName } by c.Name into cooksByName
           where cooksByName.Min(c => c.ID) > 18 select cooksByName.Key,
           "SELECT [q0].[key] AS [value] FROM (" +
             "SELECT [t1].[Name] AS [key], MIN([t1].[ID]) AS [a0] FROM [CookTable] AS [t1] " +
@@ -176,7 +176,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     public void GroupBy_MinWithProjection_SelectingAnotherTable_InWhereCondition ()
     {
       CheckQuery(
-          from c in Cooks group c.Weight by c.Name into cooksByName 
+          from c in Cooks group c.Weight by c.Name into cooksByName
           from k in Kitchens
           where cooksByName.Min(c => k.ID) > 18 select cooksByName.Key,
           "SELECT [q0].[key] AS [value] "
@@ -208,13 +208,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           + "SELECT [t1].[ID] AS [element] FROM [CookTable] AS [t1] "
           + "WHERE ((([t1].[Name] IS NULL) AND ([q0].[key] IS NULL)) "
           + "OR ((([t1].[Name] IS NOT NULL) AND ([q0].[key] IS NOT NULL)) AND ([t1].[Name] = [q0].[key])))) AS [q2]",
-          row => (object) new 
-          { 
-              Key = row.GetValue<string>(new ColumnID("Key", 0)), 
+          row => (object) new
+          {
+              Key = row.GetValue<string>(new ColumnID("Key", 0)),
               CookID = row.GetValue<int>(new ColumnID("CookID", 1))
           });
     }
-    
+
     [Test]
     public void GroupBy_UseGroupInFromExpression_EntityElement ()
     {
@@ -245,7 +245,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           + "WHERE ((([t1].[Name] IS NULL) AND ([q0].[key] IS NULL)) "
           + "OR ((([t1].[Name] IS NOT NULL) AND ([q0].[key] IS NOT NULL)) AND ([t1].[Name] = [q0].[key])))) AS [q2] "
           + "WHERE ([q2].[element_ID] IS NOT NULL)",
-          row => (object) new 
+          row => (object) new
           {
             Key = row.GetValue<string>(new ColumnID("Key", 0)),
             CookID = row.GetEntity<Cook>(
@@ -283,7 +283,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     {
       CheckQuery(
           from c in Cooks
-          group c.Weight by c.Name 
+          group c.Weight by c.Name
           into weightsByName
           from cook in (
             from c in weightsByName
@@ -377,7 +377,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
       var query = (from c in Cooks
                    group c by Kitchens.Where(k => k != null).Select(k => k.Name).First()).Select(g => g.Key);
       CheckQuery(
-          query, 
+          query,
           "SELECT [q1].[key] AS [value] FROM ("
             + "SELECT [t0].[value] AS [key] "
             + "FROM [CookTable] AS [t2] "
@@ -403,8 +403,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
         Cooks.GroupBy(c => c.Name, (key, group) => new { Name = key, Count = group.Count() }),
         "SELECT [q0].[key] AS [Name],[q0].[a0] AS [Count] "
         + "FROM (SELECT [t1].[Name] AS [key], COUNT(*) AS [a0] FROM [CookTable] AS [t1] GROUP BY [t1].[Name]) AS [q0]",
-          row => (object) new 
-          { 
+          row => (object) new
+          {
             Name = row.GetValue<string>(new ColumnID("Name", 0)),
             Count = row.GetValue<int>(new ColumnID("Count", 1))
           });
@@ -418,8 +418,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
         Cooks.GroupBy(c => c.Name, c => c.ID, (key, group) => new { Name = key, Count = group.Min() }),
         "SELECT [q0].[key] AS [Name], [q0].[a0] AS [Count] "
         + "FROM (SELECT [t1].[Name] AS [key],MIN([t1].[ID]) AS [a0] FROM [CookTable] [t1] GROUP BY [t1].[Name]) AS [q0]",
-        row => (object) new 
-          { 
+        row => (object) new
+          {
             Name = row.GetValue<string>(new ColumnID("Name_key", 0)),
             Count = row.GetValue<int>(new ColumnID("Count", 1))
           });

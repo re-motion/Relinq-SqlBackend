@@ -70,7 +70,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
 
       readResults.Enqueue(true);
       _dataReaderMock.InVerifiableSequence(sequence).Setup(stub => stub.Read()).Returns(() => readResults.Dequeue());
-      
+
       getValueResults.Enqueue("testColumnValue1");
       _dataReaderMock.InVerifiableSequence(sequence).Setup(stub => stub.GetValue(0)).Returns(() => getValueResults.Dequeue());
 

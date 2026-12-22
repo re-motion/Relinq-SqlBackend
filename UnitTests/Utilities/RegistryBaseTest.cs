@@ -79,6 +79,6 @@ namespace Remotion.Linq.SqlBackend.UnitTests.Utilities
       Assert.That(_registry.IsRegistered(typeof(TestRegistryImplementation)), Is.True);
       Assert.That(_registry.IsRegistered(typeof(TypeForNewExpression)), Is.False);
     }
-    
+
   }
 }

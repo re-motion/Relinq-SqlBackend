@@ -33,16 +33,16 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     private readonly Expression _inMemoryProjectionBody;
 
     public SqlCommandData (
-        string commandText, 
-        CommandParameter[] parameters, 
-        ParameterExpression inMemoryProjectionParameter, 
+        string commandText,
+        CommandParameter[] parameters,
+        ParameterExpression inMemoryProjectionParameter,
         Expression inMemoryProjectionBody)
     {
       ArgumentUtility.CheckNotNullOrEmpty(nameof(commandText), commandText);
       ArgumentUtility.CheckNotNull(nameof(parameters), parameters);
       ArgumentUtility.CheckNotNull(nameof(inMemoryProjectionParameter), inMemoryProjectionParameter);
       ArgumentUtility.CheckNotNull(nameof(inMemoryProjectionBody), inMemoryProjectionBody);
-      
+
       _commandText = commandText;
       _parameters = parameters;
       _inMemoryProjectionParameter = inMemoryProjectionParameter;

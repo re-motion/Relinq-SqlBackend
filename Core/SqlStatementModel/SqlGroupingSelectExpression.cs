@@ -43,7 +43,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     private readonly Expression _elementExpression;
     private readonly List<Expression> _aggregationExpressions;
 
-    public SqlGroupingSelectExpression (Expression keyExpression, Expression elementExpression) 
+    public SqlGroupingSelectExpression (Expression keyExpression, Expression elementExpression)
         : this(keyExpression, elementExpression, new List<Expression>())
     {
     }
@@ -59,7 +59,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
       _elementExpression = elementExpression;
       _aggregationExpressions = aggregationExpressions.ToList();
     }
-    
+
     public override ExpressionType NodeType
     {
       get { return ExpressionType.Extension; }
@@ -109,8 +109,8 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
       var originalAggregationExpressions = AggregationExpressions;
       var newAggregationExpressions = visitor.VisitAndConvert(originalAggregationExpressions, "VisitChildren");
 
-      if (newKeyExpression != KeyExpression 
-          || newElementExpression != ElementExpression 
+      if (newKeyExpression != KeyExpression
+          || newElementExpression != ElementExpression
           || newAggregationExpressions != originalAggregationExpressions)
       {
         var newSqlGroupingSelectExpression = new SqlGroupingSelectExpression(newKeyExpression, newElementExpression, newAggregationExpressions);
@@ -131,8 +131,8 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     public override string ToString ()
     {
       return String.Format(
-          "GROUPING (KEY: {0}, ELEMENT: {1}, AGGREGATIONS: ({2}))", 
-          KeyExpression, 
+          "GROUPING (KEY: {0}, ELEMENT: {1}, AGGREGATIONS: ({2}))",
+          KeyExpression,
           ElementExpression,
           string.Join(", ", AggregationExpressions.Select(e => e.ToString())));
     }

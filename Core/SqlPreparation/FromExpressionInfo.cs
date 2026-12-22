@@ -33,7 +33,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
       ArgumentUtility.CheckNotNull(nameof(sqlTable), sqlTable);
       ArgumentUtility.CheckNotNull(nameof(extractedOrderings), extractedOrderings);
       ArgumentUtility.CheckNotNull(nameof(itemSelector), itemSelector);
-      
+
       SqlTable = sqlTable;
       ExtractedOrderings = Array.AsReadOnly(extractedOrderings);
       ItemSelector = itemSelector;

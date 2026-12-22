@@ -69,7 +69,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var sqlStatement = builder.GetSqlStatement();
 
       var fakeResult = Expression.Constant("test");
-      
+
       _stageMock
           .Setup(mock => mock.ApplyContext(sqlStatement.SelectProjection, SqlExpressionContext.ValueRequired, _mappingResolutionContext))
           .Returns(fakeResult)
@@ -109,8 +109,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var whereCondition = Expression.Constant(true);
       var topExpression = Expression.Constant("top");
       var dataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook()));
-      var builder = new SqlStatementBuilder() 
-      {  
+      var builder = new SqlStatementBuilder()
+      {
         SelectProjection = selectProjection,
         WhereCondition = whereCondition,
         TopExpression = topExpression,

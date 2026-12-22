@@ -171,7 +171,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void BuildSelectPart_OuterSelect_WithSetOperationsAggregation ()
     {
-      var sqlStatement = SqlStatementModelObjectMother.CreateMinimalSqlStatement(new SqlStatementBuilder 
+      var sqlStatement = SqlStatementModelObjectMother.CreateMinimalSqlStatement(new SqlStatementBuilder
       {
         SetOperationCombinedStatements = { SqlStatementModelObjectMother.CreateSetOperationCombinedStatement() }
       });
@@ -324,7 +324,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
       Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo(" UNION ALL (statement)"));
       _stageMock.Verify();
     }
-    
+
     [Test]
     public void Build_WithSelectAndFrom ()
     {
@@ -453,8 +453,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     public void Build_WithSetOperationCombinedStatement ()
     {
       var setOperationCombinedStatement = SqlStatementModelObjectMother.CreateSetOperationCombinedStatement();
-      var sqlStatement = SqlStatementModelObjectMother.CreateMinimalSqlStatement(new SqlStatementBuilder 
-      { 
+      var sqlStatement = SqlStatementModelObjectMother.CreateMinimalSqlStatement(new SqlStatementBuilder
+      {
         SqlTables = {_sqlTable },
         SetOperationCombinedStatements = { setOperationCombinedStatement }
       });

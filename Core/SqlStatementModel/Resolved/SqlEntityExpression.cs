@@ -46,7 +46,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
     }
 
     public abstract ReadOnlyCollection<SqlColumnExpression> Columns { get; }
-    
+
 
     public override ExpressionType NodeType
     {
@@ -77,7 +77,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public abstract SqlColumnExpression GetColumn (Type type, string columnName, bool isPrimaryKeyColumn);
     public abstract SqlEntityExpression CreateReference (string newTableAlias, Type newType);
-    
+
     // TODO: Remove itemType parameter
     public abstract SqlEntityExpression Update (Type itemType, string tableAlias, string entityName);
 

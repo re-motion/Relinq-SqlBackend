@@ -91,7 +91,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
         OrderingExtractionPolicy orderingExtractionPolicy)
     {
       return SqlPreparationFromExpressionVisitor.AnalyzeFromExpression(
-          fromExpression, this, _uniqueIdentifierGenerator, _methodCallTransformerProvider, context, tableGenerator, 
+          fromExpression, this, _uniqueIdentifierGenerator, _methodCallTransformerProvider, context, tableGenerator,
           orderingExtractionPolicy);
     }
 

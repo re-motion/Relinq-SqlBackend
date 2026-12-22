@@ -36,7 +36,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
         UniqueIdentifierGenerator generator,
         ISqlPreparationStage stage,
         ISqlPreparationContext context)
-        
+
     {
       base.EnsureNoTopExpression(sqlStatementBuilder, generator, stage, context);
     }

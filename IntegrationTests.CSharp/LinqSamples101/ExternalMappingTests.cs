@@ -96,6 +96,6 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       //               select p;
       //serializer.Serialize (products);
     }
-     
+
   }
 }

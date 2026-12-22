@@ -37,7 +37,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     {
       ArgumentUtility.CheckNotNull(nameof(resolver), resolver);
       ArgumentUtility.CheckNotNull(nameof(uniqueIdentifierGenerator), uniqueIdentifierGenerator);
-      
+
       _uniqueIdentifierGenerator = uniqueIdentifierGenerator;
       _resolver = resolver;
     }
@@ -138,7 +138,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     {
       ArgumentUtility.CheckNotNull(nameof(sqlStatement), sqlStatement);
       ArgumentUtility.CheckNotNull(nameof(context), context);
-      
+
       return SqlStatementResolver.ResolveExpressions(this, sqlStatement, context);
     }
 
@@ -161,7 +161,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       var join = originatingSqlTable.GetOrAddLeftJoin(joinInfo, expression.MemberInfo);
       join.JoinInfo = ResolveJoinInfo(join.JoinInfo, context);
       var sqlTableReferenceExpression = new SqlTableReferenceExpression(join);
-      
+
       return (SqlEntityExpression) ResolveExpression(sqlTableReferenceExpression, context);
     }
 

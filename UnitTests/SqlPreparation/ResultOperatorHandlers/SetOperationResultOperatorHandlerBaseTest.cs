@@ -46,9 +46,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       _stageMock = new Mock<ISqlPreparationStage>();
       _handler = new UnionResultOperatorHandler();
-      
+
       var selectProjection = ExpressionHelper.CreateExpression(typeof(int));
-      _sqlStatementBuilder = new SqlStatementBuilder 
+      _sqlStatementBuilder = new SqlStatementBuilder
       {
         DataInfo = new StreamedSequenceInfo(typeof(int[]), selectProjection),
         SelectProjection = selectProjection
@@ -70,7 +70,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
 
       _stageMock.Verify();
-      
+
       // Main functionality
       Assert.That(_sqlStatementBuilder.SetOperationCombinedStatements, Has.Count.EqualTo(1));
       Assert.That(_sqlStatementBuilder.SetOperationCombinedStatements[0].SetOperation, Is.EqualTo(SetOperation.Union));
@@ -132,7 +132,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       var originalSelectProjection = _sqlStatementBuilder.SelectProjection;
 
       var resultOperator = CreateValidResultOperator();
-      
+
       var stage = CreateDefaultSqlPreparationStage();
 
       _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, stage, _context);
@@ -152,13 +152,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
      [Test]
     public void HandleResultOperator_OrderingsWithTopInSource2_CausesMainStatementToBeMovedToSubStatement ()
     {
-       var sqlStatement = SqlStatementModelObjectMother.CreateMinimalSqlStatement(new SqlStatementBuilder 
+       var sqlStatement = SqlStatementModelObjectMother.CreateMinimalSqlStatement(new SqlStatementBuilder
        {
          Orderings = { SqlStatementModelObjectMother.CreateOrdering() },
          TopExpression = Expression.Constant(10)
        });
        var resultOperator = new UnionResultOperator("x", typeof(int), new SqlSubStatementExpression(sqlStatement));
-      
+
       var stage = CreateDefaultSqlPreparationStage();
 
       _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, stage, _context);

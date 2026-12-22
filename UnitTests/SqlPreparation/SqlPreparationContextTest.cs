@@ -124,12 +124,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     public void AddSqlTable ()
     {
       var sqlTable = SqlStatementModelObjectMother.CreateSqlTable();
-      
+
       _contextWithParent.AddSqlTable(sqlTable);
 
       Assert.That(_sqlStatementBuilder.SqlTables.Count, Is.EqualTo(1));
       Assert.That(_sqlStatementBuilder.SqlTables[0], Is.SameAs(sqlTable));
     }
-    
+
   }
 }

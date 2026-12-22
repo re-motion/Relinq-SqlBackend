@@ -73,7 +73,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
 
       Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[Table] AS [t]"));
     }
-    
+
     [Test]
     public void GenerateTextForSelectExpression ()
     {
@@ -214,7 +214,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
       Assert.That(((ColumnID[]) ((ConstantExpression) methodCallExpression.Arguments[0]).Value)[1].ColumnName, Is.EqualTo("Name"));
       Assert.That(((ColumnID[]) ((ConstantExpression) methodCallExpression.Arguments[0]).Value)[2].ColumnName, Is.EqualTo("City"));
     }
-    
+
     [Test]
     public void GenerateTextForJoinKeyExpression ()
     {

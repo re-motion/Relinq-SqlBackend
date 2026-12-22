@@ -76,9 +76,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       _stageMock.Verify();
       Assert.That(_sqlStatementBuilder.GroupByExpression, Is.SameAs(keySelector));
-      
+
       var expectedSelectProjection = new SqlGroupingSelectExpression(
-          new NamedExpression("key", keySelector), 
+          new NamedExpression("key", keySelector),
           new NamedExpression("element", elementSelector));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedSelectProjection, _sqlStatementBuilder.SelectProjection);
 
@@ -98,7 +98,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       var keySelector = new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false);
       var elementSelector = Expression.Constant("elementSelector");
       var resultOperator = new GroupResultOperator("itemName", keySelector, elementSelector);
-      
+
       _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, stage, _context);
 
       AssertStatementWasMovedToSubStatement(_sqlStatementBuilder);
@@ -114,7 +114,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       var resultOperator = new GroupResultOperator("itemName", keySelector, elementSelector);
 
       var stage = CreateDefaultSqlPreparationStage();
-      
+
       _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, stage, _context);
 
       AssertStatementWasMovedToSubStatement(_sqlStatementBuilder);
@@ -162,7 +162,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Single();
       var preparedSubStatementKeySelector = new SqlSubStatementExpression(sqlStatement);
-      
+
       _stageMock
           .Setup(mock => mock.PrepareResultOperatorItemExpression(keySelector, _context))
           .Returns(preparedSubStatementKeySelector)
@@ -181,7 +181,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       Assert.That(_sqlStatementBuilder.SqlTables[1].TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
       var groupKeyTableTableInfo = (ResolvedSubStatementTableInfo) _sqlStatementBuilder.SqlTables[1].TableInfo;
-      var expectedStatement = new SqlStatementBuilder(sqlStatement) 
+      var expectedStatement = new SqlStatementBuilder(sqlStatement)
         { DataInfo = new StreamedSequenceInfo(typeof(IEnumerable<int>), sqlStatement.SelectProjection) }
         .GetSqlStatement();
       Assert.That(groupKeyTableTableInfo.SqlStatement, Is.EqualTo(expectedStatement));
@@ -189,7 +189,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       var expectedGroupGyExpression = new SqlTableReferenceExpression(_sqlStatementBuilder.SqlTables[1]);
       SqlExpressionTreeComparer.CheckAreEqualTrees(_sqlStatementBuilder.GroupByExpression, expectedGroupGyExpression);
       SqlExpressionTreeComparer.CheckAreEqualTrees(
-          _sqlStatementBuilder.SelectProjection, 
+          _sqlStatementBuilder.SelectProjection,
           SqlGroupingSelectExpression.CreateWithNames(expectedGroupGyExpression, elementSelector));
     }
 
@@ -199,7 +199,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       var keySelector = Expression.Constant("keySelector");
       var elementSelector = Expression.Constant("elementSelector");
       var resultOperator = new GroupResultOperator("itemName", keySelector, elementSelector);
-      
+
       var preparedConstantKeySelector = Expression.Constant("test");
 
       _stageMock
@@ -217,12 +217,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       Assert.That(_sqlStatementBuilder.SqlTables.Count, Is.EqualTo(2));
       Assert.That(_sqlStatementBuilder.SqlTables[1], Is.TypeOf(typeof(SqlTable)));
       Assert.That(_sqlStatementBuilder.SqlTables[1].TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
-      
+
       var groupKeyTableTableInfo = (ResolvedSubStatementTableInfo) _sqlStatementBuilder.SqlTables[1].TableInfo;
       var expectedSelectExpression = new NamedExpression(null, preparedConstantKeySelector);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedSelectExpression, groupKeyTableTableInfo.SqlStatement.SelectProjection);
-      
-      var expectedStatement = new SqlStatementBuilder 
+
+      var expectedStatement = new SqlStatementBuilder
         {
           DataInfo = new StreamedSequenceInfo(typeof(IEnumerable<string>), groupKeyTableTableInfo.SqlStatement.SelectProjection),
           SelectProjection = groupKeyTableTableInfo.SqlStatement.SelectProjection

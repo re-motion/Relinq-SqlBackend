@@ -434,7 +434,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       var convertCheckedExpression = Expression.ConvertChecked(Expression.Property(kitchenParameter, "Cook"), typeof(Chef));
       Assert.That(convertCheckedExpression.NodeType, Is.EqualTo(ExpressionType.Convert));
     }
-    
+
     [Test]
     public void Equals_EntityComparison_WithSubQuery ()
     {

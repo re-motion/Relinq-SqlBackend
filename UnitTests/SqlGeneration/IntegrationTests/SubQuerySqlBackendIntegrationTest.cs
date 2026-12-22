@@ -201,13 +201,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
         // => from s in Cooks from s2 in (from s2 in Cooks select new { Key = s2, Value = new { Key = s2.Name, Value = null } }) orderby s.Value.Key select s.Key  
         from s in Cooks from s2 in (from s2 in Cooks orderby s2.Name select s2) select s.FirstName,
-          "SELECT [t1].[FirstName] AS [value] FROM [CookTable] AS [t1] CROSS APPLY (SELECT [t2].[ID] AS [Key_ID]," 
-          + "[t2].[FirstName] AS [Key_FirstName],[t2].[Name] AS [Key_Name],[t2].[IsStarredCook] AS [Key_IsStarredCook]," 
-          + "[t2].[IsFullTimeCook] AS [Key_IsFullTimeCook],[t2].[SubstitutedID] AS [Key_SubstitutedID]," 
+          "SELECT [t1].[FirstName] AS [value] FROM [CookTable] AS [t1] CROSS APPLY (SELECT [t2].[ID] AS [Key_ID],"
+          + "[t2].[FirstName] AS [Key_FirstName],[t2].[Name] AS [Key_Name],[t2].[IsStarredCook] AS [Key_IsStarredCook],"
+          + "[t2].[IsFullTimeCook] AS [Key_IsFullTimeCook],[t2].[SubstitutedID] AS [Key_SubstitutedID],"
           + "[t2].[KitchenID] AS [Key_KitchenID],"
           + "[t2].[KnifeID] AS [Key_KnifeID],[t2].[KnifeClassID] AS [Key_KnifeClassID],"
           + "[t2].[CookRating] AS [Key_CookRating],"
-          + "[t2].[Name] AS [Value] " 
+          + "[t2].[Name] AS [Value] "
           + "FROM [CookTable] AS [t2]) AS [q0] ORDER BY [q0].[Value] ASC");
     }
 
@@ -236,7 +236,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     {
       CheckQuery(from c in Cooks select (from c2 in Cooks select c2).First(),
         "SELECT [q2].[ID],[q2].[FirstName],[q2].[Name],[q2].[IsStarredCook],[q2].[IsFullTimeCook],[q2].[SubstitutedID],[q2].[KitchenID],"
-          + "[q2].[KnifeID],[q2].[KnifeClassID],[q2].[CookRating] " 
+          + "[q2].[KnifeID],[q2].[KnifeClassID],[q2].[CookRating] "
           + "FROM [CookTable] AS [t0] CROSS APPLY (SELECT TOP (1) [t1].[ID],[t1].[FirstName],[t1].[Name],[t1].[IsStarredCook],[t1].[IsFullTimeCook],"
           + "[t1].[SubstitutedID],[t1].[KitchenID],[t1].[KnifeID],[t1].[KnifeClassID],[t1].[CookRating] "
           + "FROM [CookTable] AS [t1]) AS [q2]",
@@ -254,7 +254,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
 
       CheckQuery(from c in Cooks select (from c2 in Cooks select c2).Single(),
         "SELECT [q2].[ID],[q2].[FirstName],[q2].[Name],[q2].[IsStarredCook],[q2].[IsFullTimeCook],[q2].[SubstitutedID],[q2].[KitchenID],"
-          + "[q2].[KnifeID],[q2].[KnifeClassID],[q2].[CookRating] " 
+          + "[q2].[KnifeID],[q2].[KnifeClassID],[q2].[CookRating] "
           + "FROM [CookTable] AS [t0] CROSS APPLY (SELECT TOP (1) [t1].[ID],[t1].[FirstName],[t1].[Name],[t1].[IsStarredCook],[t1].[IsFullTimeCook],"
           + "[t1].[SubstitutedID],[t1].[KitchenID],[t1].[KnifeID],[t1].[KnifeClassID],[t1].[CookRating] FROM [CookTable] AS [t1]) AS [q2]",
         row => (object) row.GetEntity<Cook>(
@@ -304,7 +304,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     {
       CheckQuery(from c in Cooks select c.Assistants.Single(),
         "SELECT [q2].[ID],[q2].[FirstName],[q2].[Name],[q2].[IsStarredCook],[q2].[IsFullTimeCook],[q2].[SubstitutedID],[q2].[KitchenID],"
-          + "[q2].[KnifeID],[q2].[KnifeClassID],[q2].[CookRating] " 
+          + "[q2].[KnifeID],[q2].[KnifeClassID],[q2].[CookRating] "
           + "FROM [CookTable] AS [t0] CROSS APPLY (SELECT TOP (1) [t1].[ID],[t1].[FirstName],[t1].[Name],[t1].[IsStarredCook],"
           + "[t1].[IsFullTimeCook],[t1].[SubstitutedID],[t1].[KitchenID],"
           + "[t1].[KnifeID],[t1].[KnifeClassID],[t1].[CookRating] "

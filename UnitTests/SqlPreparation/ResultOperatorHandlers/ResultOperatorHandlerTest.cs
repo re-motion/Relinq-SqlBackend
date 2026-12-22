@@ -153,7 +153,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _stageMock.Verify();
       Assert.That(_statementBuilder.GetSqlStatement(), Is.Not.EqualTo(originalStatement));
       Assert.That(_statementBuilder.TopExpression, Is.Null);
-      
+
       var sqlTable = _statementBuilder.SqlTables[0];
       Assert.That(((ResolvedSubStatementTableInfo) sqlTable.TableInfo).SqlStatement, Is.EqualTo(originalStatement));
       Assert.That(sqlTable.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
@@ -250,7 +250,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     public void EnsureNoSetOperations_WithSetOperations ()
     {
       _statementBuilder.SetOperationCombinedStatements.Add(SqlStatementModelObjectMother.CreateSetOperationCombinedStatement());
-      
+
       var originalStatement = _statementBuilder.GetSqlStatement();
       var fakeFromExpressionInfo = CreateFakeFromExpressionInfo(new Ordering[0]);
 

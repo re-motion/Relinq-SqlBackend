@@ -41,7 +41,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
       MethodCallTransformerUtility.CheckArgumentCount(methodCallExpression, 0);
       MethodCallTransformerUtility.CheckInstanceMethod(methodCallExpression);
 
-      return new SqlFunctionExpression(methodCallExpression.Type, "LTRIM", 
+      return new SqlFunctionExpression(methodCallExpression.Type, "LTRIM",
         new SqlFunctionExpression(methodCallExpression.Type, "RTRIM", methodCallExpression.Object));
     }
   }

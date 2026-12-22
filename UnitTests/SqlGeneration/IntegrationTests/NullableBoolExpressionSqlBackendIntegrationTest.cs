@@ -346,7 +346,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           + "WHERE ([t0].[LastInspectionScore] = @1)",
          new CommandParameter("@1", 0));
     }
-    
+
     [Test]
     public void NullableBool_Coalesce_ToTrue_InWhereClause ()
     {
@@ -356,7 +356,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
          from k in Kitchens where k.PassedLastInspection ?? true select k.ID,
          "SELECT [t0].[ID] AS [value] FROM [KitchenTable] AS [t0] WHERE ((COALESCE ([t0].[PassedLastInspection], @1)) = 1)",
          new CommandParameter("@1", 1));
-      
+
       // Note: Can't coalesce a constant value, this would be replaced by the partial evaluator.
 
       var kitchenParameter = Expression.Parameter(typeof(Kitchen), "k");
@@ -374,7 +374,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
          new CommandParameter("@1", 0),
          new CommandParameter("@2", 1));
     }
-    
+
     [Test]
     public void Bool_FirstOrDefaultFromSubQuery ()
     {
@@ -383,7 +383,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           "SELECT [t0].[ID],[t0].[CompanyID] FROM [RestaurantTable] AS [t0] WHERE ((SELECT TOP (1) [t1].[IsFullTimeCook] AS [value] FROM [CookTable] AS [t1] WHERE ([t0].[ID] = [t1].[RestaurantID])) = @1)",
           new CommandParameter("@1", 1));
     }
-    
+
     [Test]
     public void NullableBool_FirstOrDefaultFromSubQuery ()
     {

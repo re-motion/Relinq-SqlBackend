@@ -35,7 +35,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
         : base(tableInfo.ItemType, joinSemantics)
     {
       ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
-      
+
       _tableInfo = tableInfo;
     }
 

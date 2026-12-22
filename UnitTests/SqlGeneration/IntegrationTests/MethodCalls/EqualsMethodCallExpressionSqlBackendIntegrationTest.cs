@@ -28,7 +28,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Meth
     [Test]
     public void Equals ()
     {
-      CheckQuery(from c in Cooks where c.Name.Equals("abc") select c.Name, 
+      CheckQuery(from c in Cooks where c.Name.Equals("abc") select c.Name,
         "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[Name] = @1)",
         new CommandParameter("@1", "abc"));
 

@@ -189,11 +189,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       Assert.That(result, Is.AssignableTo(typeof(MethodCallExpression)));
       Assert.That(((MethodCallExpression) result).Arguments.Count, Is.EqualTo(1));
-      
+
       Assert.That(((MethodCallExpression) result).Arguments[0], Is.TypeOf(typeof(NamedExpression)));
       Assert.That(((NamedExpression) ((MethodCallExpression) result).Arguments[0]).Name, Is.EqualTo("outer_inner"));
       Assert.That(((NamedExpression) ((MethodCallExpression) result).Arguments[0]).Expression, Is.SameAs(argument));
- 
+
       Assert.That(((MethodCallExpression) result).Object, Is.TypeOf(typeof(NamedExpression)));
       Assert.That(((NamedExpression) ((MethodCallExpression) result).Object).Name, Is.EqualTo("outer_inner"));
       Assert.That(((NamedExpression) ((MethodCallExpression) result).Object).Expression, Is.SameAs(instance));
@@ -227,7 +227,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _context.AddGroupReferenceMapping(groupingSelectExpression, sqlTable);
 
       var expectedResult = new SqlGroupingSelectExpression(
-          new NamedExpression("outer_key", Expression.Constant("key")), 
+          new NamedExpression("outer_key", Expression.Constant("key")),
           new NamedExpression("outer_element", Expression.Constant("element")),
           new[]{new NamedExpression("outer_a0", Expression.Constant("aggregation"))});
 
@@ -253,12 +253,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var convertMethod = typeof(Convert).GetMethod("ToDouble", new[] { typeof(int) });
       var namedExpression = new NamedExpression(
-          "outer", 
+          "outer",
           Expression.Convert(
               new NamedExpression(
-                  "inner", 
-                  Expression.Constant(1)), 
-              typeof(double), 
+                  "inner",
+                  Expression.Constant(1)),
+              typeof(double),
               convertMethod));
 
       var result = _namedExpressionCombiner.ProcessNames(namedExpression);
@@ -271,8 +271,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void ProcessNames_ConvertChecked ()
     {
       var namedExpression = new NamedExpression(
-          "outer", 
-          Expression.ConvertChecked(new NamedExpression("inner", Expression.Constant(1)), 
+          "outer",
+          Expression.ConvertChecked(new NamedExpression("inner", Expression.Constant(1)),
           typeof(double)));
 
       var result = _namedExpressionCombiner.ProcessNames(namedExpression);

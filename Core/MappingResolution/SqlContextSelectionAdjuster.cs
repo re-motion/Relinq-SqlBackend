@@ -47,7 +47,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       _stage = stage;
       _mappingResolutionContext = mappingresolutionContext;
     }
-    
+
     public SqlStatement VisitSqlStatement (SqlStatement sqlStatement, SqlExpressionContext expressionContext)
     {
       ArgumentUtility.CheckNotNull(nameof(sqlStatement), sqlStatement);
@@ -64,6 +64,6 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       var newSqlStatement = statementBuilder.GetSqlStatement();
       return newSqlStatement.Equals(sqlStatement) ? sqlStatement : newSqlStatement;
     }
-   
+
   }
 }

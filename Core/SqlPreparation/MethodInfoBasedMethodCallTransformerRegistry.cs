@@ -37,7 +37,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
 
       return GetItem(key);
     }
-    
+
     public override IMethodCallTransformer GetItem (MethodInfo key)
     {
       ArgumentUtility.CheckNotNull(nameof(key), key);
@@ -67,6 +67,6 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
         Register(supportedMethodsForType.Methods, (IMethodCallTransformer) Activator.CreateInstance(supportedMethodsForType.Generator));
     }
 
-    
+
   }
 }

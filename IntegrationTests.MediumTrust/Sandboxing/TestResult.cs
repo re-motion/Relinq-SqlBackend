@@ -49,7 +49,7 @@ namespace Remotion.Linq.SqlBackend.IntegrationTests.MediumTrust.Sandboxing
     {
       if (methodInfo == null)
         throw new ArgumentNullException(nameof(methodInfo)); // avoid ArgumentUtility, it doesn't support partial trust ATM
-      
+
       return new TestResult(methodInfo, SandboxTestStatus.Failed, exception);
     }
 

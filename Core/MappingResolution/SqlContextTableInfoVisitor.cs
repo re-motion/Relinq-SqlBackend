@@ -70,9 +70,9 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       var newStatement = _stage.ApplySelectionContext(tableInfo.SqlStatement, _expressionContext, _mappingResolutionContext);
       if (newStatement != tableInfo.SqlStatement)
         return new ResolvedJoinedGroupingTableInfo(
-            tableInfo.TableAlias, 
-            newStatement, 
-            tableInfo.AssociatedGroupingSelectExpression, 
+            tableInfo.TableAlias,
+            newStatement,
+            tableInfo.AssociatedGroupingSelectExpression,
             tableInfo.GroupSourceTableAlias);
       return tableInfo;
     }
@@ -81,7 +81,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     {
       ArgumentUtility.CheckNotNull(nameof(joinedTable), joinedTable);
 
-      var newJoinInfo = _stage.ApplyContext(joinedTable.JoinInfo, _expressionContext, _mappingResolutionContext); 
+      var newJoinInfo = _stage.ApplyContext(joinedTable.JoinInfo, _expressionContext, _mappingResolutionContext);
       joinedTable.JoinInfo = newJoinInfo;
 
       return joinedTable;

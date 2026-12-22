@@ -422,7 +422,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), null, "t");
 
       Assert.That(
-          () => _singleValueRequiredVisitor.VisitSqlEntity(entityExpression), 
+          () => _singleValueRequiredVisitor.VisitSqlEntity(entityExpression),
           Throws.TypeOf<NotSupportedException>().With.Message.EqualTo(
             "Cannot use an entity expression ('[t]' of type 'Cook') in a place where SQL requires a single value."));
     }
@@ -851,7 +851,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var entityConstantExpression = new SqlEntityConstantExpression(typeof(Cook), new Cook(), Expression.Constant(0));
 
       Assert.That(
-          () => _singleValueRequiredVisitor.VisitSqlEntityConstant(entityConstantExpression), 
+          () => _singleValueRequiredVisitor.VisitSqlEntityConstant(entityConstantExpression),
           Throws.TypeOf<NotSupportedException>().With.Message.EqualTo(
             "Cannot use an entity constant ('ENTITY(0)' of type 'Cook') in a place where SQL requires a single value."));
     }
@@ -900,8 +900,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var result = _valueRequiredVisitor.VisitNew(expression);
 
       var expected = Expression.New(
-          expression.Constructor, 
-          new[] { new SqlConvertedBooleanExpression( Expression.Constant(0)) }, 
+          expression.Constructor,
+          new[] { new SqlConvertedBooleanExpression( Expression.Constant(0)) },
           expression.Members);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expected, result);
     }
@@ -953,8 +953,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var result = _predicateRequiredVisitor.VisitMethodCall(expression);
 
       var expected = Expression.Call(
-          new SqlConvertedBooleanExpression(Expression.Constant(0)), 
-          expression.Method, 
+          new SqlConvertedBooleanExpression(Expression.Constant(0)),
+          expression.Method,
           new SqlConvertedBooleanExpression(Expression.Constant(1)));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expected, result);
     }
@@ -1134,7 +1134,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           Throws.TypeOf<NotSupportedException>().With.Message.EqualTo(
               "Cannot use an entity expression ('[t0]' of type 'Cook') in a place where SQL requires a single value."));
     }
-    
+
     [Test]
     public void VisitSqlCaseExpression_NoElse ()
     {
@@ -1237,7 +1237,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var invocationExpression = Expression.Invoke(lambdaExpression);
 
       Assert.That(
-          () => _predicateRequiredVisitor.Visit(invocationExpression), 
+          () => _predicateRequiredVisitor.Visit(invocationExpression),
           Throws.TypeOf<NotSupportedException>().With.Message.EqualTo(
               "InvocationExpressions are not supported in the SQL backend. Expression: 'Invoke(() => 0)'."));
     }

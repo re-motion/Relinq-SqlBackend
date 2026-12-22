@@ -105,8 +105,8 @@ namespace Remotion.Linq.LinqToSqlAdapter
     public Expression ResolveMemberExpression (SqlColumnExpression sqlColumnExpression, MemberInfo memberInfo)
     {
       var message = string.Format(
-          "Cannot resolve members appplied to expressions representing columns. (Member: {0}, Column: {1})", 
-          memberInfo.Name, 
+          "Cannot resolve members appplied to expressions representing columns. (Member: {0}, Column: {1})",
+          memberInfo.Name,
           sqlColumnExpression);
       throw new UnmappedItemException(message);
     }
@@ -117,7 +117,7 @@ namespace Remotion.Linq.LinqToSqlAdapter
 
       if (constantExpression.Value == null)
         return constantExpression;
-      
+
       var metaType = _metaModel.GetMetaType(constantExpression.Type);
       if (metaType.Table != null)
       {
@@ -218,7 +218,7 @@ namespace Remotion.Linq.LinqToSqlAdapter
 
       if (dataMember == null)
          throw new UnmappedItemException("Cannot resolve member: " + member.DeclaringType.FullName + "." + member.Name + " is not a mapped member");
-    
+
       return dataMember;
     }
 
@@ -331,12 +331,12 @@ namespace Remotion.Linq.LinqToSqlAdapter
       var ctor = genericTupleType.MakeGenericType(primaryKeyValues.Select(e => e.Type).ToArray()).GetConstructors().Single();
       Assertion.DebugAssert(ctor != null);
       var tupleConstructionExpression = Expression.New(
-          ctor, 
-          primaryKeyValues, 
+          ctor,
+          primaryKeyValues,
           ctor.GetParameters().Select((pi, i) => (MemberInfo) ctor.DeclaringType.GetProperty("Item" + (i + 1))));
       return NamedExpression.CreateNewExpressionWithNamedArguments(tupleConstructionExpression);
     }
-    
+
     public class CompoundIdentityTuple<T1, T2>
     {
       private readonly T1 _item1;

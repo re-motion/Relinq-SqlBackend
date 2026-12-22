@@ -50,7 +50,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
       if (expression.Type != typeof(string) && !(expression is SqlGroupingSelectExpression) && typeof(IEnumerable).IsAssignableFrom(expression.Type))
       {
-        var message = 
+        var message =
             "Queries selecting collections are not supported because SQL is not well-suited to returning collections. You can use "
             + "SelectMany or an additional 'from' clause to return the elements of the collection, grouping them in-memory."
             + Environment.NewLine
@@ -78,7 +78,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
       Visit(expression.Expression);
       CommandBuilder.Append(" AS ");
       CommandBuilder.AppendIdentifier(expression.Name ?? NamedExpression.DefaultName);
-      
+
       return expression;
     }
 
@@ -107,7 +107,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     protected override void AppendColumnForEntity (SqlEntityExpression entity, SqlColumnExpression column)
     {
       Visit(column);
-      
+
       string alias = GetAliasForColumnOfEntity(column, entity);
       if (alias != null)
       {

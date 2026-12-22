@@ -69,7 +69,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _methodCallTransformerRegistry.Register(_methodName, transformerStub.Object);
 
       var actualTransformer = _methodCallTransformerRegistry.GetItem(_methodName);
-      
+
       Assert.That(actualTransformer, Is.Not.SameAs(_transformerStub.Object));
       Assert.That(actualTransformer, Is.SameAs(transformerStub.Object));
     }

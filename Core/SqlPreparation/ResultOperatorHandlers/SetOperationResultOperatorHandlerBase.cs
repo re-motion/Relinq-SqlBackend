@@ -65,7 +65,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
       // expression is specified.
       if (sqlStatementBuilder.Orderings.Any() && sqlStatementBuilder.TopExpression == null)
         sqlStatementBuilder.Orderings.Clear();
-      
+
       // For the second source, removal of unneeded orderings is already performed by PrepareResultOperatorItemExpression.
       Assertion.DebugAssert(!combinedStatement.SqlStatement.Orderings.Any() || combinedStatement.SqlStatement.TopExpression != null);
 

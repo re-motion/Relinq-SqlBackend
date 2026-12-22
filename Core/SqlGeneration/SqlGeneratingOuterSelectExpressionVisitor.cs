@@ -212,7 +212,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
       try
       {
         var namedExpression = argumentExpression as NamedExpression;
-        if (_setOperationsMode == SetOperationsMode.StatementIsNotSetCombined 
+        if (_setOperationsMode == SetOperationsMode.StatementIsNotSetCombined
             && namedExpression != null
             && namedExpression.Expression is ConstantExpression)
         {

@@ -35,7 +35,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
 
       return GetItem(methodCallExpression.Method.Name);
     }
-    
+
     public override IMethodCallTransformer GetItem (string key)
     {
       ArgumentUtility.CheckNotNullOrEmpty(nameof(key), key);
@@ -53,6 +53,6 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
       foreach (var supportedMethodsForType in supportedMethodsForTypes)
         Register(supportedMethodsForType.MethodNames, (IMethodCallTransformer) Activator.CreateInstance(supportedMethodsForType.Generator));
     }
-    
+
   }
 }

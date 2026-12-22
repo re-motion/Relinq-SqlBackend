@@ -288,7 +288,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
 
       return new SqlEntityDefinitionExpression(
           type,
-          owningTableAlias, 
+          owningTableAlias,
           name,
           e => e.GetColumn(primaryKeyType, "ID", true),
           new[]
@@ -316,9 +316,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public static ResolvedJoinedGroupingTableInfo CreateResolvedJoinedGroupingTableInfo (SqlStatement sqlStatement)
     {
       return new ResolvedJoinedGroupingTableInfo(
-          "cook", 
-          sqlStatement, 
-          CreateSqlGroupingSelectExpression(), 
+          "cook",
+          sqlStatement,
+          CreateSqlGroupingSelectExpression(),
           "q1");
     }
 

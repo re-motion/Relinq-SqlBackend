@@ -36,7 +36,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     private UniqueIdentifierGenerator _generator;
     private Mock<IMappingResolutionStage> _stageMock;
     private IMappingResolutionContext _mappingResolutionContext;
-    
+
     [SetUp]
     public void SetUp ()
     {
@@ -68,7 +68,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Setup(mock => mock.ResolveJoinCondition(condition, _mappingResolutionContext))
           .Returns(condition)
           .Verifiable();
-      
+
       var result = ResolvingJoinInfoVisitor.ResolveJoinInfo(_unresolvedJoinInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
 
       Assert.That(result, Is.SameAs(resolvedJoinInfo));
@@ -170,7 +170,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Setup(mock => mock.ResolveJoinCondition(fakeResolvedJoinInfo.JoinCondition, _mappingResolutionContext))
           .Returns(fakeResolvedJoinInfo.JoinCondition)
           .Verifiable();
-      
+
       var resolvedJoinInfo = ResolvingJoinInfoVisitor.ResolveJoinInfo(unresolvedCollectionJoinInfo, _resolverMock.Object, _generator, _stageMock.Object, _mappingResolutionContext);
 
       Assert.That(resolvedJoinInfo, Is.SameAs(fakeResolvedJoinInfo));
@@ -241,7 +241,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
               .With.Message.EqualTo(
                   "Only entities can be used as the collection source in from expressions, '1' cannot. Member: 'Int32[] IllnessDays'"));
     }
-    
+
     [Test]
     public void ResolveJoinInfo_WithResolvedJoinInfo_ReresolvesTableInfo_AndKeys ()
     {

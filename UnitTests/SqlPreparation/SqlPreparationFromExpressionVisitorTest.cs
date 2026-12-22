@@ -208,7 +208,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
           _generator,
           _methodCallTransformerProvider,
           _context,
-          _tableGenerator, 
+          _tableGenerator,
           _someOrderingExtractionPolicy);
 
       Assert.That(result.SqlTable.TableInfo, Is.InstanceOf(typeof(ResolvedSubStatementTableInfo)));
@@ -427,7 +427,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var fakeWhereExpression = Expression.Constant(true);
 
       var innerSequenceExpression = new SqlSubStatementExpression(sqlStatement);
-          
+
       var joinClause = new JoinClause(
           "x",
           typeof(Cook[]),
@@ -497,7 +497,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var fakeWhereExpression = Expression.Constant(true);
 
       var innerSequenceExpression = new SqlSubStatementExpression(sqlStatement);
-          
+
       var joinClause = new JoinClause(
           "x",
           typeof(Cook[]),

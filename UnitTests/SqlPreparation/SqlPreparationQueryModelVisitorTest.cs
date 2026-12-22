@@ -162,7 +162,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       Assert.That(_visitor.SqlStatementBuilder.SelectProjection, Is.TypeOf(typeof(NamedExpression)));
       Assert.That(((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression, Is.TypeOf(typeof(ConstantExpression)));
-      
+
       var constantExpressionInSelectProjection = ((ConstantExpression) ((NamedExpression) _visitor.SqlStatementBuilder.SelectProjection).Expression);
       Assert.That(constantExpressionInSelectProjection.Value, Is.EqualTo(constantExpression.Value));
       Assert.That(_visitor.SqlStatementBuilder.SqlTables.Count, Is.EqualTo(0));
@@ -367,9 +367,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
       var preparedSqlTable = SqlStatementModelObjectMother.CreateSqlTable();
       var preparedFromExpressionInfo = new FromExpressionInfo(
-          preparedSqlTable, 
-          new Ordering[] { }, 
-          new SqlTableReferenceExpression(preparedSqlTable), 
+          preparedSqlTable,
+          new Ordering[] { },
+          new SqlTableReferenceExpression(preparedSqlTable),
           null);
 
       _stageMock
@@ -396,7 +396,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     public void VisitAdditionalFromClause_WithWhereCondition_AddsWhereCondition ()
     {
       var fromClause = ExpressionHelper.CreateAdditionalFromClause();
-      
+
       var preparedTable = new SqlTable(SqlStatementModelObjectMother.CreateResolvedTableInfo(), JoinSemantics.Inner);
       // TODO RMLNQSQL-2: Add existing where condition and assert that the new where condition is added, does not replace the original one.
       var whereCondition = ExpressionHelper.CreateExpression(typeof(bool));
@@ -647,7 +647,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var resultOperator = new TestChoiceResultOperator(false);
 
       var handlerMock = new Mock<IResultOperatorHandler>();
-      
+
       var registry = new ResultOperatorHandlerRegistry();
       registry.Register(typeof(TestChoiceResultOperator), handlerMock.Object);
       var queryModelVisitor = new TestableSqlPreparationQueryModelVisitor(_context, _stageMock.Object, _generator, registry);
@@ -742,9 +742,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var ordering = new Ordering(Expression.Constant("order"), OrderingDirection.Asc);
       var preparedFromExpressionInfo = new FromExpressionInfo(
           sqlTable, new[] { ordering }, new SqlTableReferenceExpression(sqlTable), null);
-      
+
       _visitor.SqlStatementBuilder.Orderings.Clear();
-      
+
       _visitor.AddPreparedFromExpression(preparedFromExpressionInfo);
 
       Assert.That(_visitor.SqlStatementBuilder.Orderings.Count, Is.EqualTo(1));

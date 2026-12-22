@@ -65,7 +65,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
              && resolvedSqlStatement.Orderings.Count == 0
              && resolvedSqlStatement.GroupByExpression == null
              && resolvedSqlStatement.SqlTables.Count == 1
-             && resolvedSqlStatement.SqlTables[0].GetResolvedTableInfo() is ResolvedJoinedGroupingTableInfo 
+             && resolvedSqlStatement.SqlTables[0].GetResolvedTableInfo() is ResolvedJoinedGroupingTableInfo
              && resolvedSqlStatement.TopExpression == null
              && !resolvedSqlStatement.IsDistinctQuery;
     }

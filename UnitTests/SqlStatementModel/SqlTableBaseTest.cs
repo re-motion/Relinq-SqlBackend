@@ -35,7 +35,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       Assert.That(joinedTable.JoinSemantics, Is.EqualTo(JoinSemantics.Left));
       Assert.That(joinedTable.JoinInfo, Is.SameAs(unresolvedJoinInfo));
     }
-    
+
     [Test]
     public void GetOrAddJoin_GetEntry_Twice ()
     {

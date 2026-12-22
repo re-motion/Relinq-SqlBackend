@@ -200,7 +200,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
       ArgumentUtility.CheckNotNull(nameof(queryModel), queryModel);
 
       var operatorType = resultOperator.GetType();
-      
+
       var resultOperatorHandler = _resultOperatorHandlerRegistry.GetItem(operatorType);
       if (resultOperatorHandler == null)
       {
@@ -223,8 +223,8 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
           _context,
           info => new SqlTable(info, JoinSemantics.Inner),
           OrderingExtractionPolicy.ExtractOrderingsIntoProjection);
-      AddPreparedFromExpression(fromExpressionInfo);  
-      
+      AddPreparedFromExpression(fromExpressionInfo);
+
       _context.AddExpressionMapping(new QuerySourceReferenceExpression(source), fromExpressionInfo.ItemSelector);
       return fromExpressionInfo.SqlTable;
     }
@@ -252,7 +252,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
 
         if (fromExpressionAsConstant.Value is IEnumerable enumerable and not IQueryable)
           return enumerable;
-        
+
         if (fromExpressionAsConstant.Value == null)
           throw new NotSupportedException("Data sources cannot be null.");
       }

@@ -56,7 +56,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       _resolvedElementExpressionReference = new SqlColumnDefinitionExpression(typeof(string), "q0", "element", false);
       _resolvedSelectProjection = new NamedExpression(
-          null, 
+          null,
           new AggregationExpression(typeof(int), _resolvedElementExpressionReference, AggregationModifier.Min));
 
       _associatedGroupingSelectExpression = new SqlGroupingSelectExpression(
@@ -114,7 +114,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var sqlStatement = new SqlStatementBuilder(_simplifiableResolvedSqlStatement)
       {
         SelectProjection = new NamedExpression(
-            null, 
+            null,
             new AggregationExpression(typeof(int), _resolvedElementExpressionReference, AggregationModifier.Min))
       }.GetSqlStatement();
 
@@ -264,7 +264,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       Assert.That(_associatedGroupingSelectExpression.AggregationExpressions.Count, Is.EqualTo(1));
       Assert.That(
-          ((NamedExpression) _associatedGroupingSelectExpression.AggregationExpressions[0]).Expression, 
+          ((NamedExpression) _associatedGroupingSelectExpression.AggregationExpressions[0]).Expression,
           Is.SameAs(preparedResolvedAggregate));
 
       var expected = new SqlColumnDefinitionExpression(typeof(int), "q0", "a0", false);
@@ -278,7 +278,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var expression = new SqlSubStatementExpression(_simplifiableResolvedSqlStatement);
 
       var nonSimplifiableProjection = new AggregationExpression(
-          typeof(int), 
+          typeof(int),
           new SqlTableReferenceExpression(SqlStatementModelObjectMother.CreateSqlTable()), AggregationModifier.Count);
       var result = _groupAggregateSimplifier.SimplifyIfPossible(expression, nonSimplifiableProjection);
 
@@ -321,7 +321,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var visitor = new GroupAggregateSimplifier.SimplifyingVisitor(_resolvedJoinedGroupingTable, _associatedGroupingSelectExpression.ElementExpression);
 
       var input = Expression.Equal(
-          new SqlTableReferenceExpression(_resolvedJoinedGroupingTable), 
+          new SqlTableReferenceExpression(_resolvedJoinedGroupingTable),
           new SqlTableReferenceExpression(_resolvedJoinedGroupingTable));
 
       var result = visitor.Visit(input);

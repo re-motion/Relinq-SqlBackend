@@ -58,7 +58,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
 
       _handler = new SkipResultOperatorHandler();
-      
+
       _sqlTable = new SqlTable(new UnresolvedTableInfo(typeof(Cook)), JoinSemantics.Inner);
       _selectProjection = new SqlTableReferenceExpression(_sqlTable);
 
@@ -81,8 +81,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _sqlStatementBuilder.Orderings.Add(_ordering);
 
       var expectedNewProjection = Expression.New(
-          _tupleCtor, 
-          new Expression[] { _selectProjection, new SqlRowNumberExpression(new[] { _ordering }) }, 
+          _tupleCtor,
+          new Expression[] { _selectProjection, new SqlRowNumberExpression(new[] { _ordering }) },
           new MemberInfo[] { GetTupleMethod("get_Key"), GetTupleMethod("get_Value") });
 
       var fakePreparedProjection = GetFakePreparedProjection();
@@ -214,7 +214,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
       _handler.HandleResultOperator(resultOperator, _sqlStatementBuilder, UniqueIdentifierGenerator, _stageMock.Object, _context);
 
       var expectedRowNumberSelector = Expression.MakeMemberAccess(
-          new SqlTableReferenceExpression(_sqlStatementBuilder.SqlTables[0]), 
+          new SqlTableReferenceExpression(_sqlStatementBuilder.SqlTables[0]),
           GetTupleProperty("Value"));
       var expectedWhereCondition = Expression.GreaterThan(expectedRowNumberSelector, resultOperator.Count);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedWhereCondition, _sqlStatementBuilder.WhereCondition);

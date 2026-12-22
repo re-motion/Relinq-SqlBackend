@@ -133,11 +133,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests
             return CreateResolvedJoinInfo(
                 joinInfo.OriginatingEntity,
                 "CompanyID",
-                typeof(int?), 
-                false, 
-                CreateResolvedTableInfo(joinInfo.ItemType, generator), 
-                "ID", 
-                typeof(int), 
+                typeof(int?),
+                false,
+                CreateResolvedTableInfo(joinInfo.ItemType, generator),
+                "ID",
+                typeof(int),
                 true);
 
         }
@@ -297,7 +297,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests
             return originatingEntity.GetColumn(memberType, memberInfo.Name, false);
           case "KnifeID":
             return CreateMetaIDExpression(
-                originatingEntity.GetColumn(typeof(int), "KnifeID", false), 
+                originatingEntity.GetColumn(typeof(int), "KnifeID", false),
                 originatingEntity.GetColumn(typeof(string), "KnifeClassID", false));
           case "Substitution":
           case "Substituted":
@@ -376,7 +376,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests
         {
           case "ID":
             return CreateMetaIDExpression(
-                originatingEntity.GetColumn(typeof(int), "ID", true), 
+                originatingEntity.GetColumn(typeof(int), "ID", true),
                 originatingEntity.GetColumn(typeof(string), "ClassID", true));
           case "Sharpness":
             return originatingEntity.GetColumn(memberType, memberInfo.Name, false);
@@ -495,7 +495,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests
       var metaIDCtor = typeof(MetaID).GetConstructor(new[] { typeof(int), typeof(string) });
       Trace.Assert(metaIDCtor != null);
       var newExpression = Expression.New(metaIDCtor, new[] { valueExpression, classIDColumn }, new[] { typeof(MetaID).GetProperty("Value"), typeof(MetaID).GetProperty("ClassID") });
-      
+
       return NamedExpression.CreateNewExpressionWithNamedArguments(newExpression);
     }
 

@@ -39,7 +39,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     {
       CheckQuery(
           () => (from c in Cooks orderby c.Name select c.ID).Distinct(),
-          "SELECT DISTINCT [t0].[ID] AS [value] " 
+          "SELECT DISTINCT [t0].[ID] AS [value] "
           + "FROM [CookTable] AS [t0]");
     }
   }

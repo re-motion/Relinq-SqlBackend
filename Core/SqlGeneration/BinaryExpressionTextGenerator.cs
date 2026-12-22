@@ -41,25 +41,25 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
       _simpleOperatorRegistry = new Dictionary<ExpressionType, string>
                                 {
-                                    { ExpressionType.Add, "+" },           
-                                    { ExpressionType.AddChecked, "+" },    
-                                    { ExpressionType.And, "&" },           
-                                    { ExpressionType.AndAlso, "AND" },     
-                                    { ExpressionType.Divide, "/" },        
-                                    { ExpressionType.ExclusiveOr, "^" },   
-                                    { ExpressionType.GreaterThan, ">" },   
-                                    { ExpressionType.GreaterThanOrEqual, ">=" }, 
-                                    { ExpressionType.LessThan, "<" },            
-                                    { ExpressionType.LessThanOrEqual, "<=" },    
-                                    { ExpressionType.Modulo, "%" },              
-                                    { ExpressionType.Multiply, "*" },            
-                                    { ExpressionType.MultiplyChecked, "*" },     
-                                    { ExpressionType.Or, "|" },                  
-                                    { ExpressionType.OrElse, "OR" },             
-                                    { ExpressionType.Subtract, "-" },            
-                                    { ExpressionType.SubtractChecked, "-" },     
+                                    { ExpressionType.Add, "+" },
+                                    { ExpressionType.AddChecked, "+" },
+                                    { ExpressionType.And, "&" },
+                                    { ExpressionType.AndAlso, "AND" },
+                                    { ExpressionType.Divide, "/" },
+                                    { ExpressionType.ExclusiveOr, "^" },
+                                    { ExpressionType.GreaterThan, ">" },
+                                    { ExpressionType.GreaterThanOrEqual, ">=" },
+                                    { ExpressionType.LessThan, "<" },
+                                    { ExpressionType.LessThanOrEqual, "<=" },
+                                    { ExpressionType.Modulo, "%" },
+                                    { ExpressionType.Multiply, "*" },
+                                    { ExpressionType.MultiplyChecked, "*" },
+                                    { ExpressionType.Or, "|" },
+                                    { ExpressionType.OrElse, "OR" },
+                                    { ExpressionType.Subtract, "-" },
+                                    { ExpressionType.SubtractChecked, "-" },
                                     { ExpressionType.Equal, "=" },
-                                    { ExpressionType.NotEqual, "<>" }            
+                                    { ExpressionType.NotEqual, "<>" }
                                 };
     }
 
@@ -99,7 +99,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
       {
         // SQL has no logical XOR operator, so we simulate: a XOR b <=> (a AND NOT b) OR (NOT a AND b)
         var exclusiveOrSimulationExpression = Expression.OrElse(
-            Expression.AndAlso(left, Expression.Not(right)), 
+            Expression.AndAlso(left, Expression.Not(right)),
             Expression.AndAlso(Expression.Not(left), right));
         _expressionVisitor.Visit(exclusiveOrSimulationExpression);
       }
@@ -122,6 +122,6 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
           throw new NotSupportedException("The binary operator '" + nodeType + "' is not supported.");
         return operatorString;
     }
-   
+
   }
 }

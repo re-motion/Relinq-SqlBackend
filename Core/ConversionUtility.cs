@@ -29,10 +29,10 @@ namespace Remotion.Linq.SqlBackend
   {
     // Required to make a BinaryExpression where one operand is of an incompatible, but convertible type; eg, when only one side is nullable.
     public static BinaryExpression MakeBinaryWithOperandConversion (
-        ExpressionType expressionType, 
-        Expression left, 
-        Expression right, 
-        bool isLiftedToNull, 
+        ExpressionType expressionType,
+        Expression left,
+        Expression right,
+        bool isLiftedToNull,
         MethodInfo methodInfo)
     {
       ArgumentUtility.CheckNotNull(nameof(left), left);

@@ -26,7 +26,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
   /// </summary>
   public class SqlConvertExpression : Expression
   {
-    private static readonly Dictionary<Type, string> s_sqlTypeMapping = new Dictionary<Type, string> 
+    private static readonly Dictionary<Type, string> s_sqlTypeMapping = new Dictionary<Type, string>
                                                           {
                                                               { typeof(string), "NVARCHAR(MAX)" },
                                                               { typeof(int), "INT" },

@@ -82,7 +82,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var tableInfo = new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "t0");
       var result = tableInfo.ToString();
-      
+
       Assert.That(result, Is.EqualTo("[CookTable] [t0]"));
     }
   }

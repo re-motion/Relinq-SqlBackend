@@ -40,12 +40,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     {
       var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
       var expression = Expression.Constant(3);
-      
+
       visitorMock
           .Setup(mock => mock.Visit(_sqlIsNotNullExpression.Expression))
           .Returns(expression)
           .Verifiable();
-      
+
       var result = ExtensionExpressionTestHelper.CallVisitChildren(_sqlIsNotNullExpression, visitorMock.Object);
 
       visitorMock.Verify();

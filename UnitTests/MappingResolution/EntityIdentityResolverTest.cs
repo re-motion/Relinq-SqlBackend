@@ -112,7 +112,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Setup(mock => mock.TryResolveOptimizedIdentity(_entityRefMemberExpression))
           .Returns(fakeOptimizedIdentity)
           .Verifiable();
-      
+
       var result = _entityIdentityResolver.ResolvePotentialEntity(_entityRefMemberExpression);
 
       _resolverMock.Verify();
@@ -126,7 +126,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
         .Setup(mock => mock.TryResolveOptimizedIdentity(_entityRefMemberExpression))
         .Returns((Expression) null)
         .Verifiable();
-      
+
       var fakeResolvedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression();
       _stageMock
           .Setup(
@@ -201,7 +201,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var expectedSelectProjection = _entityExpression.GetIdentityExpression();
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedSelectProjection, result);
     }
-    
+
     [Test]
     public void ResolvePotentialEntity_Substatement_WithoutEntity_ReturnsSameExpression ()
     {

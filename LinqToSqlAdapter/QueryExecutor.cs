@@ -32,7 +32,7 @@ namespace Remotion.Linq.LinqToSqlAdapter
   {
     private readonly IMappingResolver _mappingResolver;
     private readonly IQueryResultRetriever _resultRetriever;
-    
+
     private readonly CompoundMethodCallTransformerProvider _methodCallTransformerProvider;
     private readonly ResultOperatorHandlerRegistry _resultOperatorHandlerRegistry;
 

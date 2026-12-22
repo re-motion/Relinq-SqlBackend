@@ -30,7 +30,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     private SqlInExpression _expression;
     private ConstantExpression _leftExpression;
     private ConstantExpression _rightExpression;
-    
+
     [SetUp]
     public void SetUp ()
     {

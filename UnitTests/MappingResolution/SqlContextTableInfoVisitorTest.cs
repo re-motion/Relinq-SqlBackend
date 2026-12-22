@@ -65,7 +65,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var subStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook));
       var subStatementTableInfo = new ResolvedSubStatementTableInfo("c", subStatement);
-     
+
       _stageMock
           .Setup(mock => mock.ApplySelectionContext(subStatement, SqlExpressionContext.ValueRequired, _mappingresolutionContext))
           .Returns(subStatement)

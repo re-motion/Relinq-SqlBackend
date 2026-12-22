@@ -36,9 +36,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       var vbCompareStringExpression =
           Expression.Equal(
               Expression.Call(
-                  typeof(Operators).GetMethod("CompareString"), 
-                  Expression.Constant("string1"), 
-                  Expression.MakeMemberAccess(parameterExpression, typeof(Cook).GetProperty("Name")), 
+                  typeof(Operators).GetMethod("CompareString"),
+                  Expression.Constant("string1"),
+                  Expression.MakeMemberAccess(parameterExpression, typeof(Cook).GetProperty("Name")),
                   Expression.Constant(true)),
               Expression.Constant(0));
       var query = Cooks

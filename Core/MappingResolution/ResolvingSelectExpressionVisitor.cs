@@ -84,7 +84,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         IMappingResolver resolver,
         IMappingResolutionStage stage,
         IMappingResolutionContext context,
-        UniqueIdentifierGenerator generator, 
+        UniqueIdentifierGenerator generator,
         IEntityIdentityResolver entityIdentityResolver,
         ICompoundExpressionComparisonSplitter comparisonSplitter,
         INamedExpressionCombiner namedExpressionCombiner,

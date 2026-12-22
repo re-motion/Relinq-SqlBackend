@@ -39,10 +39,10 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind.CustomTrans
       ArgumentUtility.CheckNotNull(nameof(methodCallExpression), methodCallExpression);
 
       return new SqlFunctionExpression(
-          methodCallExpression.Type, 
-          "DATEDIFF", 
-          new SqlCustomTextExpression("day", typeof(string)), 
-          methodCallExpression.Arguments[0], 
+          methodCallExpression.Type,
+          "DATEDIFF",
+          new SqlCustomTextExpression("day", typeof(string)),
+          methodCallExpression.Arguments[0],
           methodCallExpression.Arguments[1]);
     }
   }

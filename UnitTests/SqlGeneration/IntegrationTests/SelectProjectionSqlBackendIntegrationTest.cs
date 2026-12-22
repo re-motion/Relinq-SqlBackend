@@ -165,7 +165,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           from c in Cooks select new { A = c.Name, B = c.ID },
             "SELECT [t0].[Name] AS [A],[t0].[ID] AS [B] FROM [CookTable] AS [t0]",
             row => (object) new { A = row.GetValue<string>(new ColumnID("A", 0)), B = row.GetValue<int>(new ColumnID("B", 1)) });
-      
+
     }
 
     [Test]
@@ -271,8 +271,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from x in (
             from c in (
-              from y in Cooks select new { A = y, B = y.ID }).Distinct() 
-            select new { X = c.A }).Distinct() 
+              from y in Cooks select new { A = y, B = y.ID }).Distinct()
+            select new { X = c.A }).Distinct()
           select x.X.FirstName,
           "SELECT [q1].[X_FirstName] AS [value] FROM (SELECT DISTINCT [q0].[A_ID] AS [X_ID],"
           + "[q0].[A_FirstName] AS [X_FirstName],[q0].[A_Name] AS [X_Name],"
@@ -295,8 +295,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from x in (
             from c in (
-              from y in Cooks select new { A = y, B = y.ID }).Distinct() 
-            select c.A).Distinct() 
+              from y in Cooks select new { A = y, B = y.ID }).Distinct()
+            select c.A).Distinct()
           select x.FirstName,
           "SELECT [q1].[FirstName] AS [value] FROM (SELECT DISTINCT [q0].[A_ID] AS [ID],[q0].[A_FirstName] AS [FirstName],"
           + "[q0].[A_Name] AS [Name],[q0].[A_IsStarredCook] AS [IsStarredCook],"
@@ -332,7 +332,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           "SELECT [q1].[A_ID] AS [A_ID],[q1].[A_FirstName] AS [A_FirstName],[q1].[A_Name] AS [A_Name],"
           + "[q1].[A_IsStarredCook] AS [A_IsStarredCook],[q1].[A_IsFullTimeCook] AS [A_IsFullTimeCook],"
           + "[q1].[A_SubstitutedID] AS [A_SubstitutedID],[q1].[A_KitchenID] AS [A_KitchenID],"
-          + "[q1].[A_KnifeID] AS [A_KnifeID],[q1].[A_KnifeClassID] AS [A_KnifeClassID],[q1].[A_CookRating] AS [A_CookRating] " 
+          + "[q1].[A_KnifeID] AS [A_KnifeID],[q1].[A_KnifeClassID] AS [A_KnifeClassID],[q1].[A_CookRating] AS [A_CookRating] "
           + "FROM (SELECT DISTINCT [q0].[A_ID] AS [A_ID],[q0].[A_FirstName] AS [A_FirstName],[q0].[A_Name] AS [A_Name],"
           + "[q0].[A_IsStarredCook] AS [A_IsStarredCook],[q0].[A_IsFullTimeCook] AS [A_IsFullTimeCook],"
           + "[q0].[A_SubstitutedID] AS [A_SubstitutedID],[q0].[A_KitchenID] AS [A_KitchenID],"
@@ -416,16 +416,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       CheckQuery(
           from c in Cooks select new { c.IsStarredCook, True = true },
           "SELECT [t0].[IsStarredCook] AS [IsStarredCook],CONVERT(BIT, @1) AS [True] FROM [CookTable] AS [t0]",
-          row => (object) new 
+          row => (object) new
           {
             IsStarredCook = row.GetValue<bool>(new ColumnID("IsStarredCook", 0)),
-            True = row.GetValue<bool>(new ColumnID("True", 1)) 
+            True = row.GetValue<bool>(new ColumnID("True", 1))
           },
           new CommandParameter("@1", 1));
-      
+
       CheckQuery(
           from c in Cooks select new { c.IsStarredCook, True = true, HasFirstName = c.FirstName != null },
-          "SELECT [t0].[IsStarredCook] AS [IsStarredCook]," 
+          "SELECT [t0].[IsStarredCook] AS [IsStarredCook],"
           + "CONVERT(BIT, @1) AS [True],"
           + "CONVERT(BIT, CASE WHEN ([t0].[FirstName] IS NOT NULL) THEN 1 ELSE 0 END) AS [HasFirstName] FROM [CookTable] AS [t0]",
           row => (object) new
@@ -623,7 +623,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
 
     private static ColumnID[] GetColumnIDsForCook (string prefix)
     {
-      return new[] {new ColumnID(prefix + "ID", 0), 
+      return new[] {new ColumnID(prefix + "ID", 0),
                     new ColumnID(prefix + "FirstName", 1),
                     new ColumnID(prefix + "Name", 2),
                     new ColumnID(prefix + "IsStarredCook", 3),

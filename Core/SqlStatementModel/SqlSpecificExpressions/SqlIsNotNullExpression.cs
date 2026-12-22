@@ -32,7 +32,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
     {
       ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      _expression = expression;      
+      _expression = expression;
     }
 
     public override ExpressionType NodeType

@@ -40,7 +40,7 @@ namespace Remotion.Linq.SqlBackend.IntegrationTests.MediumTrust
                        && !t.IsAbstract && t.IsDefined(typeof(TestFixtureAttribute), false)
                    select t).ToArray();
 
-      var testFixtureResults = SandboxTestRunner.RunTestFixturesInSandbox(types, permissions, null); 
+      var testFixtureResults = SandboxTestRunner.RunTestFixturesInSandbox(types, permissions, null);
       var testResults = testFixtureResults.SelectMany(r => r.TestResults).ToArray();
 
       foreach (var testResult in testResults)

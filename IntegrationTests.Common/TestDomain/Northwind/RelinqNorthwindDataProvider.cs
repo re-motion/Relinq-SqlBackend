@@ -39,7 +39,7 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind
     private readonly NorthwindDataContext _context;
     private readonly MappingResolver _resolver;
     private readonly IQueryResultRetriever _retriever;
-    
+
     private readonly ResultOperatorHandlerRegistry _resultOperatorHandlerRegistry;
     private readonly CompoundMethodCallTransformerProvider _methodCallTransformerProvider;
 
@@ -52,7 +52,7 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind
       _context = new NorthwindDataContext(_manager.GetConnectionString());
       _resolver = new MappingResolver(_context.Mapping);
       _retriever = new QueryResultRetriever(_manager, _resolver);
-      
+
       _resultOperatorHandlerRegistry = ResultOperatorHandlerRegistry.CreateDefault();
 
       var methodBasedTransformerRegistry = MethodInfoBasedMethodCallTransformerRegistry.CreateDefault();
@@ -60,7 +60,7 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind
 
       _methodCallTransformerProvider = new CompoundMethodCallTransformerProvider(methodBasedTransformerRegistry, nameBasedTransformerRegistry);
       methodBasedTransformerRegistry.Register(
-          typeof(SqlMethods).GetMethod("Like", new[] { typeof(string), typeof(string) }), 
+          typeof(SqlMethods).GetMethod("Like", new[] { typeof(string), typeof(string) }),
           new LikeMethodCallTransformer());
       methodBasedTransformerRegistry.Register(DateDiffDayMethodCallTransformer.SupportedMethods, new DateDiffDayMethodCallTransformer());
 
@@ -69,10 +69,10 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind
 
       var customNodeTypeRegistry = new MethodInfoBasedNodeTypeRegistry();
       customNodeTypeRegistry.Register(new[] { typeof(EntitySet<>).GetMethod("Contains") }, typeof(ContainsExpressionNode));
-      
+
       var nodeTypeProvider = ExpressionTreeParser.CreateDefaultNodeTypeProvider();
       nodeTypeProvider.InnerProviders.Add(customNodeTypeRegistry);
-      
+
       var transformerRegistry = ExpressionTransformerRegistry.CreateDefault();
       var processor = ExpressionTreeParser.CreateDefaultProcessor(transformerRegistry);
       var expressionTreeParser = new ExpressionTreeParser(nodeTypeProvider, processor);

@@ -155,7 +155,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
 
       Assert.That(result, Is.EqualTo("CONVERT(INT, \"1\")"));
     }
- 
+
     private void CheckSqlTypeName (Type type, string expectedSqlTypeName)
     {
       var result = new SqlConvertExpression(type, new CustomExpression(type));

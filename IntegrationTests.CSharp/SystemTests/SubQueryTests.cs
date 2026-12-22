@@ -317,7 +317,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
                   != DB.Suppliers.Select((s => s.SupplierID))
                       .Concat(DB.Suppliers.Select((Expression<Func<Supplier, int>>) (s => s.SupplierID)))
                       .Count()));
-      
+
       query.ToArray();
     }
 

@@ -191,7 +191,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           Expression.MakeMemberAccess(new SqlTableReferenceExpression(sqlTable), typeof(Cook).GetProperty("Name")),
           Expression.MakeMemberAccess(new SqlTableReferenceExpression(sqlTable), typeof(Cook).GetProperty("ID")));
       var dataInfo = new StreamedSequenceInfo(
-          typeof(IEnumerable<>).MakeGenericType(groupingSelect.Type), 
+          typeof(IEnumerable<>).MakeGenericType(groupingSelect.Type),
           Expression.Constant(null, groupingSelect.Type));
       var whereCondition = Expression.Constant(false);
       var groupByExpression = groupingSelect.KeyExpression;
@@ -208,14 +208,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       var expectedKeyViaElement = Expression.MakeMemberAccess(new SqlTableReferenceExpression(sqlTable), typeof(Cook).GetProperty("Name"));
       var expectedKeyViaGroupSource = Expression.MakeMemberAccess(new SqlTableReferenceExpression(groupSource), groupSource.ItemType.GetProperty("Key"));
-      
+
       var expectedResultWhereCondition =
           Expression.OrElse(
               Expression.AndAlso(new SqlIsNullExpression(expectedKeyViaElement), new SqlIsNullExpression(expectedKeyViaGroupSource)),
               Expression.AndAlso(
                   Expression.AndAlso(new SqlIsNotNullExpression(expectedKeyViaElement), new SqlIsNotNullExpression(expectedKeyViaGroupSource)),
                   Expression.Equal(expectedKeyViaElement, expectedKeyViaGroupSource)));
-      
+
       var fakeWhereCondition = Expression.Constant(false);
       _stageMock
           .Setup(mock => mock.ResolveWhereExpression(It.IsAny<Expression>(), _mappingResolutionContext))
@@ -230,20 +230,20 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       Assert.That(result, Is.TypeOf(typeof(ResolvedJoinedGroupingTableInfo)));
 
       var castResult = ((ResolvedJoinedGroupingTableInfo) result);
-      
+
       var resultGroupingSelector = castResult.AssociatedGroupingSelectExpression;
       Assert.That(resultGroupingSelector, Is.SameAs(groupingSelect));
 
       Assert.That(castResult.GroupSourceTableAlias, Is.EqualTo("q0"));
-      
+
       var resultSqlStatement = castResult.SqlStatement;
 
       Assert.That(resultSqlStatement.SqlTables, Is.EqualTo(groupingSubStatement.SqlTables));
       Assert.That(resultSqlStatement.Orderings, Is.Empty);
       Assert.That(resultSqlStatement.GroupByExpression, Is.Null);
-      
+
       SqlExpressionTreeComparer.CheckAreEqualTrees(
-          Expression.AndAlso(groupingSubStatement.WhereCondition, fakeWhereCondition), 
+          Expression.AndAlso(groupingSubStatement.WhereCondition, fakeWhereCondition),
           resultSqlStatement.WhereCondition);
 
       var expectedResultSelectProjection =

@@ -45,9 +45,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     {
       var objectExpression = Expression.Constant("Test");
       var argument1 = Expression.Constant("test");
-      
+
       var result = SqlLikeExpression.Create(objectExpression, argument1, "%", "%");
-      
+
       var rightExpression = Expression.Constant(string.Format("%{0}%", argument1.Value));
       var expectedResult = new SqlLikeExpression(objectExpression, rightExpression, new SqlLiteralExpression(@"\"));
 
@@ -61,7 +61,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
       var objectExpression = Expression.Constant("Test");
       var argument1 = Expression.MakeMemberAccess(Expression.Constant(new Cook()), typeof(Cook).GetProperty("Name"));
       var expression = Expression.Call(objectExpression, method, argument1);
-      
+
       var result = SqlLikeExpression.Create(expression.Object, expression.Arguments[0], "%", "%");
 
       Expression rightExpression = new SqlFunctionExpression(
@@ -91,7 +91,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
           rightExpression, new SqlLiteralExpression("%"), typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string) }));
       var expectedResult = new SqlLikeExpression(objectExpression, rightExpression, new SqlLiteralExpression(@"\"));
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);  
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
     [Test]

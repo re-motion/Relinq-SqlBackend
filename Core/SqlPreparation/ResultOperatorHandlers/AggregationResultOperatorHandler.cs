@@ -53,8 +53,8 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
       sqlStatementBuilder.Orderings.Clear();
 
       sqlStatementBuilder.SelectProjection = new AggregationExpression(
-          sqlStatementBuilder.DataInfo.DataType, 
-          sqlStatementBuilder.SelectProjection, 
+          sqlStatementBuilder.DataInfo.DataType,
+          sqlStatementBuilder.SelectProjection,
           AggregationModifier);
     }
   }

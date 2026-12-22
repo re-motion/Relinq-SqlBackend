@@ -48,10 +48,10 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
 
       if (methodCallExpression.Arguments.Count == 2) // overload without language
         return new SqlFunctionExpression(typeof(bool), "CONTAINS", methodCallExpression.Arguments[0], methodCallExpression.Arguments[1]);
-      else 
+      else
       {
         MethodCallTransformerUtility.CheckConstantExpression(methodCallExpression.Method.Name, methodCallExpression.Arguments[2], "language parameter");
-        
+
         var compositeExpression = new SqlCompositeCustomTextGeneratorExpression(
             typeof(string), new SqlCustomTextExpression("LANGUAGE ", typeof(string)), methodCallExpression.Arguments[2]);
 

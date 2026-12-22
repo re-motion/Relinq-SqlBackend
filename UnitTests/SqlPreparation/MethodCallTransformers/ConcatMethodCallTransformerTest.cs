@@ -95,7 +95,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
       var result = _transformer.Transform(expression);
 
       var expectedExpression = Expression.Add(
-          new SqlConvertExpression(typeof(string), argument0), 
+          new SqlConvertExpression(typeof(string), argument0),
           new SqlConvertExpression(typeof(string), argument1),
           _twoStringConcatMethod);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
@@ -111,7 +111,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
 
       var result = _transformer.Transform(expression);
 
-      var expectedExpression = 
+      var expectedExpression =
           Expression.Add(
               Expression.Add(
                   new SqlConvertExpression(typeof(string), argument0),
@@ -129,20 +129,20 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
       var argument1 = Expression.Constant("b");
       var argument2 = Expression.Constant("c");
       var expression = Expression.Call(
-          typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string), typeof(string) }), 
-          argument0, 
-          argument1, 
+          typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string), typeof(string) }),
+          argument0,
+          argument1,
           argument2);
 
       var result = _transformer.Transform(expression);
 
-      var expectedExpression = 
+      var expectedExpression =
           Expression.Add(
               Expression.Add(
-                  argument0, 
-                  argument1, 
-                  _twoStringConcatMethod), 
-              argument2, 
+                  argument0,
+                  argument1,
+                  _twoStringConcatMethod),
+              argument2,
               _twoStringConcatMethod);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
@@ -179,7 +179,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
       var element0 = Expression.Constant("a");
       var element1 = Expression.Constant("b");
       var element2 = Expression.Constant("c");
-      
+
       var argument = Expression.NewArrayInit(typeof(string), element0, element1, element2);
 
       var expression = Expression.Call(

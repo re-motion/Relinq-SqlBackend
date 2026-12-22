@@ -56,7 +56,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
           .Returns(_selectClause.Selector);
     }
 
-    [Test] 
+    [Test]
     public void ExecuteScalar ()
     {
       _queryModel.ResultOperators.Add(new CountResultOperator());
@@ -164,7 +164,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
     {
       var retrieverMock = new Mock<IQueryResultRetriever>(MockBehavior.Strict);
       retrieverMock
-          .Setup(stub => stub.GetScalar(It.IsAny< Func<IDatabaseResultRow, object>>(), 
+          .Setup(stub => stub.GetScalar(It.IsAny< Func<IDatabaseResultRow, object>>(),
               "SELECT COUNT(*) AS [value] FROM [CustomerTable] AS [t0]",
               new CommandParameter[0]))
           .Returns(fakeResult)

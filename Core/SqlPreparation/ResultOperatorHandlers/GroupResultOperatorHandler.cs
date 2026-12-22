@@ -64,7 +64,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
       var constantExpression = preparedKeySelector as ConstantExpression;
       if (constantExpression == null)
         return preparedKeySelector;
-      
+
       var subSqlStatement = new SqlStatementBuilder
                             {
                                 DataInfo = new StreamedSingleValueInfo(constantExpression.Type, false),
@@ -75,8 +75,8 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
     }
 
     private Expression HandlePotentialSubStatementExpression (
-        Expression preparedKeySelector, 
-        SqlStatementBuilder sqlStatementBuilder, 
+        Expression preparedKeySelector,
+        SqlStatementBuilder sqlStatementBuilder,
         UniqueIdentifierGenerator generator)
     {
       var subStatementExpression = preparedKeySelector as SqlSubStatementExpression;

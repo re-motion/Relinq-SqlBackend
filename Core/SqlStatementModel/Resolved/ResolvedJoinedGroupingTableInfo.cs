@@ -34,8 +34,8 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
     private readonly string _groupSourceTableAlias;
 
     public ResolvedJoinedGroupingTableInfo (
-        string tableAlias, 
-        SqlStatement sqlStatement, 
+        string tableAlias,
+        SqlStatement sqlStatement,
         SqlGroupingSelectExpression associatedGroupingSelectExpression,
         string groupSourceTableAlias)
       : base(tableAlias, sqlStatement)

@@ -44,8 +44,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       _aggregateExpression2 = Expression.Constant("agg2");
 
       _sqlGroupingSelectExpression = new SqlGroupingSelectExpression(
-          _keyExpression, 
-          _elementExpression, 
+          _keyExpression,
+          _elementExpression,
           new [] { _aggregateExpression1 });
     }
 

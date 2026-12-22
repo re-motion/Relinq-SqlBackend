@@ -51,7 +51,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
             methodCallExpression.Object,
             startIndexExpression,
             new SqlLengthExpression(methodCallExpression.Object),
-            new SqlLiteralExpression("")); 
+            new SqlLiteralExpression(""));
       }
       else if (methodCallExpression.Arguments.Count == 2)
       {
@@ -66,8 +66,8 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
       else
       {
         var message = string.Format(
-            "Remove function with {0} arguments is not supported. Expression: '{1}'", 
-            methodCallExpression.Arguments.Count, 
+            "Remove function with {0} arguments is not supported. Expression: '{1}'",
+            methodCallExpression.Arguments.Count,
             methodCallExpression);
         throw new NotSupportedException(message);
       }

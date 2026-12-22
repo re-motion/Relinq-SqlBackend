@@ -44,6 +44,6 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
       return SqlLikeExpression.Create(methodCallExpression.Object, methodCallExpression.Arguments[0], "%", "%");
     }
 
-    
+
   }
 }

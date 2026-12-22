@@ -259,7 +259,7 @@ namespace System.Linq.Dynamic
 
         private ClassFactory () {
             AssemblyName name = new AssemblyName("DynamicClasses");
-            AssemblyBuilder assembly = 
+            AssemblyBuilder assembly =
 #if NETFRAMEWORK
                     AppDomain.CurrentDomain.DefineDynamicAssembly(name, AssemblyBuilderAccess.Run);
 #else

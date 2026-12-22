@@ -63,7 +63,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
       Assert.That(_sqlStatementBuilder.SqlTables.Count, Is.EqualTo(1));
       Assert.That(_sqlStatementBuilder.SqlTables[0].JoinSemantics, Is.EqualTo(JoinSemantics.Left));
-      
+
       var tableInfo = _sqlStatementBuilder.SqlTables[0].TableInfo;
       Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
       Assert.That(_context.GetExpressionMapping(((StreamedSequenceInfo) _sqlStatementBuilder.DataInfo).ItemExpression), Is.Not.Null);

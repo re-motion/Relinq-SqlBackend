@@ -41,7 +41,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp
 {
   public class TestBase : AbstractTestBase
   {
-    protected bool IsLinqToSqlActive 
+    protected bool IsLinqToSqlActive
     {
       get { return Mode == TestMode.SaveReferenceResults; }
     }
@@ -73,7 +73,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp
           var resourceFolderPath = partialResourceNamespace.Replace(".", "/");
 
           var testFileName = method.DeclaringType.Name + "." + method.Name + ".result";
-          
+
           return Path.Combine(resourceFolderPath, testFileName);
         };
       }

@@ -42,8 +42,8 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     }
 
     public virtual void Build (
-        SqlStatement sqlStatement, 
-        ISqlCommandBuilder commandBuilder, 
+        SqlStatement sqlStatement,
+        ISqlCommandBuilder commandBuilder,
         bool isOutermostStatement)
     {
       ArgumentUtility.CheckNotNull(nameof(sqlStatement), sqlStatement);
@@ -183,6 +183,6 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
         commandBuilder.Append(")");
       }
     }
-   
+
   }
 }

@@ -178,6 +178,6 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         }
       }
       return previousParts;
-    } 
+    }
   }
 }

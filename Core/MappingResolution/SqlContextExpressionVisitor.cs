@@ -108,7 +108,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     protected override Expression VisitConstant (ConstantExpression expression)
     {
       // Always convert boolean constants to int constants because in the database, there are no boolean constants
-      
+
       if (BooleanUtility.IsBooleanType(expression.Type))
       {
         var intType = BooleanUtility.GetMatchingIntType(expression.Type);
@@ -119,7 +119,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
                                             : Expression.Constant(0, intType);
         return new SqlConvertedBooleanExpression(convertedExpression);
       }
-      
+
       return expression; // rely on Visit to apply correct semantics
     }
 
@@ -132,7 +132,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         Expression convertedExpression = expression.Update(intType, expression.OwningTableAlias, expression.ColumnName, expression.IsPrimaryKey);
         return new SqlConvertedBooleanExpression(convertedExpression);
       }
-      
+
       return expression; // rely on Visit to apply correct semantics
     }
 
@@ -175,7 +175,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         // That way, HandleValueSemantics will not try to convert us back to a value; this avoids double CASE WHENs.
         // We know that left and right must be ConvertedBooleanExpressions because Coalesce has single value semantics for its operands, and boolean
         // Coalesces must have booleans operands. Applying value semantics to boolean operands results in ConvertedBooleanExpression values.
-        
+
         Assertion.DebugAssert(childContext == SqlExpressionContext.SingleValueRequired);
         Assertion.DebugAssert(left is SqlConvertedBooleanExpression);
         Assertion.DebugAssert(right is SqlConvertedBooleanExpression);
@@ -468,7 +468,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     private Expression HandleValueSemantics (Expression expression)
     {
       var newExpression = base.Visit(expression);
-      
+
       // An SqlConvertedBooleanExpression is already a converted value (boolean to integer), so we don't need to convert again.
       if (newExpression is SqlConvertedBooleanExpression)
         return newExpression;
@@ -505,8 +505,8 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       if (!BooleanUtility.IsBooleanType(newExpression.Type))
       {
         var message = string.Format(
-            "Cannot convert an expression of type '{0}' to a boolean expression. Expression: '{1}'", 
-            newExpression.Type, 
+            "Cannot convert an expression of type '{0}' to a boolean expression. Expression: '{1}'",
+            newExpression.Type,
             expression);
         throw new NotSupportedException(message);
       }

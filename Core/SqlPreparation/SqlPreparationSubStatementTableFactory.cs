@@ -37,8 +37,8 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
     private readonly UniqueIdentifierGenerator _uniqueIdentifierGenerator;
 
     public SqlPreparationSubStatementTableFactory (
-        ISqlPreparationStage stage, 
-        ISqlPreparationContext context, 
+        ISqlPreparationStage stage,
+        ISqlPreparationContext context,
         UniqueIdentifierGenerator uniqueIdentifierGenerator)
     {
       ArgumentUtility.CheckNotNull(nameof(stage), stage);
@@ -63,7 +63,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
         var sqlTable = tableCreator(tableInfo);
         return new FromExpressionInfo(sqlTable, new Ordering[0], new SqlTableReferenceExpression(sqlTable), null);
       }
-      
+
       // If we have orderings, we need to:
       // - Build a nested projection that includes the original orderings if OrderingExtractionPolicy.ExtractOrderingsIntoProjection is specified.
       // - Create a substatement clearing orderings, unless a TOP expression is present.
@@ -84,17 +84,17 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
       // wrap original select projection and all orderings into a large tuple expression (new { proj, new { o1, new { o2, ... }}})
       var expressionsToBeTupelized = new[] { sqlStatement.SelectProjection }.Concat(sqlStatement.Orderings.Select(o => o.Expression));
       var tupleExpression = TupleExpressionBuilder.AggregateExpressionsIntoTuple(expressionsToBeTupelized);
-      
+
       var preparedTupleExpression = _stage.PrepareSelectExpression(tupleExpression, _context);
       if (preparedTupleExpression.Type != tupleExpression.Type)
         throw new InvalidOperationException("The SQL Preparation stage must not change the type of the select projection.");
-      
+
       return preparedTupleExpression;
     }
 
     private SqlTable CreateSqlCompatibleSubStatementTable (
-        SqlStatement originalStatement, 
-        Expression newSelectProjection, 
+        SqlStatement originalStatement,
+        Expression newSelectProjection,
         Func<ITableInfo, SqlTable> tableCreator)
     {
       // create a new statement equal to the original one, but with the tuple as its select projection
@@ -104,7 +104,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
       // clear orderings unless required for TopExpression
       if (originalStatement.TopExpression == null)
         builder.Orderings.Clear();
-        
+
       var newSqlStatement = builder.GetSqlStatement();
 
       // put new statement into a sub-statement table
@@ -114,7 +114,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
 
     private FromExpressionInfo GetFromExpressionInfoForSubStatement (SqlStatement originalSqlStatement, SqlTable tableWithSubStatement)
     {
-      var expressionsFromSubStatement = 
+      var expressionsFromSubStatement =
           TupleExpressionBuilder.GetExpressionsFromTuple(new SqlTableReferenceExpression(tableWithSubStatement)).ToArray();
 
       var projectionFromSubStatement = expressionsFromSubStatement.First(); // this was the original projection

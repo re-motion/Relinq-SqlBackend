@@ -36,7 +36,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
       if (!BooleanUtility.IsBooleanType(joinCondition.Type))
         throw new ArgumentException("The join condition must have boolean (or nullable boolean) type.", nameof(joinCondition));
-      
+
       _foreignTableInfo = foreignTableInfo;
       _joinCondition = joinCondition;
     }

@@ -79,6 +79,6 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
 
       return null;
     }
-    
+
   }
 }

@@ -109,12 +109,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var subStatement = ((ResolvedSubStatementTableInfo) tableInfo).SqlStatement;
       Assert.That(subStatement.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
       Assert.That(((StreamedSequenceInfo) subStatement.DataInfo).ItemExpression, Is.SameAs(subStatement.SelectProjection));
-      Assert.That(((StreamedSequenceInfo) subStatement.DataInfo).DataType, 
+      Assert.That(((StreamedSequenceInfo) subStatement.DataInfo).DataType,
           Is.SameAs(typeof(IQueryable<KeyValuePair<Cook, KeyValuePair<string, string>>>)));
 
-      var expectedSubStatementBuilder = new SqlStatementBuilder(_statementWithOrderings) 
-          { 
-            SelectProjection = fakeSelectProjection, 
+      var expectedSubStatementBuilder = new SqlStatementBuilder(_statementWithOrderings)
+          {
+            SelectProjection = fakeSelectProjection,
             DataInfo = subStatement.DataInfo
           };
       expectedSubStatementBuilder.Orderings.Clear();
@@ -194,7 +194,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
               _statementWithOrderings.SelectProjection,
               Expression.New(
                   middleTupleCtor,
-                  new[] { 
+                  new[] {
                       _statementWithOrderings.Orderings[0].Expression,
                       _statementWithOrderings.Orderings[1].Expression},
                   _middleTupleKeyGetter,
@@ -205,7 +205,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       var fakeSelectProjection = Expression.Constant(new KeyValuePair<Cook, KeyValuePair<string, string>>());
       _stageMock
           .Setup(mock => mock.PrepareSelectExpression(
-              It.IsAny<Expression>(), 
+              It.IsAny<Expression>(),
               _context))
           .Callback((Expression expression, ISqlPreparationContext context) => SqlExpressionTreeComparer.CheckAreEqualTrees(expectedSelectProjection, expression))
           .Returns(fakeSelectProjection)
@@ -277,7 +277,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _stageMock.Verify();
 
       Assert.That(result.ExtractedOrderings, Is.Empty);
-      
+
       var tableInfo = result.SqlTable.TableInfo;
       Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
@@ -304,7 +304,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _stageMock.Verify();
 
       Assert.That(result.ExtractedOrderings, Is.Empty);
-      
+
       var tableInfo = result.SqlTable.TableInfo;
       Assert.That(tableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 

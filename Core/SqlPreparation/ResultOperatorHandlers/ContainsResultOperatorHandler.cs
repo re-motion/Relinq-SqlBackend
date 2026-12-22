@@ -42,9 +42,9 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
       // (If the expression is a constant collection, a name would even be fatal.)
       var sqlSubStatement = sqlStatementBuilder.GetStatementAndResetBuilder();
       var subStatementExpression = sqlSubStatement.CreateExpression();
-      
+
       sqlStatementBuilder.SelectProjection = new SqlInExpression(preparedItemExpression, subStatementExpression);
-      
+
       UpdateDataInfo(resultOperator, sqlStatementBuilder, dataInfo);
     }
   }

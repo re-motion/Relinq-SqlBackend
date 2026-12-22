@@ -73,7 +73,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
               .With.Message.EqualTo(
                   "Cannot resolve table: " + _unmappedTypeMsg + " is not a mapped table"));
     }
-    
+
     [Test]
     public void ResolveJoinInfo_ForeignKeyOnTheRight ()
     {
@@ -134,7 +134,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
       var expectedTerritoryForeignKey = new SqlColumnDefinitionExpression(typeof(int?), expectedTerritoryTableInfo.TableAlias, "RegionID", false);
       SqlExpressionTreeComparer.CheckAreEqualTrees(
           Expression.Equal(
-            Expression.Convert(regionPrimaryKey, typeof(int?)), 
+            Expression.Convert(regionPrimaryKey, typeof(int?)),
             expectedTerritoryForeignKey), resolvedJoinInfo.JoinCondition);
     }
 
@@ -199,7 +199,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
       SqlColumnExpression expectedPrimaryColumn2 = new SqlColumnDefinitionExpression(typeof(string), simpleTableInfo.TableAlias, "Key2", true);
       var type = typeof(MappingResolver.CompoundIdentityTuple<int, string>);
       var expectedIdentityExpression = Expression.New(
-          type.GetConstructors().Single(), 
+          type.GetConstructors().Single(),
           new[] { new NamedExpression("Item1", expectedPrimaryColumn1), new NamedExpression("Item2", expectedPrimaryColumn2) },
           new[] { type.GetProperty("Item1"), type.GetProperty("Item2") });
 
@@ -353,7 +353,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
 
       var type = typeof(MappingResolver.CompoundIdentityTuple<int, string>);
       var expectedExpr = new SqlEntityConstantExpression(typeof(DataContextTestClass.ClassWithCompoundPrimaryKey), entity, Expression.New(
-          type.GetConstructors().Single(), 
+          type.GetConstructors().Single(),
           new[] { new NamedExpression("Item1", Expression.Constant(1)), new NamedExpression("Item2", Expression.Constant("two")) },
           new[] { type.GetProperty("Item1"), type.GetProperty("Item2") }));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpr, result);
@@ -399,7 +399,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
       Type desiredType = typeof(ContactWithInheritanceHierarchy);
 
       Expression result = _mappingResolver.ResolveTypeCheck(customerExpression, desiredType);
-      
+
       Expression expectedExpression = Expression.Constant(true);
       SqlExpressionTreeComparer.CheckAreEqualTrees(result, expectedExpression);
     }
@@ -439,7 +439,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
       var discriminatorDataMember = contactExpression.Type.GetProperty("ContactType");
 
       Expression result = _mappingResolver.ResolveTypeCheck(contactExpression, desiredType);
-      
+
       Expression expectedExpression = Expression.Equal(
           Expression.MakeMemberAccess(contactExpression, discriminatorDataMember),
           Expression.Constant("Customer")
@@ -548,7 +548,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests
       var members = _mappingResolver.GetMetaDataMembers(typeof(ContactWithInheritanceHierarchy));
       var actualMembersAndDeclaringTypes = members.Select(m => new { m.DeclaringType.Type, Member = m.Member.Name }).ToArray();
 
-      var expectedMembersAndDeclaringTypes = new[] { 
+      var expectedMembersAndDeclaringTypes = new[] {
           new { Type = typeof(ContactWithInheritanceHierarchy), Member = "ContactID"},
           new { Type = typeof(ContactWithInheritanceHierarchy), Member = "ContactType"},
           new { Type = typeof(ContactWithInheritanceHierarchy.EmployeeContact), Member = "Password"},

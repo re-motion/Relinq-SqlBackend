@@ -126,7 +126,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
       var sqlTable = new SqlTable(tableInfo, JoinSemantics.Inner);
 
       SqlTableAndJoinTextGenerator.GenerateSql(sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: true);
-      
+
       Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[Table] AS [t]"));
     }
 
@@ -189,14 +189,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
 
       var sqlTable = SqlStatementModelObjectMother.CreateSqlTable_WithResolvedTableInfo("KitchenTable", "k", JoinSemantics.Inner);
       sqlTable.GetOrAddLeftJoin(joinInfo, ExpressionHelper.GetMember<Kitchen>(k => k.Cook));
-      
+
       _stageMock
         .Setup(mock => mock.GenerateTextForJoinCondition(_commandBuilder, condition))
         .Callback((ISqlCommandBuilder commandBuilder, Expression expression) => commandBuilder.Append("condition"))
         .Verifiable();
 
       SqlTableAndJoinTextGenerator.GenerateSql(sqlTable, _commandBuilder, _stageMock.Object, isFirstTable: true);
-      
+
       Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[KitchenTable] AS [k] LEFT OUTER JOIN [CookTable] AS [c] ON condition"));
     }
 

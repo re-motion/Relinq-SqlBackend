@@ -97,9 +97,9 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         var unaryExpression = (UnaryExpression) outerExpression.Expression;
         var innerNamedExpression = new NamedExpression(outerExpression.Name, unaryExpression.Operand);
         return Expression.MakeUnary(
-            unaryExpression.NodeType, 
-            ProcessNames(innerNamedExpression), 
-            unaryExpression.Type, 
+            unaryExpression.NodeType,
+            ProcessNames(innerNamedExpression),
+            unaryExpression.Type,
             unaryExpression.Method);
       }
       else
@@ -110,10 +110,10 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     {
       if (name1 == null)
         return name2;
-      
+
       if (name2 == null)
         return name1;
-      
+
       return name1 + "_" + name2;
     }
   }

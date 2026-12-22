@@ -89,7 +89,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     {
       var values = new[] { "hugo", "hans", "heinz" };
       var cookNames = new CollectionAndEnumerableOfTStub<string>(values);
-      
+
       CheckQuery(
           from c in Cooks where ((IEnumerable<string>)cookNames).Contains(c.FirstName) select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE [t0].[FirstName] IN (@1, @2, @3)",
@@ -103,7 +103,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     {
       var values = new[] { "hugo", "hans", "heinz" };
       var cookNames = new CollectionStub<string>(values);
-    
+
       CheckQuery(
           from c in Cooks where cookNames.Contains(c.FirstName) select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE [t0].[FirstName] IN (@1, @2, @3)",
@@ -111,13 +111,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           new CommandParameter("@2", "hans"),
           new CommandParameter("@3", "heinz"));
     }
-    
+
     [Test]
     public void Contains_WithReadOnlyCollectionOfT ()
     {
       var values = new[] { "hugo", "hans", "heinz" };
       var cookNames = new ReadOnlyCollectionStub<string>(values);
-      
+
       CheckQuery(
           from c in Cooks where cookNames.Contains(c.FirstName) select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE [t0].[FirstName] IN (@1, @2, @3)",

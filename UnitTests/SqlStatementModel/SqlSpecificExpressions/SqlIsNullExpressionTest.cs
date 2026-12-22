@@ -57,7 +57,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     public void VisitChildren_ReturnsSame ()
     {
       var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
-      
+
       visitorMock
           .Setup(mock => mock.Visit(_sqlIsNullExpression.Expression))
           .Returns(_sqlIsNullExpression.Expression)

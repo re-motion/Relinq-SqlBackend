@@ -31,10 +31,10 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
     private readonly ReadOnlyCollection<SqlColumnExpression> _columns;
 
     public SqlEntityDefinitionExpression (
-        Type entityType, 
-        string tableAlias, 
-        string entityName, 
-        Func<SqlEntityExpression, Expression> identityExpressionGenerator, 
+        Type entityType,
+        string tableAlias,
+        string entityName,
+        Func<SqlEntityExpression, Expression> identityExpressionGenerator,
         params SqlColumnExpression[] projectionColumns)
       : base(entityType, tableAlias, entityName, identityExpressionGenerator)
     {

@@ -34,7 +34,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
     {
       ArgumentUtility.CheckNotNull(nameof(orderings), orderings);
       ArgumentUtility.CheckNotEmpty(nameof(orderings), orderings);
-      
+
       _orderings = Array.AsReadOnly(orderings);
     }
 

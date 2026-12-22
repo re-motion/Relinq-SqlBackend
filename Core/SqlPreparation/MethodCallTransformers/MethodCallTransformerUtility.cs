@@ -33,8 +33,8 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
       if (argumentAsConstantExpression == null)
       {
         var message = string.Format(
-            "Only expressions that can be evaluated locally can be used as an argument for {0} ('{1}'). Expression: '{2}'", 
-            methodName, 
+            "Only expressions that can be evaluated locally can be used as an argument for {0} ('{1}'). Expression: '{2}'",
+            methodName,
             parameterName,
             argument);
         throw new NotSupportedException(message);
@@ -71,8 +71,8 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
       if (!allowedArgumentCounts.Contains(methodCallExpression.Arguments.Count))
       {
         var message = string.Format(
-            "{0} function with {1} arguments is not supported. Expression: '{2}'", 
-            methodCallExpression.Method.Name, 
+            "{0} function with {1} arguments is not supported. Expression: '{2}'",
+            methodCallExpression.Method.Name,
             methodCallExpression.Arguments.Count,
             methodCallExpression);
         throw new NotSupportedException(

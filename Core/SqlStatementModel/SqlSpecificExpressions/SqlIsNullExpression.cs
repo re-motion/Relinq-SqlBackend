@@ -53,7 +53,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
       var newExpression = visitor.Visit(_expression);
-     
+
       if (newExpression != _expression)
         return new SqlIsNullExpression(newExpression);
       else

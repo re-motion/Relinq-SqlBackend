@@ -49,7 +49,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     public static Expression CreateNewExpressionWithNamedArguments (NewExpression expression)
     {
       ArgumentUtility.CheckNotNull(nameof(expression), expression);
-      
+
       return CreateNewExpressionWithNamedArguments(expression, expression.Arguments);
     }
 
@@ -153,5 +153,5 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     }
   }
 
-  
+
 }

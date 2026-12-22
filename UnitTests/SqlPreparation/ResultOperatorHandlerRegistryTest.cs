@@ -79,7 +79,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       Assert.That(result, Is.Null);
     }
 
-    class InheritedResultOperator : TestChoiceResultOperator 
+    class InheritedResultOperator : TestChoiceResultOperator
     {
       public InheritedResultOperator (bool returnDefaultWhenEmpty)
           : base(returnDefaultWhenEmpty)

@@ -61,7 +61,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
       ArgumentUtility.CheckNotNull(nameof(sqlTables), sqlTables);
       ArgumentUtility.CheckNotNull(nameof(orderings), orderings);
       ArgumentUtility.CheckNotNull(nameof(setOperationCombinedStatements), setOperationCombinedStatements);
-      
+
       if (whereCondition != null && whereCondition.Type != typeof(bool))
         throw ArgumentUtility.CreateArgumentTypeException(nameof(whereCondition), whereCondition.Type, typeof(bool));
 

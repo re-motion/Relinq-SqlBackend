@@ -47,7 +47,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
       var expectedIsNullExpression = new SqlIsNullExpression(objectExpression);
       var expectedLenExpression = new SqlLengthExpression(objectExpression);
       var expectedResult = Expression.OrElse(expectedIsNullExpression, Expression.Equal(expectedLenExpression, new SqlLiteralExpression(0)));
-      
+
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
   }

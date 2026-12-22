@@ -28,10 +28,10 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
   /// <see cref="IMappingResolver"/> and resolves member accesses and similar structures. Substatements are recursively resolved.
   /// Calling <see cref="ResolveExpression"/> will automatically execute two passes in order to optimize away unnecessary left-outer joins.
   /// </summary>
-  public class ResolvingExpressionVisitor : 
-      ExpressionVisitor, 
-      IUnresolvedSqlExpressionVisitor, 
-      ISqlSubStatementVisitor, 
+  public class ResolvingExpressionVisitor :
+      ExpressionVisitor,
+      IUnresolvedSqlExpressionVisitor,
+      ISqlSubStatementVisitor,
       IJoinConditionExpressionVisitor,
       INamedExpressionVisitor,
       ISqlNullCheckExpressionVisitor,
@@ -76,7 +76,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     private readonly IGroupAggregateSimplifier _groupAggregateSimplifier;
 
     private readonly bool _resolveEntityRefMemberExpressions;
-    
+
     protected IMappingResolver Resolver
     {
       get { return _resolver; }
@@ -141,7 +141,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       ArgumentUtility.CheckNotNull(nameof(compoundComparisonSplitter), compoundComparisonSplitter);
       ArgumentUtility.CheckNotNull(nameof(namedExpressionCombiner), namedExpressionCombiner);
       ArgumentUtility.CheckNotNull(nameof(groupAggregateSimplifier), groupAggregateSimplifier);
-      
+
       _resolver = resolver;
       _stage = stage;
       _context = context;
@@ -243,7 +243,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
       if (result != baseVisitedExpression)
         return Visit(result);
-      
+
       return baseVisitedExpression;
     }
 

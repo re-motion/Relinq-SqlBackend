@@ -146,7 +146,7 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
       _textWriter.Write("Enumerable");
       _textWriter.WriteLine(" {");
       TestResultSerializer elementSerializer = CreateIndentedSerializer();
-      
+
       foreach (var element in value)
         elementSerializer.Serialize(element);
 
@@ -161,7 +161,7 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
       _textWriter.WriteLine();
 
       MemberInfo[] members = value.GetType().GetMembers(BindingFlags.Public | BindingFlags.Instance);
-      
+
       Array.Sort(members, (m1, m2) => m1.Name.CompareTo(m2.Name));
 
       var memberValueSerializer = CreateIndentedSerializer();
@@ -212,9 +212,9 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
 
     private TestResultSerializer CreateIndentedSerializer ()
     {
-      return new TestResultSerializer(_textWriter, _spacer, _level + 1, _memberFilter); 
+      return new TestResultSerializer(_textWriter, _spacer, _level + 1, _memberFilter);
     }
 
-    
+
   }
 }

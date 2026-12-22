@@ -125,6 +125,6 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
     {
       Assert.That(_lengthExpression.ToString(), Is.EqualTo("LEN(\"test\")"));
     }
-    
+
   }
 }

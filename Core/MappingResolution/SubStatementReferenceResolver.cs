@@ -41,7 +41,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       ArgumentUtility.CheckNotNull(nameof(referencedExpression), referencedExpression);
       ArgumentUtility.CheckNotNull(nameof(containingSubStatementTableInfo), containingSubStatementTableInfo);
       ArgumentUtility.CheckNotNull(nameof(containingSqlTable), containingSqlTable);
-      
+
       var visitor = new SubStatementReferenceResolver(containingSubStatementTableInfo, containingSqlTable, context);
       var result = visitor.Visit(referencedExpression);
 
@@ -62,7 +62,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       _sqlTable = sqlTable;
       _context = context;
     }
-    
+
     public Expression VisitSqlEntity (SqlEntityExpression expression)
     {
       ArgumentUtility.CheckNotNull(nameof(expression), expression);

@@ -150,7 +150,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var memberInfo3 = typeof(Cook).GetProperty("Name");
       var entityExpression3 = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       var unresolvedJoinInfo3 = new UnresolvedJoinInfo(entityExpression3, memberInfo3, JoinCardinality.One);
-      
+
       var join1 = _sqlTable.GetOrAddLeftJoin(unresolvedJoinInfo1, memberInfo1);
       var join2 = join1.GetOrAddLeftJoin(unresolvedJoinInfo2, memberInfo2);
       var join3 = join1.GetOrAddLeftJoin(unresolvedJoinInfo3, memberInfo3);
@@ -288,7 +288,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var joinedTable = new SqlJoinedTable(joinInfo, JoinSemantics.Left);
 
       var fakeJoinInfo = SqlStatementModelObjectMother.CreateResolvedJoinInfo();
-      
+
       _stageMock
           .Setup(mock => mock.ResolveJoinInfo(joinInfo, _mappingResolutionContext))
           .Returns(fakeJoinInfo)

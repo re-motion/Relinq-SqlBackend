@@ -33,7 +33,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var foreignTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo();
       var joinCondition = ExpressionHelper.CreateExpression(typeof(bool));
-      
+
       var joinInfo = new ResolvedJoinInfo(foreignTableInfo, joinCondition);
 
       Assert.That(joinInfo.ForeignTableInfo, Is.SameAs(foreignTableInfo));

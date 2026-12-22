@@ -159,7 +159,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.SqlSpecificExpres
         .Setup(mock => mock.Visit(_elseValue))
         .Returns(_elseValue)
         .Verifiable();
-      
+
       var result = ExtensionExpressionTestHelper.CallVisitChildren(_caseExpressionWithElse, visitorMock.Object);
 
       visitorMock.Verify();

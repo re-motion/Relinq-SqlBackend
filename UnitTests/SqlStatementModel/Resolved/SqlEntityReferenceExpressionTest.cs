@@ -62,7 +62,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     public void CreateReference ()
     {
       var entityReferenceExpression = new SqlEntityReferenceExpression(typeof(Cook), "t", null, _entityDefinitionExpression);
-      
+
       var exptectedResult = new SqlEntityReferenceExpression(typeof(Cook), "t", null, entityReferenceExpression);
 
       var result = entityReferenceExpression.CreateReference("t", _entityDefinitionExpression.Type);
@@ -100,7 +100,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [Test]
     public void ToString_UnnamedReferencedEntity ()
     {
-      var referencedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), null); 
+      var referencedEntity = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), null);
 
       var entityReferenceExpression = new SqlEntityReferenceExpression(typeof(Cook), "q0", null, referencedEntity);
 

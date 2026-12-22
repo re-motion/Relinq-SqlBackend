@@ -149,7 +149,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Setup(mock => mock.ResolveMemberExpression(operand, memberInfo))
           .Returns(fakeResult)
           .Verifiable();
-      
+
       var result = MemberAccessResolver.ResolveMemberAccess(convertExpression, memberInfo,  _resolverMock.Object, _stageMock.Object, _mappingResolutionContext);
 
       _resolverMock.Verify();
@@ -176,7 +176,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var operand = new SqlColumnDefinitionExpression(typeof(Cook), "c", "ID", false);
       var namedExpression = new NamedExpression("two", new NamedExpression("one", operand));
       var memberInfo = typeof(Cook).GetProperty("FirstName");
-     
+
       var fakeResult = Expression.Constant(0);
 
       _resolverMock
@@ -263,7 +263,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void ResolveMemberAccess_OnGroupingSelectExpression_StripsNames ()
     {
       var expression = new SqlGroupingSelectExpression(
-          new NamedExpression("k", Expression.Constant("key")), 
+          new NamedExpression("k", Expression.Constant("key")),
           new NamedExpression("e", Expression.Constant("element")));
       var memberInfo = typeof(IGrouping<string, string>).GetProperty("Key");
 
@@ -282,9 +282,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           typeof(TypeForNewExpression).GetMethod("get_A"), typeof(TypeForNewExpression).GetMethod("get_B"));
 
       var result = MemberAccessResolver.ResolveMemberAccess(
-          newExpression, 
-          typeof(TypeForNewExpression).GetProperty("B"), 
-          _resolverMock.Object, 
+          newExpression,
+          typeof(TypeForNewExpression).GetProperty("B"),
+          _resolverMock.Object,
           _stageMock.Object,
           _mappingResolutionContext);
 

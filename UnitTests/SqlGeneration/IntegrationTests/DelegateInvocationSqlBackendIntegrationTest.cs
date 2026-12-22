@@ -42,14 +42,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
       Expression<Func<Cook, bool>> predicate2 = c => c.Name != null;
 
       // c => c.ID > 100 && ((c1 => c1.Name != null) (c))
-      var combinedPredicate = 
+      var combinedPredicate =
           Expression.Lambda<Func<Cook, bool>>(
               Expression.AndAlso(
                   predicate1.Body,
                   Expression.Invoke(predicate2, predicate1.Parameters.Cast<Expression>())
               ),
           predicate1.Parameters);
-      
+
       CheckQuery(
           Cooks.Where(combinedPredicate).Select(c => c.FirstName),
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE (([t0].[ID] > @1) AND ([t0].[Name] IS NOT NULL))",

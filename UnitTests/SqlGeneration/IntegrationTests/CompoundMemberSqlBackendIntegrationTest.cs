@@ -91,7 +91,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void ComparingCompoundMember ()
     {
       CheckQuery(
-          from c in Cooks 
+          from c in Cooks
           from c2 in Cooks
           where c.KnifeID.Equals(c2.KnifeID)
           select c.ID,

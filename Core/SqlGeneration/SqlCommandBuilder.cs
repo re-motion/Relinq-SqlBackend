@@ -36,7 +36,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
     private readonly ParameterExpression _inMemoryProjectionRowParameter = Expression.Parameter(typeof(IDatabaseResultRow), "row");
 
     private Expression _inMemoryProjectionBody = null;
-    
+
     public ParameterExpression InMemoryProjectionRowParameter
     {
       get { return _inMemoryProjectionRowParameter; }
@@ -141,7 +141,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
       return _inMemoryProjectionBody;
     }
 
- 
+
     public string GetCommandText ()
     {
       return _stringBuilder.ToString();

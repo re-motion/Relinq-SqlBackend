@@ -119,8 +119,8 @@ namespace Remotion.Linq.IntegrationTests.Common.UnitTests.Utilities
 
       _serializer.Serialize(instance);
 
-      var expected = "SerializerTestClassWithProperties" + Environment.NewLine 
-          + "  PublicProperty1: 17" + Environment.NewLine 
+      var expected = "SerializerTestClassWithProperties" + Environment.NewLine
+          + "  PublicProperty1: 17" + Environment.NewLine
           + "  PublicProperty2: 'test'" + Environment.NewLine;
       Assert.That(_writer.ToString(), Is.EqualTo(expected));
     }
@@ -162,7 +162,7 @@ namespace Remotion.Linq.IntegrationTests.Common.UnitTests.Utilities
                      + "  PropertyWithProperties: SerializerTestClassWithProperties" + Environment.NewLine // 1
                      + "    PublicProperty1: 14" + Environment.NewLine // 2
                      + "    PublicProperty2: 'test 3'" + Environment.NewLine; // 2
-      
+
       Assert.That(_writer.ToString(), Is.EqualTo(expected));
     }
 
@@ -246,7 +246,7 @@ namespace Remotion.Linq.IntegrationTests.Common.UnitTests.Utilities
 
       Assert.That(_writer.ToString(), Is.EqualTo(expected));
     }
-    
+
 
     [Test]
     public void Serialize_EnumerableInProperty ()

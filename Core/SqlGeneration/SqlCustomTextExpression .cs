@@ -28,7 +28,7 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
   public class SqlCustomTextExpression : SqlCustomTextGeneratorExpressionBase
   {
     private readonly string _sqlText;
-    
+
     public SqlCustomTextExpression (string sqlText, Type expressionType) : base(expressionType)
     {
       ArgumentUtility.CheckNotNull(nameof(sqlText), sqlText);

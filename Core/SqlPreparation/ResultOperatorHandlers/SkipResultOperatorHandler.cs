@@ -91,9 +91,9 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
     }
 
     private SubStatementWithRowNumber CreateSubStatementWithRowNumber (
-        SqlStatementBuilder sqlStatementBuilder, 
-        UniqueIdentifierGenerator generator, 
-        ISqlPreparationStage stage, 
+        SqlStatementBuilder sqlStatementBuilder,
+        UniqueIdentifierGenerator generator,
+        ISqlPreparationStage stage,
         ISqlPreparationContext context)
     {
       var originalSelectProjection = sqlStatementBuilder.SelectProjection;
@@ -101,7 +101,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
       IncludeRowNumberInSelectProjection(sqlStatementBuilder, stage, context);
 
       // Orderings are not allowed in SQL substatements unless a TOP expression is present
-      if (sqlStatementBuilder.TopExpression == null) 
+      if (sqlStatementBuilder.TopExpression == null)
         sqlStatementBuilder.Orderings.Clear();
 
       sqlStatementBuilder.RecalculateDataInfo(originalSelectProjection);
@@ -112,10 +112,10 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
       var sqlTable = new SqlTable(tableInfo, JoinSemantics.Inner);
 
       var originalProjectionSelector = Expression.MakeMemberAccess(
-          new SqlTableReferenceExpression(sqlTable), 
+          new SqlTableReferenceExpression(sqlTable),
           newSqlStatement.SelectProjection.Type.GetProperty("Key"));
       var rowNumberSelector = Expression.MakeMemberAccess(
-          new SqlTableReferenceExpression(sqlTable), 
+          new SqlTableReferenceExpression(sqlTable),
           newSqlStatement.SelectProjection.Type.GetProperty("Value"));
 
       return new SubStatementWithRowNumber(sqlTable, originalProjectionSelector, rowNumberSelector);
@@ -139,7 +139,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
       var orderings = sqlStatementBuilder.Orderings.ToArray();
       if (orderings.Length == 0)
         orderings = new[] { new Ordering(Expression.Constant(1), OrderingDirection.Asc) };
-      
+
       return new SqlRowNumberExpression(orderings);
     }
   }

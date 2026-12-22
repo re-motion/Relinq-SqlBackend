@@ -40,7 +40,7 @@ namespace Remotion.Linq.LinqToSqlAdapter.UnitTests.TestDomain
     #endregion
 
     #region inner classes
-    
+
     [Table (Name = "dbo.Customers")]
     public class Customer
     {

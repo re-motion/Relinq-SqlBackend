@@ -33,7 +33,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     private readonly JoinSemantics _joinSemantics;
 
     public abstract void Accept (ISqlTableBaseVisitor visitor);
-    
+
     protected SqlTableBase (Type itemType, JoinSemantics joinSemantics)
     {
       ArgumentUtility.CheckNotNull(nameof(itemType), itemType);
@@ -75,6 +75,6 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
       return _joinedTables[relationMember];
     }
-    
+
   }
 }

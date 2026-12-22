@@ -48,7 +48,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
       var rightExpression = Expression.Constant(string.Format("{0}%", argument1.Value));
 
       var expectedResult = new SqlLikeExpression(objectExpression, rightExpression, new SqlLiteralExpression(@"\"));
-      
+
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
@@ -60,7 +60,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
       var argument1 = Expression.Constant(null, typeof(string));
       var expression = Expression.Call(objectExpression, method, argument1);
       var transformer = new StartsWithMethodCallTransformer();
-      
+
       var result = transformer.Transform(expression);
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(Expression.Constant(false), result);

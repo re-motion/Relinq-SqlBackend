@@ -148,7 +148,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       var currentRowNumberOffset = Expression.Constant(1);
       var groupExpression = Expression.Constant("group");
       var setOperationCombinedStatement = SqlStatementModelObjectMother.CreateSetOperationCombinedStatement();
-      
+
       var statementBuilder = new SqlStatementBuilder
                              {
                                  DataInfo = dataInfo,
@@ -380,6 +380,6 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
 
       Assert.That(result, Is.EqualTo("SELECT "));
     }
-   
+
   }
 }

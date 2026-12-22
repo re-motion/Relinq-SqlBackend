@@ -107,9 +107,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     {
       CheckQuery(
           from k in Kitchens where k.Restaurant.SubKitchen.Restaurant.CompanyIfAny == null select k.Restaurant.SubKitchen.Cook.ID,
-          "SELECT [t3].[ID] AS [value] " 
-          + "FROM [KitchenTable] AS [t0] LEFT OUTER JOIN [RestaurantTable] AS [t1] ON ([t0].[RestaurantID] = [t1].[ID]) LEFT OUTER JOIN " 
-          + "[KitchenTable] AS [t2] ON ([t1].[ID] = [t2].[RestaurantID]) LEFT OUTER JOIN [CookTable] AS [t3] ON ([t2].[ID] = [t3].[KitchenID]) " 
+          "SELECT [t3].[ID] AS [value] "
+          + "FROM [KitchenTable] AS [t0] LEFT OUTER JOIN [RestaurantTable] AS [t1] ON ([t0].[RestaurantID] = [t1].[ID]) LEFT OUTER JOIN "
+          + "[KitchenTable] AS [t2] ON ([t1].[ID] = [t2].[RestaurantID]) LEFT OUTER JOIN [CookTable] AS [t3] ON ([t2].[ID] = [t3].[KitchenID]) "
           + "LEFT OUTER JOIN [RestaurantTable] AS [t4] ON ([t2].[RestaurantID] = [t4].[ID]) WHERE ([t4].[CompanyID] IS NULL)");
     }
 
@@ -142,7 +142,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
         "(LEN(([t1].[Name] + '#')) - 1) AS [value] FROM [CookTable] AS [t1] " +
         "WHERE ([t0].[ID] = [t1].[AssistedID])) AS [q2]");
     }
-    
+
     [Test]
     public void MemberAccess_OnCoalesce_WithEntities_InSubQuery ()
     {
@@ -253,7 +253,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void EntityComparison_WithOptimizableImplicitJoin ()
     {
       CheckQuery(
-          from c in Cooks 
+          from c in Cooks
           from k in Kitchens
           where c.Kitchen == k
           select k.Name,

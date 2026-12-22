@@ -30,7 +30,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
   {
     public override void HandleResultOperator (FirstResultOperator resultOperator, SqlStatementBuilder sqlStatementBuilder, UniqueIdentifierGenerator generator, ISqlPreparationStage stage, ISqlPreparationContext context)
     {
-      var equivalentTakeOperator = new TakeResultOperator(new SqlLiteralExpression(1)); 
+      var equivalentTakeOperator = new TakeResultOperator(new SqlLiteralExpression(1));
       var takeHandler = new TakeResultOperatorHandler();
       takeHandler.HandleResultOperator(equivalentTakeOperator, sqlStatementBuilder, generator, stage, context);
 

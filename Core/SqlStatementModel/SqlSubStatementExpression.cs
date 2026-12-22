@@ -77,12 +77,12 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     {
       return "(" + _sqlStatement + ")";
     }
-    
+
     public SqlTable ConvertToSqlTable (string uniqueIdentifier)
     {
       ArgumentUtility.CheckNotNullOrEmpty(nameof(uniqueIdentifier), uniqueIdentifier);
       ArgumentUtility.CheckNotNullOrEmpty(nameof(uniqueIdentifier), uniqueIdentifier);
-      
+
       var joinSemantic = CalculateJoinSemantic();
 
       SqlStatement sequenceStatement;

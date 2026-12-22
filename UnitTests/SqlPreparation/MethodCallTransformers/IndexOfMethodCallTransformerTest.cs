@@ -180,7 +180,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
 
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
-    
+
     [Test]
     public void Transform_WithThreeArgument_TypeChar ()
     {

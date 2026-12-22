@@ -97,7 +97,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       ArgumentUtility.CheckNotNull(nameof(aggregations), aggregations);
 
       var newSqlGroupingSelectExpression = expression.Update(newKey, newElement, aggregations);
-      SqlTableBase tableForGroupingSelectExpression; 
+      SqlTableBase tableForGroupingSelectExpression;
       if(_groupReferenceMapping.TryGetValue(expression, out tableForGroupingSelectExpression))
         AddGroupReferenceMapping(newSqlGroupingSelectExpression, tableForGroupingSelectExpression);
       return newSqlGroupingSelectExpression;

@@ -65,7 +65,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var expression = Expression.Constant(true);
       var sqlStatementBuilder = new SqlStatementBuilder();
       var fakeResult = Expression.Constant(0);
-     
+
       _resolverMock
           .Setup(mock => mock.ResolveConstantExpression(expression))
           .Returns(fakeResult)
@@ -409,7 +409,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       _resolverMock.Verify();
       Assert.That(result, Is.SameAs(fakeResolvedExpression));
     }
-    
+
     [Test]
     public void ResolveSetOperationReconciliationContext_ResolverReturnsTrue_ReturnsReconciliationContext ()
     {

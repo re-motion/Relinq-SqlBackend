@@ -81,7 +81,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           join c in Cooks on k.Cook equals c into gkc
           join r in Restaurants on k.Restaurant equals r into gkr
           from kc in gkc
-          from kr in gkr 
+          from kr in gkr
           select kr.ID,
           "SELECT [t2].[ID] AS [value] FROM [KitchenTable] AS [t0] LEFT OUTER JOIN [CookTable] AS [t3] ON ([t0].[ID] = [t3].[KitchenID]) "+
           "CROSS JOIN [CookTable] AS [t1] "+
@@ -148,10 +148,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void ExplicitJoinWithInto_InSubstatement_Once ()
     {
       CheckQuery(
-          from c in Cooks where c.Name == 
-            (from k in Kitchens 
-             join a in Cooks on k.Cook equals a into gak 
-             from ak in gak select ak.FirstName).First() 
+          from c in Cooks where c.Name ==
+            (from k in Kitchens
+             join a in Cooks on k.Cook equals a into gak
+             from ak in gak select ak.FirstName).First()
             select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[Name] = (SELECT TOP (1) [t2].[FirstName] AS [value] "+
           "FROM [KitchenTable] AS [t1] LEFT OUTER JOIN [CookTable] AS [t3] ON ([t1].[ID] = [t3].[KitchenID]) CROSS JOIN [CookTable] AS [t2] "+
@@ -162,12 +162,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void ExplicitJoinWithInto_InSubstatement_Twice ()
     {
       CheckQuery(
-          from c in Cooks where c.Name == 
-            (from k in Kitchens 
+          from c in Cooks where c.Name ==
+            (from k in Kitchens
              join a in Cooks on k.Cook equals a into gak
              join r in Restaurants on k.Restaurant equals r into gkr
              from ak in gak
-             from kr in gkr 
+             from kr in gkr
              select ak.FirstName).First() select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[Name] = (SELECT TOP (1) [t2].[FirstName] AS [value] "+
           "FROM [KitchenTable] AS [t1] LEFT OUTER JOIN [CookTable] AS [t4] ON ([t1].[ID] = [t4].[KitchenID]) "+
@@ -230,7 +230,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           select kc.Name,
           "SELECT [q1].[Name] AS [value] FROM [KitchenTable] AS [t2] LEFT OUTER JOIN [CookTable] AS [t4] ON ([t2].[ID] = [t4].[KitchenID]) "
           + "CROSS APPLY (SELECT [q0].[ID],[q0].[FirstName],[q0].[Name],[q0].[IsStarredCook],[q0].[IsFullTimeCook],[q0].[SubstitutedID],"
-          + "[q0].[KitchenID],[q0].[KnifeID],[q0].[KnifeClassID],[q0].[CookRating] " 
+          + "[q0].[KitchenID],[q0].[KnifeID],[q0].[KnifeClassID],[q0].[CookRating] "
           + "FROM (SELECT NULL AS [Empty]) AS [Empty] OUTER APPLY "
           + "(SELECT [t3].[ID],[t3].[FirstName],[t3].[Name],[t3].[IsStarredCook],[t3].[IsFullTimeCook],[t3].[SubstitutedID],[t3].[KitchenID],"
           + "[t3].[KnifeID],[t3].[KnifeClassID],[t3].[CookRating] "

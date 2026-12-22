@@ -152,7 +152,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       var elementSelectingStatementBuilder = new SqlStatementBuilder(groupSourceSubStatementTableInfo.SqlStatement) { GroupByExpression = null };
 
       var currentKeyExpression = Expression.MakeMemberAccess(
-          new SqlTableReferenceExpression(tableInfo.ReferencedGroupSource), 
+          new SqlTableReferenceExpression(tableInfo.ReferencedGroupSource),
           groupingSelectExpression.Type.GetProperty("Key"));
 
       var groupKeyJoinCondition = _stage.ResolveWhereExpression(
@@ -160,9 +160,9 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
               Expression.AndAlso(new SqlIsNullExpression(groupingSelectExpression.KeyExpression), new SqlIsNullExpression(currentKeyExpression)),
               Expression.AndAlso(
                   Expression.AndAlso(
-                      new SqlIsNotNullExpression(groupingSelectExpression.KeyExpression), 
+                      new SqlIsNotNullExpression(groupingSelectExpression.KeyExpression),
                       new SqlIsNotNullExpression(currentKeyExpression)),
-                  Expression.Equal(groupingSelectExpression.KeyExpression, currentKeyExpression))), 
+                  Expression.Equal(groupingSelectExpression.KeyExpression, currentKeyExpression))),
           _context);
       elementSelectingStatementBuilder.AddWhereCondition(groupKeyJoinCondition);
 
@@ -170,8 +170,8 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       elementSelectingStatementBuilder.RecalculateDataInfo(groupingSelectExpression);
 
       return new ResolvedJoinedGroupingTableInfo(
-          _generator.GetUniqueIdentifier("q"), 
-          elementSelectingStatementBuilder.GetSqlStatement(), 
+          _generator.GetUniqueIdentifier("q"),
+          elementSelectingStatementBuilder.GetSqlStatement(),
           groupingSelectExpression,
           groupSourceSubStatementTableInfo.TableAlias);
     }

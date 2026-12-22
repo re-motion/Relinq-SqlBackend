@@ -72,7 +72,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
       if (SelectProjection == null)
         throw new InvalidOperationException("A SelectProjection must be set before the SqlStatement can be retrieved.");
-      
+
       return new SqlStatement(
           DataInfo,
           SelectProjection,

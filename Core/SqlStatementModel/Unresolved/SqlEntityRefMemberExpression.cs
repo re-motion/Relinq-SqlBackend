@@ -32,11 +32,11 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Unresolved
     private readonly Type _type;
     private readonly SqlEntityExpression _originatingEntity;
     private readonly MemberInfo _memberInfo;
-    
+
     public SqlEntityRefMemberExpression (SqlEntityExpression originatingEntity, MemberInfo memberInfo)
     {
       ArgumentUtility.CheckNotNull(nameof(originatingEntity), originatingEntity);
-      ArgumentUtility.CheckNotNull(nameof(memberInfo), memberInfo); 
+      ArgumentUtility.CheckNotNull(nameof(memberInfo), memberInfo);
 
       _type = ReflectionUtility.GetMemberReturnType(memberInfo);
       _originatingEntity = originatingEntity;

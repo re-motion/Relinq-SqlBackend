@@ -50,7 +50,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       var q = DB.Customers.Count();
       TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
-    
+
     ///<summary>
     ///This sample uses Count to find the number of Products in the database that are not discontinued.
     ///</summary>
@@ -60,7 +60,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       var q = DB.Products.Count(p => !p.Discontinued);
       TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
-    
+
     /// <summary>
     /// This sample uses Sum to find the total freight over all Orders.
     /// </summary>
@@ -80,7 +80,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       var q = DB.Products.Sum(p => p.UnitsOnOrder);
       TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
-    
+
     /// <summary>
     /// This sample uses Min to find the lowest unit price of any Product.
     /// </summary>
@@ -90,7 +90,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       var q = DB.Products.Select(p => p.UnitPrice).Min();
       TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
-    
+
     /// <summary>
     /// This sample uses Min to find the lowest freight of any Order.
     /// </summary>
@@ -143,7 +143,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
       var q = DB.Products.Max(p => p.UnitsInStock);
       TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
-    
+
     /// <summary>
     /// This sample uses Max to find the Products that have the highest unit price in each category.
     /// </summary>

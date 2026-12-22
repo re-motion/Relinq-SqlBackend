@@ -164,8 +164,8 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
       {
         var innerExpressionAsBinaryExpression = (BinaryExpression) newInnerExpression;
         var newConditionalExpression = Expression.Condition(
-            new SqlIsNotNullExpression(innerExpressionAsBinaryExpression.Left), 
-            Expression.MakeMemberAccess(innerExpressionAsBinaryExpression.Left, expression.Member), 
+            new SqlIsNotNullExpression(innerExpressionAsBinaryExpression.Left),
+            Expression.MakeMemberAccess(innerExpressionAsBinaryExpression.Left, expression.Member),
             Expression.MakeMemberAccess(innerExpressionAsBinaryExpression.Right, expression.Member));
         return Visit(newConditionalExpression);
       }
@@ -259,7 +259,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
     public virtual Expression VisitPartialEvaluationException (PartialEvaluationExceptionExpression partialEvaluationExceptionExpression)
     {
       ArgumentUtility.CheckNotNull(nameof(partialEvaluationExceptionExpression), partialEvaluationExceptionExpression);
-      
+
       return Visit(partialEvaluationExceptionExpression.EvaluatedExpression);
     }
 

@@ -36,7 +36,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       ArgumentUtility.CheckNotNull(nameof(stage), stage);
       ArgumentUtility.CheckNotNull(nameof(statement), statement);
       ArgumentUtility.CheckNotNull(nameof(context), context);
-      
+
       var resolver = new SqlStatementResolver(stage, context);
       return resolver.ResolveSqlStatement(statement);
     }
@@ -45,12 +45,12 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     {
       ArgumentUtility.CheckNotNull(nameof(stage), stage);
       ArgumentUtility.CheckNotNull(nameof(context), context);
-      
+
       _stage = stage;
       _context = context;
     }
 
-    protected virtual Expression ResolveSelectProjection (Expression selectProjection, SqlStatementBuilder sqlStatementBuilder) 
+    protected virtual Expression ResolveSelectProjection (Expression selectProjection, SqlStatementBuilder sqlStatementBuilder)
     {
       ArgumentUtility.CheckNotNull(nameof(selectProjection), selectProjection);
 
@@ -60,7 +60,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     protected virtual void ResolveSqlTable (SqlTable sqlTable)
     {
       ArgumentUtility.CheckNotNull(nameof(sqlTable), sqlTable);
-      
+
       sqlTable.TableInfo = _stage.ResolveTableInfo(sqlTable.TableInfo, _context);
       ResolveJoins(sqlTable);
     }
@@ -88,7 +88,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
       return _stage.ResolveGroupByExpression(groupByExpression, _context);
     }
-    
+
     protected virtual Expression ResolveOrderingExpression (Expression orderByExpression)
     {
       ArgumentUtility.CheckNotNull(nameof(orderByExpression), orderByExpression);

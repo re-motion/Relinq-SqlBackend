@@ -126,8 +126,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void ResolveSubStatementReferenceExpression_CreatesSqlGroupingReferenceExpression_ForSqlGroupingSelectExpression ()
     {
       var groupingSelectExpression = new SqlGroupingSelectExpression(
-          SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), "key"),  
-          new NamedExpression("element", Expression.Constant(0)), 
+          SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), "key"),
+          new NamedExpression("element", Expression.Constant(0)),
           new[] { new NamedExpression("a0", Expression.Constant(1)) });
       var sqlStatement = new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook)))
       {
@@ -143,9 +143,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       var referencedKeyExpression = ((SqlGroupingSelectExpression) result).KeyExpression;
       var expectedReferencedKeyExpression = new NamedExpression("key", new SqlEntityReferenceExpression(
-          typeof(Cook), 
-          "q0", 
-          null, 
+          typeof(Cook),
+          "q0",
+          null,
           (SqlEntityExpression) groupingSelectExpression.KeyExpression));
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedReferencedKeyExpression, referencedKeyExpression);
 
@@ -226,7 +226,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       Assert.That(result.NodeType, Is.EqualTo(ExpressionType.Convert));
       var entityReference = (SqlEntityExpression) ((UnaryExpression) result).Operand;
       Assert.That(_context.GetSqlTableForEntityExpression(entityReference), Is.SameAs(sqlTable));
-      
+
     }
   }
 }

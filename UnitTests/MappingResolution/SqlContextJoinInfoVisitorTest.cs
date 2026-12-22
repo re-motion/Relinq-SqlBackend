@@ -46,7 +46,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     {
       var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
       var unresolvedJoinInfo = new UnresolvedJoinInfo(entityExpression, typeof(Cook).GetProperty("ID"), JoinCardinality.One);
-      
+
       var result = SqlContextJoinInfoVisitor.ApplyContext(unresolvedJoinInfo, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
 
       Assert.That(result, Is.SameAs(unresolvedJoinInfo));
@@ -56,7 +56,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void ApplyContext_VisitUnresolvedCollectionJoinInfo ()
     {
       var unresolvedJoinInfo = new UnresolvedCollectionJoinInfo(Expression.Constant(new Cook()), typeof(Cook).GetProperty("IllnessDays"));
-      
+
       var result = SqlContextJoinInfoVisitor.ApplyContext(unresolvedJoinInfo, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
 
       Assert.That(result, Is.SameAs(unresolvedJoinInfo));
@@ -66,7 +66,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     public void ApplyContext_VisitResolvedJoinInfo_SameForeignTableInfo ()
     {
       var resolvedJoinInfo = SqlStatementModelObjectMother.CreateResolvedJoinInfo();
-      
+
       _stageMock
           .Setup(mock => mock.ApplyContext(resolvedJoinInfo.ForeignTableInfo, SqlExpressionContext.ValueRequired, _mappingResolutionContext))
           .Returns(resolvedJoinInfo.ForeignTableInfo)

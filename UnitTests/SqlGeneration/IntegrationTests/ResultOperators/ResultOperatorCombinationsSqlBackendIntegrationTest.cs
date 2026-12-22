@@ -315,10 +315,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
           + "SELECT [q0].[value] FROM ("
           + "SELECT [t1].[ID] AS [value] FROM [CookTable] AS [t1] "
           + "UNION (SELECT [t2].[ID] AS [value] FROM [KitchenTable] AS [t2])"
-          + ") AS [q0] " 
+          + ") AS [q0] "
           + "WHERE NOT ([q0].[value] > @1))) THEN 1 ELSE 0 END) AS [value]",
           new CommandParameter("@1", 10));
-      
+
       CheckQuery(
           () => Cooks.Select(c => c.ID).Union(Kitchens.Select(k => k.ID)).Any(i => i > 10),
           "SELECT CONVERT(BIT, CASE WHEN EXISTS(("
@@ -333,9 +333,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
 
       CheckQuery(
           () => Cooks.Select(c => c.ID).Union(Kitchens.Select(k => k.ID)).Average(),
-          "SELECT AVG(CONVERT(FLOAT, [q0].[value])) AS [value] FROM (" 
+          "SELECT AVG(CONVERT(FLOAT, [q0].[value])) AS [value] FROM ("
           +  "SELECT [t1].[ID] AS [value] FROM [CookTable] AS [t1] "
-          + "UNION (SELECT [t2].[ID] AS [value] FROM [KitchenTable] AS [t2])" 
+          + "UNION (SELECT [t2].[ID] AS [value] FROM [KitchenTable] AS [t2])"
           + ") AS [q0]");
 
       CheckQuery(
@@ -348,9 +348,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
 
       CheckQuery(
           () => Cooks.Select(c => c.ID).Union(Kitchens.Select(k => k.ID)).Count(),
-          "SELECT COUNT(*) AS [value] FROM (" 
+          "SELECT COUNT(*) AS [value] FROM ("
           +  "SELECT [t1].[ID] AS [value] FROM [CookTable] AS [t1] "
-          + "UNION (SELECT [t2].[ID] AS [value] FROM [KitchenTable] AS [t2])" 
+          + "UNION (SELECT [t2].[ID] AS [value] FROM [KitchenTable] AS [t2])"
           + ") AS [q0]");
 
       CheckQuery(
@@ -386,16 +386,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
 
       CheckQuery(
           () => Cooks.Select(c => c.ID).Union(Kitchens.Select(k => k.ID)).Max(),
-          "SELECT MAX([q0].[value]) AS [value] FROM (" 
+          "SELECT MAX([q0].[value]) AS [value] FROM ("
           +  "SELECT [t1].[ID] AS [value] FROM [CookTable] AS [t1] "
-          + "UNION (SELECT [t2].[ID] AS [value] FROM [KitchenTable] AS [t2])" 
+          + "UNION (SELECT [t2].[ID] AS [value] FROM [KitchenTable] AS [t2])"
           + ") AS [q0]");
 
       CheckQuery(
           () => Cooks.Select(c => c.ID).Union(Kitchens.Select(k => k.ID)).Min(),
-          "SELECT MIN([q0].[value]) AS [value] FROM (" 
+          "SELECT MIN([q0].[value]) AS [value] FROM ("
           +  "SELECT [t1].[ID] AS [value] FROM [CookTable] AS [t1] "
-          + "UNION (SELECT [t2].[ID] AS [value] FROM [KitchenTable] AS [t2])" 
+          + "UNION (SELECT [t2].[ID] AS [value] FROM [KitchenTable] AS [t2])"
           + ") AS [q0]");
 
       CheckQuery(
@@ -431,9 +431,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
 
       CheckQuery(
           () => Cooks.Select(c => c.ID).Union(Kitchens.Select(k => k.ID)).Sum(),
-          "SELECT SUM([q0].[value]) AS [value] FROM (" 
+          "SELECT SUM([q0].[value]) AS [value] FROM ("
           +  "SELECT [t1].[ID] AS [value] FROM [CookTable] AS [t1] "
-          + "UNION (SELECT [t2].[ID] AS [value] FROM [KitchenTable] AS [t2])" 
+          + "UNION (SELECT [t2].[ID] AS [value] FROM [KitchenTable] AS [t2])"
           + ") AS [q0]");
 
       CheckQuery(

@@ -399,7 +399,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
       var expectedExpression = Expression.Equal(leftKey, rightKey);
       SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
-    
+
     [Test]
     public void VisitNamedExpression ()
     {
@@ -534,7 +534,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
                   It.Is<SqlInExpression>(e => e.LeftExpression == fakeResolvedLeft && e.RightExpression == fakeResolvedRight)))
           .Returns(fakeResolvedInExpression)
           .Verifiable();
-      
+
       // Result is revisited
       _resolverMock
           .Setup(mock => mock.ResolveConstantExpression((ConstantExpression) fakeResolvedInExpression.LeftExpression))
@@ -620,7 +620,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
           .Setup(mock => mock.SplitPotentialCompoundComparison(fakeSplitCompoundComparison))
           .Returns(fakeSplitCompoundComparison)
           .Verifiable();
-     
+
       var result = _visitor.Visit(isNullExpression);
 
       _resolverMock.Verify();
@@ -629,7 +629,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
 
       Assert.That(result, Is.SameAs(fakeSplitCompoundComparison));
     }
-    
+
     [Test]
     public void VisitSqlIsNullExpression_RevisitingTerminatesAfterInnerChanges_WithoutOuterChanges ()
     {

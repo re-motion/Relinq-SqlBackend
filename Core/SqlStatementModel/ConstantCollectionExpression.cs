@@ -87,7 +87,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
     }
 
     public override ExpressionType NodeType => ExpressionType.Constant;
-    
+
     public override string ToString ()
     {
       var enumerator = _items.GetEnumerator();

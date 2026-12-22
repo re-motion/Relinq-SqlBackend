@@ -338,7 +338,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
               })
           .Returns((Expression)null)
           .Verifiable();
-      
+
       _generator.GenerateSqlForBinaryExpression(binaryExpression);
 
       _expressionVisitorMock.Verify();
@@ -532,7 +532,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
       var binaryExpression = Expression.Equal(_sqlEntityExpression, _sqlEntityExpression);
 
       _generator.GenerateSqlForBinaryExpression(binaryExpression);
-      
+
       var result = _commandBuilder.GetCommandText();
       Assert.That(result, Is.EqualTo("[c].[ID] = [c].[ID]"));
     }
