@@ -32,10 +32,10 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     public SqlRowNumberExpression (Ordering[] orderings)
     {
-      ArgumentUtility.CheckNotNull (nameof(orderings), orderings);
-      ArgumentUtility.CheckNotEmpty (nameof(orderings), orderings);
-      
-      _orderings = Array.AsReadOnly (orderings);
+      ArgumentUtility.CheckNotNull(nameof(orderings), orderings);
+      ArgumentUtility.CheckNotEmpty(nameof(orderings), orderings);
+
+      _orderings = Array.AsReadOnly(orderings);
     }
 
     public override ExpressionType NodeType
@@ -55,35 +55,35 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
-      var newOrderings = Orderings.Select (
+      var newOrderings = Orderings.Select(
           o =>
           {
-            var newExpression = visitor.Visit (o.Expression);
-            return newExpression != o.Expression ? new Ordering (newExpression, o.OrderingDirection) : o;
+            var newExpression = visitor.Visit(o.Expression);
+            return newExpression != o.Expression ? new Ordering(newExpression, o.OrderingDirection) : o;
           }).ToArray();
 
-      if (!newOrderings.SequenceEqual (Orderings))
-        return new SqlRowNumberExpression (newOrderings);
+      if (!newOrderings.SequenceEqual(Orderings))
+        return new SqlRowNumberExpression(newOrderings);
       else
         return this;
     }
 
     protected override Expression Accept (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
       var specificVisitor = visitor as ISqlSpecificExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlRowNumber (this);
+        return specificVisitor.VisitSqlRowNumber(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
     {
-      return string.Format ("ROW_NUMBER() OVER (ORDER BY {0})", String.Join(",", Orderings.Select (o => o.ToString()).ToArray()));
+      return string.Format("ROW_NUMBER() OVER (ORDER BY {0})", String.Join(",", Orderings.Select(o => o.ToString()).ToArray()));
     }
   }
 }

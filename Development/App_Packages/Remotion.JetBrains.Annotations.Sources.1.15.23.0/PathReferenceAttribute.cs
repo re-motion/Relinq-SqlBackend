@@ -28,7 +28,7 @@ using System;
 
 namespace JetBrains.Annotations
 {
-  [AttributeUsage (AttributeTargets.Parameter)]
+  [AttributeUsage(AttributeTargets.Parameter)]
   sealed partial class PathReferenceAttribute : Attribute
   {
     public PathReferenceAttribute () { }

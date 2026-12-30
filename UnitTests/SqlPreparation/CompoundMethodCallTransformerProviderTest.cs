@@ -33,28 +33,28 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       var registry = CompoundMethodCallTransformerProvider.CreateDefault();
 
-      Assert.That (registry.Providers.Length, Is.EqualTo (2));
-      Assert.That (registry.Providers[0], Is.TypeOf (typeof (MethodInfoBasedMethodCallTransformerRegistry)));
-      Assert.That (registry.Providers[1], Is.TypeOf (typeof (NameBasedMethodCallTransformerRegistry)));
+      Assert.That(registry.Providers.Length, Is.EqualTo(2));
+      Assert.That(registry.Providers[0], Is.TypeOf(typeof(MethodInfoBasedMethodCallTransformerRegistry)));
+      Assert.That(registry.Providers[1], Is.TypeOf(typeof(NameBasedMethodCallTransformerRegistry)));
     }
 
     [Test]
     public void GetTransformer ()
     {
-      var registryMock = new Mock<IMethodCallTransformerProvider> (MockBehavior.Strict);
-      var methodCallTransformerRegistry = new CompoundMethodCallTransformerProvider (registryMock.Object);
+      var registryMock = new Mock<IMethodCallTransformerProvider>(MockBehavior.Strict);
+      var methodCallTransformerRegistry = new CompoundMethodCallTransformerProvider(registryMock.Object);
       var methodCallExpression = ExpressionHelper.CreateMethodCallExpression<Cook>();
       var fakeTransformer = new ContainsFulltextMethodCallTransformer();
 
       registryMock
-          .Setup (mock => mock.GetTransformer (methodCallExpression))
-          .Returns (fakeTransformer)
+          .Setup(mock => mock.GetTransformer(methodCallExpression))
+          .Returns(fakeTransformer)
           .Verifiable();
 
-      var result = methodCallTransformerRegistry.GetTransformer (methodCallExpression);
+      var result = methodCallTransformerRegistry.GetTransformer(methodCallExpression);
 
       registryMock.Verify();
-      Assert.That (result, Is.SameAs (fakeTransformer));
+      Assert.That(result, Is.SameAs(fakeTransformer));
     }
   }
 }

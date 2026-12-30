@@ -53,23 +53,23 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         IMappingResolutionStage mappingResolutionStage,
         IMappingResolutionContext mappingResolutionContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(resolvedSourceExpression), resolvedSourceExpression);
-      ArgumentUtility.CheckNotNull (nameof(memberInfo), memberInfo);
-      ArgumentUtility.CheckNotNull (nameof(mappingResolver), mappingResolver);
-      ArgumentUtility.CheckNotNull (nameof(mappingResolutionStage), mappingResolutionStage);
-      ArgumentUtility.CheckNotNull (nameof(mappingResolutionContext), mappingResolutionContext);
+      ArgumentUtility.CheckNotNull(nameof(resolvedSourceExpression), resolvedSourceExpression);
+      ArgumentUtility.CheckNotNull(nameof(memberInfo), memberInfo);
+      ArgumentUtility.CheckNotNull(nameof(mappingResolver), mappingResolver);
+      ArgumentUtility.CheckNotNull(nameof(mappingResolutionStage), mappingResolutionStage);
+      ArgumentUtility.CheckNotNull(nameof(mappingResolutionContext), mappingResolutionContext);
 
-      var resolver = new MemberAccessResolver (memberInfo, mappingResolver, mappingResolutionStage, mappingResolutionContext);
-      return resolver.Visit (resolvedSourceExpression);
+      var resolver = new MemberAccessResolver(memberInfo, mappingResolver, mappingResolutionStage, mappingResolutionContext);
+      return resolver.Visit(resolvedSourceExpression);
     }
 
     protected MemberAccessResolver (
         MemberInfo memberInfo, IMappingResolver mappingResolver, IMappingResolutionStage stage, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(memberInfo), memberInfo);
-      ArgumentUtility.CheckNotNull (nameof(mappingResolver), mappingResolver);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(memberInfo), memberInfo);
+      ArgumentUtility.CheckNotNull(nameof(mappingResolver), mappingResolver);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
       _memberInfo = memberInfo;
       _mappingResolver = mappingResolver;
@@ -79,11 +79,11 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     protected override Exception CreateUnhandledItemException<T> (T unhandledItem, string visitMethod)
     {
-      ArgumentUtility.CheckNotNull (nameof(unhandledItem), unhandledItem);
-      ArgumentUtility.CheckNotNull (nameof(visitMethod), visitMethod);
+      ArgumentUtility.CheckNotNull(nameof(unhandledItem), unhandledItem);
+      ArgumentUtility.CheckNotNull(nameof(visitMethod), visitMethod);
 
-      throw new NotSupportedException (
-          string.Format (
+      throw new NotSupportedException(
+          string.Format(
               "Cannot resolve member '{0}' applied to expression '{1}'; the expression type '{2}' is not supported in member expressions.",
               _memberInfo.Name,
               unhandledItem,
@@ -92,49 +92,49 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     protected override Expression VisitUnary (UnaryExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       if (expression.NodeType == ExpressionType.Convert)
       {
         // Scenario: ((SomeType) expr).Member
         // Strip away that cast, we don't care about it, we just care about the member in the context of the inner expression.
-        return Visit (expression.Operand);
+        return Visit(expression.Operand);
       }
       else
       {
         // Can't handle any other unary expression.
-        return base.VisitUnary (expression);
+        return base.VisitUnary(expression);
       }
     }
 
     public Expression VisitSqlEntityRefMember (SqlEntityRefMemberExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       // Scenario: entityRef.Member
 
-      var result = _mappingResolver.TryResolveOptimizedMemberExpression (expression, _memberInfo);
+      var result = _mappingResolver.TryResolveOptimizedMemberExpression(expression, _memberInfo);
       if (result != null)
         return result;
 
       // Optimized member access didn't work, so resolve the entity reference (adding joins and such), then retry.
-      var unresolvedJoinInfo = new UnresolvedJoinInfo (expression.OriginatingEntity, expression.MemberInfo, JoinCardinality.One);
-      var entityExpression = _stage.ResolveEntityRefMemberExpression (expression, unresolvedJoinInfo, _context);
-      return Visit (entityExpression);
+      var unresolvedJoinInfo = new UnresolvedJoinInfo(expression.OriginatingEntity, expression.MemberInfo, JoinCardinality.One);
+      var entityExpression = _stage.ResolveEntityRefMemberExpression(expression, unresolvedJoinInfo, _context);
+      return Visit(entityExpression);
     }
 
     public Expression VisitNamed (NamedExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       // Scenario: (expr AS "Value")).Member
       // Just strip the name; we're resolving the Member and don't care about the name of the expression to which the member is applied.
-      return Visit (expression.Expression);
+      return Visit(expression.Expression);
     }
 
     protected override Expression VisitNew (NewExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       // This ReSharper warning is wrong, expression.Members can be null.
       // ReSharper disable ConditionIsAlwaysTrueOrFalse
@@ -144,13 +144,13 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         // Scenario: (new X (A = arg1, B = arg2, ...)).Member - we can resolve this if one of (A, B, ...) matches Member.
         // Use the MemberBinding classes to determine this. (This takes care of A, B, ... and Member being  of different member types, 
         // e.g., accessor MethodInfo and PropertyInfo.)
-        var membersAndAssignedExpressions = expression.Members.Select ((m, i) => MemberBinding.Bind (m, expression.Arguments[i]));
-        var result = membersAndAssignedExpressions.SingleOrDefault (c => c.MatchesReadAccess (_memberInfo));
+        var membersAndAssignedExpressions = expression.Members.Select((m, i) => MemberBinding.Bind(m, expression.Arguments[i]));
+        var result = membersAndAssignedExpressions.SingleOrDefault(c => c.MatchesReadAccess(_memberInfo));
 
         if (result != null)
         {
           // remove name if any - the name is only required at the definition, not at the reference
-          return _context.RemoveNamesAndUpdateMapping (result.AssociatedExpression);
+          return _context.RemoveNamesAndUpdateMapping(result.AssociatedExpression);
         }
       }
 
@@ -158,8 +158,8 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       // Scenario: (new X (arg1, arg2, ...)).Member - we can't resolve this ATM
 
 
-      throw new NotSupportedException (
-            string.Format (
+      throw new NotSupportedException(
+            string.Format(
                 "The member '{0}.{1}' cannot be translated to SQL. Expression: '{2}'",
                 expression.Type.Name,
                 _memberInfo.Name,
@@ -168,54 +168,54 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public Expression VisitSqlEntity (SqlEntityExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       // Scenario: entity.Member
       // Member must not be a collection, since we don't support in-line usage of collection members for now (e.g., select c.Assistants)
       // Otherwise, we just ask the _mappingResolver to resolve this member for us.
 
-      var type = ReflectionUtility.GetMemberReturnType (_memberInfo);
-      if (typeof (IEnumerable).IsAssignableFrom (type) && type != typeof (string))
+      var type = ReflectionUtility.GetMemberReturnType(_memberInfo);
+      if (typeof(IEnumerable).IsAssignableFrom(type) && type != typeof(string))
       {
-        Assertion.DebugAssert (_memberInfo.DeclaringType != null, "Global members not supported.");
-        var message = string.Format (
+        Assertion.DebugAssert(_memberInfo.DeclaringType != null, "Global members not supported.");
+        var message = string.Format(
             "The member '{0}.{1}' describes a collection and can only be used in places where collections are allowed. Expression: '{2}'",
             _memberInfo.DeclaringType.Name,
             _memberInfo.Name,
             expression);
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
 
-      return _mappingResolver.ResolveMemberExpression (expression, _memberInfo);
+      return _mappingResolver.ResolveMemberExpression(expression, _memberInfo);
     }
 
     public Expression VisitSqlColumn (SqlColumnExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       // Scenario: column.Member (probably originally entity.ColumnMember.Member)
       // Handled by the _mappingResolver
 
-      return _mappingResolver.ResolveMemberExpression (expression, _memberInfo);
+      return _mappingResolver.ResolveMemberExpression(expression, _memberInfo);
     }
 
     public Expression VisitSqlGroupingSelect (SqlGroupingSelectExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       // Scenario: grouping.Key
-      Assertion.DebugAssert (_memberInfo.Equals (expression.Type.GetProperty ("Key")));
+      Assertion.DebugAssert(_memberInfo.Equals(expression.Type.GetProperty("Key")));
 
       // No problem, just use the KeyExpression (without a name, we don't care about the original name of the expression when we resolve members).
 
-      return _context.RemoveNamesAndUpdateMapping (expression.KeyExpression);
+      return _context.RemoveNamesAndUpdateMapping(expression.KeyExpression);
     }
 
     Expression IResolvedSqlExpressionVisitor.VisitSqlEntityConstant (SqlEntityConstantExpression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
       // Not supported, required by IUnresolvedSqlExpressionVisitor.
-      return VisitExtension (expression);
+      return VisitExtension(expression);
     }
   }
 }

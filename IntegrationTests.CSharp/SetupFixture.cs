@@ -43,10 +43,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp
   public class SetupFixture
   {
     [OneTimeSetUp]
-    public void SetUp()
+    public void SetUp ()
     {
-      Console.WriteLine ("Setting up database...");
-      NorthwindSetup.SetupDatabase ();
+      Console.WriteLine("Setting up database...");
+      NorthwindSetup.SetupDatabase();
     }
   }
 }

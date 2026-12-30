@@ -45,87 +45,87 @@ namespace Remotion.Linq.LinqToSqlAdapter
 
     public IResolvedTableInfo ResolveTableInfo (UnresolvedTableInfo tableInfo, UniqueIdentifierGenerator generator)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
 
-      MetaTable table = GetMetaTable (tableInfo.ItemType);
+      MetaTable table = GetMetaTable(tableInfo.ItemType);
 
       // TODO RM-3127: Refactor when re-linq supports schema names
-      var tableName = table.TableName.StartsWith ("dbo.") ? table.TableName.Substring (4) : table.TableName;
+      var tableName = table.TableName.StartsWith("dbo.") ? table.TableName.Substring(4) : table.TableName;
 
-      return new ResolvedSimpleTableInfo (tableInfo.ItemType, tableName, generator.GetUniqueIdentifier ("t"));
+      return new ResolvedSimpleTableInfo(tableInfo.ItemType, tableName, generator.GetUniqueIdentifier("t"));
     }
 
     public ResolvedJoinInfo ResolveJoinInfo (UnresolvedJoinInfo joinInfo, UniqueIdentifierGenerator generator)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinInfo), joinInfo);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(joinInfo), joinInfo);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
 
-      var metaType = GetMetaType (joinInfo.OriginatingEntity.Type);
-      var metaAssociation = GetDataMember (metaType, joinInfo.MemberInfo).Association;
-      Assertion.DebugAssert (metaAssociation != null);
+      var metaType = GetMetaType(joinInfo.OriginatingEntity.Type);
+      var metaAssociation = GetDataMember(metaType, joinInfo.MemberInfo).Association;
+      Assertion.DebugAssert(metaAssociation != null);
 
-      IResolvedTableInfo resolvedTable = ResolveTableInfo (new UnresolvedTableInfo (joinInfo.ItemType), generator);
-      return CreateResolvedJoinInfo (joinInfo.OriginatingEntity, metaAssociation, resolvedTable);
+      IResolvedTableInfo resolvedTable = ResolveTableInfo(new UnresolvedTableInfo(joinInfo.ItemType), generator);
+      return CreateResolvedJoinInfo(joinInfo.OriginatingEntity, metaAssociation, resolvedTable);
     }
 
     public SqlEntityDefinitionExpression ResolveSimpleTableInfo (IResolvedTableInfo tableInfo, UniqueIdentifierGenerator generator)
     {
-      ArgumentUtility.CheckNotNull (nameof(tableInfo), tableInfo);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(tableInfo), tableInfo);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
 
       Type type = tableInfo.ItemType;
-      var primaryKeyMembers = GetMetaType (type).IdentityMembers;
+      var primaryKeyMembers = GetMetaType(type).IdentityMembers;
 
-      var columnMembers = GetMetaDataMembers (tableInfo.ItemType);
+      var columnMembers = GetMetaDataMembers(tableInfo.ItemType);
 
-      var columns = columnMembers.Select (metaDataMember => CreateSqlColumnExpression (tableInfo, metaDataMember)).ToArray();
-      return new SqlEntityDefinitionExpression (
+      var columns = columnMembers.Select(metaDataMember => CreateSqlColumnExpression(tableInfo, metaDataMember)).ToArray();
+      return new SqlEntityDefinitionExpression(
           tableInfo.ItemType,
           tableInfo.TableAlias,
           null,
-          e => CreateIdentityExpression (type, primaryKeyMembers.Select (m => ResolveDataMember (e, m)).ToArray()),
+          e => CreateIdentityExpression(type, primaryKeyMembers.Select(m => ResolveDataMember(e, m)).ToArray()),
           columns);
     }
 
     public Expression ResolveMemberExpression (SqlEntityExpression originatingEntity, MemberInfo memberInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(originatingEntity), originatingEntity);
-      ArgumentUtility.CheckNotNull (nameof(memberInfo), memberInfo);
+      ArgumentUtility.CheckNotNull(nameof(originatingEntity), originatingEntity);
+      ArgumentUtility.CheckNotNull(nameof(memberInfo), memberInfo);
 
-      var dataTable = GetMetaType (memberInfo.DeclaringType);
-      var dataMember = GetDataMember (dataTable, memberInfo);
+      var dataTable = GetMetaType(memberInfo.DeclaringType);
+      var dataMember = GetDataMember(dataTable, memberInfo);
 
       if (dataMember.IsAssociation)
-        return new SqlEntityRefMemberExpression (originatingEntity, memberInfo);
+        return new SqlEntityRefMemberExpression(originatingEntity, memberInfo);
       else
-        return ResolveDataMember (originatingEntity, dataMember);
+        return ResolveDataMember(originatingEntity, dataMember);
     }
 
     public Expression ResolveMemberExpression (SqlColumnExpression sqlColumnExpression, MemberInfo memberInfo)
     {
-      var message = string.Format (
-          "Cannot resolve members appplied to expressions representing columns. (Member: {0}, Column: {1})", 
-          memberInfo.Name, 
+      var message = string.Format(
+          "Cannot resolve members appplied to expressions representing columns. (Member: {0}, Column: {1})",
+          memberInfo.Name,
           sqlColumnExpression);
-      throw new UnmappedItemException (message);
+      throw new UnmappedItemException(message);
     }
 
     public Expression ResolveConstantExpression (ConstantExpression constantExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(constantExpression), constantExpression);
+      ArgumentUtility.CheckNotNull(nameof(constantExpression), constantExpression);
 
       if (constantExpression.Value == null)
         return constantExpression;
-      
-      var metaType = _metaModel.GetMetaType (constantExpression.Type);
+
+      var metaType = _metaModel.GetMetaType(constantExpression.Type);
       if (metaType.Table != null)
       {
         var primaryKeyMembers = metaType.IdentityMembers;
-        var primaryKeyValues = primaryKeyMembers.Select (member => Expression.Constant (member.MemberAccessor.GetBoxedValue (constantExpression.Value), member.Type)).ToArray();
-        var primaryKeyExpression = CreateIdentityExpression (metaType.Type, primaryKeyValues);
+        var primaryKeyValues = primaryKeyMembers.Select(member => Expression.Constant(member.MemberAccessor.GetBoxedValue(constantExpression.Value), member.Type)).ToArray();
+        var primaryKeyExpression = CreateIdentityExpression(metaType.Type, primaryKeyValues);
 
-        return new SqlEntityConstantExpression (constantExpression.Type, constantExpression.Value, primaryKeyExpression);
+        return new SqlEntityConstantExpression(constantExpression.Type, constantExpression.Value, primaryKeyExpression);
       }
 
       return constantExpression;
@@ -133,61 +133,61 @@ namespace Remotion.Linq.LinqToSqlAdapter
 
     public Expression ResolveTypeCheck (Expression expression, Type desiredType)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(desiredType), desiredType);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(desiredType), desiredType);
 
-      if (desiredType.IsAssignableFrom (expression.Type))
-        return Expression.Constant (true);
+      if (desiredType.IsAssignableFrom(expression.Type))
+        return Expression.Constant(true);
 
-      if (!expression.Type.IsAssignableFrom (desiredType))
-        return Expression.Constant (false);
+      if (!expression.Type.IsAssignableFrom(desiredType))
+        return Expression.Constant(false);
 
-      var desiredDiscriminatorValue = GetMetaType (desiredType).InheritanceCode;
+      var desiredDiscriminatorValue = GetMetaType(desiredType).InheritanceCode;
       if (desiredDiscriminatorValue == null)
-        throw new UnmappedItemException ("Cannot perform a type check for type " + desiredType + " - there is no inheritance code for this type.");
+        throw new UnmappedItemException("Cannot perform a type check for type " + desiredType + " - there is no inheritance code for this type.");
 
-      var discriminatorDataMember =  GetMetaType (expression.Type).Discriminator;
-      Assertion.DebugAssert (discriminatorDataMember != null);
+      var discriminatorDataMember =  GetMetaType(expression.Type).Discriminator;
+      Assertion.DebugAssert(discriminatorDataMember != null);
 
       // ReSharper disable PossibleNullReferenceException
-      return Expression.Equal (
-          Expression.MakeMemberAccess (expression, discriminatorDataMember.Member),
-          Expression.Constant (desiredDiscriminatorValue));
+      return Expression.Equal(
+          Expression.MakeMemberAccess(expression, discriminatorDataMember.Member),
+          Expression.Constant(desiredDiscriminatorValue));
       // ReSharper restore PossibleNullReferenceException
     }
 
     public Expression TryResolveOptimizedIdentity (SqlEntityRefMemberExpression entityRefMemberExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(entityRefMemberExpression), entityRefMemberExpression);
+      ArgumentUtility.CheckNotNull(nameof(entityRefMemberExpression), entityRefMemberExpression);
 
-      var metaType = GetMetaType (entityRefMemberExpression.OriginatingEntity.Type);
-      var metaAssociation = GetDataMember (metaType, entityRefMemberExpression.MemberInfo).Association;
-      Assertion.DebugAssert (metaAssociation != null);
+      var metaType = GetMetaType(entityRefMemberExpression.OriginatingEntity.Type);
+      var metaAssociation = GetDataMember(metaType, entityRefMemberExpression.MemberInfo).Association;
+      Assertion.DebugAssert(metaAssociation != null);
 
       if (metaAssociation.IsForeignKey)
-        return ResolveMember (entityRefMemberExpression.OriginatingEntity, metaAssociation.ThisKey);
+        return ResolveMember(entityRefMemberExpression.OriginatingEntity, metaAssociation.ThisKey);
 
       return null;
     }
 
     public Expression TryResolveOptimizedMemberExpression (SqlEntityRefMemberExpression entityRefMemberExpression, MemberInfo memberInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(entityRefMemberExpression), entityRefMemberExpression);
-      ArgumentUtility.CheckNotNull (nameof(memberInfo), memberInfo);
+      ArgumentUtility.CheckNotNull(nameof(entityRefMemberExpression), entityRefMemberExpression);
+      ArgumentUtility.CheckNotNull(nameof(memberInfo), memberInfo);
 
-      var metaType = GetMetaType (entityRefMemberExpression.OriginatingEntity.Type);
-      var metaAssociation = GetDataMember (metaType, entityRefMemberExpression.MemberInfo).Association;
-      var memberOnReferencedType = GetDataMember (metaAssociation.OtherType, memberInfo);
+      var metaType = GetMetaType(entityRefMemberExpression.OriginatingEntity.Type);
+      var metaAssociation = GetDataMember(metaType, entityRefMemberExpression.MemberInfo).Association;
+      var memberOnReferencedType = GetDataMember(metaAssociation.OtherType, memberInfo);
 
       if (memberOnReferencedType.IsPrimaryKey)
-        return TryResolveOptimizedIdentity (entityRefMemberExpression);
+        return TryResolveOptimizedIdentity(entityRefMemberExpression);
 
       return null;
     }
 
     public bool TryResolveSetOperationReconciliationContext (Expression[] projections, out ISetOperationReconciliationContext reconciliationContext)
     {
-      ArgumentUtility.CheckNotNull (nameof(projections), projections);
+      ArgumentUtility.CheckNotNull(nameof(projections), projections);
 
       // We don't support UNION reconciliation in the LinqToSqlAdapter as it is a consumer implemented detail
       // so we would only test our implementation that would only be implemented because of testing.
@@ -198,10 +198,10 @@ namespace Remotion.Linq.LinqToSqlAdapter
 
     public MetaDataMember[] GetMetaDataMembers (Type entityType)
     {
-      ArgumentUtility.CheckNotNull (nameof(entityType), entityType);
+      ArgumentUtility.CheckNotNull(nameof(entityType), entityType);
 
-      var metaType = _metaModel.GetMetaType (entityType).InheritanceRoot;
-      return GetMetaDataMembersRecursive (metaType);
+      var metaType = _metaModel.GetMetaType(entityType).InheritanceRoot;
+      return GetMetaDataMembersRecursive(metaType);
     }
 
     private static MetaDataMember GetDataMember (MetaType dataType, MemberInfo member)
@@ -209,50 +209,50 @@ namespace Remotion.Linq.LinqToSqlAdapter
       MetaDataMember dataMember;
       try
       {
-        dataMember = dataType.GetDataMember (member);
+        dataMember = dataType.GetDataMember(member);
       }
       catch (InvalidOperationException)
       {
-        throw new UnmappedItemException ("Cannot resolve member: " + member.DeclaringType.FullName + "." + member.Name + " is not a mapped member");
+        throw new UnmappedItemException("Cannot resolve member: " + member.DeclaringType.FullName + "." + member.Name + " is not a mapped member");
       }
 
       if (dataMember == null)
-         throw new UnmappedItemException ("Cannot resolve member: " + member.DeclaringType.FullName + "." + member.Name + " is not a mapped member");
-    
+         throw new UnmappedItemException("Cannot resolve member: " + member.DeclaringType.FullName + "." + member.Name + " is not a mapped member");
+
       return dataMember;
     }
 
     private MetaTable GetMetaTable (Type typeToRetrieve)
     {
-      var metaTable = _metaModel.GetTable (typeToRetrieve);
+      var metaTable = _metaModel.GetTable(typeToRetrieve);
 
       if (metaTable == null)
-        throw new UnmappedItemException ("Cannot resolve table: " + typeToRetrieve + " is not a mapped table");
+        throw new UnmappedItemException("Cannot resolve table: " + typeToRetrieve + " is not a mapped table");
 
       return metaTable;
     }
 
     private MetaType GetMetaType (Type typeToRetrieve)
     {
-      var metaType = _metaModel.GetMetaType (typeToRetrieve);
+      var metaType = _metaModel.GetMetaType(typeToRetrieve);
 
       if ( metaType.Table == null)
-        throw new UnmappedItemException ("Cannot resolve type: " + typeToRetrieve + " is not a mapped type");
+        throw new UnmappedItemException("Cannot resolve type: " + typeToRetrieve + " is not a mapped type");
 
       return metaType;
     }
 
     private MetaDataMember[] GetMetaDataMembersRecursive (MetaType metaType)
     {
-      var members = new HashSet<MetaDataMember> (new MetaDataMemberComparer ());
-      foreach (var metaDataMember in metaType.PersistentDataMembers.Where (m => !m.IsAssociation))
-        members.Add (metaDataMember);
+      var members = new HashSet<MetaDataMember>(new MetaDataMemberComparer());
+      foreach (var metaDataMember in metaType.PersistentDataMembers.Where(m => !m.IsAssociation))
+        members.Add(metaDataMember);
 
       var derivedMembers = from derivedType in metaType.DerivedTypes
-                           from derivedMember in GetMetaDataMembersRecursive (derivedType)
+                           from derivedMember in GetMetaDataMembersRecursive(derivedType)
                            select derivedMember;
       foreach (var metaDataMember in derivedMembers)
-        members.Add (metaDataMember);
+        members.Add(metaDataMember);
 
       return members.ToArray();
     }
@@ -260,27 +260,27 @@ namespace Remotion.Linq.LinqToSqlAdapter
     private static ResolvedJoinInfo CreateResolvedJoinInfo (
         SqlEntityExpression originatingEntity, MetaAssociation metaAssociation, IResolvedTableInfo joinedTableInfo)
     {
-      var leftColumn = ResolveMember (originatingEntity, metaAssociation.ThisKey);
+      var leftColumn = ResolveMember(originatingEntity, metaAssociation.ThisKey);
 
       // If needed, implement by using compounds (NewExpressions with named arguments, see NamedExpression.CreateNewExpressionWithNamedArguments.)
       if (metaAssociation.OtherKey.Count > 1)
       {
-        throw new NotSupportedException (
-            string.Format (
+        throw new NotSupportedException(
+            string.Format(
                 "Associations with more than one column are currently not supported. ({0}.{1})",
                 originatingEntity.Type,
                 metaAssociation.OtherMember.Name));
       }
 
       var otherKey = metaAssociation.OtherKey[0];
-      var rightColumn = new SqlColumnDefinitionExpression (
+      var rightColumn = new SqlColumnDefinitionExpression(
         otherKey.Type,
         joinedTableInfo.TableAlias,
         otherKey.MappedName,
         otherKey.IsPrimaryKey);
 
-      var joinCondition = ConversionUtility.MakeBinaryWithOperandConversion (ExpressionType.Equal, leftColumn, rightColumn, false, null);
-      return new ResolvedJoinInfo (joinedTableInfo, joinCondition);
+      var joinCondition = ConversionUtility.MakeBinaryWithOperandConversion(ExpressionType.Equal, leftColumn, rightColumn, false, null);
+      return new ResolvedJoinInfo(joinedTableInfo, joinCondition);
     }
 
     private static SqlColumnExpression ResolveMember (SqlEntityExpression entity, ReadOnlyCollection<MetaDataMember> metaDataMembers)
@@ -288,19 +288,19 @@ namespace Remotion.Linq.LinqToSqlAdapter
       // If needed, implement by using compounds (NewExpressions with named arguments, see NamedExpression.CreateNewExpressionWithNamedArguments.)
       if (metaDataMembers.Count > 1)
       {
-        throw new NotSupportedException (
-            string.Format (
+        throw new NotSupportedException(
+            string.Format(
                 "Members mapped to more than one column are currently not supported. ({0}.{1})",
                 entity.Type));
       }
 
       var thisKey = metaDataMembers[0];
-      return ResolveDataMember (entity, thisKey);
+      return ResolveDataMember(entity, thisKey);
     }
 
     private static SqlColumnExpression CreateSqlColumnExpression (IResolvedTableInfo tableInfo, MetaDataMember metaDataMember)
     {
-      return new SqlColumnDefinitionExpression (
+      return new SqlColumnDefinitionExpression(
           metaDataMember.Type,
           tableInfo.TableAlias,
           metaDataMember.MappedName,
@@ -309,7 +309,7 @@ namespace Remotion.Linq.LinqToSqlAdapter
 
     private static SqlColumnExpression ResolveDataMember (SqlEntityExpression originatingEntity, MetaDataMember dataMember)
     {
-      return originatingEntity.GetColumn (dataMember.Type, dataMember.MappedName, dataMember.IsPrimaryKey);
+      return originatingEntity.GetColumn(dataMember.Type, dataMember.MappedName, dataMember.IsPrimaryKey);
     }
 
     private Expression CreateIdentityExpression (Type entityType, Expression[] primaryKeyValues)
@@ -318,25 +318,25 @@ namespace Remotion.Linq.LinqToSqlAdapter
       switch (primaryKeyValues.Length)
       {
         case 0:
-          throw new NotSupportedException (string.Format ("Entities without identity members are not supported by re-linq. ({0})", entityType));
+          throw new NotSupportedException(string.Format("Entities without identity members are not supported by re-linq. ({0})", entityType));
         case 1:
-          return primaryKeyValues.Single ();
+          return primaryKeyValues.Single();
         case 2:
-          genericTupleType = typeof (CompoundIdentityTuple<,>);
+          genericTupleType = typeof(CompoundIdentityTuple<,>);
           break;
         default:
-          throw new NotSupportedException (string.Format ("Primary keys with more than 2 members are not supported. ({0})", entityType));
+          throw new NotSupportedException(string.Format("Primary keys with more than 2 members are not supported. ({0})", entityType));
       }
 
-      var ctor = genericTupleType.MakeGenericType (primaryKeyValues.Select (e => e.Type).ToArray ()).GetConstructors ().Single ();
-      Assertion.DebugAssert (ctor != null);
-      var tupleConstructionExpression = Expression.New (
-          ctor, 
-          primaryKeyValues, 
-          ctor.GetParameters().Select ((pi, i) => (MemberInfo) ctor.DeclaringType.GetProperty ("Item" + (i + 1))));
-      return NamedExpression.CreateNewExpressionWithNamedArguments (tupleConstructionExpression);
+      var ctor = genericTupleType.MakeGenericType(primaryKeyValues.Select(e => e.Type).ToArray()).GetConstructors().Single();
+      Assertion.DebugAssert(ctor != null);
+      var tupleConstructionExpression = Expression.New(
+          ctor,
+          primaryKeyValues,
+          ctor.GetParameters().Select((pi, i) => (MemberInfo)ctor.DeclaringType.GetProperty("Item" + (i + 1))));
+      return NamedExpression.CreateNewExpressionWithNamedArguments(tupleConstructionExpression);
     }
-    
+
     public class CompoundIdentityTuple<T1, T2>
     {
       private readonly T1 _item1;

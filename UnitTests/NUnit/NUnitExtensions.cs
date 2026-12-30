@@ -26,19 +26,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.NUnit
   {
     public static EqualConstraint ArgumentExceptionMessageEqualTo (this ConstraintExpression constraintExpression, string message, string paramName)
     {
-      AssertThatMessageContainsWhitespaces (message: message);
-      AssertThatParameterDoesNotContainWhitespaces (paramName: paramName);
-      return constraintExpression.With.Message.EqualTo (new ArgumentException (message: message, paramName: paramName).Message);
+      AssertThatMessageContainsWhitespaces(message: message);
+      AssertThatParameterDoesNotContainWhitespaces(paramName: paramName);
+      return constraintExpression.With.Message.EqualTo(new ArgumentException(message: message, paramName: paramName).Message);
     }
 
     private static void AssertThatMessageContainsWhitespaces (string message)
     {
-      Assertion.IsTrue (message.Contains (" "), "The exception message must contain at least one whitespace.\r\nmessage: {0}", message);
+      Assertion.IsTrue(message.Contains(" "), "The exception message must contain at least one whitespace.\r\nmessage: {0}", message);
     }
 
     private static void AssertThatParameterDoesNotContainWhitespaces (string paramName)
     {
-      Assertion.IsFalse (paramName.Contains (" "), "The parameter must not contain any whitespaces.\r\nparamName: {0}", paramName);
+      Assertion.IsFalse(paramName.Contains(" "), "The parameter must not contain any whitespaces.\r\nparamName: {0}", paramName);
     }
   }
 }

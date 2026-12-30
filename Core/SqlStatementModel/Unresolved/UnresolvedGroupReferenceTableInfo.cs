@@ -32,10 +32,10 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Unresolved
 
     public UnresolvedGroupReferenceTableInfo (SqlTableBase referencedGroupSource)
     {
-      ArgumentUtility.CheckNotNull (nameof(referencedGroupSource), referencedGroupSource);
+      ArgumentUtility.CheckNotNull(nameof(referencedGroupSource), referencedGroupSource);
 
       _referencedGroupSource = referencedGroupSource;
-      _itemType = ReflectionUtility.GetItemTypeOfClosedGenericIEnumerable (referencedGroupSource.ItemType, "referencedGroupSource");
+      _itemType = ReflectionUtility.GetItemTypeOfClosedGenericIEnumerable(referencedGroupSource.ItemType, "referencedGroupSource");
     }
 
     public Type ItemType
@@ -50,19 +50,19 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Unresolved
 
     public IResolvedTableInfo GetResolvedTableInfo ()
     {
-      throw new InvalidOperationException ("This table has not yet been resolved; call the resolution step first.");
+      throw new InvalidOperationException("This table has not yet been resolved; call the resolution step first.");
     }
 
     public ITableInfo Accept (ITableInfoVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
-      return visitor.VisitUnresolvedGroupReferenceTableInfo (this);
+      return visitor.VisitUnresolvedGroupReferenceTableInfo(this);
     }
 
     public override string ToString ()
     {
-      return string.Format ("GROUP-REF-TABLE({0})", new SqlTableReferenceExpression(_referencedGroupSource));
+      return string.Format("GROUP-REF-TABLE({0})", new SqlTableReferenceExpression(_referencedGroupSource));
     }
 
   }

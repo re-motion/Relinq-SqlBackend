@@ -32,9 +32,9 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public SqlConvertedBooleanExpression (Expression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      _type = GetMatchingBoolType (expression);
+      _type = GetMatchingBoolType(expression);
       _expression = expression;
     }
 
@@ -55,9 +55,9 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      var newExpression = visitor.Visit (_expression);
+      var newExpression = visitor.Visit(_expression);
       if (newExpression != _expression)
-        return new SqlConvertedBooleanExpression (newExpression);
+        return new SqlConvertedBooleanExpression(newExpression);
 
       return this;
     }
@@ -66,9 +66,9 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
     {
       var specificVisitor = visitor as ISqlConvertedBooleanExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlConvertedBoolean (this);
+        return specificVisitor.VisitSqlConvertedBoolean(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override bool CanReduce
@@ -78,23 +78,23 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     public override Expression Reduce ()
     {
-      return Expression.Convert (Expression, Type, BooleanUtility.GetIntToBoolConversionMethod (Expression.Type));
+      return Expression.Convert(Expression, Type, BooleanUtility.GetIntToBoolConversionMethod(Expression.Type));
     }
 
     public override string ToString ()
     {
-      return string.Format ("ConvertedBoolean({0})", _expression);
+      return string.Format("ConvertedBoolean({0})", _expression);
     }
 
     private Type GetMatchingBoolType (Expression expression)
     {
       try
       {
-        return BooleanUtility.GetMatchingBoolType (expression.Type);
+        return BooleanUtility.GetMatchingBoolType(expression.Type);
       }
       catch (ArgumentException ex)
       {
-        throw new ArgumentException ("The inner expression must be an expression of type Int32 or Nullable<Int32>.", nameof(expression), ex);
+        throw new ArgumentException("The inner expression must be an expression of type Int32 or Nullable<Int32>.", nameof(expression), ex);
       }
     }
   }

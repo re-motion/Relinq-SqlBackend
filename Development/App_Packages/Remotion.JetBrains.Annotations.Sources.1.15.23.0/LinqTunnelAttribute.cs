@@ -31,7 +31,7 @@ namespace JetBrains.Annotations
   /// <summary>
   /// Indicates that method is *pure* linq method, with postponed enumeration. C# iterator methods (yield ...) are always LinqTunnel.
   /// </summary>
-  [AttributeUsage (AttributeTargets.Method)]
+  [AttributeUsage(AttributeTargets.Method)]
   sealed partial class LinqTunnelAttribute : Attribute
   {
   }

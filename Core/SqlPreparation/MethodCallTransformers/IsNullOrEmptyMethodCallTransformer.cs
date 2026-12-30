@@ -32,21 +32,21 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
     public static readonly MethodInfo[] SupportedMethods =
         new[]
         {
-           MethodCallTransformerUtility.GetStaticMethod (typeof (string), "IsNullOrEmpty", new[]{typeof(string)})
+           MethodCallTransformerUtility.GetStaticMethod(typeof(string), "IsNullOrEmpty", new[]{typeof(string)})
         };
 
     public Expression Transform (MethodCallExpression methodCallExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodCallExpression), methodCallExpression);
+      ArgumentUtility.CheckNotNull(nameof(methodCallExpression), methodCallExpression);
 
-      MethodCallTransformerUtility.CheckArgumentCount (methodCallExpression, 1);
-      MethodCallTransformerUtility.CheckStaticMethod (methodCallExpression);
+      MethodCallTransformerUtility.CheckArgumentCount(methodCallExpression, 1);
+      MethodCallTransformerUtility.CheckStaticMethod(methodCallExpression);
 
-      var isNullExpression = new SqlIsNullExpression (methodCallExpression.Arguments[0]);
-      var lenExpression = new SqlLengthExpression (methodCallExpression.Arguments[0]);
-      var lenIsZeroExpression = Expression.Equal (lenExpression, new SqlLiteralExpression (0));
+      var isNullExpression = new SqlIsNullExpression(methodCallExpression.Arguments[0]);
+      var lenExpression = new SqlLengthExpression(methodCallExpression.Arguments[0]);
+      var lenIsZeroExpression = Expression.Equal(lenExpression, new SqlLiteralExpression(0));
 
-      return Expression.OrElse (isNullExpression, lenIsZeroExpression);
+      return Expression.OrElse(isNullExpression, lenIsZeroExpression);
     }
   }
 }

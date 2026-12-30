@@ -31,22 +31,22 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void SupportedMethods ()
     {
-      Assert.That (ToStringMethodCallTransformer.SupportedMethods.Contains (typeof (object).GetMethod("ToString")), Is.True);
+      Assert.That(ToStringMethodCallTransformer.SupportedMethods.Contains(typeof(object).GetMethod("ToString")), Is.True);
     }
 
     [Test]
     public void Transform ()
     {
-      var method = typeof (object).GetMethod ("ToString", new Type[] { });
-      var argument = Expression.Constant (1);
-      var expression = Expression.Call (argument, method);
+      var method = typeof(object).GetMethod("ToString", new Type[] { });
+      var argument = Expression.Constant(1);
+      var expression = Expression.Call(argument, method);
 
       var transformer = new ToStringMethodCallTransformer();
-      var result = transformer.Transform (expression);
+      var result = transformer.Transform(expression);
 
-      var expectedResult = new SqlConvertExpression (typeof (string), Expression.Constant (1));
+      var expectedResult = new SqlConvertExpression(typeof(string), Expression.Constant(1));
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
   }
 }

@@ -37,11 +37,11 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
       public CaseWhenPair (Expression when, Expression then)
       {
-        ArgumentUtility.CheckNotNull (nameof(when), when);
-        ArgumentUtility.CheckNotNull (nameof(then), then);
+        ArgumentUtility.CheckNotNull(nameof(when), when);
+        ArgumentUtility.CheckNotNull(nameof(then), then);
 
-        if (!BooleanUtility.IsBooleanType (when.Type))
-          throw new ArgumentException ("The WHEN expression's type must be boolean.", nameof(when));
+        if (!BooleanUtility.IsBooleanType(when.Type))
+          throw new ArgumentException("The WHEN expression's type must be boolean.", nameof(when));
 
         _when = when;
         _then = then;
@@ -59,44 +59,44 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
       public CaseWhenPair VisitChildren (ExpressionVisitor visitor)
       {
-        var newWhen = visitor.Visit (_when);
-        var newThen = visitor.Visit (_then);
+        var newWhen = visitor.Visit(_when);
+        var newThen = visitor.Visit(_then);
 
-        return Update (newWhen, newThen);
+        return Update(newWhen, newThen);
       }
 
       public CaseWhenPair Update (Expression newWhen, Expression newThen)
       {
         if (newWhen != _when || newThen != _then)
-          return new CaseWhenPair (newWhen, newThen);
+          return new CaseWhenPair(newWhen, newThen);
 
         return this;
       }
 
       public override string ToString ()
       {
-        return string.Format ("WHEN {0} THEN {1}", _when, _then);
+        return string.Format("WHEN {0} THEN {1}", _when, _then);
       }
     }
 
     public static SqlCaseExpression CreateIfThenElse (Type type, Expression test, Expression thenCase, Expression elseCase)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      ArgumentUtility.CheckNotNull (nameof(test), test);
-      ArgumentUtility.CheckNotNull (nameof(thenCase), thenCase);
-      ArgumentUtility.CheckNotNull (nameof(elseCase), elseCase);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(test), test);
+      ArgumentUtility.CheckNotNull(nameof(thenCase), thenCase);
+      ArgumentUtility.CheckNotNull(nameof(elseCase), elseCase);
 
-      return new SqlCaseExpression (type, new[] { new CaseWhenPair (test, thenCase) }, elseCase);
+      return new SqlCaseExpression(type, new[] { new CaseWhenPair(test, thenCase) }, elseCase);
     }
 
     public static SqlCaseExpression CreateIfThenElseNull (Type type, Expression test, Expression trueCase, Expression falseCase)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      ArgumentUtility.CheckNotNull (nameof(test), test);
-      ArgumentUtility.CheckNotNull (nameof(trueCase), trueCase);
-      ArgumentUtility.CheckNotNull (nameof(falseCase), falseCase);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(test), test);
+      ArgumentUtility.CheckNotNull(nameof(trueCase), trueCase);
+      ArgumentUtility.CheckNotNull(nameof(falseCase), falseCase);
 
-      return new SqlCaseExpression (type, new[] { new CaseWhenPair (test, trueCase), new CaseWhenPair (Not (test), falseCase) }, Constant (null, type));
+      return new SqlCaseExpression(type, new[] { new CaseWhenPair(test, trueCase), new CaseWhenPair(Not(test), falseCase) }, Constant(null, type));
     }
 
     private readonly Type _type;
@@ -105,21 +105,21 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     public SqlCaseExpression (Type type, IEnumerable<CaseWhenPair> cases, Expression elseCase)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      ArgumentUtility.CheckNotNull (nameof(cases), cases);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(cases), cases);
 
-      if (elseCase == null && type.IsValueType && Nullable.GetUnderlyingType (type) == null)
-        throw new ArgumentException ("When no ELSE case is given, the expression's result type must be nullable.", nameof(type));
+      if (elseCase == null && type.IsValueType && Nullable.GetUnderlyingType(type) == null)
+        throw new ArgumentException("When no ELSE case is given, the expression's result type must be nullable.", nameof(type));
 
       var casesArray = cases.ToArray();
-      if (casesArray.Any (c => !type.IsAssignableFrom (c.Then.Type)))
-        throw new ArgumentException ("The THEN expressions' types must match the expression type.", nameof(cases));
+      if (casesArray.Any(c => !type.IsAssignableFrom(c.Then.Type)))
+        throw new ArgumentException("The THEN expressions' types must match the expression type.", nameof(cases));
 
-      if (elseCase != null && !type.IsAssignableFrom (elseCase.Type))
-        throw new ArgumentException ("The ELSE expression's type must match the expression type.", nameof(elseCase));
+      if (elseCase != null && !type.IsAssignableFrom(elseCase.Type))
+        throw new ArgumentException("The ELSE expression's type must match the expression type.", nameof(elseCase));
 
       _type = type;
-      _cases = Array.AsReadOnly (casesArray);
+      _cases = Array.AsReadOnly(casesArray);
       _elseCase = elseCase;
     }
 
@@ -145,10 +145,10 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      var newCases = ExpressionVisitor.Visit (_cases, p => p.VisitChildren (visitor));
-      var newElseCase = _elseCase != null ? visitor.Visit (_elseCase) : null;
+      var newCases = ExpressionVisitor.Visit(_cases, p => p.VisitChildren(visitor));
+      var newElseCase = _elseCase != null ? visitor.Visit(_elseCase) : null;
 
-      return Update (newCases, newElseCase);
+      return Update(newCases, newElseCase);
     }
 
     // ReSharper disable ParameterTypeCanBeEnumerable.Global
@@ -156,7 +156,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
     // ReSharper restore ParameterTypeCanBeEnumerable.Global
     {
       if (newCases != _cases || newElseCase != _elseCase)
-        return new SqlCaseExpression (Type, newCases, newElseCase);
+        return new SqlCaseExpression(Type, newCases, newElseCase);
 
       return this;
     }
@@ -165,27 +165,27 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
     {
       var specificVisitor = visitor as ISqlSpecificExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlCase (this);
+        return specificVisitor.VisitSqlCase(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
     {
       var stringBuilder = new StringBuilder();
-      stringBuilder.Append ("CASE");
+      stringBuilder.Append("CASE");
       foreach (var caseWhenPair in _cases)
       {
-        stringBuilder.Append (" " );
-        stringBuilder.Append (caseWhenPair);
+        stringBuilder.Append(" " );
+        stringBuilder.Append(caseWhenPair);
       }
 
       if (_elseCase != null)
       {
-        stringBuilder.Append (" ELSE ");
-        stringBuilder.Append (_elseCase);
+        stringBuilder.Append(" ELSE ");
+        stringBuilder.Append(_elseCase);
       }
-      stringBuilder.Append (" END");
+      stringBuilder.Append(" END");
       return stringBuilder.ToString();
     }
 

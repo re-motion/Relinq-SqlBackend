@@ -30,41 +30,41 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [SetUp]
     public void SetUp ()
     {
-      _columnExpression = new SqlColumnDefinitionExpression (typeof (int), "t", "name", false);
+      _columnExpression = new SqlColumnDefinitionExpression(typeof(int), "t", "name", false);
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlColumnDefinitionExpression, ISqlColumnExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlColumnDefinitionExpression, ISqlColumnExpressionVisitor>(
           _columnExpression,
-          mock => mock.VisitSqlColumnDefinition (_columnExpression));
+          mock => mock.VisitSqlColumnDefinition(_columnExpression));
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType_BaseAccept ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlColumnExpression, IResolvedSqlExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlColumnExpression, IResolvedSqlExpressionVisitor>(
           _columnExpression,
-          mock => mock.VisitSqlColumn (_columnExpression));
+          mock => mock.VisitSqlColumn(_columnExpression));
     }
 
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_columnExpression);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_columnExpression);
     }
 
     [Test]
     public void Update ()
     {
-      var columnExpression = new SqlColumnDefinitionExpression (typeof (string), "c", "columnName", false);
+      var columnExpression = new SqlColumnDefinitionExpression(typeof(string), "c", "columnName", false);
 
-      var result = columnExpression.Update (typeof (char), "f", "test", false);
+      var result = columnExpression.Update(typeof(char), "f", "test", false);
 
-      var expectedResult = new SqlColumnDefinitionExpression (typeof (char), "f", "test", false);
+      var expectedResult = new SqlColumnDefinitionExpression(typeof(char), "f", "test", false);
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees (result, expectedResult);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(result, expectedResult);
     }
 
     [Test]
@@ -72,7 +72,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var result = _columnExpression.ToString();
 
-      Assert.That (result, Is.EqualTo ("[t].[name]"));
+      Assert.That(result, Is.EqualTo("[t].[name]"));
     }
   }
 }

@@ -25,7 +25,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.TestDomain
 
     public override string GetFullName ()
     {
-      return base.GetFullName () + " (MBA)";
+      return base.GetFullName() + " (MBA)";
     }
   }
 }

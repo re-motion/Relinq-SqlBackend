@@ -50,10 +50,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
 
       var q = from c in DB.Customers
-              where SqlMethods.Like (c.CustomerID, "C%")
+              where SqlMethods.Like(c.CustomerID, "C%")
               select c;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
 
     }
 
@@ -64,10 +64,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     public void LinqToSqlSqlMethods02 ()
     {
       var q = from o in DB.Orders
-              where SqlMethods.DateDiffDay (o.OrderDate, o.ShippedDate) < 10
+              where SqlMethods.DateDiffDay(o.OrderDate, o.ShippedDate) < 10
               select o;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
   }
 }

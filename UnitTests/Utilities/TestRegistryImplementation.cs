@@ -23,7 +23,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.Utilities
   {
     public void Test ()
     {
-      Console.WriteLine ("test");
+      Console.WriteLine("test");
     }
   }
 }

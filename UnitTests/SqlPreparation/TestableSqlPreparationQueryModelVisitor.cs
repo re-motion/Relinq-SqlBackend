@@ -24,12 +24,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
   public class TestableSqlPreparationQueryModelVisitor : SqlPreparationQueryModelVisitor
   {
     public TestableSqlPreparationQueryModelVisitor (ISqlPreparationContext context, ISqlPreparationStage stage)
-        : base (context, stage, new UniqueIdentifierGenerator(), ResultOperatorHandlerRegistry.CreateDefault())
+        : base(context, stage, new UniqueIdentifierGenerator(), ResultOperatorHandlerRegistry.CreateDefault())
     {
     }
 
     public TestableSqlPreparationQueryModelVisitor (ISqlPreparationContext context, ISqlPreparationStage stage,UniqueIdentifierGenerator generator, ResultOperatorHandlerRegistry registry)
-      : base (context, stage, generator, registry)
+      : base(context, stage, generator, registry)
     {
     }
 

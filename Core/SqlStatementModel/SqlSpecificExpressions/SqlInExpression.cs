@@ -31,8 +31,8 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     public SqlInExpression (Expression leftExpression, Expression rightExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(leftExpression), leftExpression);
-      ArgumentUtility.CheckNotNull (nameof(rightExpression), rightExpression);
+      ArgumentUtility.CheckNotNull(nameof(leftExpression), leftExpression);
+      ArgumentUtility.CheckNotNull(nameof(rightExpression), rightExpression);
 
       _leftExpression = leftExpression;
       _rightExpression = rightExpression;
@@ -60,11 +60,11 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      var newLeftExpression = visitor.Visit (_leftExpression);
-      var newRightExpression = visitor.Visit (_rightExpression);
+      var newLeftExpression = visitor.Visit(_leftExpression);
+      var newRightExpression = visitor.Visit(_rightExpression);
 
       if(newLeftExpression!=_leftExpression || newRightExpression!=_rightExpression)
-        return new SqlInExpression (newLeftExpression, newRightExpression);
+        return new SqlInExpression(newLeftExpression, newRightExpression);
       else
         return this;
     }
@@ -73,14 +73,14 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
     {
       var specificVisitor = visitor as ISqlInExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlIn (this);
+        return specificVisitor.VisitSqlIn(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
     {
-      return string.Format ("{0} IN {1}", _leftExpression, _rightExpression);
+      return string.Format("{0} IN {1}", _leftExpression, _rightExpression);
     }
   }
 }

@@ -48,27 +48,27 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     public void LinqToSqlCount01 ()
     {
       var q = DB.Customers.Count();
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
-    
+
     ///<summary>
     ///This sample uses Count to find the number of Products in the database that are not discontinued.
     ///</summary>
     [Test]
     public void LinqToSqlCount02 ()
     {
-      var q = DB.Products.Count (p => !p.Discontinued);
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Products.Count(p => !p.Discontinued);
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
-    
+
     /// <summary>
     /// This sample uses Sum to find the total freight over all Orders.
     /// </summary>
     [Test]
     public void LinqToSqlCount03 ()
     {
-      var q = DB.Orders.Select (o => o.Freight).Sum();
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Orders.Select(o => o.Freight).Sum();
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -77,35 +77,35 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlCount04 ()
     {
-      var q = DB.Products.Sum (p => p.UnitsOnOrder);
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Products.Sum(p => p.UnitsOnOrder);
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
-    
+
     /// <summary>
     /// This sample uses Min to find the lowest unit price of any Product.
     /// </summary>
     [Test]
     public void LinqToSqlCount05 ()
     {
-      var q = DB.Products.Select (p => p.UnitPrice).Min();
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Products.Select(p => p.UnitPrice).Min();
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
-    
+
     /// <summary>
     /// This sample uses Min to find the lowest freight of any Order.
     /// </summary>
     [Test]
     public void LinqToSqlCount06 ()
     {
-      var q = DB.Orders.Min (o => o.Freight);
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Orders.Min(o => o.Freight);
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
     /// This sample uses Min to find the Products that have the lowest unit price in each category.
     /// </summary>
     [Test]
-    [Ignore ("RM-3265: Support collections to be selected at the top level of a query")]
+    [Ignore("RM-3265: Support collections to be selected at the top level of a query")]
     public void LinqToSqlCount07 ()
     {
       var categories =
@@ -117,11 +117,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
                      CategoryID = g.Key,
                      CheapestProducts =
               from p2 in g
-              where p2.UnitPrice == g.Min (p3 => p3.UnitPrice)
+              where p2.UnitPrice == g.Min(p3 => p3.UnitPrice)
               select p2
                  };
 
-      TestExecutor.Execute (categories, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(categories, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -130,8 +130,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlCount08 ()
     {
-      var q = DB.Employees.Select (e => e.HireDate).Max();
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Employees.Select(e => e.HireDate).Max();
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -140,15 +140,15 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlCount09 ()
     {
-      var q = DB.Products.Max (p => p.UnitsInStock);
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Products.Max(p => p.UnitsInStock);
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
-    
+
     /// <summary>
     /// This sample uses Max to find the Products that have the highest unit price in each category.
     /// </summary>
     [Test]
-    [Ignore ("RM-3265: Support collections to be selected at the top level of a query")]
+    [Ignore("RM-3265: Support collections to be selected at the top level of a query")]
     public void LinqToSqlCount10 ()
     {
       var categories =
@@ -160,11 +160,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
                      g.Key,
                      MostExpensiveProducts =
               from p2 in g
-              where p2.UnitPrice == g.Max (p3 => p3.UnitPrice)
+              where p2.UnitPrice == g.Max(p3 => p3.UnitPrice)
               select p2
                  };
 
-      TestExecutor.Execute (categories, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(categories, MethodBase.GetCurrentMethod());
     }
 
 
@@ -174,8 +174,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlCount11 ()
     {
-      var q = DB.Orders.Select (o => o.Freight).Average();
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Orders.Select(o => o.Freight).Average();
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
 
@@ -185,8 +185,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlCount12 ()
     {
-      var q = DB.Products.Average (p => p.UnitPrice);
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      var q = DB.Products.Average(p => p.UnitPrice);
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
 
@@ -194,7 +194,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     /// This sample uses Average to find the Products that have unit price higher than the average unit price of the category for each category.
     /// </summary>
     [Test]
-    [Ignore ("RM-3265: Support collections to be selected at the top level of a query")]
+    [Ignore("RM-3265: Support collections to be selected at the top level of a query")]
     public void LinqToSqlCount13 ()
     {
       var categories =
@@ -206,11 +206,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
                      g.Key,
                      ExpensiveProducts =
               from p2 in g
-              where p2.UnitPrice > g.Average (p3 => p3.UnitPrice)
+              where p2.UnitPrice > g.Average(p3 => p3.UnitPrice)
               select p2
                  };
 
-      TestExecutor.Execute (categories, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(categories, MethodBase.GetCurrentMethod());
     }
   }
 }

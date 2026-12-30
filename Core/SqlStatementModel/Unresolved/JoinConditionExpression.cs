@@ -30,7 +30,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Unresolved
 
     public JoinConditionExpression (SqlJoinedTable joinedTable)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinedTable), joinedTable);
+      ArgumentUtility.CheckNotNull(nameof(joinedTable), joinedTable);
 
       _joinedTable = joinedTable;
     }
@@ -57,13 +57,13 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Unresolved
 
     protected override Expression Accept (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
       var specificVisitor = visitor as IJoinConditionExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitJoinCondition (this);
+        return specificVisitor.VisitJoinCondition(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()

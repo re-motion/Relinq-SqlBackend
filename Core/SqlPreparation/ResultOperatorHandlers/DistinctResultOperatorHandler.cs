@@ -29,13 +29,13 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
   {
     public override void HandleResultOperator (DistinctResultOperator resultOperator, SqlStatementBuilder sqlStatementBuilder, UniqueIdentifierGenerator generator, ISqlPreparationStage stage, ISqlPreparationContext context)
     {
-      EnsureNoTopExpression (sqlStatementBuilder, generator, stage, context);
-      EnsureNoGroupExpression (sqlStatementBuilder, generator, stage, context);
-      EnsureNoSetOperations (sqlStatementBuilder, generator, stage, context);
-      UpdateDataInfo (resultOperator, sqlStatementBuilder, sqlStatementBuilder.DataInfo);
+      EnsureNoTopExpression(sqlStatementBuilder, generator, stage, context);
+      EnsureNoGroupExpression(sqlStatementBuilder, generator, stage, context);
+      EnsureNoSetOperations(sqlStatementBuilder, generator, stage, context);
+      UpdateDataInfo(resultOperator, sqlStatementBuilder, sqlStatementBuilder.DataInfo);
 
       sqlStatementBuilder.IsDistinctQuery = true;
-      sqlStatementBuilder.Orderings.Clear (); //Distinct queries do not require ORDER BY clauses because LINQ's Distinct operator allows to reorder the result
+      sqlStatementBuilder.Orderings.Clear(); //Distinct queries do not require ORDER BY clauses because LINQ's Distinct operator allows to reorder the result
     }
   }
 }

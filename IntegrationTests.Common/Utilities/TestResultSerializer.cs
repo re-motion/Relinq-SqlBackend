@@ -44,8 +44,8 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
     /// <param name="memberFilter">function that evaluates to true for members that will be serialized</param>
     public TestResultSerializer (TextWriter textWriter, string spacer, int level, Func<MemberInfo, bool> memberFilter)
     {
-      ArgumentUtility.CheckNotNull (nameof(textWriter), textWriter);
-      ArgumentUtility.CheckNotNull (nameof(memberFilter), memberFilter);
+      ArgumentUtility.CheckNotNull(nameof(textWriter), textWriter);
+      ArgumentUtility.CheckNotNull(nameof(memberFilter), memberFilter);
 
       _textWriter = textWriter;
       _spacer = spacer;
@@ -60,7 +60,7 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
     /// <param name="spacer">String to be used for indention</param>
     /// <param name="level">level of indention</param>
     public TestResultSerializer (TextWriter textWriter, string spacer, int level)
-      : this (textWriter, spacer, level, delegate { return true; } )
+      : this(textWriter, spacer, level, delegate { return true; } )
     {}
 
     /// <summary>
@@ -69,7 +69,7 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
     /// <param name="textWriter">TextWriter to which serialisation outpu will be written</param>
     /// <param name="memberFilter">function that evaluates to true for members that will be serialized</param>
     public TestResultSerializer (TextWriter textWriter, Func<MemberInfo, bool> memberFilter)
-      : this (textWriter, DefaultSpacer, 0, memberFilter)
+      : this(textWriter, DefaultSpacer, 0, memberFilter)
     { }
 
     /// <summary>
@@ -77,7 +77,7 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
     /// </summary>
     /// <param name="textWriter">TextWriter to which serialisation outpu will be written</param>
     public TestResultSerializer (TextWriter textWriter)
-      : this (textWriter, DefaultSpacer, 0)
+      : this(textWriter, DefaultSpacer, 0)
     {}
 
     public void Serialize (object value)
@@ -89,41 +89,41 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
 
     public void Serialize (object value, string name)
     {
-      ArgumentUtility.CheckNotNull (nameof(name), name);
+      ArgumentUtility.CheckNotNull(nameof(name), name);
 
       WriteSpacing();
 
-      _textWriter.Write (name);
-      _textWriter.Write (": ");
+      _textWriter.Write(name);
+      _textWriter.Write(": ");
 
       SerializeWithoutSpacing(value);
     }
 
     public void Serialize (object value, MethodBase currentMethod)
     {
-      ArgumentUtility.CheckNotNull (nameof(currentMethod), currentMethod);
+      ArgumentUtility.CheckNotNull(nameof(currentMethod), currentMethod);
 
-      _textWriter.Write (currentMethod.Name);
-      _textWriter.WriteLine (":");
-      CreateIndentedSerializer().Serialize (value);
+      _textWriter.Write(currentMethod.Name);
+      _textWriter.WriteLine(":");
+      CreateIndentedSerializer().Serialize(value);
     }
 
     private void SerializeWithoutSpacing (object value)
     {
       if (value == null)
-        _textWriter.WriteLine ("null");
+        _textWriter.WriteLine("null");
       // DateOnly and DateTime are in the same fields in Net Framework/.NET, to enable tests we need to standardize the results of serialization
       // of all cases where time is irrelevant for the dateTime property
       else if (value is DateTime dateTime && dateTime.ToLongTimeString() == "00:00:00")
         SerializeDateTimeWithNoTime(dateTime);
       else if (value is string)
-        SerializeString ((string) value);
+        SerializeString((string)value);
       else if (value is IEnumerable)
-        SerializeEnumerable ((IEnumerable) value);
+        SerializeEnumerable((IEnumerable)value);
       else if (value is ValueType)
-        _textWriter.WriteLine (value);
+        _textWriter.WriteLine(value);
       else
-        SerializeComplexValue (value);
+        SerializeComplexValue(value);
     }
 
     private void SerializeDateTimeWithNoTime (DateTime dateTime)
@@ -133,43 +133,43 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
 
     private void SerializeString (string value)
     {
-      Assertion.DebugAssert (value != null, "should be handled by caller");
+      Assertion.DebugAssert(value != null, "should be handled by caller");
 
-      var escapedValue = value.Replace ("'", "''");
-      _textWriter.WriteLine ("'" + escapedValue + "'");
+      var escapedValue = value.Replace("'", "''");
+      _textWriter.WriteLine("'" + escapedValue + "'");
     }
 
     private void SerializeEnumerable (IEnumerable value)
     {
-      Assertion.DebugAssert (value != null, "should be handled by caller");
+      Assertion.DebugAssert(value != null, "should be handled by caller");
 
-      _textWriter.Write ("Enumerable");
-      _textWriter.WriteLine (" {");
+      _textWriter.Write("Enumerable");
+      _textWriter.WriteLine(" {");
       TestResultSerializer elementSerializer = CreateIndentedSerializer();
-      
+
       foreach (var element in value)
-        elementSerializer.Serialize (element);
+        elementSerializer.Serialize(element);
 
       WriteSpacing();
-      _textWriter.WriteLine ("}");
+      _textWriter.WriteLine("}");
     }
 
     private void SerializeComplexValue (object value)
     {
-      Assertion.DebugAssert (value != null, "should be handled by caller");
+      Assertion.DebugAssert(value != null, "should be handled by caller");
       WriteTypeName(value);
       _textWriter.WriteLine();
 
-      MemberInfo[] members = value.GetType().GetMembers (BindingFlags.Public | BindingFlags.Instance);
-      
-      Array.Sort (members, (m1, m2) => m1.Name.CompareTo(m2.Name));
+      MemberInfo[] members = value.GetType().GetMembers(BindingFlags.Public | BindingFlags.Instance);
+
+      Array.Sort(members, (m1, m2) => m1.Name.CompareTo(m2.Name));
 
       var memberValueSerializer = CreateIndentedSerializer();
       foreach (var memberInfo in members)
       {
         object memberValue;
-        if (TryGetValue (value, memberInfo, out memberValue) && _memberFilter(memberInfo))
-          memberValueSerializer.Serialize (memberValue, memberInfo.Name);
+        if (TryGetValue(value, memberInfo, out memberValue) && _memberFilter(memberInfo))
+          memberValueSerializer.Serialize(memberValue, memberInfo.Name);
       }
     }
 
@@ -178,10 +178,10 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
       switch (memberInfo.MemberType)
       {
         case MemberTypes.Property:
-          value = ((PropertyInfo) memberInfo).GetValue (instance, null);
+          value = ((PropertyInfo)memberInfo).GetValue(instance, null);
           return true;
         case MemberTypes.Field:
-          value = ((FieldInfo) memberInfo).GetValue (instance);
+          value = ((FieldInfo)memberInfo).GetValue(instance);
           return true;
         default:
           value = null;
@@ -192,17 +192,17 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
     private void WriteSpacing ()
     {
       for (int i = 0; i < _level; ++i)
-        _textWriter.Write (_spacer);
+        _textWriter.Write(_spacer);
     }
 
     private void WriteTypeName (object value)
     {
-      _textWriter.Write (IsAnonymousType (value.GetType()) ? MakeAnonymousTypeID (value.GetType()) : value.GetType().Name);
+      _textWriter.Write(IsAnonymousType(value.GetType()) ? MakeAnonymousTypeID(value.GetType()) : value.GetType().Name);
     }
 
     private static bool IsAnonymousType (Type type)
     {
-      return type.IsDefined (typeof (CompilerGeneratedAttribute), false);
+      return type.IsDefined(typeof(CompilerGeneratedAttribute), false);
     }
 
     private static string MakeAnonymousTypeID (Type type)
@@ -212,9 +212,9 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
 
     private TestResultSerializer CreateIndentedSerializer ()
     {
-      return new TestResultSerializer (_textWriter, _spacer, _level + 1, _memberFilter); 
+      return new TestResultSerializer(_textWriter, _spacer, _level + 1, _memberFilter);
     }
 
-    
+
   }
 }

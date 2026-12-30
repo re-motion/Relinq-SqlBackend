@@ -33,33 +33,33 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
 
     public BinaryExpressionTextGenerator (ISqlCommandBuilder commandBuilder, ExpressionVisitor expressionVisitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(expressionVisitor), expressionVisitor);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(expressionVisitor), expressionVisitor);
 
       _commandBuilder = commandBuilder;
       _expressionVisitor = expressionVisitor;
 
       _simpleOperatorRegistry = new Dictionary<ExpressionType, string>
                                 {
-                                    { ExpressionType.Add, "+" },           
-                                    { ExpressionType.AddChecked, "+" },    
-                                    { ExpressionType.And, "&" },           
-                                    { ExpressionType.AndAlso, "AND" },     
-                                    { ExpressionType.Divide, "/" },        
-                                    { ExpressionType.ExclusiveOr, "^" },   
-                                    { ExpressionType.GreaterThan, ">" },   
-                                    { ExpressionType.GreaterThanOrEqual, ">=" }, 
-                                    { ExpressionType.LessThan, "<" },            
-                                    { ExpressionType.LessThanOrEqual, "<=" },    
-                                    { ExpressionType.Modulo, "%" },              
-                                    { ExpressionType.Multiply, "*" },            
-                                    { ExpressionType.MultiplyChecked, "*" },     
-                                    { ExpressionType.Or, "|" },                  
-                                    { ExpressionType.OrElse, "OR" },             
-                                    { ExpressionType.Subtract, "-" },            
-                                    { ExpressionType.SubtractChecked, "-" },     
+                                    { ExpressionType.Add, "+" },
+                                    { ExpressionType.AddChecked, "+" },
+                                    { ExpressionType.And, "&" },
+                                    { ExpressionType.AndAlso, "AND" },
+                                    { ExpressionType.Divide, "/" },
+                                    { ExpressionType.ExclusiveOr, "^" },
+                                    { ExpressionType.GreaterThan, ">" },
+                                    { ExpressionType.GreaterThanOrEqual, ">=" },
+                                    { ExpressionType.LessThan, "<" },
+                                    { ExpressionType.LessThanOrEqual, "<=" },
+                                    { ExpressionType.Modulo, "%" },
+                                    { ExpressionType.Multiply, "*" },
+                                    { ExpressionType.MultiplyChecked, "*" },
+                                    { ExpressionType.Or, "|" },
+                                    { ExpressionType.OrElse, "OR" },
+                                    { ExpressionType.Subtract, "-" },
+                                    { ExpressionType.SubtractChecked, "-" },
                                     { ExpressionType.Equal, "=" },
-                                    { ExpressionType.NotEqual, "<>" }            
+                                    { ExpressionType.NotEqual, "<>" }
                                 };
     }
 
@@ -68,60 +68,60 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
       switch (expression.NodeType)
       {
         case ExpressionType.Coalesce:
-          GenerateSqlForPrefixOperator ("COALESCE", expression.Left, expression.Right);
+          GenerateSqlForPrefixOperator("COALESCE", expression.Left, expression.Right);
           break;
         case ExpressionType.Power:
-          GenerateSqlForPrefixOperator ("POWER", expression.Left, expression.Right);
+          GenerateSqlForPrefixOperator("POWER", expression.Left, expression.Right);
           break;
         default:
-          GenerateSqlForInfixOperator (expression.Left, expression.Right, expression.NodeType, expression.Type);
+          GenerateSqlForInfixOperator(expression.Left, expression.Right, expression.NodeType, expression.Type);
           break;
       }
     }
 
     private void GenerateSqlForPrefixOperator (string sqlOperatorString, Expression left, Expression right)
     {
-      _commandBuilder.Append (sqlOperatorString);
-      _commandBuilder.Append (" (");
-      _expressionVisitor.Visit (left);
-      _commandBuilder.Append (", ");
-      _expressionVisitor.Visit (right);
-      _commandBuilder.Append (")");
+      _commandBuilder.Append(sqlOperatorString);
+      _commandBuilder.Append(" (");
+      _expressionVisitor.Visit(left);
+      _commandBuilder.Append(", ");
+      _expressionVisitor.Visit(right);
+      _commandBuilder.Append(")");
     }
 
     private void GenerateSqlForInfixOperator (Expression left, Expression right, ExpressionType nodeType, Type expressionType)
     {
-      if (nodeType == ExpressionType.And && BooleanUtility.IsBooleanType (expressionType))
-        GenerateSqlForInfixOperator (left, right, ExpressionType.AndAlso, expressionType);
-      else if (nodeType == ExpressionType.Or && BooleanUtility.IsBooleanType (expressionType))
-        GenerateSqlForInfixOperator (left, right, ExpressionType.OrElse, expressionType);
-      else if (nodeType == ExpressionType.ExclusiveOr && BooleanUtility.IsBooleanType (expressionType))
+      if (nodeType == ExpressionType.And && BooleanUtility.IsBooleanType(expressionType))
+        GenerateSqlForInfixOperator(left, right, ExpressionType.AndAlso, expressionType);
+      else if (nodeType == ExpressionType.Or && BooleanUtility.IsBooleanType(expressionType))
+        GenerateSqlForInfixOperator(left, right, ExpressionType.OrElse, expressionType);
+      else if (nodeType == ExpressionType.ExclusiveOr && BooleanUtility.IsBooleanType(expressionType))
       {
         // SQL has no logical XOR operator, so we simulate: a XOR b <=> (a AND NOT b) OR (NOT a AND b)
-        var exclusiveOrSimulationExpression = Expression.OrElse (
-            Expression.AndAlso (left, Expression.Not (right)), 
-            Expression.AndAlso (Expression.Not (left), right));
-        _expressionVisitor.Visit (exclusiveOrSimulationExpression);
+        var exclusiveOrSimulationExpression = Expression.OrElse(
+            Expression.AndAlso(left, Expression.Not(right)),
+            Expression.AndAlso(Expression.Not(left), right));
+        _expressionVisitor.Visit(exclusiveOrSimulationExpression);
       }
       else
       {
-        string operatorString = GetRegisteredOperatorString (nodeType);
+        string operatorString = GetRegisteredOperatorString(nodeType);
 
-        _expressionVisitor.Visit (left);
-        _commandBuilder.Append (" ");
-        _commandBuilder.Append (operatorString);
-        _commandBuilder.Append (" ");
-        _expressionVisitor.Visit (right);
+        _expressionVisitor.Visit(left);
+        _commandBuilder.Append(" ");
+        _commandBuilder.Append(operatorString);
+        _commandBuilder.Append(" ");
+        _expressionVisitor.Visit(right);
       }
     }
 
     private string GetRegisteredOperatorString (ExpressionType nodeType)
     {
         string operatorString;
-        if (!_simpleOperatorRegistry.TryGetValue (nodeType, out operatorString))
-          throw new NotSupportedException ("The binary operator '" + nodeType + "' is not supported.");
+        if (!_simpleOperatorRegistry.TryGetValue(nodeType, out operatorString))
+          throw new NotSupportedException("The binary operator '" + nodeType + "' is not supported.");
         return operatorString;
     }
-   
+
   }
 }

@@ -30,32 +30,32 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void UnaryPlus ()
     {
-      var parameter = Expression.Parameter (typeof (Cook), "c");
-      var weight = Expression.MakeMemberAccess (parameter, typeof (Cook).GetProperty ("Weight"));
-      var selector = Expression.Lambda<Func<Cook, double>> (Expression.UnaryPlus (weight), parameter);
-      var query = Cooks.Select (selector); // from c in Cooks select +c.Weight - C# compiler optimizes '+' away
+      var parameter = Expression.Parameter(typeof(Cook), "c");
+      var weight = Expression.MakeMemberAccess(parameter, typeof(Cook).GetProperty("Weight"));
+      var selector = Expression.Lambda<Func<Cook, double>>(Expression.UnaryPlus(weight), parameter);
+      var query = Cooks.Select(selector); // from c in Cooks select +c.Weight - C# compiler optimizes '+' away
 
-      CheckQuery (
+      CheckQuery(
           query,
           "SELECT +[t0].[Weight] AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<double> (new ColumnID ("value", 0))
+          row => (object)row.GetValue<double>(new ColumnID("value", 0))
           );
     }
 
     [Test]
     public void UnaryNegate ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks select -c.ID,
           "SELECT -[t0].[ID] AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int> (new ColumnID ("value", 0))
+          row => (object)row.GetValue<int>(new ColumnID("value", 0))
           );
     }
 
     [Test]
     public void UnaryNot ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks where !(c.FirstName == null) select c.ID,
           "SELECT [t0].[ID] AS [value] FROM [CookTable] AS [t0] WHERE NOT ([t0].[FirstName] IS NULL)"
           );
@@ -64,7 +64,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void UnaryNot_OnColumn ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks where !c.IsStarredCook select c.ID,
           "SELECT [t0].[ID] AS [value] FROM [CookTable] AS [t0] WHERE NOT ([t0].[IsStarredCook] = 1)"
           );
@@ -73,30 +73,30 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void UnaryNot_OnSelectedColumn ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks select !c.IsStarredCook,
           "SELECT CONVERT(BIT, CASE WHEN NOT ([t0].[IsStarredCook] = 1) THEN 1 ELSE 0 END) AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<bool> (new ColumnID ("value", 0))
+          row => (object)row.GetValue<bool>(new ColumnID("value", 0))
           );
     }
 
     [Test]
     public void BitwiseNot ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks select ~c.ID,
           "SELECT ~[t0].[ID] AS [value] FROM [CookTable] AS [t0]",
-          row => (object) row.GetValue<int> (new ColumnID ("value", 0))
+          row => (object)row.GetValue<int>(new ColumnID("value", 0))
           );
     }
 
     [Test]
     public void UnaryConvert ()
     {
-      CheckQuery (
-          from c in Cooks where ((ISpecificCook) c).SpecificInformation == "test" select c,
+      CheckQuery(
+          from c in Cooks where ((ISpecificCook)c).SpecificInformation == "test" select c,
           "SELECT [t0].[ID],[t0].[FirstName],[t0].[Name],[t0].[IsStarredCook],[t0].[IsFullTimeCook],[t0].[SubstitutedID],[t0].[KitchenID],"
-          + "[t0].[KnifeID],[t0].[KnifeClassID],[t0].[CookRating] " 
+          + "[t0].[KnifeID],[t0].[KnifeClassID],[t0].[CookRating] "
           + "FROM [CookTable] AS [t0] WHERE ([t0].[SpecificInformation] = @1)",
           new CommandParameter("@1", "test"));
     }

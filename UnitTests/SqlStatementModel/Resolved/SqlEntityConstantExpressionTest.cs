@@ -34,45 +34,45 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [SetUp]
     public void SetUp ()
     {
-      _identityExpression = Expression.Constant (5);
-      _expression = new SqlEntityConstantExpression (typeof (Cook), new object(), _identityExpression);
+      _identityExpression = Expression.Constant(5);
+      _expression = new SqlEntityConstantExpression(typeof(Cook), new object(), _identityExpression);
     }
 
     [Test]
     public void VisitChildren_VisitsIdentityExpression_Unchanged ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
-      visitorMock.Setup (mock => mock.Visit (_identityExpression)).Returns (_identityExpression).Verifiable();
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
+      visitorMock.Setup(mock => mock.Visit(_identityExpression)).Returns(_identityExpression).Verifiable();
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_expression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_expression, visitorMock.Object);
 
       visitorMock.Verify();
-      Assert.That (result, Is.SameAs (_expression));
+      Assert.That(result, Is.SameAs(_expression));
     }
 
     [Test]
     public void VisitChildren_VisitsIdentityExpression_Changed ()
     {
-      var newPrimaryKeyExpression = Expression.Constant (6);
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
-      visitorMock.Setup (mock => mock.Visit (_identityExpression)).Returns (newPrimaryKeyExpression).Verifiable();
+      var newPrimaryKeyExpression = Expression.Constant(6);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
+      visitorMock.Setup(mock => mock.Visit(_identityExpression)).Returns(newPrimaryKeyExpression).Verifiable();
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_expression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_expression, visitorMock.Object);
 
       visitorMock.Verify();
-      Assert.That (result, Is.Not.SameAs (_expression));
-      Assert.That (result, Is.TypeOf<SqlEntityConstantExpression> ());
+      Assert.That(result, Is.Not.SameAs(_expression));
+      Assert.That(result, Is.TypeOf<SqlEntityConstantExpression>());
 
-      var newSqlEntityConstantExpression = ((SqlEntityConstantExpression) result);
-      Assert.That (newSqlEntityConstantExpression.IdentityExpression, Is.SameAs (newPrimaryKeyExpression));
-      Assert.That (newSqlEntityConstantExpression.Value, Is.SameAs (_expression.Value));
-      Assert.That (newSqlEntityConstantExpression.Type, Is.SameAs (_expression.Type));
+      var newSqlEntityConstantExpression = ((SqlEntityConstantExpression)result);
+      Assert.That(newSqlEntityConstantExpression.IdentityExpression, Is.SameAs(newPrimaryKeyExpression));
+      Assert.That(newSqlEntityConstantExpression.Value, Is.SameAs(_expression.Value));
+      Assert.That(newSqlEntityConstantExpression.Type, Is.SameAs(_expression.Type));
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlEntityConstantExpression, IResolvedSqlExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlEntityConstantExpression, IResolvedSqlExpressionVisitor>(
           _expression,
           mock => mock.VisitSqlEntityConstant(_expression));
     }
@@ -80,7 +80,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_expression);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_expression);
     }
 
     [Test]
@@ -88,7 +88,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var result = _expression.ToString();
 
-      Assert.That (result, Is.EqualTo ("ENTITY(5)"));
+      Assert.That(result, Is.EqualTo("ENTITY(5)"));
     }
   }
 }

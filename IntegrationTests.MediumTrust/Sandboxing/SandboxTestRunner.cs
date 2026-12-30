@@ -34,67 +34,67 @@ namespace Remotion.Linq.SqlBackend.IntegrationTests.MediumTrust.Sandboxing
   {
     public static TestFixtureResult[] RunTestFixturesInSandbox (IEnumerable<Type> testFixtureTypes, IPermission[] permissions, Assembly[] fullTrustAssemblies)
     {
-      ArgumentUtility.CheckNotNull (nameof(testFixtureTypes), testFixtureTypes);
-      ArgumentUtility.CheckNotNull (nameof(permissions), permissions);
+      ArgumentUtility.CheckNotNull(nameof(testFixtureTypes), testFixtureTypes);
+      ArgumentUtility.CheckNotNull(nameof(permissions), permissions);
 
-      using (var sandbox = Sandbox.CreateSandbox (permissions, fullTrustAssemblies))
+      using (var sandbox = Sandbox.CreateSandbox(permissions, fullTrustAssemblies))
       {
-        var runner = sandbox.CreateSandboxedInstance<SandboxTestRunner> (permissions);
-        return runner.RunTestFixtures (testFixtureTypes);
+        var runner = sandbox.CreateSandboxedInstance<SandboxTestRunner>(permissions);
+        return runner.RunTestFixtures(testFixtureTypes);
       }
     }
 
     public TestFixtureResult[] RunTestFixtures (IEnumerable<Type> testFixtureTypes)
     {
       if (testFixtureTypes == null)
-        throw new ArgumentNullException (nameof(testFixtureTypes)); // avoid ArgumentUtility, it doesn't support partial trust ATM
+        throw new ArgumentNullException(nameof(testFixtureTypes)); // avoid ArgumentUtility, it doesn't support partial trust ATM
 
-      return testFixtureTypes.Select (t => RunTestFixture (t)).ToArray ();
+      return testFixtureTypes.Select(t => RunTestFixture(t)).ToArray();
     }
 
     public TestFixtureResult RunTestFixture (Type type)
     {
       if (type == null)
-        throw new ArgumentNullException (nameof(type)); // avoid ArgumentUtility, it doesn't support partial trust ATM
+        throw new ArgumentNullException(nameof(type)); // avoid ArgumentUtility, it doesn't support partial trust ATM
 
-      var testFixtureInstance = Activator.CreateInstance (type);
+      var testFixtureInstance = Activator.CreateInstance(type);
 
-      var setupMethod = type.GetMethods ().SingleOrDefault (m => IsDefined (m.GetBaseDefinition(), "NUnit.Framework.SetUpAttribute"));
-      var tearDownMethod = type.GetMethods ().SingleOrDefault (m => IsDefined (m.GetBaseDefinition(), "NUnit.Framework.TearDownAttribute"));
-      var testMethods = type.GetMethods ().Where (m => IsDefined (m, "NUnit.Framework.TestAttribute"));
+      var setupMethod = type.GetMethods().SingleOrDefault(m => IsDefined(m.GetBaseDefinition(), "NUnit.Framework.SetUpAttribute"));
+      var tearDownMethod = type.GetMethods().SingleOrDefault(m => IsDefined(m.GetBaseDefinition(), "NUnit.Framework.TearDownAttribute"));
+      var testMethods = type.GetMethods().Where(m => IsDefined(m, "NUnit.Framework.TestAttribute"));
 
-      var testResults = testMethods.Select (testMethod => RunTestMethod (testFixtureInstance, testMethod, setupMethod, tearDownMethod)).ToArray ();
-      return new TestFixtureResult (type, testResults);
+      var testResults = testMethods.Select(testMethod => RunTestMethod(testFixtureInstance, testMethod, setupMethod, tearDownMethod)).ToArray();
+      return new TestFixtureResult(type, testResults);
     }
 
     public TestResult RunTestMethod (object testFixtureInstance, MethodInfo testMethod, MethodInfo setupMethod, MethodInfo tearDownMethod)
     {
       Exception exception;
-      if (IsDefined (testMethod, "NUnit.Framework.IgnoreAttribute") || IsDefined (testMethod.DeclaringType, "NUnit.Framework.IgnoreAttribute"))
-        return TestResult.CreateIgnored (testMethod);
+      if (IsDefined(testMethod, "NUnit.Framework.IgnoreAttribute") || IsDefined(testMethod.DeclaringType, "NUnit.Framework.IgnoreAttribute"))
+        return TestResult.CreateIgnored(testMethod);
 
-      if (setupMethod != null && !(TryInvokeMethod (setupMethod, testFixtureInstance, out exception)))
-        return TestResult.CreateFailedInSetUp (setupMethod, exception);
+      if (setupMethod != null && !(TryInvokeMethod(setupMethod, testFixtureInstance, out exception)))
+        return TestResult.CreateFailedInSetUp(setupMethod, exception);
 
       TestResult result;
-      if (IsDefined (testMethod, "NUnit.Framework.ExpectedExceptionAttribute"))
+      if (IsDefined(testMethod, "NUnit.Framework.ExpectedExceptionAttribute"))
       {
-        var exceptionType = (Type) GetAttribute (testMethod, "NUnit.Framework.ExpectedExceptionAttribute").ConstructorArguments[0].Value;
-        if (!TryInvokeMethod (testMethod, testFixtureInstance, out exception) && exception.GetType () == exceptionType)
-          result = TestResult.CreateSucceeded (testMethod);
+        var exceptionType = (Type)GetAttribute(testMethod, "NUnit.Framework.ExpectedExceptionAttribute").ConstructorArguments[0].Value;
+        if (!TryInvokeMethod(testMethod, testFixtureInstance, out exception) && exception.GetType() == exceptionType)
+          result = TestResult.CreateSucceeded(testMethod);
         else
-          result = TestResult.CreateFailed (testMethod, exception);
+          result = TestResult.CreateFailed(testMethod, exception);
       }
       else
       {
-        if (TryInvokeMethod (testMethod, testFixtureInstance, out exception))
-          result = TestResult.CreateSucceeded (testMethod);
+        if (TryInvokeMethod(testMethod, testFixtureInstance, out exception))
+          result = TestResult.CreateSucceeded(testMethod);
         else
-          result = TestResult.CreateFailed (testMethod, exception);
+          result = TestResult.CreateFailed(testMethod, exception);
       }
 
-      if (tearDownMethod != null && !TryInvokeMethod (tearDownMethod, testFixtureInstance, out exception))
-        return TestResult.CreateFailedInTearDown (tearDownMethod, exception);
+      if (tearDownMethod != null && !TryInvokeMethod(tearDownMethod, testFixtureInstance, out exception))
+        return TestResult.CreateFailedInTearDown(tearDownMethod, exception);
       else
         return result;
     }
@@ -104,7 +104,7 @@ namespace Remotion.Linq.SqlBackend.IntegrationTests.MediumTrust.Sandboxing
       exception = null;
       try
       {
-        method.Invoke (instance, null);
+        method.Invoke(instance, null);
       }
       catch (TargetInvocationException ex)
       {
@@ -115,13 +115,13 @@ namespace Remotion.Linq.SqlBackend.IntegrationTests.MediumTrust.Sandboxing
 
     private bool IsDefined (MemberInfo memberInfo, string attributeFullName)
     {
-      var data = CustomAttributeData.GetCustomAttributes (memberInfo);
-      return data.Any (attributeData => attributeData.Constructor.DeclaringType.FullName == attributeFullName);
+      var data = CustomAttributeData.GetCustomAttributes(memberInfo);
+      return data.Any(attributeData => attributeData.Constructor.DeclaringType.FullName == attributeFullName);
     }
 
     private CustomAttributeData GetAttribute (MemberInfo memberInfo, string attributeName)
     {
-      return CustomAttributeData.GetCustomAttributes (memberInfo).SingleOrDefault (ad => ad.Constructor.DeclaringType.FullName == attributeName);
+      return CustomAttributeData.GetCustomAttributes(memberInfo).SingleOrDefault(ad => ad.Constructor.DeclaringType.FullName == attributeName);
     }
   }
 }

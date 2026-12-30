@@ -50,7 +50,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where o.CustomerID == "QUEEN"
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -62,7 +62,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           from ode in odo
           select ode;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -76,7 +76,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           from oc in goc
           select odo;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -92,7 +92,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
                     ).First()
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -106,10 +106,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
                   join si in DB.Customers on so.Customer equals si into goc
                   from oi in goi
                   from oc in goc
-                  select oi.Order.OrderID).OrderBy (x => x).First()
+                  select oi.Order.OrderID).OrderBy(x => x).First()
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -129,7 +129,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
                   select oc.ContactName).First()
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -146,7 +146,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
                   select so.ShipCity).First()
           select od;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -154,11 +154,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from o in DB.Orders
-          join d in DB.OrderDetails.OrderBy (od => od.Quantity) on o equals d.Order into god
+          join d in DB.OrderDetails.OrderBy(od => od.Quantity) on o equals d.Order into god
           from od in god
           select od;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

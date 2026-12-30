@@ -32,8 +32,8 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind
 
     public LinqToSqlNorthwindDataProvider ()
     {
-      var connectionString = DatabaseConfiguration.ReplaceDataSource (ConfigurationManager.ConnectionStrings["Northwind"].ConnectionString);
-      _dataContext = new NorthwindDataContext (connectionString);
+      var connectionString = DatabaseConfiguration.ReplaceDataSource(ConfigurationManager.ConnectionStrings["Northwind"].ConnectionString);
+      _dataContext = new NorthwindDataContext(connectionString);
     }
 
     public IQueryable ProductsUntyped
@@ -108,37 +108,37 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind
 
     public decimal? MinUnitPriceByCategory (int? nullable)
     {
-      return _dataContext.MinUnitPriceByCategory (nullable);
+      return _dataContext.MinUnitPriceByCategory(nullable);
     }
 
     public IQueryable<ProductsUnderThisUnitPriceResult> ProductsUnderThisUnitPrice (decimal @decimal)
     {
-      return _dataContext.ProductsUnderThisUnitPrice (@decimal);
+      return _dataContext.ProductsUnderThisUnitPrice(@decimal);
     }
 
     public int CustomersCountByRegion (string wa)
     {
-      return _dataContext.CustomersCountByRegion (wa);
+      return _dataContext.CustomersCountByRegion(wa);
     }
 
     public ISingleResult<CustomersByCityResult> CustomersByCity (string london)
     {
-      return _dataContext.CustomersByCity (london);
+      return _dataContext.CustomersByCity(london);
     }
 
     public IMultipleResults WholeOrPartialCustomersSet (int p0)
     {
-      return _dataContext.WholeOrPartialCustomersSet (p0);
+      return _dataContext.WholeOrPartialCustomersSet(p0);
     }
 
     public IMultipleResults GetCustomerAndOrders (string seves)
     {
-      return _dataContext.GetCustomerAndOrders (seves);
+      return _dataContext.GetCustomerAndOrders(seves);
     }
 
     public void CustomerTotalSales (string customerID, ref decimal? totalSales)
     {
-      _dataContext.CustomerTotalSales (customerID, ref totalSales);
+      _dataContext.CustomerTotalSales(customerID, ref totalSales);
     }
   }
 }

@@ -29,7 +29,7 @@ using Remotion.Utilities;
 namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransformers
 {
   [TestFixture]
-  [SetCulture ("")]
+  [SetCulture("")]
   public class DateOnlyAddMethodCallTransformerTest
   {
     private ConstantExpression _dateOnlyInstance;
@@ -38,87 +38,87 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [SetUp]
     public void SetUp ()
     {
-      _dateOnlyInstance = Expression.Constant (new DateOnly (2012, 12, 17));
+      _dateOnlyInstance = Expression.Constant(new DateOnly(2012, 12, 17));
       _transformer = new DateOnlyAddMethodCallTransformer();
     }
 
     [Test]
     public void SupportedMethods ()
     {
-      Assert.That (
+      Assert.That(
           DateOnlyAddMethodCallTransformer.SupportedMethods,
-          Has.Member (MemberInfoFromExpressionUtility.GetMethod (() => DateOnly.MinValue.AddDays (1))));
-      Assert.That (
+          Has.Member(MemberInfoFromExpressionUtility.GetMethod(() => DateOnly.MinValue.AddDays(1))));
+      Assert.That(
           DateOnlyAddMethodCallTransformer.SupportedMethods,
-          Has.Member (MemberInfoFromExpressionUtility.GetMethod (() => DateOnly.MinValue.AddMonths (1))));
-      Assert.That (
+          Has.Member(MemberInfoFromExpressionUtility.GetMethod(() => DateOnly.MinValue.AddMonths(1))));
+      Assert.That(
           DateOnlyAddMethodCallTransformer.SupportedMethods,
-          Has.Member (MemberInfoFromExpressionUtility.GetMethod (() => DateOnly.MinValue.AddYears (1))));
+          Has.Member(MemberInfoFromExpressionUtility.GetMethod(() => DateOnly.MinValue.AddYears(1))));
     }
 
     [Test]
     public void Transform_AddDays ()
     {
-      var value = new CustomExpression (typeof (int));
-      var methodInfo = MemberInfoFromExpressionUtility.GetMethod (() => DateOnly.MinValue.AddDays (5));
-      var expression = Expression.Call (_dateOnlyInstance, methodInfo, value);
+      var value = new CustomExpression(typeof(int));
+      var methodInfo = MemberInfoFromExpressionUtility.GetMethod(() => DateOnly.MinValue.AddDays(5));
+      var expression = Expression.Call(_dateOnlyInstance, methodInfo, value);
 
-      var result = _transformer.Transform (expression);
+      var result = _transformer.Transform(expression);
 
-      var expectedResult = new SqlFunctionExpression (
-          typeof (DateOnly),
+      var expectedResult = new SqlFunctionExpression(
+          typeof(DateOnly),
           "DATEADD",
-          new SqlCustomTextExpression ("day", typeof (string)),
+          new SqlCustomTextExpression("day", typeof(string)),
           value,
           _dateOnlyInstance);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
     [Test]
     public void Transform_AddMonths ()
     {
-      var value = new CustomExpression (typeof (int));
-      var methodInfo = MemberInfoFromExpressionUtility.GetMethod (() => DateOnly.MinValue.AddMonths (0));
-      var expression = Expression.Call (_dateOnlyInstance, methodInfo, value);
+      var value = new CustomExpression(typeof(int));
+      var methodInfo = MemberInfoFromExpressionUtility.GetMethod(() => DateOnly.MinValue.AddMonths(0));
+      var expression = Expression.Call(_dateOnlyInstance, methodInfo, value);
 
-      var result = _transformer.Transform (expression);
+      var result = _transformer.Transform(expression);
 
-      var expectedResult = new SqlFunctionExpression (
-          typeof (DateOnly),
+      var expectedResult = new SqlFunctionExpression(
+          typeof(DateOnly),
           "DATEADD",
-          new SqlCustomTextExpression ("month", typeof (string)),
+          new SqlCustomTextExpression("month", typeof(string)),
           value,
           _dateOnlyInstance);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
     [Test]
     public void Transform_AddYears ()
     {
-      var value = new CustomExpression (typeof (int));
-      var methodInfo = MemberInfoFromExpressionUtility.GetMethod (() => DateOnly.MinValue.AddYears (0));
-      var expression = Expression.Call (_dateOnlyInstance, methodInfo, value);
+      var value = new CustomExpression(typeof(int));
+      var methodInfo = MemberInfoFromExpressionUtility.GetMethod(() => DateOnly.MinValue.AddYears(0));
+      var expression = Expression.Call(_dateOnlyInstance, methodInfo, value);
 
-      var result = _transformer.Transform (expression);
+      var result = _transformer.Transform(expression);
 
-      var expectedResult = new SqlFunctionExpression (
-          typeof (DateOnly),
+      var expectedResult = new SqlFunctionExpression(
+          typeof(DateOnly),
           "DATEADD",
-          new SqlCustomTextExpression ("year", typeof (string)),
+          new SqlCustomTextExpression("year", typeof(string)),
           value,
           _dateOnlyInstance);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
     [Test]
     public void Transform_InvalidMethod ()
     {
-      var methodInfo = MemberInfoFromExpressionUtility.GetMethod (() => DateOnly.MinValue.ToString (""));
-      var expression = Expression.Call (_dateOnlyInstance, methodInfo, Expression.Constant (""));
+      var methodInfo = MemberInfoFromExpressionUtility.GetMethod(() => DateOnly.MinValue.ToString(""));
+      var expression = Expression.Call(_dateOnlyInstance, methodInfo, Expression.Constant(""));
 
-      Assert.That (
-          () => _transformer.Transform (expression),
-          Throws.TypeOf<ArgumentException>().With.ArgumentExceptionMessageEqualTo (
+      Assert.That(
+          () => _transformer.Transform(expression),
+          Throws.TypeOf<ArgumentException>().With.ArgumentExceptionMessageEqualTo(
               "The method 'System.DateOnly.ToString' is not a supported method.", "methodCallExpression"));
     }
   }

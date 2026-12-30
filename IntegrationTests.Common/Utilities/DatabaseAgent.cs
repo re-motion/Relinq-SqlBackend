@@ -35,76 +35,76 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
 
     public DatabaseAgent (string connectionString)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(connectionString), connectionString);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(connectionString), connectionString);
 
       _connectionString = connectionString;
     }
 
     public void SetDatabaseReadWrite (string database)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(database), database);
-      ExecuteCommand (string.Format ("ALTER DATABASE [{0}] SET READ_WRITE WITH ROLLBACK IMMEDIATE", database));
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(database), database);
+      ExecuteCommand(string.Format("ALTER DATABASE [{0}] SET READ_WRITE WITH ROLLBACK IMMEDIATE", database));
     }
 
     public void SetDatabaseReadOnly (string database)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(database), database);
-      ExecuteCommand (string.Format ("ALTER DATABASE [{0}] SET READ_ONLY WITH ROLLBACK IMMEDIATE", database));
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(database), database);
+      ExecuteCommand(string.Format("ALTER DATABASE [{0}] SET READ_ONLY WITH ROLLBACK IMMEDIATE", database));
     }
 
     public int ExecuteBatchFile (string sqlFileName, bool useTransaction)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(sqlFileName), sqlFileName);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(sqlFileName), sqlFileName);
 
       _fileName = sqlFileName;
-      if (!Path.IsPathRooted (sqlFileName))
+      if (!Path.IsPathRooted(sqlFileName))
       {
-        string assemblyUrl = typeof (DatabaseAgent).Assembly.Location;
-        Uri uri = new Uri (assemblyUrl);
-        sqlFileName = Path.Combine (Path.GetDirectoryName (uri.LocalPath), sqlFileName);
+        string assemblyUrl = typeof(DatabaseAgent).Assembly.Location;
+        Uri uri = new Uri(assemblyUrl);
+        sqlFileName = Path.Combine(Path.GetDirectoryName(uri.LocalPath), sqlFileName);
       }
-      return ExecuteBatchString (File.ReadAllText (sqlFileName, Encoding.Default), useTransaction);
+      return ExecuteBatchString(File.ReadAllText(sqlFileName, Encoding.Default), useTransaction);
     }
 
     public int ExecuteBatchString (string commandBatch, bool useTransaction)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBatch), commandBatch);
+      ArgumentUtility.CheckNotNull(nameof(commandBatch), commandBatch);
 
       var count = 0;
-      using (DbConnection connection = CreateConnection ())
+      using (DbConnection connection = CreateConnection())
       {
-        connection.Open ();
+        connection.Open();
         if (useTransaction)
         {
-          using (DbTransaction transaction = connection.BeginTransaction ())
+          using (DbTransaction transaction = connection.BeginTransaction())
           {
-            count = ExecuteBatchString (connection, commandBatch, transaction);
-            transaction.Commit ();
+            count = ExecuteBatchString(connection, commandBatch, transaction);
+            transaction.Commit();
           }
         }
         else
-          count = ExecuteBatchString (connection, commandBatch, null);
+          count = ExecuteBatchString(connection, commandBatch, null);
       }
 
       return count;
     }
 
-    [Obsolete ("Use 'ExecuteBatchFile' instead.")]
+    [Obsolete("Use 'ExecuteBatchFile' instead.")]
     public int ExecuteBatch (string sqlFileName, bool useTransaction)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlFileName), sqlFileName);
+      ArgumentUtility.CheckNotNull(nameof(sqlFileName), sqlFileName);
 
-      return ExecuteBatchFile (sqlFileName, useTransaction);
+      return ExecuteBatchFile(sqlFileName, useTransaction);
     }
 
     protected virtual DbConnection CreateConnection ()
     {
-      return new SqlConnection (_connectionString);
+      return new SqlConnection(_connectionString);
     }
 
     protected virtual DbCommand CreateCommand (DbConnection connection, string commandText, DbTransaction transaction)
     {
-      DbCommand command = connection.CreateCommand ();
+      DbCommand command = connection.CreateCommand();
       command.CommandType = CommandType.Text;
       command.CommandText = commandText;
       command.Transaction = transaction;
@@ -113,48 +113,48 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
 
     public int ExecuteCommand (string commandText)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(commandText), commandText);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(commandText), commandText);
 
-      using (DbConnection connection = CreateConnection ())
+      using (DbConnection connection = CreateConnection())
       {
-        connection.Open ();
-        return ExecuteCommand (connection, commandText, null);
+        connection.Open();
+        return ExecuteCommand(connection, commandText, null);
       }
     }
 
     public object ExecuteScalarCommand (string commandText)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(commandText), commandText);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(commandText), commandText);
 
-      using (DbConnection connection = CreateConnection ())
+      using (DbConnection connection = CreateConnection())
       {
-        connection.Open ();
-        return ExecuteScalarCommand (connection, commandText, null);
+        connection.Open();
+        return ExecuteScalarCommand(connection, commandText, null);
       }
     }
 
     protected virtual int ExecuteBatchString (DbConnection connection, string commandBatch, DbTransaction transaction)
     {
-      ArgumentUtility.CheckNotNull (nameof(connection), connection);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(commandBatch), commandBatch);
+      ArgumentUtility.CheckNotNull(nameof(connection), connection);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(commandBatch), commandBatch);
 
       var count = 0;
-      foreach (var command in GetCommandTextBatches (commandBatch))
+      foreach (var command in GetCommandTextBatches(commandBatch))
       {
         if (command.Content != null)
         {
           try
           {
-            count += ExecuteCommand (connection, command.Content, transaction);
+            count += ExecuteCommand(connection, command.Content, transaction);
           }
           catch (Exception ex)
           {
-            throw new SqlBatchCommandException (
-                string.Format (
+            throw new SqlBatchCommandException(
+                string.Format(
                     "Could not execute batch command from row {0} to row {1}{2}. (Error message: {3})",
                     command.StartRowNumber,
                     command.EndRowNumber,
-                    !string.IsNullOrEmpty (_fileName) ? " in file '" + _fileName + "'" : string.Empty,
+                    !string.IsNullOrEmpty(_fileName) ? " in file '" + _fileName + "'" : string.Empty,
                     ex.Message),
                 ex);
           }
@@ -165,34 +165,34 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
 
     protected virtual int ExecuteCommand (DbConnection connection, string commandText, DbTransaction transaction)
     {
-      using (DbCommand command = CreateCommand (connection, commandText, transaction))
+      using (DbCommand command = CreateCommand(connection, commandText, transaction))
       {
-        return command.ExecuteNonQuery ();
+        return command.ExecuteNonQuery();
       }
     }
 
     protected virtual object ExecuteScalarCommand (DbConnection connection, string commandText, DbTransaction transaction)
     {
-      using (DbCommand command = CreateCommand (connection, commandText, transaction))
+      using (DbCommand command = CreateCommand(connection, commandText, transaction))
       {
-        return command.ExecuteScalar ();
+        return command.ExecuteScalar();
       }
     }
 
     private IEnumerable<BatchCommand> GetCommandTextBatches (string commandBatch)
     {
       var lineNumber = 1;
-      var command = new BatchCommand (lineNumber, commandBatch.Length);
-      foreach (var line in commandBatch.Split (new[] { "\n", "\r\n" }, StringSplitOptions.None))
+      var command = new BatchCommand(lineNumber, commandBatch.Length);
+      foreach (var line in commandBatch.Split(new[] { "\n", "\r\n" }, StringSplitOptions.None))
       {
-        if (line.Trim ().Equals ("GO", StringComparison.OrdinalIgnoreCase))
+        if (line.Trim().Equals("GO", StringComparison.OrdinalIgnoreCase))
         {
           var batch = command;
-          command = new BatchCommand (lineNumber + 1, commandBatch.Length);
+          command = new BatchCommand(lineNumber + 1, commandBatch.Length);
           yield return batch;
         }
         else
-          command.AppendCommandBatchLine (line.Trim ());
+          command.AppendCommandBatchLine(line.Trim());
         lineNumber++;
       }
 

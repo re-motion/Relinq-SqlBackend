@@ -28,7 +28,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void BooleanColumn ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks where c.IsFullTimeCook select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[IsFullTimeCook] = 1)"
           );
@@ -37,30 +37,30 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void True ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks where true select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE (@1 = 1)",
-          new CommandParameter ("@1", 1)
+          new CommandParameter("@1", 1)
           );
     }
 
     [Test]
     public void False ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks where false select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE (@1 = 1)",
-          new CommandParameter ("@1", 0)
+          new CommandParameter("@1", 0)
           );
     }
 
     [Test]
     public void BinaryExpression ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks where c.FirstName == "hugo" select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[FirstName] = @1)",
-          new CommandParameter ("@1", "hugo")
+          new CommandParameter("@1", "hugo")
           );
     }
   }

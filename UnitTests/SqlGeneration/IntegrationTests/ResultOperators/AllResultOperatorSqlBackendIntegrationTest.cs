@@ -28,34 +28,34 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void All_OnTopLevel ()
     {
-      CheckQuery (
-          () => Cooks.All (c => c.Name == "Hugo"),
+      CheckQuery(
+          () => Cooks.All(c => c.Name == "Hugo"),
           "SELECT CONVERT(BIT, CASE WHEN NOT EXISTS((SELECT [t0].[ID] FROM [CookTable] AS [t0] WHERE NOT ([t0].[Name] = @1))) "
           + "THEN 1 ELSE 0 END) AS [value]",
-          row => (object) row.GetValue<bool> (new ColumnID ("value", 0)),
-          new CommandParameter ("@1", "Hugo"));
+          row => (object)row.GetValue<bool>(new ColumnID("value", 0)),
+          new CommandParameter("@1", "Hugo"));
     }
 
     [Test]
     public void All_InSubquery ()
     {
-      CheckQuery (
+      CheckQuery(
           from s in Cooks where (from s2 in Cooks select s2).All(c=>c.FirstName=="Hugo") select s.Name,
           "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE NOT EXISTS((SELECT [t1].[ID] FROM [CookTable] AS [t1] " +
           "WHERE NOT ([t1].[FirstName] = @1)))",
-          new CommandParameter ("@1", "Hugo")
+          new CommandParameter("@1", "Hugo")
         );
     }
 
     [Test]
     public void All_OrderingsRemoved ()
     {
-      CheckQuery (
-          () => Cooks.OrderBy (c => c.FirstName).All (c => c.Name == "Hugo"),
+      CheckQuery(
+          () => Cooks.OrderBy(c => c.FirstName).All(c => c.Name == "Hugo"),
           "SELECT CONVERT(BIT, CASE WHEN NOT EXISTS((SELECT [t0].[ID] FROM [CookTable] AS [t0] WHERE NOT ([t0].[Name] = @1))) "
           + "THEN 1 ELSE 0 END) AS [value]",
-          row => (object) row.GetValue<bool> (new ColumnID ("value", 0)),
-          new CommandParameter ("@1", "Hugo"));
+          row => (object)row.GetValue<bool>(new ColumnID("value", 0)),
+          new CommandParameter("@1", "Hugo"));
     }
   }
 }

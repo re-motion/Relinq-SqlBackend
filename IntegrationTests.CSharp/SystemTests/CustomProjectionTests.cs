@@ -49,7 +49,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where od.Quantity <= 55
           select od.Quantity;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -60,7 +60,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where od.Quantity <= 55
             select od.OrderID);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -71,11 +71,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where od.Quantity == 10
             select od.Order.OrderID);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-99: Support .Count on Collections")]
+    [Ignore("RMLNQSQL-99: Support .Count on Collections")]
     public void ComplexProjection ()
     {
       var query =
@@ -83,11 +83,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where o.OrderID == 10248
             select new { o.OrderID, o.OrderDate, Property = new { o.Customer.ContactName, o.OrderDetails.Count } });
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-99: Support .Count on Collections")]
+    [Ignore("RMLNQSQL-99: Support .Count on Collections")]
     public void ComplexProjection_WithSingleQuery ()
     {
       var query =
@@ -95,7 +95,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where o.OrderID == 10248
             select new { o.OrderID, o.OrderDate, Property = new { o.Customer.ContactName, o.OrderDetails.Count } }).Single();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -105,7 +105,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           (from o in DB.Orders
             select new { o.OrderID, o });
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -116,7 +116,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where p.ProductID == 2
             select p.Discontinued);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -127,7 +127,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where e.EmployeeID == 2
             select e.HasCar);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -138,7 +138,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where p.ProductID == 2
             select new { p.Discontinued });
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -149,7 +149,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
            where p.EmployeeID == 2
            select new { p.HasCar });
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -160,7 +160,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where p.ProductID == 2
             select p.ProductName);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -171,7 +171,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where e.EmployeeID == 1
           select e.EmployeeID;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -182,7 +182,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where e.ReportsTo != null
           select e.ReportsTo;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -193,7 +193,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where p.ProductID == 2
             select new { p.ProductID });
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -204,7 +204,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
            where e.ReportsTo != null
            select new { e.ReportsTo });
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod ());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

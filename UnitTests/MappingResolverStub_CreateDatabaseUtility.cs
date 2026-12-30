@@ -37,23 +37,23 @@ namespace Remotion.Linq.SqlBackend.UnitTests
     {
       var databaseName = "RelinqSqlTestDomain";
 
-      Console.WriteLine (GetDropDatabaseScript (databaseName));
-      Console.WriteLine ("GO");
-      Console.WriteLine ();
-      Console.WriteLine (GetCreateDatabaseScript (databaseName));
-      Console.WriteLine ("GO");
-      Console.WriteLine ();
-      Console.WriteLine (GetCreateTablesScript (databaseName));
-      Console.WriteLine ("GO");
-      Console.WriteLine ();
-      Console.WriteLine (GetInsertDataScript (databaseName, GetSampleDataEntities()));
-      Console.WriteLine ("GO");
+      Console.WriteLine(GetDropDatabaseScript(databaseName));
+      Console.WriteLine("GO");
+      Console.WriteLine();
+      Console.WriteLine(GetCreateDatabaseScript(databaseName));
+      Console.WriteLine("GO");
+      Console.WriteLine();
+      Console.WriteLine(GetCreateTablesScript(databaseName));
+      Console.WriteLine("GO");
+      Console.WriteLine();
+      Console.WriteLine(GetInsertDataScript(databaseName, GetSampleDataEntities()));
+      Console.WriteLine("GO");
 
     }
 
     public static string GetDropDatabaseScript (string databaseName)
     {
-      return string.Format (@"USE master
+      return string.Format(@"USE master
 
 IF EXISTS (SELECT * FROM sysdatabases WHERE name = '{0}')
 BEGIN
@@ -64,7 +64,7 @@ END", databaseName);
 
     public static string GetCreateDatabaseScript (string databaseName)
     {
-      return string.Format (@"USE master
+      return string.Format(@"USE master
   
 CREATE DATABASE [{0}]
 ON PRIMARY (
@@ -82,45 +82,45 @@ LOG ON (
     public static string GetCreateTablesScript (string databaseName)
     {
       var sb = new StringBuilder();
-      sb.AppendFormat ("USE [{0}]", databaseName);
+      sb.AppendFormat("USE [{0}]", databaseName);
       sb.AppendLine();
-      AppendCreateTableScript (sb, typeof (Chef));
-      AppendCreateTableScript (sb, typeof (Company));
-      AppendCreateTableScript (sb, typeof (Knife));
-      AppendCreateTableScript (sb, typeof (Cook));
-      AppendCreateTableScript (sb, typeof (Kitchen));
-      AppendCreateTableScript (sb, typeof (Restaurant));
+      AppendCreateTableScript(sb, typeof(Chef));
+      AppendCreateTableScript(sb, typeof(Company));
+      AppendCreateTableScript(sb, typeof(Knife));
+      AppendCreateTableScript(sb, typeof(Cook));
+      AppendCreateTableScript(sb, typeof(Kitchen));
+      AppendCreateTableScript(sb, typeof(Restaurant));
       return sb.ToString();
     }
 
     public static string GetInsertDataScript (string databaseName, IEnumerable<object> entities)
     {
-      var sb = new StringBuilder ();
-      sb.AppendFormat ("USE [{0}]", databaseName);
-      sb.AppendLine ();
+      var sb = new StringBuilder();
+      sb.AppendFormat("USE [{0}]", databaseName);
+      sb.AppendLine();
 
       foreach (var entity in entities)
-        AppendInsertScript (sb, entity);
+        AppendInsertScript(sb, entity);
 
-      return sb.ToString ();
+      return sb.ToString();
     }
 
     private static void AppendInsertScript (StringBuilder sb, object entity)
     {
-      var mappingResolver = new MappingResolverStub ();
+      var mappingResolver = new MappingResolverStub();
       var generator = new UniqueIdentifierGenerator();
-      var resolvedTableInfo = (ResolvedSimpleTableInfo) mappingResolver.ResolveTableInfo (new UnresolvedTableInfo (entity.GetType()), generator);
-      var sqlEntityDefinition = mappingResolver.ResolveSimpleTableInfo (resolvedTableInfo, generator);
+      var resolvedTableInfo = (ResolvedSimpleTableInfo)mappingResolver.ResolveTableInfo(new UnresolvedTableInfo(entity.GetType()), generator);
+      var sqlEntityDefinition = mappingResolver.ResolveSimpleTableInfo(resolvedTableInfo, generator);
       var columnData = (from c in sqlEntityDefinition.Columns
                         let columnName = c.ColumnName
                         let columnValue =
-                            GetColumnValue (entity, mappingResolver, sqlEntityDefinition, columnName)
+                            GetColumnValue(entity, mappingResolver, sqlEntityDefinition, columnName)
                         select new { columnName, columnValue }).ToArray();
 
-      var columnNames = string.Join (",", columnData.Select (d => d.columnName));
-      var columnValues = string.Join (",", columnData.Select (d => GetSqlValueString (d.columnValue)));
+      var columnNames = string.Join(",", columnData.Select(d => d.columnName));
+      var columnValues = string.Join(",", columnData.Select(d => GetSqlValueString(d.columnValue)));
 
-      sb.AppendFormat ("INSERT INTO [{0}] ({1}) VALUES ({2});", resolvedTableInfo.TableName, columnNames, columnValues);
+      sb.AppendFormat("INSERT INTO [{0}] ({1}) VALUES ({2});", resolvedTableInfo.TableName, columnNames, columnValues);
       sb.AppendLine();
     }
 
@@ -129,16 +129,16 @@ LOG ON (
       var propertiesWithColumnName =
           entity.GetType()
                 .GetProperties()
-                .SelectMany (p => TryResolveProperty (mappingResolver, sqlEntityDefinition, p, entity), (p, t) => new { Property = p, ColumnNameAndValue = t })
+                .SelectMany(p => TryResolveProperty(mappingResolver, sqlEntityDefinition, p, entity), (p, t) => new { Property = p, ColumnNameAndValue = t })
                 .ToArray();
-      var matchingProperty = propertiesWithColumnName.FirstOrDefault (d => d.ColumnNameAndValue.Key == columnName);
+      var matchingProperty = propertiesWithColumnName.FirstOrDefault(d => d.ColumnNameAndValue.Key == columnName);
       // Assert.That (matchingProperties, Has.Length.LessThanOrEqualTo (1), entity.GetType().Name + ": " + string.Join (",", matchingProperties));
 
-      Assert.That (
+      Assert.That(
           matchingProperty,
           Is.Not.Null,
           $"No member found for column '{columnName}' on entity type '{entity.GetType().Name}'.\r\n(Found: "
-          + $"{string.Join (",", propertiesWithColumnName.Select (p=> p.ToString()))})");
+          + $"{string.Join(",", propertiesWithColumnName.Select(p=> p.ToString()))})");
       return matchingProperty.ColumnNameAndValue.Value;
     }
 
@@ -148,14 +148,14 @@ LOG ON (
       Expression expression;
       try
       {
-        expression = mappingResolver.ResolveMemberExpression (sqlEntityDefinition, member);
+        expression = mappingResolver.ResolveMemberExpression(sqlEntityDefinition, member);
       }
       catch (UnmappedItemException)
       {
         return new KeyValuePair<string, object>[0];
       }
 
-      var memberValue = member.GetValue (entity, null);
+      var memberValue = member.GetValue(entity, null);
       return TryResolvePropertyExpression(mappingResolver, expression, memberValue).ToArray();
     }
 
@@ -164,31 +164,31 @@ LOG ON (
     {
       var columnExpression = expression as SqlColumnExpression;
       if (columnExpression != null)
-        return new[] { new KeyValuePair<string, object> (columnExpression.ColumnName, value) };
+        return new[] { new KeyValuePair<string, object>(columnExpression.ColumnName, value) };
 
       var newExpression = expression as NewExpression;
       if (newExpression != null)
       {
         return
-            newExpression.Arguments.SelectMany (
+            newExpression.Arguments.SelectMany(
             (a, i) =>
             {
-              var argumentMemberValue = value != null ? ((PropertyInfo) newExpression.Members[i]).GetValue (value, null) : null;
-              return TryResolvePropertyExpression (mappingResolver, a, argumentMemberValue);
+              var argumentMemberValue = value != null ? ((PropertyInfo)newExpression.Members[i]).GetValue(value, null) : null;
+              return TryResolvePropertyExpression(mappingResolver, a, argumentMemberValue);
             }).ToArray();
       }
 
       var namedExpression = expression as NamedExpression;
       if (namedExpression != null)
-        return TryResolvePropertyExpression (mappingResolver, namedExpression.Expression, value);
+        return TryResolvePropertyExpression(mappingResolver, namedExpression.Expression, value);
 
-      var memberRefExpression = (SqlEntityRefMemberExpression) expression;
-      var optimizedIdentity = mappingResolver.TryResolveOptimizedIdentity (memberRefExpression);
+      var memberRefExpression = (SqlEntityRefMemberExpression)expression;
+      var optimizedIdentity = mappingResolver.TryResolveOptimizedIdentity(memberRefExpression);
       if (optimizedIdentity == null)
         return new KeyValuePair<string, object>[0];
 
-      var idOfReferencedEntity = value != null ? value.GetType().GetProperty ("ID").GetValue (value, null) : null;
-      return TryResolvePropertyExpression (mappingResolver, optimizedIdentity, idOfReferencedEntity);
+      var idOfReferencedEntity = value != null ? value.GetType().GetProperty("ID").GetValue(value, null) : null;
+      return TryResolvePropertyExpression(mappingResolver, optimizedIdentity, idOfReferencedEntity);
     }
 
     private static string GetSqlValueString (object columnValue)
@@ -197,18 +197,18 @@ LOG ON (
         return "NULL";
 
       var underlyingType = columnValue.GetType();
-      underlyingType = Nullable.GetUnderlyingType (underlyingType) ?? underlyingType;
+      underlyingType = Nullable.GetUnderlyingType(underlyingType) ?? underlyingType;
 
       switch (underlyingType.Name)
       {
         case "String":
-          return "'" + ((string) columnValue).Replace ("'", "''") + "'";
+          return "'" + ((string)columnValue).Replace("'", "''") + "'";
         case "Guid":
           return "'" + columnValue + "'";
         case "DateTime":
-          return "'" + ((DateTime) columnValue).ToString ("yyyy-MM-dd") + "'";
+          return "'" + ((DateTime)columnValue).ToString("yyyy-MM-dd") + "'";
         case "Boolean":
-          return columnValue.Equals (true) ? "1" : "0";
+          return columnValue.Equals(true) ? "1" : "0";
         default:
           return columnValue.ToString();
       }
@@ -216,8 +216,8 @@ LOG ON (
 
     private static IEnumerable<object> GetSampleDataEntities ()
     {
-      var company1 = new Company { ID = 1, MainRestaurant = null, MainKitchen = null, DateOfIncorporation = new DateTime (2001, 01, 13)};
-      var company2 = new Company { ID = 2, MainRestaurant = null, MainKitchen = null, DateOfIncorporation = new DateTime (1886, 02, 20) };
+      var company1 = new Company { ID = 1, MainRestaurant = null, MainKitchen = null, DateOfIncorporation = new DateTime(2001, 01, 13)};
+      var company2 = new Company { ID = 2, MainRestaurant = null, MainKitchen = null, DateOfIncorporation = new DateTime(1886, 02, 20) };
 
       var restaurant1 = new Restaurant { ID = 1, CompanyIfAny = company1};
       company1.MainRestaurant = restaurant1;
@@ -230,7 +230,7 @@ LOG ON (
                          ID = 1,
                          Name = "Jamie's Kitchen",
                          Cook = null,
-                         LastCleaningDay = new DateTime (2012, 5, 13),
+                         LastCleaningDay = new DateTime(2012, 5, 13),
                          LastInspectionScore = 80,
                          PassedLastInspection = true,
                          Restaurant = restaurant1,
@@ -262,7 +262,7 @@ LOG ON (
                      };
       company2.MainKitchen = kitchen3;
 
-      var knife1 = new Knife { ID = new MetaID (1, "KnifeClass"), Sharpness = 10.0 };
+      var knife1 = new Knife { ID = new MetaID(1, "KnifeClass"), Sharpness = 10.0 };
       var cook1 = new Cook
                   {
                       ID = 1,
@@ -275,7 +275,7 @@ LOG ON (
                       KnifeID = knife1.ID,
                       Knife = knife1
                   };
-      var knife2 = new Knife { ID = new MetaID (2, "DerivedKnifeClass"), Sharpness = 5.0 };
+      var knife2 = new Knife { ID = new MetaID(2, "DerivedKnifeClass"), Sharpness = 5.0 };
       var cook2 = new Cook
                   {
                       ID = 2,
@@ -335,35 +335,35 @@ LOG ON (
     {
       var mappingResolver = new MappingResolverStub();
       var generator = new UniqueIdentifierGenerator();
-      var tableInfo = (ResolvedSimpleTableInfo) mappingResolver.ResolveTableInfo (new UnresolvedTableInfo (type), generator);
-      var entity = mappingResolver.ResolveSimpleTableInfo (tableInfo, generator);
+      var tableInfo = (ResolvedSimpleTableInfo)mappingResolver.ResolveTableInfo(new UnresolvedTableInfo(type), generator);
+      var entity = mappingResolver.ResolveSimpleTableInfo(tableInfo, generator);
 
       var columnDeclarations = from c in entity.Columns
                                let sqlTypeName = GetColumnType(c)
-                               select string.Format ("[{0}] {1}", c.ColumnName, sqlTypeName);
-      var primaryKeyColumns = entity.Columns.Where (c => c.IsPrimaryKey).Select (c => c.ColumnName).ToArray();
+                               select string.Format("[{0}] {1}", c.ColumnName, sqlTypeName);
+      var primaryKeyColumns = entity.Columns.Where(c => c.IsPrimaryKey).Select(c => c.ColumnName).ToArray();
       string primaryKeyConstraint = "";
       if (primaryKeyColumns.Length > 0)
       {
-        primaryKeyConstraint = string.Format (
-            " CONSTRAINT PK_{0} PRIMARY KEY ({1})", tableInfo.TableName.Replace (".", "_"), string.Join (",", primaryKeyColumns));
+        primaryKeyConstraint = string.Format(
+            " CONSTRAINT PK_{0} PRIMARY KEY ({1})", tableInfo.TableName.Replace(".", "_"), string.Join(",", primaryKeyColumns));
       }
 
-      sb.AppendFormat (
+      sb.AppendFormat(
           "CREATE TABLE [{0}]{1}({1}{2}{1} {3})",
           tableInfo.TableName,
           Environment.NewLine,
-          string.Join ("," + Environment.NewLine, columnDeclarations.Select (c => "  " + c)),
+          string.Join("," + Environment.NewLine, columnDeclarations.Select(c => "  " + c)),
           primaryKeyConstraint);
       sb.AppendLine();
     }
 
     private static string GetColumnType (SqlColumnExpression c)
     {
-      var sqlTypeName = SqlConvertExpression.GetSqlTypeName (c.Type);
+      var sqlTypeName = SqlConvertExpression.GetSqlTypeName(c.Type);
       // (MAX) types are not valid in primary key columns.
       if (c.IsPrimaryKey)
-        return sqlTypeName.Replace ("(MAX)", "(100)");
+        return sqlTypeName.Replace("(MAX)", "(100)");
 
       return sqlTypeName;
     }

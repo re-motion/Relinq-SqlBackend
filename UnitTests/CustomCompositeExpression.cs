@@ -28,7 +28,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests
 
     public CustomCompositeExpression (Type type, Expression child)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
       _type = type;
       _child = child;
@@ -51,9 +51,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      var newChild = visitor.Visit (Child);
+      var newChild = visitor.Visit(Child);
       if (newChild != Child)
-        return new CustomCompositeExpression (Type, newChild);
+        return new CustomCompositeExpression(Type, newChild);
       else
         return this;
     }

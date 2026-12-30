@@ -29,7 +29,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void ExplicitJoin ()
     {
-      CheckQuery (
+      CheckQuery(
           from k in Kitchens join c in Cooks on k.Name equals c.FirstName select k.Name,
           "SELECT [t0].[Name] AS [value] FROM [KitchenTable] AS [t0] CROSS JOIN [CookTable] AS [t1] WHERE ([t0].[Name] = [t1].[FirstName])"
           );
@@ -38,7 +38,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void ExplicitJoin_DependentExpressions ()
     {
-      CheckQuery (
+      CheckQuery(
           from k in Kitchens join c in Cooks on k.Cook.ID equals c.ID select k.Name,
           "SELECT [t0].[Name] AS [value] FROM [KitchenTable] AS [t0] LEFT OUTER JOIN [CookTable] AS [t2] ON ([t0].[ID] = [t2].[KitchenID]) "
           +"CROSS JOIN [CookTable] AS [t1] WHERE ([t2].[ID] = [t1].[ID])"
@@ -46,15 +46,15 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     }
 
     [Test]
-    [Ignore ("TODO 5120")]
+    [Ignore("TODO 5120")]
     public void ExplicitJoin_IncludingOptimizableImplicitJoins ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks join k in Kitchens on c.Kitchen equals k select k.Name,
           "SELECT [t1].[Name] AS [value] FROM [CookTable] AS [t0] CROSS JOIN [KitchenTable] AS [t1] WHERE ([t0].[KitchenID] = [t1].[ID])"
           );
 
-      CheckQuery (
+      CheckQuery(
           from k in Kitchens join c in Cooks on k.Cook equals c select c.Name,
           "SELECT [t1].[Name] AS [value] FROM [KitchenTable] AS [t0] CROSS JOIN [CookTable] AS [t1] WHERE ([t0].[ID] = [t1].[KitchenID])"
           );
@@ -63,7 +63,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void ExplicitJoinWithInto_Once ()
     {
-      CheckQuery (
+      CheckQuery(
           from k in Kitchens
           join c in Cooks on k.Cook equals c into gkc
           from kc in gkc
@@ -76,12 +76,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void ExplicitJoinWithInto_Twice ()
     {
-      CheckQuery (
+      CheckQuery(
           from k in Kitchens
           join c in Cooks on k.Cook equals c into gkc
           join r in Restaurants on k.Restaurant equals r into gkr
           from kc in gkc
-          from kr in gkr 
+          from kr in gkr
           select kr.ID,
           "SELECT [t2].[ID] AS [value] FROM [KitchenTable] AS [t0] LEFT OUTER JOIN [CookTable] AS [t3] ON ([t0].[ID] = [t3].[KitchenID]) "+
           "CROSS JOIN [CookTable] AS [t1] "+
@@ -92,7 +92,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void ExplicitJoinWithInto_UseIntoVariableTwiceInSameStatement ()
     {
-      CheckQuery (
+      CheckQuery(
           from k in Kitchens
           join c in Cooks on k.Cook equals c into gkc
           from kc in gkc
@@ -107,7 +107,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void ExplicitJoinWithInto_UseIntoVariableTwiceInSameStatementAndInSubStatement ()
     {
-      CheckQuery (
+      CheckQuery(
           from k in Kitchens
           join c in Cooks on k.Cook equals c into gkc
           from kc in gkc
@@ -124,7 +124,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void ExplicitJoinWithInto_UseIntoVariableTwiceInSameStatementAndTwoSubStatement ()
     {
-      CheckQuery (
+      CheckQuery(
       from k in Kitchens
       join c in Cooks on k.Cook equals c into gkc
       from kc in gkc
@@ -134,8 +134,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
         where sk.Name ==
        (from ssk in Kitchens
         from sskc in gkc
-        select skc.Name).First ()
-        select skc.Name).First ()
+        select skc.Name).First()
+        select skc.Name).First()
       select kc.Name,
       "SELECT [t1].[Name] AS [value] FROM [KitchenTable] AS [t0] LEFT OUTER JOIN [CookTable] AS [t2] ON ([t0].[ID] = [t2].[KitchenID]) "
       + "CROSS JOIN [CookTable] AS [t1] WHERE (([t2].[ID] = [t1].[ID]) AND ([t0].[Name] = (SELECT TOP (1) [t4].[Name] AS [value] "
@@ -147,11 +147,11 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void ExplicitJoinWithInto_InSubstatement_Once ()
     {
-      CheckQuery (
-          from c in Cooks where c.Name == 
-            (from k in Kitchens 
-             join a in Cooks on k.Cook equals a into gak 
-             from ak in gak select ak.FirstName).First () 
+      CheckQuery(
+          from c in Cooks where c.Name ==
+            (from k in Kitchens
+             join a in Cooks on k.Cook equals a into gak
+             from ak in gak select ak.FirstName).First()
             select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[Name] = (SELECT TOP (1) [t2].[FirstName] AS [value] "+
           "FROM [KitchenTable] AS [t1] LEFT OUTER JOIN [CookTable] AS [t3] ON ([t1].[ID] = [t3].[KitchenID]) CROSS JOIN [CookTable] AS [t2] "+
@@ -161,14 +161,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void ExplicitJoinWithInto_InSubstatement_Twice ()
     {
-      CheckQuery (
-          from c in Cooks where c.Name == 
-            (from k in Kitchens 
+      CheckQuery(
+          from c in Cooks where c.Name ==
+            (from k in Kitchens
              join a in Cooks on k.Cook equals a into gak
              join r in Restaurants on k.Restaurant equals r into gkr
              from ak in gak
-             from kr in gkr 
-             select ak.FirstName).First () select c.FirstName,
+             from kr in gkr
+             select ak.FirstName).First() select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[Name] = (SELECT TOP (1) [t2].[FirstName] AS [value] "+
           "FROM [KitchenTable] AS [t1] LEFT OUTER JOIN [CookTable] AS [t4] ON ([t1].[ID] = [t4].[KitchenID]) "+
           "CROSS JOIN [CookTable] AS [t2] "+
@@ -178,18 +178,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void ExplicitJoinWithInto_InTwoSubstatements ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks
           where c.Name ==
             (from k in Kitchens
              join a in Cooks on k.Cook equals a into gak
              from ak in gak
-             select ak.FirstName).First ()
+             select ak.FirstName).First()
             && c.FirstName ==
               (from k in Kitchens
               join a in Cooks on k.Cook equals a into gak
               from ak in gak
-             select ak.Name).First ()
+             select ak.Name).First()
           select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE (([t0].[Name] = (SELECT TOP (1) [t2].[FirstName] AS [value] "+
           "FROM [KitchenTable] AS [t1] LEFT OUTER JOIN [CookTable] AS [t3] ON ([t1].[ID] = [t3].[KitchenID]) CROSS JOIN [CookTable] AS [t2] "+
@@ -200,7 +200,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void ExplicitJoinWithInto_InSameStatementAndInSubstatement ()
     {
-        CheckQuery (
+        CheckQuery(
           from k in Kitchens
           join c in Cooks on k.Cook equals c into gkc
           from kc in gkc
@@ -208,7 +208,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
           (from i in Kitchens
              join a in Cooks on i.Cook equals a into gia
              from ia in gia
-             select ia.FirstName).First ()
+             select ia.FirstName).First()
           select kc.Name,
           "SELECT [t1].[Name] AS [value] FROM [KitchenTable] AS [t0] "
           + "LEFT OUTER JOIN [CookTable] AS [t2] ON ([t0].[ID] = [t2].[KitchenID]) "
@@ -223,14 +223,14 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void ExplicitJoinWithInto_DefaultIfEmptyOnGroupJoinVariable ()
     {
-      CheckQuery (
+      CheckQuery(
           from k in Kitchens
           join c in Cooks on k.Cook equals c into gkc
           from kc in gkc.DefaultIfEmpty()
           select kc.Name,
           "SELECT [q1].[Name] AS [value] FROM [KitchenTable] AS [t2] LEFT OUTER JOIN [CookTable] AS [t4] ON ([t2].[ID] = [t4].[KitchenID]) "
           + "CROSS APPLY (SELECT [q0].[ID],[q0].[FirstName],[q0].[Name],[q0].[IsStarredCook],[q0].[IsFullTimeCook],[q0].[SubstitutedID],"
-          + "[q0].[KitchenID],[q0].[KnifeID],[q0].[KnifeClassID],[q0].[CookRating] " 
+          + "[q0].[KitchenID],[q0].[KnifeID],[q0].[KnifeClassID],[q0].[CookRating] "
           + "FROM (SELECT NULL AS [Empty]) AS [Empty] OUTER APPLY "
           + "(SELECT [t3].[ID],[t3].[FirstName],[t3].[Name],[t3].[IsStarredCook],[t3].[IsFullTimeCook],[t3].[SubstitutedID],[t3].[KitchenID],"
           + "[t3].[KnifeID],[t3].[KnifeClassID],[t3].[CookRating] "
@@ -240,9 +240,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     [Test]
     public void ExplicitJoinWithInto_WithOrderBy ()
     {
-      CheckQuery (
+      CheckQuery(
           from k in Kitchens
-          join c in Cooks.OrderBy(c => c.FirstName).Select (c => c.ID) on k.Cook.ID equals c into gkc
+          join c in Cooks.OrderBy(c => c.FirstName).Select(c => c.ID) on k.Cook.ID equals c into gkc
           from kc in gkc
           select kc,
           "SELECT [q0].[Key] AS [value] "
@@ -256,9 +256,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
     public void ExplicitJoinWithInto_PropagatedFromSubStatement ()
     {
       // To enable this test, see RM-3037
-      Assert.That (
-          () => CheckQuery (
-              from cooks in (from k in Kitchens join c in Cooks on k.Name equals c.FirstName into cooks select cooks).Take (2)
+      Assert.That(
+          () => CheckQuery(
+              from cooks in (from k in Kitchens join c in Cooks on k.Name equals c.FirstName into cooks select cooks).Take(2)
               from c in cooks
               select c.Name,
               "SELECT [t2].[Name] AS [value] "
@@ -266,7 +266,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests
               + "CROSS JOIN [CookTable] AS [t2] WHERE ([t0].[Name] = [q1].[FirstName])"
               ),
           Throws.InstanceOf<NotSupportedException>()
-              .With.Message.EqualTo ("The results of a GroupJoin ('cooks') can only be used as a query source, for example, in a from expression."));
+              .With.Message.EqualTo("The results of a GroupJoin ('cooks') can only be used as a query source, for example, in a from expression."));
     }
 
   }

@@ -46,364 +46,364 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [SetUp]
     public void SetUp ()
     {
-      _stageMock = new Mock<ISqlGenerationStage> (MockBehavior.Strict);
-      _commandBuilder = new SqlCommandBuilder ();
-      _someSetOperationsMode = Some.Item (SetOperationsMode.StatementIsSetCombined, SetOperationsMode.StatementIsNotSetCombined);
-      _visitor = CreateVisitor (_someSetOperationsMode);
+      _stageMock = new Mock<ISqlGenerationStage>(MockBehavior.Strict);
+      _commandBuilder = new SqlCommandBuilder();
+      _someSetOperationsMode = Some.Item(SetOperationsMode.StatementIsSetCombined, SetOperationsMode.StatementIsNotSetCombined);
+      _visitor = CreateVisitor(_someSetOperationsMode);
 
-      _namedIntExpression = new NamedExpression ("test", Expression.Constant (0));
-      var nameColumnExpression = new SqlColumnDefinitionExpression (typeof (string), "c", "Name", false);
-      _namedNameColumnExpression = new NamedExpression ("SomeName", nameColumnExpression);
-      _entityExpression = new SqlEntityDefinitionExpression (
-          typeof (Cook),
+      _namedIntExpression = new NamedExpression("test", Expression.Constant(0));
+      var nameColumnExpression = new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false);
+      _namedNameColumnExpression = new NamedExpression("SomeName", nameColumnExpression);
+      _entityExpression = new SqlEntityDefinitionExpression(
+          typeof(Cook),
           "c",
           "test",
           e => e,
-          new SqlColumnDefinitionExpression (typeof (int), "c", "ID", true),
+          new SqlColumnDefinitionExpression(typeof(int), "c", "ID", true),
           nameColumnExpression,
-          new SqlColumnDefinitionExpression (typeof (string), "c", "FirstName", false)
+          new SqlColumnDefinitionExpression(typeof(string), "c", "FirstName", false)
           );
     }
 
     [Test]
     public void GenerateSql_Collection ()
     {
-      var expression = Expression.Constant (new Cook[] { });
-      Assert.That (
-          () => SqlGeneratingOuterSelectExpressionVisitor.GenerateSql (expression, _commandBuilder, _stageMock.Object, _someSetOperationsMode),
+      var expression = Expression.Constant(new Cook[] { });
+      Assert.That(
+          () => SqlGeneratingOuterSelectExpressionVisitor.GenerateSql(expression, _commandBuilder, _stageMock.Object, _someSetOperationsMode),
           Throws.InstanceOf<NotSupportedException>()
-              .With.Message.Contains ("Queries selecting collections are not supported because SQL is not well-suited to returning collections."));
+              .With.Message.Contains("Queries selecting collections are not supported because SQL is not well-suited to returning collections."));
     }
 
     [Test]
     public void GenerateSql_CreatesFullInMemoryProjectionLambda ()
     {
-       SqlGeneratingOuterSelectExpressionVisitor.GenerateSql (_namedIntExpression, _commandBuilder, _stageMock.Object, _someSetOperationsMode);
+       SqlGeneratingOuterSelectExpressionVisitor.GenerateSql(_namedIntExpression, _commandBuilder, _stageMock.Object, _someSetOperationsMode);
 
       var expectedRowParameter = _commandBuilder.InMemoryProjectionRowParameter;
-      var expectedFullProjection = GetExpectedProjectionForNamedExpression (expectedRowParameter, "test", 0, typeof (int));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedFullProjection, _commandBuilder.GetInMemoryProjectionBody());
+      var expectedFullProjection = GetExpectedProjectionForNamedExpression(expectedRowParameter, "test", 0, typeof(int));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedFullProjection, _commandBuilder.GetInMemoryProjectionBody());
     }
 
     [Test]
     public void VisitNamedExpression ()
     {
-      Assert.That (_visitor.ColumnPosition, Is.EqualTo (0));
+      Assert.That(_visitor.ColumnPosition, Is.EqualTo(0));
 
-      _visitor.VisitNamed (_namedIntExpression);
+      _visitor.VisitNamed(_namedIntExpression);
 
-      Assert.That (_visitor.ColumnPosition, Is.EqualTo (1));
+      Assert.That(_visitor.ColumnPosition, Is.EqualTo(1));
 
-      var expectedProjection = GetExpectedProjectionForNamedExpression (_commandBuilder.InMemoryProjectionRowParameter, "test", 0, typeof (int));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedProjection, _commandBuilder.GetInMemoryProjectionBody());
+      var expectedProjection = GetExpectedProjectionForNamedExpression(_commandBuilder.InMemoryProjectionRowParameter, "test", 0, typeof(int));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedProjection, _commandBuilder.GetInMemoryProjectionBody());
 
-      Assert.That (_commandBuilder.GetCommandText(), Is.EqualTo ("@1 AS [test]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("@1 AS [test]"));
     }
 
     [Test]
     public void VisitNamedExpression_OverridesChildProjection ()
     {
-      _commandBuilder.SetInMemoryProjectionBody (Expression.Constant (0));
-      var nestedNamedExpression = new NamedExpression ("outer", Expression.Convert (Expression.Constant (0), typeof (double)));
+      _commandBuilder.SetInMemoryProjectionBody(Expression.Constant(0));
+      var nestedNamedExpression = new NamedExpression("outer", Expression.Convert(Expression.Constant(0), typeof(double)));
 
-      _visitor.VisitNamed (nestedNamedExpression);
+      _visitor.VisitNamed(nestedNamedExpression);
 
-      Assert.That (_visitor.ColumnPosition, Is.EqualTo (1));
+      Assert.That(_visitor.ColumnPosition, Is.EqualTo(1));
 
-      var expectedProjection = GetExpectedProjectionForNamedExpression (_commandBuilder.InMemoryProjectionRowParameter, "outer", 0, typeof (double));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedProjection, _commandBuilder.GetInMemoryProjectionBody ());
+      var expectedProjection = GetExpectedProjectionForNamedExpression(_commandBuilder.InMemoryProjectionRowParameter, "outer", 0, typeof(double));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedProjection, _commandBuilder.GetInMemoryProjectionBody());
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("@1 AS [outer]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("@1 AS [outer]"));
     }
 
     [Test]
     public void VisitSqlConvertedBooleanExpression_WithAnInnerNamedExpression_EmitsBitConversion_AndUsesBoolInProjection ()
     {
-      var sqlConvertedBooleanExpression = new SqlConvertedBooleanExpression (_namedIntExpression);
+      var sqlConvertedBooleanExpression = new SqlConvertedBooleanExpression(_namedIntExpression);
 
-       Assert.That (_visitor.ColumnPosition, Is.EqualTo (0));
+       Assert.That(_visitor.ColumnPosition, Is.EqualTo(0));
 
-      _visitor.VisitSqlConvertedBoolean (sqlConvertedBooleanExpression);
+      _visitor.VisitSqlConvertedBoolean(sqlConvertedBooleanExpression);
 
-      Assert.That (_visitor.ColumnPosition, Is.EqualTo (1));
+      Assert.That(_visitor.ColumnPosition, Is.EqualTo(1));
 
-      var expectedProjection = GetExpectedProjectionForNamedExpression (_commandBuilder.InMemoryProjectionRowParameter, "test", 0, typeof (bool));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedProjection, _commandBuilder.GetInMemoryProjectionBody());
+      var expectedProjection = GetExpectedProjectionForNamedExpression(_commandBuilder.InMemoryProjectionRowParameter, "test", 0, typeof(bool));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedProjection, _commandBuilder.GetInMemoryProjectionBody());
 
-      Assert.That (_commandBuilder.GetCommandText(), Is.EqualTo ("CONVERT(BIT, @1) AS [test]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("CONVERT(BIT, @1) AS [test]"));
     }
 
     [Test]
     public void VisitSqlConvertedBooleanExpression_WithAnInnerNamedExpression_ReturnsAdaptedNamedExpressionOfCorrectType ()
     {
-      var sqlConvertedBooleanExpression = new SqlConvertedBooleanExpression (_namedIntExpression);
+      var sqlConvertedBooleanExpression = new SqlConvertedBooleanExpression(_namedIntExpression);
 
-      var result = _visitor.VisitSqlConvertedBoolean (sqlConvertedBooleanExpression);
+      var result = _visitor.VisitSqlConvertedBoolean(sqlConvertedBooleanExpression);
 
-      var expectedResult = new NamedExpression (_namedIntExpression.Name, new SqlConvertExpression (typeof (bool), _namedIntExpression.Expression));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
+      var expectedResult = new NamedExpression(_namedIntExpression.Name, new SqlConvertExpression(typeof(bool), _namedIntExpression.Expression));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
     [Test]
     public void VisitSqlConvertedBooleanExpression_WithAnInnerNamedExpression_NullableBool_EmitsBitConversion_AndUsesNullableBoolInProjection ()
     {
-      var namedNullableIntExpression = new NamedExpression ("test", Expression.Constant (0, typeof (int?)));
-      var sqlConvertedBooleanExpression = new SqlConvertedBooleanExpression (namedNullableIntExpression);
+      var namedNullableIntExpression = new NamedExpression("test", Expression.Constant(0, typeof(int?)));
+      var sqlConvertedBooleanExpression = new SqlConvertedBooleanExpression(namedNullableIntExpression);
 
-      _visitor.VisitSqlConvertedBoolean (sqlConvertedBooleanExpression);
+      _visitor.VisitSqlConvertedBoolean(sqlConvertedBooleanExpression);
 
-      var expectedProjection = GetExpectedProjectionForNamedExpression (_commandBuilder.InMemoryProjectionRowParameter, "test", 0, typeof (bool?));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedProjection, _commandBuilder.GetInMemoryProjectionBody());
+      var expectedProjection = GetExpectedProjectionForNamedExpression(_commandBuilder.InMemoryProjectionRowParameter, "test", 0, typeof(bool?));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedProjection, _commandBuilder.GetInMemoryProjectionBody());
 
-      Assert.That (_commandBuilder.GetCommandText(), Is.EqualTo ("CONVERT(BIT, @1) AS [test]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("CONVERT(BIT, @1) AS [test]"));
     }
 
     [Test]
     public void VisitSqlConvertedBooleanExpression_WithAnInnerNamedExpression_NullableBool_ReturnsAdaptedNamedExpressionOfCorrectType ()
     {
-      var namedNullableIntExpression = new NamedExpression ("test", Expression.Constant (0, typeof (int?)));
-      var sqlConvertedBooleanExpression = new SqlConvertedBooleanExpression (namedNullableIntExpression);
+      var namedNullableIntExpression = new NamedExpression("test", Expression.Constant(0, typeof(int?)));
+      var sqlConvertedBooleanExpression = new SqlConvertedBooleanExpression(namedNullableIntExpression);
 
-      var result = _visitor.VisitSqlConvertedBoolean (sqlConvertedBooleanExpression);
+      var result = _visitor.VisitSqlConvertedBoolean(sqlConvertedBooleanExpression);
 
-      var expectedResult = new NamedExpression (
-          namedNullableIntExpression.Name, new SqlConvertExpression (typeof (bool?), namedNullableIntExpression.Expression));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
+      var expectedResult = new NamedExpression(
+          namedNullableIntExpression.Name, new SqlConvertExpression(typeof(bool?), namedNullableIntExpression.Expression));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
     [Test]
     public void VisitSqlConvertedBooleanExpression_WithAnInnerNamedExpression_OmitsSqlConversion_ForColumns ()
     {
-      var namedIntColumnExpression = new NamedExpression ("col", SqlStatementModelObjectMother.CreateSqlColumn (typeof (int)));
-      var sqlConvertedBooleanExpression = new SqlConvertedBooleanExpression (namedIntColumnExpression);
+      var namedIntColumnExpression = new NamedExpression("col", SqlStatementModelObjectMother.CreateSqlColumn(typeof(int)));
+      var sqlConvertedBooleanExpression = new SqlConvertedBooleanExpression(namedIntColumnExpression);
 
-       Assert.That (_visitor.ColumnPosition, Is.EqualTo (0));
+       Assert.That(_visitor.ColumnPosition, Is.EqualTo(0));
 
-      _visitor.VisitSqlConvertedBoolean (sqlConvertedBooleanExpression);
+      _visitor.VisitSqlConvertedBoolean(sqlConvertedBooleanExpression);
 
-      Assert.That (_visitor.ColumnPosition, Is.EqualTo (1));
+      Assert.That(_visitor.ColumnPosition, Is.EqualTo(1));
 
-      var expectedProjection = GetExpectedProjectionForNamedExpression (_commandBuilder.InMemoryProjectionRowParameter, "col", 0, typeof (bool));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedProjection, _commandBuilder.GetInMemoryProjectionBody());
+      var expectedProjection = GetExpectedProjectionForNamedExpression(_commandBuilder.InMemoryProjectionRowParameter, "col", 0, typeof(bool));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedProjection, _commandBuilder.GetInMemoryProjectionBody());
 
-      Assert.That (_commandBuilder.GetCommandText(), Is.EqualTo ("[t0].[column] AS [col]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[t0].[column] AS [col]"));
     }
 
     [Test]
     public void VisitSqlConvertedBooleanExpression_WithADifferentExpression_VisitsInnerExpressionAndReturnsInputExpression ()
     {
-      var sqlConvertedBooleanExpression = new SqlConvertedBooleanExpression (new SqlLiteralExpression (0));
+      var sqlConvertedBooleanExpression = new SqlConvertedBooleanExpression(new SqlLiteralExpression(0));
 
-      var result = _visitor.VisitSqlConvertedBoolean (sqlConvertedBooleanExpression);
+      var result = _visitor.VisitSqlConvertedBoolean(sqlConvertedBooleanExpression);
 
-      Assert.That (_commandBuilder.GetCommandText(), Is.EqualTo ("0"));
-      Assert.That (result, Is.SameAs (sqlConvertedBooleanExpression));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("0"));
+      Assert.That(result, Is.SameAs(sqlConvertedBooleanExpression));
     }
 
     [Test]
     public void VisitSqlEntityExpression ()
     {
-      Assert.That (_visitor.ColumnPosition, Is.EqualTo (0));
+      Assert.That(_visitor.ColumnPosition, Is.EqualTo(0));
 
-      _visitor.VisitSqlEntity (_entityExpression);
+      _visitor.VisitSqlEntity(_entityExpression);
 
-      Assert.That (_visitor.ColumnPosition, Is.EqualTo (3));
+      Assert.That(_visitor.ColumnPosition, Is.EqualTo(3));
 
-      var expectedProjection = GetExpectedProjectionForEntityExpression (_commandBuilder.InMemoryProjectionRowParameter, 0);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedProjection, _commandBuilder.GetInMemoryProjectionBody ());
+      var expectedProjection = GetExpectedProjectionForEntityExpression(_commandBuilder.InMemoryProjectionRowParameter, 0);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedProjection, _commandBuilder.GetInMemoryProjectionBody());
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("[c].[ID] AS [test_ID],[c].[Name] AS [test_Name],[c].[FirstName] AS [test_FirstName]"));
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("[c].[ID] AS [test_ID],[c].[Name] AS [test_Name],[c].[FirstName] AS [test_FirstName]"));
     }
 
     [Test]
     public void VisitNewExpression_WithoutMembers ()
     {
-      Assert.That (_visitor.ColumnPosition, Is.EqualTo (0));
+      Assert.That(_visitor.ColumnPosition, Is.EqualTo(0));
 
-      var newExpression = Expression.New (
-          typeof (KeyValuePair<string, Cook>).GetConstructor (new[] { typeof(string), typeof (Cook)}), 
+      var newExpression = Expression.New(
+          typeof(KeyValuePair<string, Cook>).GetConstructor(new[] { typeof(string), typeof(Cook)}),
           new Expression[] { _namedNameColumnExpression, _entityExpression });
-      _visitor.VisitNew (newExpression);
+      _visitor.VisitNew(newExpression);
 
-      Assert.That (_visitor.ColumnPosition, Is.EqualTo (4));
+      Assert.That(_visitor.ColumnPosition, Is.EqualTo(4));
 
       var expectedRowParameter = _commandBuilder.InMemoryProjectionRowParameter;
-      var expectedProjectionForNamedExpression = GetExpectedProjectionForNamedExpression (expectedRowParameter, "SomeName", 0, typeof (string));
-      var expectedProjectionForEntityExpression = GetExpectedProjectionForEntityExpression (expectedRowParameter, 1);
-      
-      var expectedProjectionForNewExpression = Expression.New (
-          typeof (KeyValuePair<string, Cook>).GetConstructor (new[] { typeof (string), typeof (Cook) }),
+      var expectedProjectionForNamedExpression = GetExpectedProjectionForNamedExpression(expectedRowParameter, "SomeName", 0, typeof(string));
+      var expectedProjectionForEntityExpression = GetExpectedProjectionForEntityExpression(expectedRowParameter, 1);
+
+      var expectedProjectionForNewExpression = Expression.New(
+          typeof(KeyValuePair<string, Cook>).GetConstructor(new[] { typeof(string), typeof(Cook) }),
           new Expression[] { expectedProjectionForNamedExpression, expectedProjectionForEntityExpression });
 
-      Assert.That (
-          _commandBuilder.GetCommandText (), 
-          Is.EqualTo ("[c].[Name] AS [SomeName],[c].[ID] AS [test_ID],[c].[Name] AS [test_Name],[c].[FirstName] AS [test_FirstName]"));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedProjectionForNewExpression, _commandBuilder.GetInMemoryProjectionBody ());
+      Assert.That(
+          _commandBuilder.GetCommandText(),
+          Is.EqualTo("[c].[Name] AS [SomeName],[c].[ID] AS [test_ID],[c].[Name] AS [test_Name],[c].[FirstName] AS [test_FirstName]"));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedProjectionForNewExpression, _commandBuilder.GetInMemoryProjectionBody());
     }
 
     [Test]
     public void VisitNewExpression_WithMembers ()
     {
-      var keyValueType = typeof (KeyValuePair<string, Cook>);
-      var newExpression = Expression.New (
-          keyValueType.GetConstructor (new[] { typeof (string), typeof (Cook) }),
+      var keyValueType = typeof(KeyValuePair<string, Cook>);
+      var newExpression = Expression.New(
+          keyValueType.GetConstructor(new[] { typeof(string), typeof(Cook) }),
           new Expression[] { _namedNameColumnExpression, _entityExpression },
           keyValueType.GetProperty("Key"),
           keyValueType.GetProperty("Value"));
 
-      _visitor.VisitNew (newExpression);
+      _visitor.VisitNew(newExpression);
 
       var expectedRowParameter = _commandBuilder.InMemoryProjectionRowParameter;
-      var expectedProjectionForNamedExpression = GetExpectedProjectionForNamedExpression (expectedRowParameter, "SomeName", 0, typeof (string));
-      var expectedProjectionForEntityExpression = GetExpectedProjectionForEntityExpression (expectedRowParameter, 1);
-      
-      var expectedProjectionForNewExpression = Expression.New (
-          keyValueType.GetConstructor (new[] { typeof (string), typeof (Cook) }),
-          new Expression[] { expectedProjectionForNamedExpression, expectedProjectionForEntityExpression },
-          keyValueType.GetProperty ("Key"), keyValueType.GetProperty ("Value"));
+      var expectedProjectionForNamedExpression = GetExpectedProjectionForNamedExpression(expectedRowParameter, "SomeName", 0, typeof(string));
+      var expectedProjectionForEntityExpression = GetExpectedProjectionForEntityExpression(expectedRowParameter, 1);
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedProjectionForNewExpression, _commandBuilder.GetInMemoryProjectionBody ());
+      var expectedProjectionForNewExpression = Expression.New(
+          keyValueType.GetConstructor(new[] { typeof(string), typeof(Cook) }),
+          new Expression[] { expectedProjectionForNamedExpression, expectedProjectionForEntityExpression },
+          keyValueType.GetProperty("Key"), keyValueType.GetProperty("Value"));
+
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedProjectionForNewExpression, _commandBuilder.GetInMemoryProjectionBody());
     }
 
     [Test]
     public void VisitNewExpression_NoSetOperations_ConstantsAreMovedToProjection ()
     {
-      var visitor = CreateVisitor (SetOperationsMode.StatementIsNotSetCombined);
-      Assert.That (visitor.ColumnPosition, Is.EqualTo (0));
+      var visitor = CreateVisitor(SetOperationsMode.StatementIsNotSetCombined);
+      Assert.That(visitor.ColumnPosition, Is.EqualTo(0));
 
-      var newExpression = Expression.New (
-          typeof (KeyValuePair<int, Cook>).GetConstructor (new[] { typeof (int), typeof (Cook) }),
+      var newExpression = Expression.New(
+          typeof(KeyValuePair<int, Cook>).GetConstructor(new[] { typeof(int), typeof(Cook) }),
           new Expression[] { _namedIntExpression, _entityExpression });
-      visitor.VisitNew (newExpression);
+      visitor.VisitNew(newExpression);
 
-      Assert.That (visitor.ColumnPosition, Is.EqualTo (4));
+      Assert.That(visitor.ColumnPosition, Is.EqualTo(4));
 
       var expectedRowParameter = _commandBuilder.InMemoryProjectionRowParameter;
       // Constants are directly inlined into the in-memory projection
-      var expectedProjectionForNamedExpression = Expression.Constant (0);
-      var expectedProjectionForEntityExpression = GetExpectedProjectionForEntityExpression (expectedRowParameter, 1);
+      var expectedProjectionForNamedExpression = Expression.Constant(0);
+      var expectedProjectionForEntityExpression = GetExpectedProjectionForEntityExpression(expectedRowParameter, 1);
 
-      var expectedProjectionForNewExpression = Expression.New (
-          typeof (KeyValuePair<int, Cook>).GetConstructor (new[] { typeof (int), typeof (Cook) }),
+      var expectedProjectionForNewExpression = Expression.New(
+          typeof(KeyValuePair<int, Cook>).GetConstructor(new[] { typeof(int), typeof(Cook) }),
           new Expression[] { expectedProjectionForNamedExpression, expectedProjectionForEntityExpression });
 
-      Assert.That (
+      Assert.That(
           _commandBuilder.GetCommandText(),
-          Is.EqualTo ("NULL AS [test],[c].[ID] AS [test_ID],[c].[Name] AS [test_Name],[c].[FirstName] AS [test_FirstName]"));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedProjectionForNewExpression, _commandBuilder.GetInMemoryProjectionBody());
+          Is.EqualTo("NULL AS [test],[c].[ID] AS [test_ID],[c].[Name] AS [test_Name],[c].[FirstName] AS [test_FirstName]"));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedProjectionForNewExpression, _commandBuilder.GetInMemoryProjectionBody());
     }
 
     [Test]
     public void VisitNewExpression_WithSetOperations_ConstantsAreNotMovedToProjection ()
     {
-      var visitor = CreateVisitor (SetOperationsMode.StatementIsSetCombined);
-      Assert.That (visitor.ColumnPosition, Is.EqualTo (0));
+      var visitor = CreateVisitor(SetOperationsMode.StatementIsSetCombined);
+      Assert.That(visitor.ColumnPosition, Is.EqualTo(0));
 
-      var newExpression = Expression.New (
-          typeof (KeyValuePair<int, Cook>).GetConstructor (new[] { typeof (int), typeof (Cook) }),
+      var newExpression = Expression.New(
+          typeof(KeyValuePair<int, Cook>).GetConstructor(new[] { typeof(int), typeof(Cook) }),
           new Expression[] { _namedIntExpression, _entityExpression });
-      visitor.VisitNew (newExpression);
+      visitor.VisitNew(newExpression);
 
-      Assert.That (visitor.ColumnPosition, Is.EqualTo (4));
+      Assert.That(visitor.ColumnPosition, Is.EqualTo(4));
 
       var expectedRowParameter = _commandBuilder.InMemoryProjectionRowParameter;
       // Constants are taken from SQL result
       var expectedProjectionForNamedExpression = GetExpectedProjectionForNamedExpression(expectedRowParameter, "test", 0, typeof(int));
-      var expectedProjectionForEntityExpression = GetExpectedProjectionForEntityExpression (expectedRowParameter, 1);
+      var expectedProjectionForEntityExpression = GetExpectedProjectionForEntityExpression(expectedRowParameter, 1);
 
-      var expectedProjectionForNewExpression = Expression.New (
-          typeof (KeyValuePair<int, Cook>).GetConstructor (new[] { typeof (int), typeof (Cook) }),
+      var expectedProjectionForNewExpression = Expression.New(
+          typeof(KeyValuePair<int, Cook>).GetConstructor(new[] { typeof(int), typeof(Cook) }),
           new Expression[] { expectedProjectionForNamedExpression, expectedProjectionForEntityExpression });
 
-      Assert.That (
+      Assert.That(
           _commandBuilder.GetCommandText(),
-          Is.EqualTo ("@1 AS [test],[c].[ID] AS [test_ID],[c].[Name] AS [test_Name],[c].[FirstName] AS [test_FirstName]"));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedProjectionForNewExpression, _commandBuilder.GetInMemoryProjectionBody());
+          Is.EqualTo("@1 AS [test],[c].[ID] AS [test_ID],[c].[Name] AS [test_Name],[c].[FirstName] AS [test_FirstName]"));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedProjectionForNewExpression, _commandBuilder.GetInMemoryProjectionBody());
     }
 
     [Test]
     public void VisitMethodCallExpression_NoSetOperations ()
     {
-      var visitor = CreateVisitor (SetOperationsMode.StatementIsNotSetCombined);
+      var visitor = CreateVisitor(SetOperationsMode.StatementIsNotSetCombined);
 
-      Assert.That (visitor.ColumnPosition, Is.EqualTo (0));
+      Assert.That(visitor.ColumnPosition, Is.EqualTo(0));
 
-      var methodCallExpression = Expression.Call (
+      var methodCallExpression = Expression.Call(
           _namedIntExpression,
-          MemberInfoFromExpressionUtility.GetMethod (() => 0.ToString ("")),
+          MemberInfoFromExpressionUtility.GetMethod(() => 0.ToString("")),
           new Expression[] { _namedNameColumnExpression });
-      visitor.VisitMethodCall (methodCallExpression);
+      visitor.VisitMethodCall(methodCallExpression);
 
-      Assert.That (visitor.ColumnPosition, Is.EqualTo (2));
+      Assert.That(visitor.ColumnPosition, Is.EqualTo(2));
 
       var expectedRowParameter = _commandBuilder.InMemoryProjectionRowParameter;
       // Constants are used as is in the projection, whereas columns are taken from the SQL result
-      var expectedProjectionForInstanceExpression = Expression.Constant (0);
-      var expectedProjectionForArgumentExpression = GetExpectedProjectionForNamedExpression (expectedRowParameter, "SomeName", 1, typeof (string));
+      var expectedProjectionForInstanceExpression = Expression.Constant(0);
+      var expectedProjectionForArgumentExpression = GetExpectedProjectionForNamedExpression(expectedRowParameter, "SomeName", 1, typeof(string));
 
-      var expectedProjection = Expression.Call (
+      var expectedProjection = Expression.Call(
           expectedProjectionForInstanceExpression,
           methodCallExpression.Method,
           new Expression[] { expectedProjectionForArgumentExpression });
 
-      Assert.That (
-          _commandBuilder.GetCommandText (),
-          Is.EqualTo ("NULL AS [test],[c].[Name] AS [SomeName]"));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedProjection, _commandBuilder.GetInMemoryProjectionBody ());
+      Assert.That(
+          _commandBuilder.GetCommandText(),
+          Is.EqualTo("NULL AS [test],[c].[Name] AS [SomeName]"));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedProjection, _commandBuilder.GetInMemoryProjectionBody());
     }
 
     [Test]
     public void VisitMethodCallExpression_NoSetOperations_WithoutObject ()
     {
-      var visitor = CreateVisitor (SetOperationsMode.StatementIsNotSetCombined);
-      Assert.That (visitor.ColumnPosition, Is.EqualTo (0));
+      var visitor = CreateVisitor(SetOperationsMode.StatementIsNotSetCombined);
+      Assert.That(visitor.ColumnPosition, Is.EqualTo(0));
 
-      var methodCallExpression = Expression.Call (
-          MemberInfoFromExpressionUtility.GetMethod (() => int.Parse ("")),
+      var methodCallExpression = Expression.Call(
+          MemberInfoFromExpressionUtility.GetMethod(() => int.Parse("")),
           new Expression[] { _namedNameColumnExpression });
-      visitor.VisitMethodCall (methodCallExpression);
+      visitor.VisitMethodCall(methodCallExpression);
 
-      Assert.That (visitor.ColumnPosition, Is.EqualTo (1));
+      Assert.That(visitor.ColumnPosition, Is.EqualTo(1));
 
       var expectedRowParameter = _commandBuilder.InMemoryProjectionRowParameter;
-      var expectedProjectionForArgumentExpression = GetExpectedProjectionForNamedExpression (expectedRowParameter, "SomeName", 0, typeof (string));
+      var expectedProjectionForArgumentExpression = GetExpectedProjectionForNamedExpression(expectedRowParameter, "SomeName", 0, typeof(string));
 
-      var expectedProjection = Expression.Call (
+      var expectedProjection = Expression.Call(
           methodCallExpression.Method,
           new Expression[] { expectedProjectionForArgumentExpression });
 
-      Assert.That (
-          _commandBuilder.GetCommandText (),
-          Is.EqualTo ("[c].[Name] AS [SomeName]"));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedProjection, _commandBuilder.GetInMemoryProjectionBody ());
+      Assert.That(
+          _commandBuilder.GetCommandText(),
+          Is.EqualTo("[c].[Name] AS [SomeName]"));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedProjection, _commandBuilder.GetInMemoryProjectionBody());
     }
 
     [Test]
     public void VisitMethodCallExpression_NoSetOperations_NoObjectsOrArguments ()
     {
-      var visitor = CreateVisitor (SetOperationsMode.StatementIsNotSetCombined);
-      Assert.That (visitor.ColumnPosition, Is.EqualTo (0));
+      var visitor = CreateVisitor(SetOperationsMode.StatementIsNotSetCombined);
+      Assert.That(visitor.ColumnPosition, Is.EqualTo(0));
 
-      var methodCallExpression = Expression.Call (MemberInfoFromExpressionUtility.GetMethod (() => StaticMethodWithoutArguments()));
-      visitor.VisitMethodCall (methodCallExpression);
+      var methodCallExpression = Expression.Call(MemberInfoFromExpressionUtility.GetMethod(() => StaticMethodWithoutArguments()));
+      visitor.VisitMethodCall(methodCallExpression);
 
-      Assert.That (visitor.ColumnPosition, Is.EqualTo (1));
+      Assert.That(visitor.ColumnPosition, Is.EqualTo(1));
 
-      var expectedProjection = Expression.Call (methodCallExpression.Method);
+      var expectedProjection = Expression.Call(methodCallExpression.Method);
 
-      Assert.That (_commandBuilder.GetCommandText (), Is.EqualTo ("NULL"));
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedProjection, _commandBuilder.GetInMemoryProjectionBody ());
+      Assert.That(_commandBuilder.GetCommandText(), Is.EqualTo("NULL"));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedProjection, _commandBuilder.GetInMemoryProjectionBody());
     }
 
     [Test]
     public void VisitMethodCallExpression_WithSetOperations ()
     {
-      var visitor = CreateVisitor (SetOperationsMode.StatementIsSetCombined);
+      var visitor = CreateVisitor(SetOperationsMode.StatementIsSetCombined);
 
-      var methodCallExpression = Expression.Call (MemberInfoFromExpressionUtility.GetMethod (() => StaticMethodWithoutArguments()));
-      Assert.That (
-          () => visitor.VisitMethodCall (methodCallExpression),
-          Throws.TypeOf<NotSupportedException>().With.Message.Contains (
+      var methodCallExpression = Expression.Call(MemberInfoFromExpressionUtility.GetMethod(() => StaticMethodWithoutArguments()));
+      Assert.That(
+          () => visitor.VisitMethodCall(methodCallExpression),
+          Throws.TypeOf<NotSupportedException>().With.Message.Contains(
               "In-memory method calls are not supported when a set operation (such as Union or Concat) is used. Rewrite "
               + "the query to perform the in-memory operation after the set operation has been performed."));
     }
@@ -411,61 +411,61 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
     [Test]
     public void VisitUnaryExpression_Convert_ProjectionExpressonIsNull ()
     {
-      var expression = Expression.Convert (Expression.Constant (1), typeof (double));
+      var expression = Expression.Convert(Expression.Constant(1), typeof(double));
 
-      _visitor.VisitUnary (expression);
+      _visitor.VisitUnary(expression);
 
-      Assert.That (_commandBuilder.GetInMemoryProjectionBody (), Is.Null);
+      Assert.That(_commandBuilder.GetInMemoryProjectionBody(), Is.Null);
     }
 
     [Test]
     public void VisitUnaryExpression_Convert_ProjectionExpressonIsNotNull ()
     {
-      var methodInfo = typeof (Convert).GetMethod ("ToDouble", new[] { typeof (int) });
-      var expression = Expression.Convert (_namedIntExpression, typeof (double), methodInfo);
+      var methodInfo = typeof(Convert).GetMethod("ToDouble", new[] { typeof(int) });
+      var expression = Expression.Convert(_namedIntExpression, typeof(double), methodInfo);
 
-      _visitor.VisitUnary (expression);
+      _visitor.VisitUnary(expression);
 
-      var expectedProjection = Expression.Convert (
-          GetExpectedProjectionForNamedExpression (_commandBuilder.InMemoryProjectionRowParameter, "test", 0, typeof (int)),
-          typeof (double),
+      var expectedProjection = Expression.Convert(
+          GetExpectedProjectionForNamedExpression(_commandBuilder.InMemoryProjectionRowParameter, "test", 0, typeof(int)),
+          typeof(double),
           methodInfo);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedProjection, _commandBuilder.GetInMemoryProjectionBody ());
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedProjection, _commandBuilder.GetInMemoryProjectionBody());
     }
 
     [Test]
     public void VisitUnaryExpression_ConvertChecked_ProjectionExpressonIsNull ()
     {
-      var expression = Expression.ConvertChecked (Expression.Constant (1), typeof (double));
+      var expression = Expression.ConvertChecked(Expression.Constant(1), typeof(double));
 
-      _visitor.VisitUnary (expression);
+      _visitor.VisitUnary(expression);
 
-      Assert.That (_commandBuilder.GetInMemoryProjectionBody (), Is.Null);
+      Assert.That(_commandBuilder.GetInMemoryProjectionBody(), Is.Null);
     }
 
     [Test]
     public void VisitUnaryExpression_ConvertChecked_ProjectionExpressonIsNotNull ()
     {
-      var methodInfo = typeof (Convert).GetMethod ("ToDouble", new[] { typeof (int) });
-      var expression = Expression.ConvertChecked (_namedIntExpression, typeof (double), methodInfo);
+      var methodInfo = typeof(Convert).GetMethod("ToDouble", new[] { typeof(int) });
+      var expression = Expression.ConvertChecked(_namedIntExpression, typeof(double), methodInfo);
 
-      _visitor.VisitUnary (expression);
+      _visitor.VisitUnary(expression);
 
-      var expectedProjection = Expression.ConvertChecked (
-          GetExpectedProjectionForNamedExpression (_commandBuilder.InMemoryProjectionRowParameter, "test", 0, typeof (int)),
-          typeof (double),
+      var expectedProjection = Expression.ConvertChecked(
+          GetExpectedProjectionForNamedExpression(_commandBuilder.InMemoryProjectionRowParameter, "test", 0, typeof(int)),
+          typeof(double),
           methodInfo);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedProjection, _commandBuilder.GetInMemoryProjectionBody ());
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedProjection, _commandBuilder.GetInMemoryProjectionBody());
     }
 
     [Test]
     public void VisitSqlGroupingSelectExpression ()
     {
-      var expression = SqlStatementModelObjectMother.CreateSqlGroupingSelectExpression ();
-      Assert.That (
-          () => _visitor.VisitSqlGroupingSelect (expression),
+      var expression = SqlStatementModelObjectMother.CreateSqlGroupingSelectExpression();
+      Assert.That(
+          () => _visitor.VisitSqlGroupingSelect(expression),
           Throws.InstanceOf<NotSupportedException>()
-              .With.Message.Contains (
+              .With.Message.Contains(
                   "This SQL generator does not support queries returning groupings that result from a GroupBy operator because SQL is not suited to "
                   + "efficiently return LINQ groupings. Use 'group into' and either return the items of the groupings by feeding them into an additional "
                   + "from clause, or perform an aggregation on the groupings."));
@@ -473,18 +473,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
 
     private TestableSqlGeneratingOuterSelectExpressionVisitor CreateVisitor (SetOperationsMode setOperationsMode)
     {
-      return new TestableSqlGeneratingOuterSelectExpressionVisitor (_commandBuilder, _stageMock.Object, setOperationsMode);
+      return new TestableSqlGeneratingOuterSelectExpressionVisitor(_commandBuilder, _stageMock.Object, setOperationsMode);
     }
 
     private MethodCallExpression GetExpectedProjectionForEntityExpression (ParameterExpression expectedRowParameter, int columnPositionStart)
     {
-      return Expression.Call (
+      return Expression.Call(
           expectedRowParameter,
-          typeof (IDatabaseResultRow).GetMethod ("GetEntity").MakeGenericMethod (typeof (Cook)),
-          Expression.Constant (new[] { 
-              new ColumnID ("test_ID", columnPositionStart), 
-              new ColumnID ("test_Name", columnPositionStart + 1), 
-              new ColumnID ("test_FirstName", columnPositionStart + 2) }));
+          typeof(IDatabaseResultRow).GetMethod("GetEntity").MakeGenericMethod(typeof(Cook)),
+          Expression.Constant(new[] {
+              new ColumnID("test_ID", columnPositionStart),
+              new ColumnID("test_Name", columnPositionStart + 1),
+              new ColumnID("test_FirstName", columnPositionStart + 2) }));
     }
 
     private MethodCallExpression GetExpectedProjectionForNamedExpression (
@@ -493,10 +493,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
         int columnPosoitionStart,
         Type expressionType)
     {
-      return Expression.Call (
+      return Expression.Call(
           rowParameter,
-          typeof (IDatabaseResultRow).GetMethod ("GetValue").MakeGenericMethod (expressionType),
-          Expression.Constant (new ColumnID (name ?? "value", columnPosoitionStart)));
+          typeof(IDatabaseResultRow).GetMethod("GetValue").MakeGenericMethod(expressionType),
+          Expression.Constant(new ColumnID(name ?? "value", columnPosoitionStart)));
     }
 
     private static int StaticMethodWithoutArguments ()

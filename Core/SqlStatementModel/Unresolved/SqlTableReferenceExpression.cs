@@ -31,7 +31,7 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Unresolved
 
     public SqlTableReferenceExpression (SqlTableBase sqlTable)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlTable), sqlTable);
+      ArgumentUtility.CheckNotNull(nameof(sqlTable), sqlTable);
 
       _sqlTableBase = sqlTable;
     }
@@ -53,19 +53,19 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Unresolved
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
       return this;
     }
 
     protected override Expression Accept (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
       var specificVisitor = visitor as ISqlTableReferenceExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlTableReference (this);
+        return specificVisitor.VisitSqlTableReference(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
@@ -77,14 +77,14 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Unresolved
         if (resolvedTableInfo != null)
           return "TABLE-REF(" + resolvedTableInfo.TableAlias + ")";
         else
-          return "TABLE-REF(" + sqlTableBaseAsSqlTable.TableInfo.GetType ().Name + "(" + sqlTableBaseAsSqlTable.TableInfo.ItemType.Name + "))";
+          return "TABLE-REF(" + sqlTableBaseAsSqlTable.TableInfo.GetType().Name + "(" + sqlTableBaseAsSqlTable.TableInfo.ItemType.Name + "))";
       }
 
       var sqlTableBaseAsSqlJoinedTable = _sqlTableBase as SqlJoinedTable;
       if (sqlTableBaseAsSqlJoinedTable != null)
       {
         if (sqlTableBaseAsSqlJoinedTable.JoinInfo is ResolvedJoinInfo)
-          return "TABLE-REF(" + sqlTableBaseAsSqlJoinedTable.JoinInfo.GetResolvedJoinInfo ().ForeignTableInfo.TableAlias + ")";
+          return "TABLE-REF(" + sqlTableBaseAsSqlJoinedTable.JoinInfo.GetResolvedJoinInfo().ForeignTableInfo.TableAlias + ")";
         else
           return "TABLE-REF(" + sqlTableBaseAsSqlJoinedTable.JoinInfo.GetType().Name + "(" + sqlTableBaseAsSqlJoinedTable.JoinInfo.ItemType.Name + "))";
       }

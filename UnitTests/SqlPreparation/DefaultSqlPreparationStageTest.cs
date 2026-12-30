@@ -44,13 +44,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
       _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
 
       var querySource = ExpressionHelper.CreateMainFromClause<Cook>();
-      _sqlTable = new SqlTable (new UnresolvedTableInfo (typeof (Cook)), JoinSemantics.Inner);
+      _sqlTable = new SqlTable(new UnresolvedTableInfo(typeof(Cook)), JoinSemantics.Inner);
 
-      _context.AddExpressionMapping (new QuerySourceReferenceExpression(querySource), new SqlTableReferenceExpression(_sqlTable));
+      _context.AddExpressionMapping(new QuerySourceReferenceExpression(querySource), new SqlTableReferenceExpression(_sqlTable));
 
-      _querySourceReferenceExpression = new QuerySourceReferenceExpression (querySource);
+      _querySourceReferenceExpression = new QuerySourceReferenceExpression(querySource);
 
-      _stage = new DefaultSqlPreparationStage (
+      _stage = new DefaultSqlPreparationStage(
           CompoundMethodCallTransformerProvider.CreateDefault(), ResultOperatorHandlerRegistry.CreateDefault(), new UniqueIdentifierGenerator());
     }
 
@@ -59,40 +59,40 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       var expression = Expression.Constant(0);
 
-      var result = _stage.PrepareSelectExpression (expression, _context);
+      var result = _stage.PrepareSelectExpression(expression, _context);
 
-      Assert.That (result, Is.SameAs(expression));
+      Assert.That(result, Is.SameAs(expression));
     }
 
     [Test]
     public void PrepareWhereExpression ()
     {
-      var result = _stage.PrepareWhereExpression (_querySourceReferenceExpression, _context);
+      var result = _stage.PrepareWhereExpression(_querySourceReferenceExpression, _context);
 
-      var expectedExpression = new SqlTableReferenceExpression (_sqlTable);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedExpression, result);
+      var expectedExpression = new SqlTableReferenceExpression(_sqlTable);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
 
     [Test]
     public void PrepareTopExpression ()
     {
-      var result = _stage.PrepareTopExpression (_querySourceReferenceExpression, _context);
+      var result = _stage.PrepareTopExpression(_querySourceReferenceExpression, _context);
 
-      var expectedExpression = new SqlTableReferenceExpression (_sqlTable);
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedExpression, result);
+      var expectedExpression = new SqlTableReferenceExpression(_sqlTable);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedExpression, result);
     }
 
     [Test]
     public void GetTableForFromExpression ()
     {
-      var fromExpression = Expression.Constant (new Cook[0]);
-      var result = _stage.PrepareFromExpression (
+      var fromExpression = Expression.Constant(new Cook[0]);
+      var result = _stage.PrepareFromExpression(
           fromExpression,
           _context,
-          info => new SqlTable (info, JoinSemantics.Inner),
+          info => new SqlTable(info, JoinSemantics.Inner),
           OrderingExtractionPolicy.ExtractOrderingsIntoProjection);
 
-      Assert.That (result.SqlTable, Is.TypeOf (typeof (SqlTable)));
+      Assert.That(result.SqlTable, Is.TypeOf(typeof(SqlTable)));
     }
 
     [Test]
@@ -100,9 +100,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       var queryModel = ExpressionHelper.CreateQueryModel<Cook>();
 
-      var result = _stage.PrepareSqlStatement (queryModel, _context);
+      var result = _stage.PrepareSqlStatement(queryModel, _context);
 
-      Assert.That (result, Is.Not.Null);
+      Assert.That(result, Is.Not.Null);
     }
   }
 }

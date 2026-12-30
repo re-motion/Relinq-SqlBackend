@@ -25,7 +25,7 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain
 
     public int PublicField1;
     public string PublicField2;
-    
+
 #pragma warning disable 169
     private int _privateField;
 #pragma warning restore 169

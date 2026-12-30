@@ -19,7 +19,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
 
     protected SetOperationResultOperatorHandlerBase (SetOperation setOperation, string operationName)
     {
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(operationName), operationName);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(operationName), operationName);
 
       _setOperation = setOperation;
       _operationName = operationName;
@@ -34,28 +34,28 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
         ISqlPreparationStage stage,
         ISqlPreparationContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(resultOperator), resultOperator);
-      ArgumentUtility.CheckNotNull (nameof(sqlStatementBuilder), sqlStatementBuilder);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(resultOperator), resultOperator);
+      ArgumentUtility.CheckNotNull(nameof(sqlStatementBuilder), sqlStatementBuilder);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      UpdateDataInfo (resultOperator, sqlStatementBuilder, sqlStatementBuilder.DataInfo);
+      UpdateDataInfo(resultOperator, sqlStatementBuilder, sqlStatementBuilder.DataInfo);
 
-      var source2 = GetSource2 (resultOperator);
-      var preparedSubStatement = stage.PrepareResultOperatorItemExpression (source2, context) as SqlSubStatementExpression;
+      var source2 = GetSource2(resultOperator);
+      var preparedSubStatement = stage.PrepareResultOperatorItemExpression(source2, context) as SqlSubStatementExpression;
       if (preparedSubStatement == null)
       {
-        var message = string.Format (
+        var message = string.Format(
             "The '" + _operationName + "' operation is only supported for combining two query results, but a '{0}' was supplied as the "
             + "second sequence: {1}",
             source2.GetType().Name,
             source2);
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
 
-      var combinedStatement = new SetOperationCombinedStatement (preparedSubStatement.SqlStatement, _setOperation);
-      sqlStatementBuilder.SetOperationCombinedStatements.Add (combinedStatement);
+      var combinedStatement = new SetOperationCombinedStatement(preparedSubStatement.SqlStatement, _setOperation);
+      sqlStatementBuilder.SetOperationCombinedStatements.Add(combinedStatement);
 
       // The set operators act as an IQuerySource, i.e., subsequent result operators can refer to its output.
       // When a result operator references the set operator's output, it should simply refer to the outer statement's select projection instead. 
@@ -65,9 +65,9 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
       // expression is specified.
       if (sqlStatementBuilder.Orderings.Any() && sqlStatementBuilder.TopExpression == null)
         sqlStatementBuilder.Orderings.Clear();
-      
+
       // For the second source, removal of unneeded orderings is already performed by PrepareResultOperatorItemExpression.
-      Assertion.DebugAssert (!combinedStatement.SqlStatement.Orderings.Any() || combinedStatement.SqlStatement.TopExpression != null);
+      Assertion.DebugAssert(!combinedStatement.SqlStatement.Orderings.Any() || combinedStatement.SqlStatement.TopExpression != null);
 
       // However, if an ORDER BY _is_ included together with a TOP, then the ORDER BY is allowed again as long as the whole set-combined statement is 
       // moved to a substatement.
@@ -83,10 +83,10 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
 
       if (sqlStatementBuilder.Orderings.Any() || combinedStatement.SqlStatement.Orderings.Any())
       {
-        MoveCurrentStatementToSqlTable (
+        MoveCurrentStatementToSqlTable(
             sqlStatementBuilder,
             context,
-            ti => new SqlTable (ti, JoinSemantics.Inner),
+            ti => new SqlTable(ti, JoinSemantics.Inner),
             stage,
             OrderingExtractionPolicy.DoNotExtractOrderings);
       }

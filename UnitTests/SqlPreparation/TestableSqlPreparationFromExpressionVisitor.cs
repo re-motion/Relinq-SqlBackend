@@ -32,7 +32,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
         ISqlPreparationContext context,
         Func<ITableInfo, SqlTable> tableGenerator,
         OrderingExtractionPolicy orderingExtractionPolicy)
-        : base (generator, stage, provider, context, tableGenerator, orderingExtractionPolicy)
+        : base(generator, stage, provider, context, tableGenerator, orderingExtractionPolicy)
     {
     }
 
@@ -43,7 +43,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
 
     public new Expression VisitQuerySourceReference (QuerySourceReferenceExpression expression)
     {
-      return base.VisitQuerySourceReference (expression);
+      return base.VisitQuerySourceReference(expression);
     }
   }
 }

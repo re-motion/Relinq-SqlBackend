@@ -49,7 +49,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           let x = o
           select x;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -61,7 +61,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where y > 10248 && y < 10255
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -73,7 +73,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where x == "Liz Nixon"
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -85,7 +85,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where x.ContactName == "Liz Nixon"
           select x;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -97,7 +97,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           let y = o.Customer
           select x;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -111,7 +111,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where o == od.Order
           select x;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -124,7 +124,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where c.Order.OrderID == 10248
           select od;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

@@ -49,10 +49,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from c in DB.Customers
-          where !c.Orders.Any ()
+          where !c.Orders.Any()
           select c;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -63,10 +63,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from c in DB.Categories
-          where c.Products.Any (p => p.Discontinued)
+          where c.Products.Any(p => p.Discontinued)
           select c;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -77,10 +77,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from c in DB.Customers
-          where c.Orders.All (o => o.ShipCity == c.City)
+          where c.Orders.All(o => o.ShipCity == c.City)
           select c;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -91,11 +91,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var order = (from o in DB.Orders
                    where o.OrderID == 10248
-                   select o).First ();
+                   select o).First();
 
-      var q = DB.Customers.Where (p => p.Orders.Contains (order)).ToList ();
+      var q = DB.Customers.Where(p => p.Orders.Contains(order)).ToList();
 
-      TestExecutor.Execute (new { order, q }, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(new { order, q }, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -105,9 +105,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     public void LinqToSqlExists05 ()
     {
       var cities = new[] { "Seattle", "London", "Vancouver", "Paris" };
-      var q = DB.Customers.Where (p => cities.Contains (p.City)).ToList ();
+      var q = DB.Customers.Where(p => cities.Contains(p.City)).ToList();
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
   }
 }

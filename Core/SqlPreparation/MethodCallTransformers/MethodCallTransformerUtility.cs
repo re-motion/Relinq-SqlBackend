@@ -32,22 +32,22 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
       var argumentAsConstantExpression = argument as ConstantExpression;
       if (argumentAsConstantExpression == null)
       {
-        var message = string.Format (
-            "Only expressions that can be evaluated locally can be used as an argument for {0} ('{1}'). Expression: '{2}'", 
-            methodName, 
+        var message = string.Format(
+            "Only expressions that can be evaluated locally can be used as an argument for {0} ('{1}'). Expression: '{2}'",
+            methodName,
             parameterName,
             argument);
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
       return argumentAsConstantExpression;
     }
 
     public static MethodInfo GetStaticMethod (Type type, string methodName, params Type[] argumentTypes)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      ArgumentUtility.CheckNotNull (nameof(methodName), methodName);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(methodName), methodName);
 
-      return type.GetMethod (
+      return type.GetMethod(
           methodName,
           BindingFlags.Public | BindingFlags.Static,
           null,
@@ -57,54 +57,54 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
 
     public static MethodInfo GetInstanceMethod (Type type, string methodName, params Type[] argumentTypes)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      ArgumentUtility.CheckNotNull (nameof(methodName), methodName);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(methodName), methodName);
 
-      return type.GetMethod (methodName, argumentTypes);
+      return type.GetMethod(methodName, argumentTypes);
     }
 
     public static void CheckArgumentCount (MethodCallExpression methodCallExpression, params int[] allowedArgumentCounts)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodCallExpression), methodCallExpression);
-      ArgumentUtility.CheckNotNull (nameof(allowedArgumentCounts), allowedArgumentCounts);
+      ArgumentUtility.CheckNotNull(nameof(methodCallExpression), methodCallExpression);
+      ArgumentUtility.CheckNotNull(nameof(allowedArgumentCounts), allowedArgumentCounts);
 
-      if (!allowedArgumentCounts.Contains (methodCallExpression.Arguments.Count))
+      if (!allowedArgumentCounts.Contains(methodCallExpression.Arguments.Count))
       {
-        var message = string.Format (
-            "{0} function with {1} arguments is not supported. Expression: '{2}'", 
-            methodCallExpression.Method.Name, 
+        var message = string.Format(
+            "{0} function with {1} arguments is not supported. Expression: '{2}'",
+            methodCallExpression.Method.Name,
             methodCallExpression.Arguments.Count,
             methodCallExpression);
-        throw new NotSupportedException (
+        throw new NotSupportedException(
             message);
       }
     }
 
     public static void CheckStaticMethod (MethodCallExpression methodCallExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodCallExpression), methodCallExpression);
+      ArgumentUtility.CheckNotNull(nameof(methodCallExpression), methodCallExpression);
 
       if (!methodCallExpression.Method.IsStatic)
       {
-        var message = string.Format (
+        var message = string.Format(
             "Method {0} is not supported by this transformer. Expression: '{1}'",
             methodCallExpression.Method.Name,
             methodCallExpression);
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
     }
 
     public static void CheckInstanceMethod (MethodCallExpression methodCallExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodCallExpression), methodCallExpression);
+      ArgumentUtility.CheckNotNull(nameof(methodCallExpression), methodCallExpression);
 
       if (methodCallExpression.Method.IsStatic)
       {
-        var message = string.Format (
+        var message = string.Format(
             "Method {0} is not supported by this transformer. Expression: '{1}'",
             methodCallExpression.Method.Name,
             methodCallExpression);
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
     }
   }

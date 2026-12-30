@@ -31,8 +31,8 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     public AggregationExpression (Type type, Expression expression, AggregationModifier aggregationModifier)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
       _type = type;
       _expression = expression;
@@ -61,9 +61,9 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
-      var newExpression = visitor.Visit (_expression);
+      var newExpression = visitor.Visit(_expression);
       if (newExpression != _expression)
         return new AggregationExpression(Type, newExpression,  _aggregationModifier);
       else
@@ -72,18 +72,18 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel
 
     protected override Expression Accept (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
       var specificVisitor = visitor as IAggregationExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitAggregation (this);
+        return specificVisitor.VisitAggregation(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
     {
-      return string.Format ("{0}({1})", _aggregationModifier, _expression);
+      return string.Format("{0}({1})", _aggregationModifier, _expression);
     }
   }
 }

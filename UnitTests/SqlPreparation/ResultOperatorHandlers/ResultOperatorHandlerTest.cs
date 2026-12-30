@@ -45,118 +45,118 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     public void SetUp ()
     {
       _handler = new TestableResultOperatorHandler();
-      _resultOperator = new TestChoiceResultOperator (false);
+      _resultOperator = new TestChoiceResultOperator(false);
       _statementBuilder = new SqlStatementBuilder();
-      _statementBuilder.SelectProjection = Expression.Constant ("select");
-      _statementBuilder.DataInfo = new StreamedSequenceInfo (typeof (Cook[]), Expression.Constant (new Cook()));
+      _statementBuilder.SelectProjection = Expression.Constant("select");
+      _statementBuilder.DataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook()));
       _generator = new UniqueIdentifierGenerator();
       _stageMock = new Mock<ISqlPreparationStage>();
-      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext ();
+      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
     }
 
     [Test]
     public void MoveCurrentStatementToSqlTable ()
     {
-      var originalStatement = _statementBuilder.GetSqlStatement ();
+      var originalStatement = _statementBuilder.GetSqlStatement();
 
       var fakeFromExpressionInfo = CreateFakeFromExpressionInfo(new Ordering[0]);
-      Func<ITableInfo, SqlTable> tableGenerator = info => new SqlTable (info, JoinSemantics.Inner);
+      Func<ITableInfo, SqlTable> tableGenerator = info => new SqlTable(info, JoinSemantics.Inner);
 
-      var someOrderingExtractionPolicy = Some.Item (
+      var someOrderingExtractionPolicy = Some.Item(
           OrderingExtractionPolicy.DoNotExtractOrderings,
           OrderingExtractionPolicy.ExtractOrderingsIntoProjection);
 
       _stageMock
-          .Setup (
-              mock => mock.PrepareFromExpression (
+          .Setup(
+              mock => mock.PrepareFromExpression(
                   It.IsNotNull<SqlSubStatementExpression>(),
                   _context,
                   tableGenerator,
                   someOrderingExtractionPolicy))
-          .Returns (fakeFromExpressionInfo)
-          .Callback (
+          .Returns(fakeFromExpressionInfo)
+          .Callback(
               (
                   Expression fromExpression,
                   ISqlPreparationContext context,
                   Func<ITableInfo, SqlTable> _,
                   OrderingExtractionPolicy orderingExtractionPolicy) =>
               {
-                var sqlStatement = ((SqlSubStatementExpression) fromExpression).SqlStatement;
-                SqlExpressionTreeComparer.CheckAreEqualTrees (
-                    new NamedExpression (null, originalStatement.SelectProjection),
+                var sqlStatement = ((SqlSubStatementExpression)fromExpression).SqlStatement;
+                SqlExpressionTreeComparer.CheckAreEqualTrees(
+                    new NamedExpression(null, originalStatement.SelectProjection),
                     sqlStatement.SelectProjection);
 
-                Assert.That (sqlStatement.DataInfo, Is.SameAs (originalStatement.DataInfo));
-                Assert.That (sqlStatement.WhereCondition, Is.SameAs (originalStatement.WhereCondition));
+                Assert.That(sqlStatement.DataInfo, Is.SameAs(originalStatement.DataInfo));
+                Assert.That(sqlStatement.WhereCondition, Is.SameAs(originalStatement.WhereCondition));
               })
           .Verifiable();
 
-      _handler.MoveCurrentStatementToSqlTable (_statementBuilder, _context, tableGenerator, _stageMock.Object, someOrderingExtractionPolicy);
+      _handler.MoveCurrentStatementToSqlTable(_statementBuilder, _context, tableGenerator, _stageMock.Object, someOrderingExtractionPolicy);
 
       _stageMock.Verify();
 
-      Assert.That (_statementBuilder.DataInfo, Is.SameAs (originalStatement.DataInfo));
-      Assert.That (_statementBuilder.SqlTables[0], Is.SameAs (fakeFromExpressionInfo.SqlTable));
-      Assert.That (_statementBuilder.SelectProjection, Is.SameAs (fakeFromExpressionInfo.ItemSelector));
+      Assert.That(_statementBuilder.DataInfo, Is.SameAs(originalStatement.DataInfo));
+      Assert.That(_statementBuilder.SqlTables[0], Is.SameAs(fakeFromExpressionInfo.SqlTable));
+      Assert.That(_statementBuilder.SelectProjection, Is.SameAs(fakeFromExpressionInfo.ItemSelector));
 
-      var mappedItemExpression = _context.GetExpressionMapping (((StreamedSequenceInfo) originalStatement.DataInfo).ItemExpression);
-      Assert.That (mappedItemExpression, Is.Not.Null);
-      Assert.That (mappedItemExpression, Is.SameAs (fakeFromExpressionInfo.ItemSelector));
+      var mappedItemExpression = _context.GetExpressionMapping(((StreamedSequenceInfo)originalStatement.DataInfo).ItemExpression);
+      Assert.That(mappedItemExpression, Is.Not.Null);
+      Assert.That(mappedItemExpression, Is.SameAs(fakeFromExpressionInfo.ItemSelector));
     }
 
     [Test]
     public void MoveCurrentStatementToSqlTable_WithOrderings ()
     {
-      var ordering = new Ordering (Expression.Constant ("order1"), OrderingDirection.Desc);
+      var ordering = new Ordering(Expression.Constant("order1"), OrderingDirection.Desc);
 
-      var fakeFromExpressionInfo = CreateFakeFromExpressionInfo (new[] { ordering });
+      var fakeFromExpressionInfo = CreateFakeFromExpressionInfo(new[] { ordering });
 
       _stageMock
-          .Setup (
-              mock => mock.PrepareFromExpression (
+          .Setup(
+              mock => mock.PrepareFromExpression(
                   It.IsAny<Expression>(),
                   It.IsAny<ISqlPreparationContext>(),
                   It.IsAny<Func<ITableInfo, SqlTable>>(),
                   It.IsAny<OrderingExtractionPolicy>()))
-          .Returns (fakeFromExpressionInfo)
+          .Returns(fakeFromExpressionInfo)
           .Verifiable();
 
-      _handler.MoveCurrentStatementToSqlTable (
+      _handler.MoveCurrentStatementToSqlTable(
           _statementBuilder,
           _context,
-          info => new SqlTable (info, JoinSemantics.Inner),
+          info => new SqlTable(info, JoinSemantics.Inner),
           _stageMock.Object,
           OrderingExtractionPolicy.ExtractOrderingsIntoProjection);
 
-      Assert.That (_statementBuilder.Orderings[0], Is.SameAs (ordering));
+      Assert.That(_statementBuilder.Orderings[0], Is.SameAs(ordering));
     }
 
     [Test]
     public void EnsureNoTopExpression_WithTopExpression ()
     {
-      _statementBuilder.TopExpression = Expression.Constant ("top");
+      _statementBuilder.TopExpression = Expression.Constant("top");
       var originalStatement = _statementBuilder.GetSqlStatement();
       var fakeFromExpressionInfo = CreateFakeFromExpressionInfo(new Ordering[0]);
 
       _stageMock
-          .Setup (
-              mock => mock.PrepareFromExpression (
+          .Setup(
+              mock => mock.PrepareFromExpression(
                   It.IsAny<Expression>(),
                   It.IsAny<ISqlPreparationContext>(),
                   It.IsAny<Func<ITableInfo, SqlTable>>(),
                   OrderingExtractionPolicy.ExtractOrderingsIntoProjection))
-          .Returns (fakeFromExpressionInfo)
+          .Returns(fakeFromExpressionInfo)
           .Verifiable();
 
-      _handler.EnsureNoTopExpression (_statementBuilder, _generator, _stageMock.Object, _context);
+      _handler.EnsureNoTopExpression(_statementBuilder, _generator, _stageMock.Object, _context);
 
       _stageMock.Verify();
-      Assert.That (_statementBuilder.GetSqlStatement(), Is.Not.EqualTo (originalStatement));
-      Assert.That (_statementBuilder.TopExpression, Is.Null);
-      
+      Assert.That(_statementBuilder.GetSqlStatement(), Is.Not.EqualTo(originalStatement));
+      Assert.That(_statementBuilder.TopExpression, Is.Null);
+
       var sqlTable = _statementBuilder.SqlTables[0];
-      Assert.That (((ResolvedSubStatementTableInfo) sqlTable.TableInfo).SqlStatement, Is.EqualTo (originalStatement));
-      Assert.That (sqlTable.JoinSemantics, Is.EqualTo (JoinSemantics.Inner));
+      Assert.That(((ResolvedSubStatementTableInfo)sqlTable.TableInfo).SqlStatement, Is.EqualTo(originalStatement));
+      Assert.That(sqlTable.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
     }
 
     [Test]
@@ -164,143 +164,143 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     {
       var sqlStatement = _statementBuilder.GetSqlStatement();
 
-      _handler.EnsureNoTopExpression (_statementBuilder, _generator, _stageMock.Object, _context);
+      _handler.EnsureNoTopExpression(_statementBuilder, _generator, _stageMock.Object, _context);
 
-      Assert.That (sqlStatement, Is.EqualTo (_statementBuilder.GetSqlStatement()));
+      Assert.That(sqlStatement, Is.EqualTo(_statementBuilder.GetSqlStatement()));
     }
 
     [Test]
     public void EnsureNoGroupExpression_WithoutGroupExpression ()
     {
-      var sqlStatement = _statementBuilder.GetSqlStatement ();
+      var sqlStatement = _statementBuilder.GetSqlStatement();
 
-      _handler.EnsureNoGroupExpression (_statementBuilder, _generator, _stageMock.Object, _context);
+      _handler.EnsureNoGroupExpression(_statementBuilder, _generator, _stageMock.Object, _context);
 
-      Assert.That (sqlStatement, Is.EqualTo (_statementBuilder.GetSqlStatement ()));
+      Assert.That(sqlStatement, Is.EqualTo(_statementBuilder.GetSqlStatement()));
     }
 
     [Test]
     public void EnsureNoGroupExpression_WithGroupExpression ()
     {
-      _statementBuilder.GroupByExpression = Expression.Constant ("top");
-      var originalStatement = _statementBuilder.GetSqlStatement ();
-      var fakeFromExpressionInfo = CreateFakeFromExpressionInfo (new Ordering[0]);
+      _statementBuilder.GroupByExpression = Expression.Constant("top");
+      var originalStatement = _statementBuilder.GetSqlStatement();
+      var fakeFromExpressionInfo = CreateFakeFromExpressionInfo(new Ordering[0]);
 
       _stageMock
-          .Setup (
-              mock => mock.PrepareFromExpression (
+          .Setup(
+              mock => mock.PrepareFromExpression(
                   It.IsAny<Expression>(),
                   It.IsAny<ISqlPreparationContext>(),
                   It.IsAny<Func<ITableInfo, SqlTable>>(),
                   OrderingExtractionPolicy.ExtractOrderingsIntoProjection))
-          .Returns (fakeFromExpressionInfo)
+          .Returns(fakeFromExpressionInfo)
           .Verifiable();
 
-      _handler.EnsureNoGroupExpression (_statementBuilder, _generator, _stageMock.Object, _context);
+      _handler.EnsureNoGroupExpression(_statementBuilder, _generator, _stageMock.Object, _context);
 
       _stageMock.Verify();
-      Assert.That (_statementBuilder.GetSqlStatement(), Is.Not.EqualTo (originalStatement));
-      Assert.That (_statementBuilder.GroupByExpression, Is.Null);
+      Assert.That(_statementBuilder.GetSqlStatement(), Is.Not.EqualTo(originalStatement));
+      Assert.That(_statementBuilder.GroupByExpression, Is.Null);
 
       var sqlTable = _statementBuilder.SqlTables[0];
-      Assert.That (((ResolvedSubStatementTableInfo) sqlTable.TableInfo).SqlStatement, Is.EqualTo (originalStatement));
-      Assert.That (sqlTable.JoinSemantics, Is.EqualTo (JoinSemantics.Inner));
+      Assert.That(((ResolvedSubStatementTableInfo)sqlTable.TableInfo).SqlStatement, Is.EqualTo(originalStatement));
+      Assert.That(sqlTable.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
     }
 
     [Test]
     public void EnsureNoDistinctQuery_WithDistinctQuery ()
     {
       _statementBuilder.IsDistinctQuery = true;
-      var originalStatement = _statementBuilder.GetSqlStatement ();
-      var fakeFromExpressionInfo = CreateFakeFromExpressionInfo (new Ordering[0]);
+      var originalStatement = _statementBuilder.GetSqlStatement();
+      var fakeFromExpressionInfo = CreateFakeFromExpressionInfo(new Ordering[0]);
 
       _stageMock
-          .Setup (
-              mock => mock.PrepareFromExpression (
+          .Setup(
+              mock => mock.PrepareFromExpression(
                   It.IsAny<Expression>(),
                   It.IsAny<ISqlPreparationContext>(),
                   It.IsAny<Func<ITableInfo, SqlTable>>(),
                   OrderingExtractionPolicy.ExtractOrderingsIntoProjection))
-          .Returns (fakeFromExpressionInfo)
+          .Returns(fakeFromExpressionInfo)
           .Verifiable();
 
-      _handler.EnsureNoDistinctQuery (_statementBuilder, _generator, _stageMock.Object, _context);
+      _handler.EnsureNoDistinctQuery(_statementBuilder, _generator, _stageMock.Object, _context);
 
       _stageMock.Verify();
-      Assert.That (_statementBuilder.GetSqlStatement(), Is.Not.EqualTo (originalStatement));
-      Assert.That (_statementBuilder.IsDistinctQuery, Is.False);
+      Assert.That(_statementBuilder.GetSqlStatement(), Is.Not.EqualTo(originalStatement));
+      Assert.That(_statementBuilder.IsDistinctQuery, Is.False);
 
       var sqlTable = _statementBuilder.SqlTables[0];
-      Assert.That (((ResolvedSubStatementTableInfo) sqlTable.TableInfo).SqlStatement, Is.EqualTo (originalStatement));
-      Assert.That (sqlTable.JoinSemantics, Is.EqualTo (JoinSemantics.Inner));
+      Assert.That(((ResolvedSubStatementTableInfo)sqlTable.TableInfo).SqlStatement, Is.EqualTo(originalStatement));
+      Assert.That(sqlTable.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
     }
 
     [Test]
     public void EnsureNoDistinctQuery_NoDistinctQuery ()
     {
       _statementBuilder.IsDistinctQuery = false;
-      var sqlStatement = _statementBuilder.GetSqlStatement ();
+      var sqlStatement = _statementBuilder.GetSqlStatement();
 
       _handler.EnsureNoDistinctQuery(_statementBuilder, _generator, _stageMock.Object, _context);
 
-      Assert.That (sqlStatement, Is.EqualTo (_statementBuilder.GetSqlStatement ()));
+      Assert.That(sqlStatement, Is.EqualTo(_statementBuilder.GetSqlStatement()));
     }
 
     [Test]
     public void EnsureNoSetOperations_WithSetOperations ()
     {
       _statementBuilder.SetOperationCombinedStatements.Add(SqlStatementModelObjectMother.CreateSetOperationCombinedStatement());
-      
-      var originalStatement = _statementBuilder.GetSqlStatement ();
-      var fakeFromExpressionInfo = CreateFakeFromExpressionInfo (new Ordering[0]);
+
+      var originalStatement = _statementBuilder.GetSqlStatement();
+      var fakeFromExpressionInfo = CreateFakeFromExpressionInfo(new Ordering[0]);
 
       _stageMock
-          .Setup (
-              mock => mock.PrepareFromExpression (
+          .Setup(
+              mock => mock.PrepareFromExpression(
                   It.IsAny<Expression>(),
                   It.IsAny<ISqlPreparationContext>(),
                   It.IsAny<Func<ITableInfo, SqlTable>>(),
                   OrderingExtractionPolicy.ExtractOrderingsIntoProjection))
-          .Returns (fakeFromExpressionInfo)
+          .Returns(fakeFromExpressionInfo)
           .Verifiable();
 
-      _handler.EnsureNoSetOperations (_statementBuilder, _generator, _stageMock.Object, _context);
+      _handler.EnsureNoSetOperations(_statementBuilder, _generator, _stageMock.Object, _context);
 
       _stageMock.Verify();
-      Assert.That (_statementBuilder.GetSqlStatement(), Is.Not.EqualTo (originalStatement));
-      Assert.That (_statementBuilder.SetOperationCombinedStatements, Is.Empty);
+      Assert.That(_statementBuilder.GetSqlStatement(), Is.Not.EqualTo(originalStatement));
+      Assert.That(_statementBuilder.SetOperationCombinedStatements, Is.Empty);
 
       var sqlTable = _statementBuilder.SqlTables[0];
-      Assert.That (((ResolvedSubStatementTableInfo) sqlTable.TableInfo).SqlStatement, Is.EqualTo (originalStatement));
-      Assert.That (sqlTable.JoinSemantics, Is.EqualTo (JoinSemantics.Inner));
+      Assert.That(((ResolvedSubStatementTableInfo)sqlTable.TableInfo).SqlStatement, Is.EqualTo(originalStatement));
+      Assert.That(sqlTable.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
     }
 
     [Test]
     public void EnsureNoSetOperations_NoSetOperations ()
     {
-      var sqlStatement = _statementBuilder.GetSqlStatement ();
+      var sqlStatement = _statementBuilder.GetSqlStatement();
 
       _handler.EnsureNoSetOperations(_statementBuilder, _generator, _stageMock.Object, _context);
 
-      Assert.That (sqlStatement, Is.EqualTo (_statementBuilder.GetSqlStatement ()));
+      Assert.That(sqlStatement, Is.EqualTo(_statementBuilder.GetSqlStatement()));
     }
 
     [Test]
     public void UpdateDataInfo ()
     {
-      var streamDataInfo = new StreamedSequenceInfo (typeof (Cook[]), Expression.Constant (new Cook()));
+      var streamDataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook()));
 
-      _handler.UpdateDataInfo (_resultOperator, _statementBuilder, streamDataInfo);
+      _handler.UpdateDataInfo(_resultOperator, _statementBuilder, streamDataInfo);
 
-      Assert.That (_statementBuilder.DataInfo, Is.TypeOf (typeof (StreamedSingleValueInfo)));
+      Assert.That(_statementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSingleValueInfo)));
     }
 
     private FromExpressionInfo CreateFakeFromExpressionInfo (Ordering[] extractedOrderings)
     {
-      return new FromExpressionInfo (
-          new SqlTable (new ResolvedSubStatementTableInfo("sc", _statementBuilder.GetSqlStatement()), JoinSemantics.Inner),
+      return new FromExpressionInfo(
+          new SqlTable(new ResolvedSubStatementTableInfo("sc", _statementBuilder.GetSqlStatement()), JoinSemantics.Inner),
           extractedOrderings,
-          Expression.Constant (0),
+          Expression.Constant(0),
           null);
     }
 

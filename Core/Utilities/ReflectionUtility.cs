@@ -26,7 +26,7 @@ namespace Remotion.Linq.SqlBackend.Utilities
   {
     public static Type GetMemberReturnType (MemberInfo member)
     {
-      ArgumentUtility.CheckNotNull (nameof(member), member);
+      ArgumentUtility.CheckNotNull(nameof(member), member);
 
       var propertyInfo = member as PropertyInfo;
       if (propertyInfo != null)
@@ -40,19 +40,19 @@ namespace Remotion.Linq.SqlBackend.Utilities
       if (methodInfo != null)
         return methodInfo.ReturnType;
 
-      throw new ArgumentException ("Argument must be FieldInfo, PropertyInfo, or MethodInfo.", nameof(member));
+      throw new ArgumentException("Argument must be FieldInfo, PropertyInfo, or MethodInfo.", nameof(member));
     }
 
     public static Type GetItemTypeOfClosedGenericIEnumerable (Type enumerableType, string argumentName)
     {
-      ArgumentUtility.CheckNotNull (nameof(enumerableType), enumerableType);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(argumentName), argumentName);
+      ArgumentUtility.CheckNotNull(nameof(enumerableType), enumerableType);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(argumentName), argumentName);
 
       Type itemType;
-      if (!ItemTypeReflectionUtility.TryGetItemTypeOfClosedGenericIEnumerable (enumerableType, out itemType))
+      if (!ItemTypeReflectionUtility.TryGetItemTypeOfClosedGenericIEnumerable(enumerableType, out itemType))
       {
-        var message = string.Format ("Expected a closed generic type implementing IEnumerable<T>, but found '{0}'.", enumerableType);
-        throw new ArgumentException (message, argumentName);
+        var message = string.Format("Expected a closed generic type implementing IEnumerable<T>, but found '{0}'.", enumerableType);
+        throw new ArgumentException(message, argumentName);
       }
 
       return itemType;

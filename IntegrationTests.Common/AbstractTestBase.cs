@@ -24,7 +24,7 @@ using Remotion.Linq.IntegrationTests.Common.Utilities;
 namespace Remotion.Linq.IntegrationTests.Common
 {
   [SetCulture("")]
-  public abstract class AbstractTestBase 
+  public abstract class AbstractTestBase
   {
     private INorthwindDataProvider _db;
     private ITestExecutor _testExecutor;
@@ -37,7 +37,7 @@ namespace Remotion.Linq.IntegrationTests.Common
       get { return _db; }
     }
 
-    protected ITestExecutor TestExecutor 
+    protected ITestExecutor TestExecutor
     {
       get { return _testExecutor; }
     }
@@ -52,14 +52,14 @@ namespace Remotion.Linq.IntegrationTests.Common
     {
       if (Mode == TestMode.SaveReferenceResults)
       {
-        _db = new LinqToSqlNorthwindDataProvider ();
-        var directory = Path.Combine (AppDomain.CurrentDomain.BaseDirectory, "SavedResults");
-        _testExecutor = new SavingTestExecutor (directory, SavedResultFileNameGenerator);
+        _db = new LinqToSqlNorthwindDataProvider();
+        var directory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SavedResults");
+        _testExecutor = new SavingTestExecutor(directory, SavedResultFileNameGenerator);
       }
       else
       {
-        _db = new RelinqNorthwindDataProvider ();
-        _testExecutor = new CheckingTestExecutor (LoadedResultFileNameGenerator);
+        _db = new RelinqNorthwindDataProvider();
+        _testExecutor = new CheckingTestExecutor(LoadedResultFileNameGenerator);
       }
     }
 

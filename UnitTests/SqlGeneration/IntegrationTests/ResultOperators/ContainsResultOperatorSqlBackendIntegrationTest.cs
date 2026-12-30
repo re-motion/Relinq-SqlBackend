@@ -32,8 +32,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     [Test]
     public void Contains_WithQuery ()
     {
-      CheckQuery (
-          from s in Cooks where (from s2 in Cooks select s2).Contains (s) select s.ID,
+      CheckQuery(
+          from s in Cooks where (from s2 in Cooks select s2).Contains(s) select s.ID,
           "SELECT [t0].[ID] AS [value] "
           + "FROM [CookTable] AS [t0] "
           + "WHERE [t0].[ID] "
@@ -44,8 +44,8 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     public void Contains_WithConstant ()
     {
       var cook = new Cook { ID = 23, FirstName = "Hugo", Name = "Heinrich" };
-      CheckQuery (
-          from s in Cooks where (from s2 in Cooks select s2).Contains (cook) select s.ID,
+      CheckQuery(
+          from s in Cooks where (from s2 in Cooks select s2).Contains(cook) select s.ID,
           "SELECT [t0].[ID] AS [value] "
           + "FROM [CookTable] AS [t0] WHERE @1 IN (SELECT [t1].[ID] FROM [CookTable] AS [t1])",
           new CommandParameter("@1", 23));
@@ -55,19 +55,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     public void Contains_WithDerivedType ()
     {
       var chef = new Chef { ID = 23, FirstName = "Hugo", Name = "Heinrich" };
-      CheckQuery (
-          from s in Cooks where s.Assistants.Contains (chef) select s.ID,
+      CheckQuery(
+          from s in Cooks where s.Assistants.Contains(chef) select s.ID,
           "SELECT [t0].[ID] AS [value] "
           + "FROM [CookTable] AS [t0] WHERE @1 IN (SELECT [t1].[ID] FROM [CookTable] AS [t1] WHERE ([t0].[ID] = [t1].[AssistedID]))",
-          new CommandParameter ("@1", 23));
+          new CommandParameter("@1", 23));
     }
 
     [Test]
     public void Contains_WithConstantAndDependentQuery ()
     {
       var cook = new Cook { ID = 23, FirstName = "Hugo", Name = "Heinrich" };
-      CheckQuery (
-          from s in Cooks where s.Assistants.Contains (cook) select s.ID,
+      CheckQuery(
+          from s in Cooks where s.Assistants.Contains(cook) select s.ID,
           "SELECT [t0].[ID] AS [value] "
           +"FROM [CookTable] AS [t0] WHERE @1 IN (SELECT [t1].[ID] FROM [CookTable] AS [t1] WHERE ([t0].[ID] = [t1].[AssistedID]))",
           new CommandParameter("@1", 23));
@@ -77,10 +77,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     public void Contains_OnTopLevel ()
     {
       var cook = new Cook { ID = 23, FirstName = "Hugo", Name = "Heinrich" };
-      CheckQuery (
+      CheckQuery(
           ( () => (from s in Cooks select s).Contains(cook)),
           "SELECT CONVERT(BIT, CASE WHEN @1 IN (SELECT [t0].[ID] FROM [CookTable] AS [t0]) THEN 1 ELSE 0 END) AS [value]",
-          row => (object) row.GetValue<bool> (new ColumnID ("value", 0)),
+          row => (object)row.GetValue<bool>(new ColumnID("value", 0)),
           new CommandParameter("@1", 23) );
     }
 
@@ -89,13 +89,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     {
       var values = new[] { "hugo", "hans", "heinz" };
       var cookNames = new CollectionAndEnumerableOfTStub<string>(values);
-      
-      CheckQuery (
-          from c in Cooks where ((IEnumerable<string>)cookNames).Contains (c.FirstName) select c.FirstName,
+
+      CheckQuery(
+          from c in Cooks where ((IEnumerable<string>)cookNames).Contains(c.FirstName) select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE [t0].[FirstName] IN (@1, @2, @3)",
-          new CommandParameter ("@1", "hugo"),
-          new CommandParameter ("@2", "hans"),
-          new CommandParameter ("@3", "heinz"));
+          new CommandParameter("@1", "hugo"),
+          new CommandParameter("@2", "hans"),
+          new CommandParameter("@3", "heinz"));
     }
 
     [Test]
@@ -103,47 +103,47 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
     {
       var values = new[] { "hugo", "hans", "heinz" };
       var cookNames = new CollectionStub<string>(values);
-    
-      CheckQuery (
-          from c in Cooks where cookNames.Contains (c.FirstName) select c.FirstName,
+
+      CheckQuery(
+          from c in Cooks where cookNames.Contains(c.FirstName) select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE [t0].[FirstName] IN (@1, @2, @3)",
-          new CommandParameter ("@1", "hugo"),
-          new CommandParameter ("@2", "hans"),
-          new CommandParameter ("@3", "heinz"));
+          new CommandParameter("@1", "hugo"),
+          new CommandParameter("@2", "hans"),
+          new CommandParameter("@3", "heinz"));
     }
-    
+
     [Test]
     public void Contains_WithReadOnlyCollectionOfT ()
     {
       var values = new[] { "hugo", "hans", "heinz" };
       var cookNames = new ReadOnlyCollectionStub<string>(values);
-      
-      CheckQuery (
-          from c in Cooks where cookNames.Contains (c.FirstName) select c.FirstName,
+
+      CheckQuery(
+          from c in Cooks where cookNames.Contains(c.FirstName) select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE [t0].[FirstName] IN (@1, @2, @3)",
-          new CommandParameter ("@1", "hugo"),
-          new CommandParameter ("@2", "hans"),
-          new CommandParameter ("@3", "heinz"));
+          new CommandParameter("@1", "hugo"),
+          new CommandParameter("@2", "hans"),
+          new CommandParameter("@3", "heinz"));
     }
 
     [Test]
     public void Contains_WithEmptyCollection ()
     {
       var cookNames = new string[] { };
-      CheckQuery (
-          from c in Cooks where cookNames.Contains (c.FirstName) select c.FirstName,
+      CheckQuery(
+          from c in Cooks where cookNames.Contains(c.FirstName) select c.FirstName,
           "SELECT [t0].[FirstName] AS [value] FROM [CookTable] AS [t0] WHERE [t0].[FirstName] IN (SELECT NULL WHERE 1 = 0)");
     }
 
     [Test]
     public void Contains_WithNonCollectionEnumerable ()
     {
-      var cookNames = new[] { "hugo", "hans", "heinz" }.Where (s => s.StartsWith ("h"));
-      var query = from c in Cooks where cookNames.Contains (c.FirstName) select c.FirstName;
-      var queryModel = ExpressionHelper.ParseQuery (query);
-      Assert.That (
-          () => GenerateSql (queryModel),
-          Throws.InstanceOf<NotSupportedException>().With.Message.EqualTo (
+      var cookNames = new[] { "hugo", "hans", "heinz" }.Where(s => s.StartsWith("h"));
+      var query = from c in Cooks where cookNames.Contains(c.FirstName) select c.FirstName;
+      var queryModel = ExpressionHelper.ParseQuery(query);
+      Assert.That(
+          () => GenerateSql(queryModel),
+          Throws.InstanceOf<NotSupportedException>().With.Message.EqualTo(
               "Only collection can be used as a parameter. "
               + "Use an object that implements the ICollection, ICollection<T>, or IReadOnlyCollection<T> interface "
               + "instead of a sequence based on IEnumerable."));
@@ -170,7 +170,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
 
       public void CopyTo (Array array, int index)
       {
-        ((ICollection)_innerCollection).CopyTo (array, index);
+        ((ICollection)_innerCollection).CopyTo(array, index);
       }
 
       public int Count => _innerCollection.Length;
@@ -199,7 +199,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
 
       public void Add (T item)
       {
-        _innerCollection.Add (item);
+        _innerCollection.Add(item);
       }
 
       public void Clear ()
@@ -209,17 +209,17 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Resu
 
       public bool Contains (T item)
       {
-        return _innerCollection.Contains (item);
+        return _innerCollection.Contains(item);
       }
 
       public void CopyTo (T[] array, int arrayIndex)
       {
-        _innerCollection.CopyTo (array, arrayIndex);
+        _innerCollection.CopyTo(array, arrayIndex);
       }
 
       public bool Remove (T item)
       {
-        return _innerCollection.Remove (item);
+        return _innerCollection.Remove(item);
       }
 
       public int Count => _innerCollection.Count;

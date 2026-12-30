@@ -44,7 +44,7 @@ namespace Remotion.Linq.IntegrationTests.Common.Database
 
     public static bool IntegratedSecurity
     {
-      get { return Boolean.Parse (ConfigurationManager.AppSettings["IntegratedSecurity"]); }
+      get { return Boolean.Parse(ConfigurationManager.AppSettings["IntegratedSecurity"]); }
     }
 
     public static string Username
@@ -59,9 +59,9 @@ namespace Remotion.Linq.IntegrationTests.Common.Database
 
     public static string ReplaceDataSource (string connectionString)
     {
-      var sqlConnectionStringBuilder = new SqlConnectionStringBuilder (connectionString);
+      var sqlConnectionStringBuilder = new SqlConnectionStringBuilder(connectionString);
       sqlConnectionStringBuilder.DataSource = DataSource;
-      sqlConnectionStringBuilder.InitialCatalog = sqlConnectionStringBuilder.InitialCatalog.Replace (DefaultDatabaseNamePrefix, DatabaseNamePrefix);
+      sqlConnectionStringBuilder.InitialCatalog = sqlConnectionStringBuilder.InitialCatalog.Replace(DefaultDatabaseNamePrefix, DatabaseNamePrefix);
       sqlConnectionStringBuilder.IntegratedSecurity = IntegratedSecurity;
       sqlConnectionStringBuilder.UserID = Username;
       sqlConnectionStringBuilder.Password = Password;

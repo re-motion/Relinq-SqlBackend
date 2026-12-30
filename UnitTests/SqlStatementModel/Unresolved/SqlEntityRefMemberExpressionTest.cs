@@ -36,40 +36,40 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [SetUp]
     public void SetUp ()
     {
-      _memberInfo = typeof (Cook).GetProperty ("Substitution");
-      _entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Cook), null, "c");
-      _expression = new SqlEntityRefMemberExpression (_entityExpression, _memberInfo);
+      _memberInfo = typeof(Cook).GetProperty("Substitution");
+      _entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook), null, "c");
+      _expression = new SqlEntityRefMemberExpression(_entityExpression, _memberInfo);
     }
 
     [Test]
     public void Initialization_TypeInferredFromMemberType ()
     {
-      Assert.That (_expression.Type, Is.SameAs (typeof (Cook)));
+      Assert.That(_expression.Type, Is.SameAs(typeof(Cook)));
     }
 
     [Test]
     public void VisitChildren_ReturnsThis_WithoutCallingVisitMethods ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_expression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_expression, visitorMock.Object);
 
-      Assert.That (result, Is.SameAs (_expression));
+      Assert.That(result, Is.SameAs(_expression));
       visitorMock.Verify();
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlEntityRefMemberExpression, ISqlEntityRefMemberExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlEntityRefMemberExpression, ISqlEntityRefMemberExpressionVisitor>(
           _expression,
-          mock => mock.VisitSqlEntityRefMember (_expression));
+          mock => mock.VisitSqlEntityRefMember(_expression));
     }
 
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_expression);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_expression);
     }
 
     [Test]
@@ -77,7 +77,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     {
       var result = _expression.ToString();
 
-      Assert.That (result, Is.EqualTo ("[c].[Substitution]"));
+      Assert.That(result, Is.EqualTo("[c].[Substitution]"));
     }
   }
 }

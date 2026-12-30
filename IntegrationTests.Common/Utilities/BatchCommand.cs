@@ -30,7 +30,7 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
     public BatchCommand (int startRowNumber, int maxBatchLength)
     {
       _startRowNumber = startRowNumber;
-      _content = new StringBuilder (maxBatchLength);
+      _content = new StringBuilder(maxBatchLength);
       _lineCount = 0;
     }
 
@@ -48,16 +48,16 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
     {
       get
       {
-        var batch = _content.ToString ().Trim ();
-        return string.IsNullOrEmpty (batch) ? null : batch;
+        var batch = _content.ToString().Trim();
+        return string.IsNullOrEmpty(batch) ? null : batch;
       }
     }
 
     public void AppendCommandBatchLine (string commandBatchLine)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBatchLine), commandBatchLine);
+      ArgumentUtility.CheckNotNull(nameof(commandBatchLine), commandBatchLine);
 
-      _content.AppendLine (commandBatchLine);
+      _content.AppendLine(commandBatchLine);
       _lineCount++;
     }
   }

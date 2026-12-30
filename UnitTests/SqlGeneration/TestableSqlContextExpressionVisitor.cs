@@ -24,33 +24,33 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
   public class TestableSqlContextExpressionVisitor : SqlContextExpressionVisitor
   {
     public TestableSqlContextExpressionVisitor (SqlExpressionContext currentContext, IMappingResolutionStage stage, IMappingResolutionContext context)
-        : base (currentContext, stage, context)
+        : base(currentContext, stage, context)
     {
     }
 
     public new Expression VisitBinary (BinaryExpression expression)
     {
-      return base.VisitBinary (expression);
+      return base.VisitBinary(expression);
     }
 
     public new Expression VisitUnary (UnaryExpression expression)
     {
-      return base.VisitUnary (expression);
+      return base.VisitUnary(expression);
     }
 
     public new Expression VisitNew (NewExpression expression)
     {
-      return base.VisitNew (expression);
+      return base.VisitNew(expression);
     }
 
     public new Expression VisitMethodCall (MethodCallExpression expression)
     {
-      return base.VisitMethodCall (expression);
+      return base.VisitMethodCall(expression);
     }
 
     public new Expression VisitConstant (ConstantExpression expression)
     {
-      return base.VisitConstant (expression);
+      return base.VisitConstant(expression);
     }
   }
 }

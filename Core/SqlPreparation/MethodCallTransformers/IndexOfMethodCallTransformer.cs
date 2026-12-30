@@ -29,76 +29,76 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
     public static readonly MethodInfo[] SupportedMethods =
         new[]
         {
-            MethodCallTransformerUtility.GetInstanceMethod (typeof (string), "IndexOf", typeof (string)),
-            MethodCallTransformerUtility.GetInstanceMethod (typeof (string), "IndexOf", typeof (char)),
-            MethodCallTransformerUtility.GetInstanceMethod (typeof (string), "IndexOf", typeof (string), typeof (int)),
-            MethodCallTransformerUtility.GetInstanceMethod (typeof (string), "IndexOf", typeof (char), typeof (int)),
-            MethodCallTransformerUtility.GetInstanceMethod (typeof (string), "IndexOf", typeof (string), typeof (int), typeof (int)),
-            MethodCallTransformerUtility.GetInstanceMethod (typeof (string), "IndexOf", typeof (char), typeof (int), typeof (int))
+            MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "IndexOf", typeof(string)),
+            MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "IndexOf", typeof(char)),
+            MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "IndexOf", typeof(string), typeof(int)),
+            MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "IndexOf", typeof(char), typeof(int)),
+            MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "IndexOf", typeof(string), typeof(int), typeof(int)),
+            MethodCallTransformerUtility.GetInstanceMethod(typeof(string), "IndexOf", typeof(char), typeof(int), typeof(int))
         };
 
     public Expression Transform (MethodCallExpression methodCallExpression)
     {
-      MethodCallTransformerUtility.CheckArgumentCount (methodCallExpression, 1, 2, 3);
-      MethodCallTransformerUtility.CheckInstanceMethod (methodCallExpression);
+      MethodCallTransformerUtility.CheckArgumentCount(methodCallExpression, 1, 2, 3);
+      MethodCallTransformerUtility.CheckInstanceMethod(methodCallExpression);
 
       if (methodCallExpression.Arguments.Count == 1)
       {
-        var lenExpression = new SqlLengthExpression (methodCallExpression.Arguments[0]);
-        var testPredicate = Expression.Equal (lenExpression, new SqlLiteralExpression (0));
-        var charIndexExpression = new SqlFunctionExpression (
+        var lenExpression = new SqlLengthExpression(methodCallExpression.Arguments[0]);
+        var testPredicate = Expression.Equal(lenExpression, new SqlLiteralExpression(0));
+        var charIndexExpression = new SqlFunctionExpression(
             methodCallExpression.Type, "CHARINDEX", methodCallExpression.Arguments[0], methodCallExpression.Object);
-        var elseValue = Expression.Subtract (charIndexExpression, new SqlLiteralExpression (1));
+        var elseValue = Expression.Subtract(charIndexExpression, new SqlLiteralExpression(1));
 
-        return Expression.Condition (testPredicate, new SqlLiteralExpression (0), elseValue);
+        return Expression.Condition(testPredicate, new SqlLiteralExpression(0), elseValue);
       }
       else if (methodCallExpression.Arguments.Count == 2)
       {
-        var startIndexExpression = Expression.Add (methodCallExpression.Arguments[1], new SqlLiteralExpression (1));
+        var startIndexExpression = Expression.Add(methodCallExpression.Arguments[1], new SqlLiteralExpression(1));
 
-        var lenArgExpression = new SqlLengthExpression (methodCallExpression.Arguments[0]);
-        var leftTestPredicate = Expression.Equal (lenArgExpression, new SqlLiteralExpression (0));
+        var lenArgExpression = new SqlLengthExpression(methodCallExpression.Arguments[0]);
+        var leftTestPredicate = Expression.Equal(lenArgExpression, new SqlLiteralExpression(0));
 
-        var lenObjectExpression = new SqlLengthExpression (methodCallExpression.Object);
-        var rightTestpredicate = Expression.LessThanOrEqual (startIndexExpression, lenObjectExpression);
-        var testPredicate = Expression.AndAlso (leftTestPredicate, rightTestpredicate);
+        var lenObjectExpression = new SqlLengthExpression(methodCallExpression.Object);
+        var rightTestpredicate = Expression.LessThanOrEqual(startIndexExpression, lenObjectExpression);
+        var testPredicate = Expression.AndAlso(leftTestPredicate, rightTestpredicate);
 
-        var charIndexExpression = new SqlFunctionExpression (
+        var charIndexExpression = new SqlFunctionExpression(
             methodCallExpression.Type, "CHARINDEX", methodCallExpression.Arguments[0], methodCallExpression.Object, startIndexExpression);
 
-        var elseValue = Expression.Subtract (charIndexExpression, new SqlLiteralExpression (1));
+        var elseValue = Expression.Subtract(charIndexExpression, new SqlLiteralExpression(1));
 
-        return Expression.Condition (testPredicate, methodCallExpression.Arguments[1], elseValue);
+        return Expression.Condition(testPredicate, methodCallExpression.Arguments[1], elseValue);
       }
       else if (methodCallExpression.Arguments.Count == 3)
       {
-        var startIndexExpression = Expression.Add (methodCallExpression.Arguments[1], new SqlLiteralExpression (1));
+        var startIndexExpression = Expression.Add(methodCallExpression.Arguments[1], new SqlLiteralExpression(1));
 
-        var lenArgExpression = new SqlLengthExpression (methodCallExpression.Arguments[0]);
-        var leftTestPredicate = Expression.Equal (lenArgExpression, new SqlLiteralExpression (0));
+        var lenArgExpression = new SqlLengthExpression(methodCallExpression.Arguments[0]);
+        var leftTestPredicate = Expression.Equal(lenArgExpression, new SqlLiteralExpression(0));
 
-        var lenObjectExpression = new SqlLengthExpression (methodCallExpression.Object);
-        var rightTestpredicate = Expression.LessThanOrEqual (startIndexExpression, lenObjectExpression);
-        var testPredicate = Expression.AndAlso (leftTestPredicate, rightTestpredicate);
+        var lenObjectExpression = new SqlLengthExpression(methodCallExpression.Object);
+        var rightTestpredicate = Expression.LessThanOrEqual(startIndexExpression, lenObjectExpression);
+        var testPredicate = Expression.AndAlso(leftTestPredicate, rightTestpredicate);
 
-        var startAddCountExpression = Expression.Add (methodCallExpression.Arguments[1], methodCallExpression.Arguments[2]);
-        var substringExpression = new SqlFunctionExpression (
-            typeof (string), "SUBSTRING", methodCallExpression.Object, new SqlLiteralExpression (1), startAddCountExpression);
+        var startAddCountExpression = Expression.Add(methodCallExpression.Arguments[1], methodCallExpression.Arguments[2]);
+        var substringExpression = new SqlFunctionExpression(
+            typeof(string), "SUBSTRING", methodCallExpression.Object, new SqlLiteralExpression(1), startAddCountExpression);
 
-        var charIndexExpression = new SqlFunctionExpression (
+        var charIndexExpression = new SqlFunctionExpression(
             methodCallExpression.Type, "CHARINDEX", methodCallExpression.Arguments[0], substringExpression, startIndexExpression);
 
-        var elseValue = Expression.Subtract (charIndexExpression, new SqlLiteralExpression (1));
+        var elseValue = Expression.Subtract(charIndexExpression, new SqlLiteralExpression(1));
 
-        return Expression.Condition (testPredicate, methodCallExpression.Arguments[1], elseValue);
+        return Expression.Condition(testPredicate, methodCallExpression.Arguments[1], elseValue);
       }
       else
       {
-        var message = string.Format (
+        var message = string.Format(
             "IndexOf function with {0} arguments is not supported. Expression: '{1}'",
             methodCallExpression.Arguments.Count,
             methodCallExpression);
-        throw new NotSupportedException (message);
+        throw new NotSupportedException(message);
       }
     }
   }

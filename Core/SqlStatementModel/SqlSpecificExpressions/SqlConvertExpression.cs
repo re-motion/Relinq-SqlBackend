@@ -26,30 +26,30 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
   /// </summary>
   public class SqlConvertExpression : Expression
   {
-    private static readonly Dictionary<Type, string> s_sqlTypeMapping = new Dictionary<Type, string> 
+    private static readonly Dictionary<Type, string> s_sqlTypeMapping = new Dictionary<Type, string>
                                                           {
-                                                              { typeof (string), "NVARCHAR(MAX)" },
-                                                              { typeof (int), "INT" },
-                                                              { typeof (bool), "BIT" },
-                                                              { typeof (long), "BIGINT" },
-                                                              { typeof (char), "CHAR" },
-                                                              { typeof (DateTime), "DATETIME" },
-                                                              { typeof (decimal), "DECIMAL" },
-                                                              { typeof (double), "FLOAT" },
-                                                              { typeof (short), "SMALLINT" },
-                                                              { typeof (Guid), "UNIQUEIDENTIFIER" }
+                                                              { typeof(string), "NVARCHAR(MAX)" },
+                                                              { typeof(int), "INT" },
+                                                              { typeof(bool), "BIT" },
+                                                              { typeof(long), "BIGINT" },
+                                                              { typeof(char), "CHAR" },
+                                                              { typeof(DateTime), "DATETIME" },
+                                                              { typeof(decimal), "DECIMAL" },
+                                                              { typeof(double), "FLOAT" },
+                                                              { typeof(short), "SMALLINT" },
+                                                              { typeof(Guid), "UNIQUEIDENTIFIER" }
                                                           };
 
     public static string GetSqlTypeName (Type type)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
 
-      if (s_sqlTypeMapping.ContainsKey (type))
+      if (s_sqlTypeMapping.ContainsKey(type))
         return s_sqlTypeMapping[type];
 
-      var underlyingType = Nullable.GetUnderlyingType (type);
+      var underlyingType = Nullable.GetUnderlyingType(type);
       if (underlyingType != null)
-        return GetSqlTypeName (underlyingType);
+        return GetSqlTypeName(underlyingType);
 
       return null;
     }
@@ -59,8 +59,8 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     public SqlConvertExpression (Type targetType, Expression source)
     {
-      ArgumentUtility.CheckNotNull (nameof(targetType), targetType);
-      ArgumentUtility.CheckNotNull (nameof(source), source);
+      ArgumentUtility.CheckNotNull(nameof(targetType), targetType);
+      ArgumentUtility.CheckNotNull(nameof(source), source);
 
       _targetType = targetType;
       _source = source;
@@ -86,8 +86,8 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
       var typeName = GetSqlTypeName(Type);
       if (typeName == null)
       {
-        var message = string.Format ("Cannot obtain a SQL type for type '{0}'. Expression being converted: '{1}'", Type.Name, _source);
-        throw new NotSupportedException (message);
+        var message = string.Format("Cannot obtain a SQL type for type '{0}'. Expression being converted: '{1}'", Type.Name, _source);
+        throw new NotSupportedException(message);
       }
 
       return typeName;
@@ -95,10 +95,10 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      var newSource = visitor.Visit (_source);
+      var newSource = visitor.Visit(_source);
 
       if (newSource != _source)
-        return new SqlConvertExpression (Type, newSource);
+        return new SqlConvertExpression(Type, newSource);
       else
         return this;
     }
@@ -107,14 +107,14 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
     {
       var specificVisitor = visitor as ISqlSpecificExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlConvert (this);
+        return specificVisitor.VisitSqlConvert(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
     {
-      return string.Format ("CONVERT({0}, {1})", GetSqlTypeName (), _source);
+      return string.Format("CONVERT({0}, {1})", GetSqlTypeName(), _source);
     }
   }
 }

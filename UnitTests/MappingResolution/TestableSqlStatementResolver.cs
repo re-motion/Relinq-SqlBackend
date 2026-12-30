@@ -25,48 +25,48 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
   public class TestableSqlStatementResolver : SqlStatementResolver
   {
     public TestableSqlStatementResolver (IMappingResolutionStage stage, IMappingResolutionContext context)
-        : base (stage, context)
+        : base(stage, context)
     {
     }
 
     public new Expression ResolveSelectProjection (Expression selectProjection, SqlStatementBuilder sqlStatementBuilder)
     {
-      return base.ResolveSelectProjection (selectProjection, sqlStatementBuilder);
+      return base.ResolveSelectProjection(selectProjection, sqlStatementBuilder);
     }
 
     public new void ResolveSqlTable (SqlTable sqlTable)
     {
-      base.ResolveSqlTable (sqlTable);
+      base.ResolveSqlTable(sqlTable);
     }
 
     public new Expression ResolveTopExpression (Expression topExpression)
     {
-      return base.ResolveTopExpression (topExpression);
+      return base.ResolveTopExpression(topExpression);
     }
 
     public new Expression ResolveWhereCondition (Expression whereCondition)
     {
-      return base.ResolveWhereCondition (whereCondition);
+      return base.ResolveWhereCondition(whereCondition);
     }
 
     public new Expression ResolveGroupByExpression (Expression expression)
     {
-      return base.ResolveGroupByExpression (expression);
+      return base.ResolveGroupByExpression(expression);
     }
 
     public new Expression ResolveOrderingExpression (Expression orderByExpression)
     {
-      return base.ResolveOrderingExpression (orderByExpression);
+      return base.ResolveOrderingExpression(orderByExpression);
     }
 
     public new void ResolveJoinedTable (SqlJoinedTable joinedTable)
     {
-      base.ResolveJoinedTable (joinedTable);
+      base.ResolveJoinedTable(joinedTable);
     }
 
     public new SqlStatement ResolveSqlStatement (SqlStatement sqlStatement)
     {
-      return base.ResolveSqlStatement (sqlStatement);
+      return base.ResolveSqlStatement(sqlStatement);
     }
   }
 }

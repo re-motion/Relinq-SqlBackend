@@ -28,57 +28,57 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Meth
     [Test]
     public void Equals ()
     {
-      CheckQuery (from c in Cooks where c.Name.Equals ("abc") select c.Name, 
+      CheckQuery(from c in Cooks where c.Name.Equals("abc") select c.Name,
         "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[Name] = @1)",
         new CommandParameter("@1", "abc"));
 
-      CheckQuery (from k in Kitchens where k.Equals (k.Restaurant.SubKitchen) select k.Name,
+      CheckQuery(from k in Kitchens where k.Equals(k.Restaurant.SubKitchen) select k.Name,
         "SELECT [t0].[Name] AS [value] FROM [KitchenTable] AS [t0] LEFT OUTER JOIN [RestaurantTable] AS [t1] ON ([t0].[RestaurantID] = [t1].[ID]) "
         + "LEFT OUTER JOIN [KitchenTable] AS [t2] ON ([t1].[ID] = [t2].[RestaurantID]) "
         + "WHERE ([t0].[ID] = [t2].[ID])");
 
-      CheckQuery (from c in Cooks where Equals(c.Name, "abc") select c.Name,
+      CheckQuery(from c in Cooks where Equals(c.Name, "abc") select c.Name,
         "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[Name] = @1)",
-        new CommandParameter ("@1", "abc"));
+        new CommandParameter("@1", "abc"));
 
-      CheckQuery (from c in Cooks where Equals (c, c.Substitution) select c.Name,
+      CheckQuery(from c in Cooks where Equals(c, c.Substitution) select c.Name,
         "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] LEFT OUTER JOIN [CookTable] AS [t1] ON ([t0].[ID] = [t1].[SubstitutedID]) "+
         "WHERE ([t0].[ID] = [t1].[ID])");
 
-      CheckQuery (from c in Cooks where Equals (c, null) select c.Name,
+      CheckQuery(from c in Cooks where Equals(c, null) select c.Name,
         "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[ID] IS NULL)");
 
-      CheckQuery (from c in Cooks where c.ID.Equals (10) select c.Name,
+      CheckQuery(from c in Cooks where c.ID.Equals(10) select c.Name,
         "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[ID] = @1)",
-        new CommandParameter ("@1", 10));
+        new CommandParameter("@1", 10));
     }
 
     [Test]
     public void Equals_WithNonMatchingTypes ()
     {
-      CheckQuery (from c in Cooks where c.ID.Equals ((int?) 10) select c.Name,
+      CheckQuery(from c in Cooks where c.ID.Equals((int?)10) select c.Name,
         "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[ID] = @1)",
-        new CommandParameter ("@1", (int?) 10));
+        new CommandParameter("@1", (int?)10));
 
-      CheckQuery (from c in Cooks where c.ID.Equals ("10") select c.Name,
+      CheckQuery(from c in Cooks where c.ID.Equals("10") select c.Name,
         "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[ID] = @1)",
-        new CommandParameter ("@1", "10"));
+        new CommandParameter("@1", "10"));
 
-      CheckQuery (from c in Cooks where c.Substitution.Equals ("10") select c.Name,
+      CheckQuery(from c in Cooks where c.Substitution.Equals("10") select c.Name,
         "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] LEFT OUTER JOIN [CookTable] AS [t1] ON ([t0].[ID] = [t1].[SubstitutedID]) WHERE ([t1].[ID] = @1)",
-        new CommandParameter ("@1", "10"));
+        new CommandParameter("@1", "10"));
 
-      CheckQuery (from c in Cooks where Equals (c.ID, "10") select c.Name,
+      CheckQuery(from c in Cooks where Equals(c.ID, "10") select c.Name,
         "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[ID] = @1)",
-        new CommandParameter ("@1", "10"));
+        new CommandParameter("@1", "10"));
 
-      CheckQuery (from c in Cooks where Equals (c.ID, (int?)10) select c.Name,
+      CheckQuery(from c in Cooks where Equals(c.ID, (int?)10) select c.Name,
         "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] WHERE ([t0].[ID] = @1)",
-        new CommandParameter ("@1", (int?) 10));
+        new CommandParameter("@1", (int?)10));
 
-      CheckQuery (from c in Cooks where Equals (c.Substitution, "10") select c.Name,
+      CheckQuery(from c in Cooks where Equals(c.Substitution, "10") select c.Name,
         "SELECT [t0].[Name] AS [value] FROM [CookTable] AS [t0] LEFT OUTER JOIN [CookTable] AS [t1] ON ([t0].[ID] = [t1].[SubstitutedID]) WHERE ([t1].[ID] = @1)",
-        new CommandParameter ("@1", "10"));
+        new CommandParameter("@1", "10"));
     }
   }
 }

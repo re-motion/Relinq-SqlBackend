@@ -32,9 +32,9 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
 
     public static CompoundMethodCallTransformerProvider CreateDefault ()
     {
-      var methodInfoBasedRegistry = MethodInfoBasedMethodCallTransformerRegistry.CreateDefault ();
-      var nameBasedRegistry = NameBasedMethodCallTransformerRegistry.CreateDefault ();
-      return new CompoundMethodCallTransformerProvider (methodInfoBasedRegistry, nameBasedRegistry);
+      var methodInfoBasedRegistry = MethodInfoBasedMethodCallTransformerRegistry.CreateDefault();
+      var nameBasedRegistry = NameBasedMethodCallTransformerRegistry.CreateDefault();
+      return new CompoundMethodCallTransformerProvider(methodInfoBasedRegistry, nameBasedRegistry);
     }
 
     public IMethodCallTransformerProvider[] Providers
@@ -44,18 +44,18 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation
 
     public CompoundMethodCallTransformerProvider (params IMethodCallTransformerProvider[] providers)
     {
-      ArgumentUtility.CheckNotNull (nameof(providers), providers);
+      ArgumentUtility.CheckNotNull(nameof(providers), providers);
 
       _providers = providers;
     }
 
     public IMethodCallTransformer GetTransformer (MethodCallExpression methodCallExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodCallExpression), methodCallExpression);
+      ArgumentUtility.CheckNotNull(nameof(methodCallExpression), methodCallExpression);
 
       return _providers
-        .Select (methodCallTransformerRegistry => methodCallTransformerRegistry.GetTransformer (methodCallExpression))
-        .FirstOrDefault (transformer => transformer != null);
+        .Select(methodCallTransformerRegistry => methodCallTransformerRegistry.GetTransformer(methodCallExpression))
+        .FirstOrDefault(transformer => transformer != null);
     }
   }
 }

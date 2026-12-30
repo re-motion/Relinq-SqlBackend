@@ -28,21 +28,21 @@ namespace Remotion.Linq.SqlBackend.SqlGeneration
   public class SqlCustomTextExpression : SqlCustomTextGeneratorExpressionBase
   {
     private readonly string _sqlText;
-    
+
     public SqlCustomTextExpression (string sqlText, Type expressionType) : base(expressionType)
     {
-      ArgumentUtility.CheckNotNull (nameof(sqlText), sqlText);
+      ArgumentUtility.CheckNotNull(nameof(sqlText), sqlText);
 
       _sqlText = sqlText;
     }
 
     public override void Generate (ISqlCommandBuilder commandBuilder, ExpressionVisitor textGeneratingExpressionVisitor, ISqlGenerationStage stage)
     {
-      ArgumentUtility.CheckNotNull (nameof(commandBuilder), commandBuilder);
-      ArgumentUtility.CheckNotNull (nameof(textGeneratingExpressionVisitor), textGeneratingExpressionVisitor);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(commandBuilder), commandBuilder);
+      ArgumentUtility.CheckNotNull(nameof(textGeneratingExpressionVisitor), textGeneratingExpressionVisitor);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
 
-      commandBuilder.Append (_sqlText);
+      commandBuilder.Append(_sqlText);
     }
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)

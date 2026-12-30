@@ -44,56 +44,56 @@ namespace Remotion.Linq.SqlBackend.UnitTests.MappingResolution
     [Test]
     public void ApplyContext_VisitUnresolvedJoinInfo ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Cook));
-      var unresolvedJoinInfo = new UnresolvedJoinInfo (entityExpression, typeof (Cook).GetProperty ("ID"), JoinCardinality.One);
-      
-      var result = SqlContextJoinInfoVisitor.ApplyContext (unresolvedJoinInfo, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
+      var unresolvedJoinInfo = new UnresolvedJoinInfo(entityExpression, typeof(Cook).GetProperty("ID"), JoinCardinality.One);
 
-      Assert.That (result, Is.SameAs (unresolvedJoinInfo));
+      var result = SqlContextJoinInfoVisitor.ApplyContext(unresolvedJoinInfo, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
+
+      Assert.That(result, Is.SameAs(unresolvedJoinInfo));
     }
 
     [Test]
     public void ApplyContext_VisitUnresolvedCollectionJoinInfo ()
     {
-      var unresolvedJoinInfo = new UnresolvedCollectionJoinInfo (Expression.Constant (new Cook ()), typeof (Cook).GetProperty ("IllnessDays"));
-      
-      var result = SqlContextJoinInfoVisitor.ApplyContext (unresolvedJoinInfo, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
+      var unresolvedJoinInfo = new UnresolvedCollectionJoinInfo(Expression.Constant(new Cook()), typeof(Cook).GetProperty("IllnessDays"));
 
-      Assert.That (result, Is.SameAs (unresolvedJoinInfo));
+      var result = SqlContextJoinInfoVisitor.ApplyContext(unresolvedJoinInfo, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
+
+      Assert.That(result, Is.SameAs(unresolvedJoinInfo));
     }
 
     [Test]
     public void ApplyContext_VisitResolvedJoinInfo_SameForeignTableInfo ()
     {
       var resolvedJoinInfo = SqlStatementModelObjectMother.CreateResolvedJoinInfo();
-      
+
       _stageMock
-          .Setup (mock => mock.ApplyContext (resolvedJoinInfo.ForeignTableInfo, SqlExpressionContext.ValueRequired, _mappingResolutionContext))
-          .Returns (resolvedJoinInfo.ForeignTableInfo)
+          .Setup(mock => mock.ApplyContext(resolvedJoinInfo.ForeignTableInfo, SqlExpressionContext.ValueRequired, _mappingResolutionContext))
+          .Returns(resolvedJoinInfo.ForeignTableInfo)
           .Verifiable();
 
-      var result = SqlContextJoinInfoVisitor.ApplyContext (resolvedJoinInfo, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
+      var result = SqlContextJoinInfoVisitor.ApplyContext(resolvedJoinInfo, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
-      Assert.That (result, Is.SameAs (resolvedJoinInfo));
+      Assert.That(result, Is.SameAs(resolvedJoinInfo));
     }
 
     [Test]
     public void ApplyContext_VisitResolvedJoinInfo_NewForeignTableInfo ()
     {
-      var resolvedJoinInfo = SqlStatementModelObjectMother.CreateResolvedJoinInfo ();
-      var fakeTableInfo = new ResolvedSimpleTableInfo (typeof (Restaurant), "RestaurantTable", "r");
+      var resolvedJoinInfo = SqlStatementModelObjectMother.CreateResolvedJoinInfo();
+      var fakeTableInfo = new ResolvedSimpleTableInfo(typeof(Restaurant), "RestaurantTable", "r");
 
       _stageMock
-          .Setup (mock => mock.ApplyContext (resolvedJoinInfo.ForeignTableInfo, SqlExpressionContext.ValueRequired, _mappingResolutionContext))
-          .Returns (fakeTableInfo)
+          .Setup(mock => mock.ApplyContext(resolvedJoinInfo.ForeignTableInfo, SqlExpressionContext.ValueRequired, _mappingResolutionContext))
+          .Returns(fakeTableInfo)
           .Verifiable();
 
-      var result = SqlContextJoinInfoVisitor.ApplyContext (resolvedJoinInfo, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
+      var result = SqlContextJoinInfoVisitor.ApplyContext(resolvedJoinInfo, SqlExpressionContext.ValueRequired, _stageMock.Object, _mappingResolutionContext);
 
       _stageMock.Verify();
-      Assert.That (((ResolvedJoinInfo) result).ForeignTableInfo, Is.SameAs (fakeTableInfo));
-      Assert.That (((ResolvedJoinInfo) result).JoinCondition, Is.SameAs (resolvedJoinInfo.JoinCondition));
+      Assert.That(((ResolvedJoinInfo)result).ForeignTableInfo, Is.SameAs(fakeTableInfo));
+      Assert.That(((ResolvedJoinInfo)result).JoinCondition, Is.SameAs(resolvedJoinInfo.JoinCondition));
     }
   }
 }

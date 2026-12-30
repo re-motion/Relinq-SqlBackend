@@ -29,10 +29,10 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind.CustomTrans
   /// </summary>
   public class UserDefinedFunctionTransformer : IMethodCallTransformer
   {
-    public Expression Transform(MethodCallExpression methodCallExpression)
+    public Expression Transform (MethodCallExpression methodCallExpression)
     {
-      var attribute = (FunctionAttribute) methodCallExpression.Method.GetCustomAttributes (typeof (FunctionAttribute), false).Single ();
-      return new SqlFunctionExpression (methodCallExpression.Type, attribute.Name, methodCallExpression.Arguments.ToArray());
+      var attribute = (FunctionAttribute)methodCallExpression.Method.GetCustomAttributes(typeof(FunctionAttribute), false).Single();
+      return new SqlFunctionExpression(methodCallExpression.Type, attribute.Name, methodCallExpression.Arguments.ToArray());
     }
   }
 }

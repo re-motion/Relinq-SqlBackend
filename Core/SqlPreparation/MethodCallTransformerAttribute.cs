@@ -18,8 +18,8 @@ using System;
 
 namespace Remotion.Linq.SqlBackend.SqlPreparation
 {
-  [AttributeUsage (AttributeTargets.Method, AllowMultiple = false, Inherited = true)]
-  [Obsolete ("This attribute has been replaced by MethodCallExpressionTransformerAttribute. (1.13.180.0", true)]
+  [AttributeUsage(AttributeTargets.Method, AllowMultiple = false, Inherited = true)]
+  [Obsolete("This attribute has been replaced by MethodCallExpressionTransformerAttribute. (1.13.180.0", true)]
   public class MethodCallTransformerAttribute : Attribute
   {
   }

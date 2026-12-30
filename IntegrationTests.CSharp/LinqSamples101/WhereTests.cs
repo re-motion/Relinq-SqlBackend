@@ -53,7 +53,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           where c.City == "London"
           select c;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -64,10 +64,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     {
       var q =
           from e in DB.Employees
-          where e.HireDate >= new DateTime (1994, 1, 1)
+          where e.HireDate >= new DateTime(1994, 1, 1)
           select e;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -81,7 +81,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           where p.UnitsInStock <= p.ReorderLevel && !p.Discontinued
           select p;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -95,7 +95,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
           where p.UnitPrice > 10m || p.Discontinued
           select p;
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -105,9 +105,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     public void LinqToSqlWhere05 ()
     {
       var q =
-          DB.Products.Where (p => p.UnitPrice > 10m).Where (p => p.Discontinued);
+          DB.Products.Where(p => p.UnitPrice > 10m).Where(p => p.Discontinued);
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -116,8 +116,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlWhere06 ()
     {
-      Shipper shipper = DB.Shippers.First ();
-      TestExecutor.Execute (shipper, MethodBase.GetCurrentMethod ());
+      Shipper shipper = DB.Shippers.First();
+      TestExecutor.Execute(shipper, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -126,8 +126,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlWhere07 ()
     {
-      Customer cust = DB.Customers.First (c => c.CustomerID == "BONAP");
-      TestExecutor.Execute (cust, MethodBase.GetCurrentMethod ());
+      Customer cust = DB.Customers.First(c => c.CustomerID == "BONAP");
+      TestExecutor.Execute(cust, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -136,8 +136,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
     [Test]
     public void LinqToSqlWhere08 ()
     {
-      Order ord = DB.Orders.First (o => o.Freight > 10.00M);
-      TestExecutor.Execute (ord, MethodBase.GetCurrentMethod ());
+      Order ord = DB.Orders.First(o => o.Freight > 10.00M);
+      TestExecutor.Execute(ord, MethodBase.GetCurrentMethod());
     }
   }
 }

@@ -29,10 +29,10 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind
   /// </summary>
   public class NorthwindConnectionManager : IConnectionManager
   {
-    public DbConnection Open()
+    public DbConnection Open ()
     {
       string connectionString = GetConnectionString();
-      var conn = new SqlConnection (connectionString);
+      var conn = new SqlConnection(connectionString);
       conn.Open();
       return conn;
     }
@@ -42,7 +42,7 @@ namespace Remotion.Linq.IntegrationTests.Common.TestDomain.Northwind
       ConnectionStringSettings connectionSettings = ConfigurationManager.ConnectionStrings["Northwind"];
 
       if (connectionSettings == null)
-        throw new ArgumentNullException ("Connection configuration not found");
+        throw new ArgumentNullException("Connection configuration not found");
 
       return DatabaseConfiguration.ReplaceDataSource(connectionSettings.ConnectionString);
     }

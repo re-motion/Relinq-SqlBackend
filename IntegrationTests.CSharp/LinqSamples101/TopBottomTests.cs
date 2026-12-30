@@ -51,9 +51,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
                   from e in DB.Employees
                   orderby e.HireDate
                   select e)
-          .Take (5);
+          .Take(5);
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
 
     /// <summary>
@@ -66,9 +66,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.LinqSamples101
                   from p in DB.Products
                   orderby p.UnitPrice descending
                   select p)
-          .Skip (10);
+          .Skip(10);
 
-      TestExecutor.Execute (q, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(q, MethodBase.GetCurrentMethod());
     }
   }
 }

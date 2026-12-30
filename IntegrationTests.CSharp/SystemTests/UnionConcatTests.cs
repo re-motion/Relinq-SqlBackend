@@ -45,44 +45,44 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     public void UnionQuery ()
     {
       var query =
-          DB.Customers.Where (c => c.City == "London")
-              .Union (DB.Customers.Where (c => c.City == "Berlin"))
-              .Union (DB.Customers.Where (c => c.City == "Madrid"))
-              .OrderBy (e => e.CustomerID);
+          DB.Customers.Where(c => c.City == "London")
+              .Union(DB.Customers.Where(c => c.City == "Berlin"))
+              .Union(DB.Customers.Where(c => c.City == "Madrid"))
+              .OrderBy(e => e.CustomerID);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void ConcatQuery ()
     {
       var query =
-          DB.Customers.Where (c => c.City == "London")
-              .Concat (DB.Customers.Where (c => c.City == "Berlin"));
+          DB.Customers.Where(c => c.City == "London")
+              .Concat(DB.Customers.Where(c => c.City == "Berlin"));
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void ConcatQueryWithDuplicates ()
     {
       var query =
-          DB.Customers.Where (c => c.City == "London")
-              .Concat (DB.Customers.Where (c => c.City == "Berlin"))
-              .Concat (DB.Customers.Where (c => c.City == "London"));
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+          DB.Customers.Where(c => c.City == "London")
+              .Concat(DB.Customers.Where(c => c.City == "Berlin"))
+              .Concat(DB.Customers.Where(c => c.City == "London"));
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void ThrowingQueryUnion ()
     {
-      var query = DB.Customers.Where (c => c.City == "London").Select (c => SomeMethod (c.City))
-          .Union (DB.Customers.Where (c => c.City == "Berlin").Select (c => SomeMethod (c.City)));
+      var query = DB.Customers.Where(c => c.City == "London").Select(c => SomeMethod(c.City))
+          .Union(DB.Customers.Where(c => c.City == "Berlin").Select(c => SomeMethod(c.City)));
 
       //Test seperate because it is not implemented in Linq to sql but not in Relinq sql backend
       if (IsLinqToSqlActive)
       {
-        TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+        TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
       }
       else if (IsRelinqSqlBackendActive)
       {
@@ -90,10 +90,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
         //from inside the lambda Method
         MethodBase currentMethod = MethodBase.GetCurrentMethod();
 
-        Assert.That (
-            () => TestExecutor.Execute (query, currentMethod),
+        Assert.That(
+            () => TestExecutor.Execute(query, currentMethod),
             Throws.TypeOf<NotSupportedException>()
-                .With.Message.EqualTo (
+                .With.Message.EqualTo(
                     "In-memory method calls are not supported when a set operation (such as Union or Concat) is used. "
                     + "Rewrite the query to perform the in-memory operation after the set operation has been performed."
                     + Environment.NewLine
@@ -110,13 +110,13 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     [Test]
     public void ThrowingQueryConcat ()
     {
-      var query = DB.Customers.Where (c => c.City == "London").Select (c => SomeMethod (c.City))
-          .Concat (DB.Customers.Where (c => c.City == "Berlin").Select (c => SomeMethod (c.City)));
+      var query = DB.Customers.Where(c => c.City == "London").Select(c => SomeMethod(c.City))
+          .Concat(DB.Customers.Where(c => c.City == "Berlin").Select(c => SomeMethod(c.City)));
 
       //Test seperate because it is not implemented in Linq to sql but not in Relinq sql backend
       if (IsLinqToSqlActive)
       {
-        TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+        TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
       }
       else if (IsRelinqSqlBackendActive)
       {
@@ -124,10 +124,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
         //from inside the lambda Method
         MethodBase currentMethod = MethodBase.GetCurrentMethod();
 
-        Assert.That (
-            () => TestExecutor.Execute (query, currentMethod),
+        Assert.That(
+            () => TestExecutor.Execute(query, currentMethod),
             Throws.TypeOf<NotSupportedException>()
-                .With.Message.EqualTo (
+                .With.Message.EqualTo(
                     "In-memory method calls are not supported when a set operation (such as Union or Concat) is used. "
                     + "Rewrite the query to perform the in-memory operation after the set operation has been performed."
                     + Environment.NewLine

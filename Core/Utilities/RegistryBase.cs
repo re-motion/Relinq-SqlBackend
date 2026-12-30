@@ -30,12 +30,12 @@ namespace Remotion.Linq.SqlBackend.Utilities
   {
     public static TRegistry CreateDefault ()
     {
-      var defaultItemTypes = from t in typeof (TRegistry).Assembly.GetTypes() 
-                             where typeof (TItem).IsAssignableFrom (t) && !t.IsAbstract
+      var defaultItemTypes = from t in typeof(TRegistry).Assembly.GetTypes()
+                             where typeof(TItem).IsAssignableFrom(t) && !t.IsAbstract
                              select t;
 
       var registry = new TRegistry();
-      registry.RegisterForTypes (defaultItemTypes);
+      registry.RegisterForTypes(defaultItemTypes);
       return registry;
     }
 
@@ -43,32 +43,32 @@ namespace Remotion.Linq.SqlBackend.Utilities
 
     public virtual void Register (TKey key, TItem item)
     {
-      ArgumentUtility.CheckNotNull (nameof(key), key);
-      ArgumentUtility.CheckNotNull (nameof(item), item);
+      ArgumentUtility.CheckNotNull(nameof(key), key);
+      ArgumentUtility.CheckNotNull(nameof(item), item);
 
       _items[key] = item;
     }
 
     public void Register (IEnumerable<TKey> keys, TItem item)
     {
-      ArgumentUtility.CheckNotNull (nameof(keys), keys);
-      ArgumentUtility.CheckNotNull (nameof(item), item);
+      ArgumentUtility.CheckNotNull(nameof(keys), keys);
+      ArgumentUtility.CheckNotNull(nameof(item), item);
 
       foreach (var key in keys)
-        Register (key, item);
+        Register(key, item);
     }
 
     public abstract TItem GetItem (TKey key);
 
     public virtual bool IsRegistered (TKey key)
     {
-      return _items.ContainsKey (key);
+      return _items.ContainsKey(key);
     }
 
     protected virtual TItem GetItemExact (TKey key)
     {
       TItem item;
-      _items.TryGetValue (key, out item);
+      _items.TryGetValue(key, out item);
       return item;
     }
 

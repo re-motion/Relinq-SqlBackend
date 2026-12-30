@@ -44,8 +44,8 @@ namespace Remotion.Linq.IntegrationTests.CSharp.MiscTests
     [Test]
     public void Convert_ToString_MoreThan30Characters ()
     {
-      var query = DB.Customers.Where (c => c.CompanyName.Length > 30).Select (c => Convert.ToString (c.CompanyName));
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      var query = DB.Customers.Where(c => c.CompanyName.Length > 30).Select(c => Convert.ToString(c.CompanyName));
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

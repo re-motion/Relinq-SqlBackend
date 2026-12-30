@@ -32,35 +32,35 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     public void Initialization_BooleanJoinCondition ()
     {
       var foreignTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo();
-      var joinCondition = ExpressionHelper.CreateExpression (typeof (bool));
-      
-      var joinInfo = new ResolvedJoinInfo (foreignTableInfo, joinCondition);
+      var joinCondition = ExpressionHelper.CreateExpression(typeof(bool));
 
-      Assert.That (joinInfo.ForeignTableInfo, Is.SameAs (foreignTableInfo));
-      Assert.That (joinInfo.JoinCondition, Is.SameAs (joinCondition));
+      var joinInfo = new ResolvedJoinInfo(foreignTableInfo, joinCondition);
+
+      Assert.That(joinInfo.ForeignTableInfo, Is.SameAs(foreignTableInfo));
+      Assert.That(joinInfo.JoinCondition, Is.SameAs(joinCondition));
     }
 
     [Test]
     public void Initialization_NullableBooleanJoinCondition ()
     {
-      var foreignTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo ();
-      var joinCondition = ExpressionHelper.CreateExpression (typeof (bool?));
+      var foreignTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo();
+      var joinCondition = ExpressionHelper.CreateExpression(typeof(bool?));
 
-      var joinInfo = new ResolvedJoinInfo (foreignTableInfo, joinCondition);
+      var joinInfo = new ResolvedJoinInfo(foreignTableInfo, joinCondition);
 
-      Assert.That (joinInfo.ForeignTableInfo, Is.SameAs (foreignTableInfo));
-      Assert.That (joinInfo.JoinCondition, Is.SameAs (joinCondition));
+      Assert.That(joinInfo.ForeignTableInfo, Is.SameAs(foreignTableInfo));
+      Assert.That(joinInfo.JoinCondition, Is.SameAs(joinCondition));
     }
 
     [Test]
     public void Initialization_NonBooleanJoinCondition ()
     {
-      var foreignTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo ();
-      var joinCondition = ExpressionHelper.CreateExpression (typeof (int));
+      var foreignTableInfo = SqlStatementModelObjectMother.CreateResolvedTableInfo();
+      var joinCondition = ExpressionHelper.CreateExpression(typeof(int));
 
-      Assert.That (
-          () => new ResolvedJoinInfo (foreignTableInfo, joinCondition),
-          Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo (
+      Assert.That(
+          () => new ResolvedJoinInfo(foreignTableInfo, joinCondition),
+          Throws.ArgumentException.With.ArgumentExceptionMessageEqualTo(
             "The join condition must have boolean (or nullable boolean) type.", "joinCondition"));
     }
 
@@ -71,17 +71,17 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
 
       var result = joinInfo.GetResolvedJoinInfo().ForeignTableInfo;
 
-      Assert.That (result, Is.SameAs (joinInfo.ForeignTableInfo));
+      Assert.That(result, Is.SameAs(joinInfo.ForeignTableInfo));
     }
 
     [Test]
     public new void ToString ()
     {
-      var foreignTableInfo = new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c");
-      var joinInfo = new ResolvedJoinInfo (foreignTableInfo, Expression.Equal (Expression.Constant (0), Expression.Constant (1)));
-      var result = joinInfo.ToString ();
+      var foreignTableInfo = new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c");
+      var joinInfo = new ResolvedJoinInfo(foreignTableInfo, Expression.Equal(Expression.Constant(0), Expression.Constant(1)));
+      var result = joinInfo.ToString();
 
-      Assert.That (result, Is.EqualTo ("[CookTable] [c] ON (0 == 1)"));
+      Assert.That(result, Is.EqualTo("[CookTable] [c] ON (0 == 1)"));
     }
   }
 }

@@ -43,16 +43,16 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public Expression ResolvePotentialEntity (Expression expression)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
 
-      var strippedExpression = StripConversions (expression);
+      var strippedExpression = StripConversions(expression);
 
       var namedExpression = strippedExpression as NamedExpression;
       if (namedExpression != null)
       {
-        var result = ResolvePotentialEntity (namedExpression.Expression);
+        var result = ResolvePotentialEntity(namedExpression.Expression);
         if (result != namedExpression.Expression)
-          return new NamedExpression (namedExpression.Name, result);
+          return new NamedExpression(namedExpression.Name, result);
 
         return expression;
       }
@@ -61,7 +61,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       if (entityExpression != null)
       {
         var result = entityExpression.GetIdentityExpression();
-        Assertion.IsTrue (result != entityExpression, "SqlEntityExpression cannot be the same instance as its identity Expression.");
+        Assertion.IsTrue(result != entityExpression, "SqlEntityExpression cannot be the same instance as its identity Expression.");
         return result;
       }
 
@@ -69,14 +69,14 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       if (entityConstantExpression != null)
       {
         var result = entityConstantExpression.IdentityExpression;
-        Assertion.IsTrue (result != entityConstantExpression, "SqlEntityConstantExpression cannot be the same instance as its identity Expression.");
+        Assertion.IsTrue(result != entityConstantExpression, "SqlEntityConstantExpression cannot be the same instance as its identity Expression.");
         return result;
       }
 
       var entityRefMemberExpression = strippedExpression as SqlEntityRefMemberExpression;
       if (entityRefMemberExpression != null)
       {
-        var result = GetIdentityExpressionForReferencedEntity (entityRefMemberExpression);
+        var result = GetIdentityExpressionForReferencedEntity(entityRefMemberExpression);
         if (result != entityRefMemberExpression)
           return result;
       }
@@ -84,7 +84,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
       var sqlSubStatementExpression = strippedExpression as SqlSubStatementExpression;
       if (sqlSubStatementExpression != null)
       {
-        var result = CheckAndSimplifyEntityWithinSubStatement (sqlSubStatementExpression);
+        var result = CheckAndSimplifyEntityWithinSubStatement(sqlSubStatementExpression);
         if (result != sqlSubStatementExpression)
           return result;
       }
@@ -94,15 +94,15 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public BinaryExpression ResolvePotentialEntityComparison (BinaryExpression binaryExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(binaryExpression), binaryExpression);
+      ArgumentUtility.CheckNotNull(nameof(binaryExpression), binaryExpression);
 
-      var newLeft = ResolvePotentialEntity (binaryExpression.Left);
-      var newRight = ResolvePotentialEntity (binaryExpression.Right);
+      var newLeft = ResolvePotentialEntity(binaryExpression.Left);
+      var newRight = ResolvePotentialEntity(binaryExpression.Right);
 
       if (newLeft != binaryExpression.Left || newRight != binaryExpression.Right)
       {
         // Note: Method is stripped because when an entity is reduced to its identity, the method can no longer work.
-        return ConversionUtility.MakeBinaryWithOperandConversion (
+        return ConversionUtility.MakeBinaryWithOperandConversion(
             binaryExpression.NodeType,
             newLeft,
             newRight,
@@ -115,56 +115,56 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public SqlInExpression ResolvePotentialEntityComparison (SqlInExpression inExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(inExpression), inExpression);
+      ArgumentUtility.CheckNotNull(nameof(inExpression), inExpression);
 
-      var newLeft = ResolvePotentialEntity (inExpression.LeftExpression);
-      var newRight = ResolvePotentialEntity (inExpression.RightExpression);
+      var newLeft = ResolvePotentialEntity(inExpression.LeftExpression);
+      var newRight = ResolvePotentialEntity(inExpression.RightExpression);
 
       if (newLeft != inExpression.LeftExpression || newRight != inExpression.RightExpression)
-        return new SqlInExpression (newLeft, newRight);
+        return new SqlInExpression(newLeft, newRight);
 
       return inExpression;
     }
 
     public SqlIsNullExpression ResolvePotentialEntityComparison (SqlIsNullExpression isNullExpression)
     {
-      var newExpression = ResolvePotentialEntity (isNullExpression.Expression);
+      var newExpression = ResolvePotentialEntity(isNullExpression.Expression);
 
       if (newExpression != isNullExpression.Expression)
-        return new SqlIsNullExpression (newExpression);
+        return new SqlIsNullExpression(newExpression);
 
       return isNullExpression;
     }
 
     public SqlIsNotNullExpression ResolvePotentialEntityComparison (SqlIsNotNullExpression isNotNullExpression)
     {
-      var newExpression = ResolvePotentialEntity (isNotNullExpression.Expression);
+      var newExpression = ResolvePotentialEntity(isNotNullExpression.Expression);
 
       if (newExpression != isNotNullExpression.Expression)
-        return new SqlIsNotNullExpression (newExpression);
+        return new SqlIsNotNullExpression(newExpression);
 
       return isNotNullExpression;
     }
 
     private Expression GetIdentityExpressionForReferencedEntity (SqlEntityRefMemberExpression expression)
     {
-      var optimizedIdentity = _resolver.TryResolveOptimizedIdentity (expression);
+      var optimizedIdentity = _resolver.TryResolveOptimizedIdentity(expression);
       if (optimizedIdentity != null)
         return optimizedIdentity;
 
-      var unresolvedJoinInfo = new UnresolvedJoinInfo (expression.OriginatingEntity, expression.MemberInfo, JoinCardinality.One);
-      return _stage.ResolveEntityRefMemberExpression (expression, unresolvedJoinInfo, _context).GetIdentityExpression ();
+      var unresolvedJoinInfo = new UnresolvedJoinInfo(expression.OriginatingEntity, expression.MemberInfo, JoinCardinality.One);
+      return _stage.ResolveEntityRefMemberExpression(expression, unresolvedJoinInfo, _context).GetIdentityExpression();
     }
 
     private Expression CheckAndSimplifyEntityWithinSubStatement (SqlSubStatementExpression sqlSubStatementExpression)
     {
-      var newSelectProjection = ResolvePotentialEntity (sqlSubStatementExpression.SqlStatement.SelectProjection);
+      var newSelectProjection = ResolvePotentialEntity(sqlSubStatementExpression.SqlStatement.SelectProjection);
       if (newSelectProjection != sqlSubStatementExpression.SqlStatement.SelectProjection)
       {
-        var newSubStatement = new SqlStatementBuilder (sqlSubStatementExpression.SqlStatement) { SelectProjection = newSelectProjection };
-        newSubStatement.RecalculateDataInfo (sqlSubStatementExpression.SqlStatement.SelectProjection);
+        var newSubStatement = new SqlStatementBuilder(sqlSubStatementExpression.SqlStatement) { SelectProjection = newSelectProjection };
+        newSubStatement.RecalculateDataInfo(sqlSubStatementExpression.SqlStatement.SelectProjection);
 
-        return newSubStatement.GetSqlStatement ().CreateExpression ();
+        return newSubStatement.GetSqlStatement().CreateExpression();
       }
 
       return sqlSubStatementExpression;
@@ -173,7 +173,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     private Expression StripConversions (Expression expression)
     {
       while (expression.NodeType == ExpressionType.Convert || expression.NodeType == ExpressionType.ConvertChecked)
-        expression = ((UnaryExpression) expression).Operand;
+        expression = ((UnaryExpression)expression).Operand;
       return expression;
     }
   }

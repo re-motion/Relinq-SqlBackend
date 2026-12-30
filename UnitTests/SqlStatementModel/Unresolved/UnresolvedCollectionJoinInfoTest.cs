@@ -27,36 +27,36 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
   [TestFixture]
   public class UnresolvedCollectionJoinInfoTest
   {
-    private UnresolvedCollectionJoinInfo _joinInfo; 
-    
+    private UnresolvedCollectionJoinInfo _joinInfo;
+
     [SetUp]
     public void SetUp ()
     {
-      _joinInfo = SqlStatementModelObjectMother.CreateUnresolvedCollectionJoinInfo_RestaurantCooks ();
+      _joinInfo = SqlStatementModelObjectMother.CreateUnresolvedCollectionJoinInfo_RestaurantCooks();
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_joinInfo.ItemType, Is.EqualTo (typeof (Cook)));  
+      Assert.That(_joinInfo.ItemType, Is.EqualTo(typeof(Cook)));
     }
 
     [Test]
     public void Accept ()
     {
       var joinInfoVisitorMock = new Mock<IJoinInfoVisitor>();
-      joinInfoVisitorMock.Setup (mock => mock.VisitUnresolvedCollectionJoinInfo (_joinInfo)).Verifiable();
+      joinInfoVisitorMock.Setup(mock => mock.VisitUnresolvedCollectionJoinInfo(_joinInfo)).Verifiable();
 
-      _joinInfo.Accept (joinInfoVisitorMock.Object);
+      _joinInfo.Accept(joinInfoVisitorMock.Object);
       joinInfoVisitorMock.Verify();
     }
 
     [Test]
     public new void ToString ()
     {
-      var result = _joinInfo.ToString ();
+      var result = _joinInfo.ToString();
 
-      Assert.That (result, Is.EqualTo ("Restaurant.Cooks"));
+      Assert.That(result, Is.EqualTo("Restaurant.Cooks"));
     }
   }
 }

@@ -40,176 +40,176 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void SetUp ()
     {
       _sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement();
-      _expression = new SqlSubStatementExpression (_sqlStatement);
+      _expression = new SqlSubStatementExpression(_sqlStatement);
     }
 
     [Test]
     public void Initialization_ItemType ()
     {
-      Assert.That (_expression.Type, Is.EqualTo (_sqlStatement.DataInfo.DataType));
+      Assert.That(_expression.Type, Is.EqualTo(_sqlStatement.DataInfo.DataType));
     }
 
     [Test]
     public void VisitChildren_ReturnsThis_WithoutCallingVisitMethods ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_expression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_expression, visitorMock.Object);
 
-      Assert.That (result, Is.SameAs (_expression));
+      Assert.That(result, Is.SameAs(_expression));
       visitorMock.Verify();
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlSubStatementExpression, ISqlSubStatementVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlSubStatementExpression, ISqlSubStatementVisitor>(
           _expression,
-          mock => mock.VisitSqlSubStatement (_expression));
+          mock => mock.VisitSqlSubStatement(_expression));
     }
 
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_expression);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_expression);
     }
 
     [Test]
     public void To_String ()
     {
-      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved (typeof (Cook));
-      var expression = new SqlSubStatementExpression (sqlStatement);
+      var sqlStatement = SqlStatementModelObjectMother.CreateSqlStatement_Resolved(typeof(Cook));
+      var expression = new SqlSubStatementExpression(sqlStatement);
 
       var result = expression.ToString();
 
-      Assert.That (result, Is.EqualTo ("(SELECT [t0] FROM [Table] [t])"));
+      Assert.That(result, Is.EqualTo("(SELECT [t0] FROM [Table] [t])"));
     }
 
     [Test]
     public void ConvertToSqlTable ()
     {
-      var selectProjection = Expression.Constant (new Cook());
+      var selectProjection = Expression.Constant(new Cook());
       var sqlStatement =
-          new SqlStatementBuilder { DataInfo = new StreamedSingleValueInfo (typeof (Cook), false), SelectProjection = selectProjection }.
+          new SqlStatementBuilder { DataInfo = new StreamedSingleValueInfo(typeof(Cook), false), SelectProjection = selectProjection }.
               GetSqlStatement();
-      var expression = new SqlSubStatementExpression (sqlStatement);
+      var expression = new SqlSubStatementExpression(sqlStatement);
 
-      var result = expression.ConvertToSqlTable ("q0");
+      var result = expression.ConvertToSqlTable("q0");
 
-      Assert.That (result.JoinSemantics, Is.EqualTo (JoinSemantics.Inner));
-      Assert.That (result.TableInfo.GetResolvedTableInfo().TableAlias, Is.EqualTo ("q0"));
-      Assert.That (result.TableInfo, Is.TypeOf (typeof (ResolvedSubStatementTableInfo)));
-      
-      var newSubStatement = ((ResolvedSubStatementTableInfo) result.TableInfo).SqlStatement;
-      var expectedSubStatement = new SqlStatementBuilder (sqlStatement)
+      Assert.That(result.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
+      Assert.That(result.TableInfo.GetResolvedTableInfo().TableAlias, Is.EqualTo("q0"));
+      Assert.That(result.TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
+
+      var newSubStatement = ((ResolvedSubStatementTableInfo)result.TableInfo).SqlStatement;
+      var expectedSubStatement = new SqlStatementBuilder(sqlStatement)
       {
-        DataInfo = new StreamedSequenceInfo (typeof (IEnumerable<Cook>), sqlStatement.SelectProjection)
+        DataInfo = new StreamedSequenceInfo(typeof(IEnumerable<Cook>), sqlStatement.SelectProjection)
       }.GetSqlStatement();
 
-      Assert.That (newSubStatement, Is.EqualTo (expectedSubStatement));
+      Assert.That(newSubStatement, Is.EqualTo(expectedSubStatement));
     }
 
     [Test]
     public void ConvertToSqlTable_StreamedSequenceInfo ()
     {
-      var selectProjection = Expression.Constant (new Cook ());
+      var selectProjection = Expression.Constant(new Cook());
       var sqlStatement =
-          new SqlStatementBuilder { DataInfo = new StreamedSequenceInfo(typeof (Cook[]), Expression.Constant(new Cook())), SelectProjection = selectProjection }.
-              GetSqlStatement ();
-      var expression = new SqlSubStatementExpression (sqlStatement);
+          new SqlStatementBuilder { DataInfo = new StreamedSequenceInfo(typeof(Cook[]), Expression.Constant(new Cook())), SelectProjection = selectProjection }.
+              GetSqlStatement();
+      var expression = new SqlSubStatementExpression(sqlStatement);
 
-      var result = expression.ConvertToSqlTable ("q0");
+      var result = expression.ConvertToSqlTable("q0");
 
-      Assert.That (result.JoinSemantics, Is.EqualTo (JoinSemantics.Inner));
-      Assert.That (result.TableInfo.GetResolvedTableInfo ().TableAlias, Is.EqualTo ("q0"));
-      Assert.That (result.TableInfo, Is.TypeOf (typeof (ResolvedSubStatementTableInfo)));
-      Assert.That (((ResolvedSubStatementTableInfo) result.TableInfo).SqlStatement, Is.EqualTo(sqlStatement));
+      Assert.That(result.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
+      Assert.That(result.TableInfo.GetResolvedTableInfo().TableAlias, Is.EqualTo("q0"));
+      Assert.That(result.TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
+      Assert.That(((ResolvedSubStatementTableInfo)result.TableInfo).SqlStatement, Is.EqualTo(sqlStatement));
     }
 
     [Test]
     public void ConvertToSqlTable_StreamedSingleValueInfo ()
     {
-      var selectProjection = Expression.Constant (new Cook());
+      var selectProjection = Expression.Constant(new Cook());
       var sqlStatement =
           new SqlStatementBuilder
           {
-              DataInfo = new StreamedSingleValueInfo (typeof (Cook), false),
+              DataInfo = new StreamedSingleValueInfo(typeof(Cook), false),
               SelectProjection = selectProjection,
-              TopExpression = new SqlLiteralExpression (2),
+              TopExpression = new SqlLiteralExpression(2),
               SqlTables = { new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"),JoinSemantics.Inner) }
           }.GetSqlStatement();
-      var expression = new SqlSubStatementExpression (sqlStatement);
+      var expression = new SqlSubStatementExpression(sqlStatement);
 
-      var result = expression.ConvertToSqlTable ("q0");
+      var result = expression.ConvertToSqlTable("q0");
 
-      Assert.That (result.JoinSemantics, Is.EqualTo (JoinSemantics.Inner));
-      Assert.That (result.TableInfo.GetResolvedTableInfo().TableAlias, Is.EqualTo ("q0"));
-      Assert.That (result.TableInfo, Is.TypeOf (typeof (ResolvedSubStatementTableInfo)));
-     
-      var newSubStatement = ((ResolvedSubStatementTableInfo) result.TableInfo).SqlStatement;
-      var expectedSubStatement = new SqlStatementBuilder (sqlStatement) 
-      { 
-        DataInfo = new StreamedSequenceInfo (typeof (IEnumerable<Cook>), sqlStatement.SelectProjection), 
+      Assert.That(result.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
+      Assert.That(result.TableInfo.GetResolvedTableInfo().TableAlias, Is.EqualTo("q0"));
+      Assert.That(result.TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
+
+      var newSubStatement = ((ResolvedSubStatementTableInfo)result.TableInfo).SqlStatement;
+      var expectedSubStatement = new SqlStatementBuilder(sqlStatement)
+      {
+        DataInfo = new StreamedSequenceInfo(typeof(IEnumerable<Cook>), sqlStatement.SelectProjection),
         TopExpression = newSubStatement.TopExpression
       }.GetSqlStatement();
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees (new SqlLiteralExpression (1), newSubStatement.TopExpression);
-      Assert.That (newSubStatement, Is.EqualTo (expectedSubStatement));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(new SqlLiteralExpression(1), newSubStatement.TopExpression);
+      Assert.That(newSubStatement, Is.EqualTo(expectedSubStatement));
     }
 
     [Test]
     public void ConvertToSqlTable_StreamedSingleValueInfo_NoSqlTables ()
     {
-      var selectProjection = Expression.Constant (new Cook ());
-      var topExpression = new SqlLiteralExpression (2);
+      var selectProjection = Expression.Constant(new Cook());
+      var topExpression = new SqlLiteralExpression(2);
       var sqlStatement =
           new SqlStatementBuilder
           {
-            DataInfo = new StreamedSingleValueInfo (typeof (Cook), false),
+            DataInfo = new StreamedSingleValueInfo(typeof(Cook), false),
             SelectProjection = selectProjection,
             TopExpression = topExpression
-          }.GetSqlStatement ();
-      var expression = new SqlSubStatementExpression (sqlStatement);
+          }.GetSqlStatement();
+      var expression = new SqlSubStatementExpression(sqlStatement);
 
-      var result = expression.ConvertToSqlTable ("q0");
+      var result = expression.ConvertToSqlTable("q0");
 
-      Assert.That (result.JoinSemantics, Is.EqualTo (JoinSemantics.Inner));
-      Assert.That (result.TableInfo.GetResolvedTableInfo ().TableAlias, Is.EqualTo ("q0"));
-      Assert.That (result.TableInfo, Is.TypeOf (typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(result.JoinSemantics, Is.EqualTo(JoinSemantics.Inner));
+      Assert.That(result.TableInfo.GetResolvedTableInfo().TableAlias, Is.EqualTo("q0"));
+      Assert.That(result.TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
-      var newSubStatement = ((ResolvedSubStatementTableInfo) result.TableInfo).SqlStatement;
-      Assert.That (newSubStatement.TopExpression, Is.SameAs (topExpression));
+      var newSubStatement = ((ResolvedSubStatementTableInfo)result.TableInfo).SqlStatement;
+      Assert.That(newSubStatement.TopExpression, Is.SameAs(topExpression));
     }
 
     [Test]
     public void ConvertToSqlTable_StreamedSingleValueInfoWithReturnsTrueIfEmpty_JoinSemanticIsChanged ()
     {
-      var selectProjection = Expression.Constant (new Cook ());
+      var selectProjection = Expression.Constant(new Cook());
       var sqlStatement =
           new SqlStatementBuilder
           {
-            DataInfo = new StreamedSingleValueInfo (typeof (Cook), true),
+            DataInfo = new StreamedSingleValueInfo(typeof(Cook), true),
             SelectProjection = selectProjection,
-            TopExpression = new SqlLiteralExpression (2),
-            SqlTables = { new SqlTable (new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c"), JoinSemantics.Inner) }
-          }.GetSqlStatement ();
-      var expression = new SqlSubStatementExpression (sqlStatement);
+            TopExpression = new SqlLiteralExpression(2),
+            SqlTables = { new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner) }
+          }.GetSqlStatement();
+      var expression = new SqlSubStatementExpression(sqlStatement);
 
-      var result = expression.ConvertToSqlTable ("q0");
+      var result = expression.ConvertToSqlTable("q0");
 
-      Assert.That (result.JoinSemantics, Is.EqualTo (JoinSemantics.Left));
-      Assert.That (result.TableInfo.GetResolvedTableInfo ().TableAlias, Is.EqualTo ("q0"));
-      Assert.That (result.TableInfo, Is.TypeOf (typeof (ResolvedSubStatementTableInfo)));
+      Assert.That(result.JoinSemantics, Is.EqualTo(JoinSemantics.Left));
+      Assert.That(result.TableInfo.GetResolvedTableInfo().TableAlias, Is.EqualTo("q0"));
+      Assert.That(result.TableInfo, Is.TypeOf(typeof(ResolvedSubStatementTableInfo)));
 
-      var newSubStatement = ((ResolvedSubStatementTableInfo) result.TableInfo).SqlStatement;
-      var expectedSubStatement = new SqlStatementBuilder (sqlStatement)
+      var newSubStatement = ((ResolvedSubStatementTableInfo)result.TableInfo).SqlStatement;
+      var expectedSubStatement = new SqlStatementBuilder(sqlStatement)
       {
-        DataInfo = new StreamedSequenceInfo (typeof (IEnumerable<Cook>), sqlStatement.SelectProjection),
+        DataInfo = new StreamedSequenceInfo(typeof(IEnumerable<Cook>), sqlStatement.SelectProjection),
         TopExpression = newSubStatement.TopExpression
-      }.GetSqlStatement ();
+      }.GetSqlStatement();
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees (new SqlLiteralExpression (1), newSubStatement.TopExpression);
-      Assert.That (newSubStatement, Is.EqualTo (expectedSubStatement));
+      SqlExpressionTreeComparer.CheckAreEqualTrees(new SqlLiteralExpression(1), newSubStatement.TopExpression);
+      Assert.That(newSubStatement, Is.EqualTo(expectedSubStatement));
     }
   }
 }

@@ -33,55 +33,55 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [SetUp]
     public void SetUp ()
     {
-      _wrappedExpression = Expression.Constant (1);
+      _wrappedExpression = Expression.Constant(1);
       _aggregationEpression = new AggregationExpression(typeof(int), _wrappedExpression, AggregationModifier.Max);
     }
 
     [Test]
     public void Initialization ()
     {
-      Assert.That (_aggregationEpression.Type, Is.EqualTo (typeof (int)));
+      Assert.That(_aggregationEpression.Type, Is.EqualTo(typeof(int)));
     }
 
     [Test]
     public void VisitChildren_ReturnsSameExpression ()
     {
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
 
       visitorMock
-          .Setup (mock => mock.Visit (_wrappedExpression))
-          .Returns (_wrappedExpression)
+          .Setup(mock => mock.Visit(_wrappedExpression))
+          .Returns(_wrappedExpression)
           .Verifiable();
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_aggregationEpression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_aggregationEpression, visitorMock.Object);
 
       visitorMock.Verify();
-      Assert.That (result, Is.SameAs (_aggregationEpression));
+      Assert.That(result, Is.SameAs(_aggregationEpression));
     }
 
     [Test]
     public void VisitChildren_ReturnsNewExpression ()
     {
-      var newExpression = Expression.Constant (5);
-      var visitorMock = new Mock<ExpressionVisitor> (MockBehavior.Strict);
+      var newExpression = Expression.Constant(5);
+      var visitorMock = new Mock<ExpressionVisitor>(MockBehavior.Strict);
 
       visitorMock
-          .Setup (mock => mock.Visit (_wrappedExpression))
-          .Returns (newExpression)
+          .Setup(mock => mock.Visit(_wrappedExpression))
+          .Returns(newExpression)
           .Verifiable();
 
-      var result = ExtensionExpressionTestHelper.CallVisitChildren (_aggregationEpression, visitorMock.Object);
+      var result = ExtensionExpressionTestHelper.CallVisitChildren(_aggregationEpression, visitorMock.Object);
 
       visitorMock.Verify();
-      Assert.That (result, Is.Not.SameAs (_aggregationEpression));
-      Assert.That (((AggregationExpression) result).Expression, Is.SameAs (newExpression));
-      Assert.That (((AggregationExpression) result).AggregationModifier, Is.EqualTo (AggregationModifier.Max));
+      Assert.That(result, Is.Not.SameAs(_aggregationEpression));
+      Assert.That(((AggregationExpression)result).Expression, Is.SameAs(newExpression));
+      Assert.That(((AggregationExpression)result).AggregationModifier, Is.EqualTo(AggregationModifier.Max));
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<AggregationExpression, IAggregationExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<AggregationExpression, IAggregationExpressionVisitor>(
           _aggregationEpression,
           mock => mock.VisitAggregation(_aggregationEpression));
     }
@@ -89,7 +89,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_aggregationEpression);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_aggregationEpression);
     }
 
     [Test]
@@ -97,7 +97,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     {
       var result = _aggregationEpression.ToString();
 
-      Assert.That (result, Is.EqualTo ("Max(1)"));
+      Assert.That(result, Is.EqualTo("Max(1)"));
     }
   }
 }

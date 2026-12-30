@@ -28,25 +28,25 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Meth
     [Test]
     public void AttributeBasedTransformer_OnMethod ()
     {
-      CheckQuery (
-          from c in Cooks select c.GetFullName (),
+      CheckQuery(
+          from c in Cooks select c.GetFullName(),
           "SELECT (([t0].[FirstName] + @1) + [t0].[Name]) AS [value] FROM [CookTable] AS [t0]",
-          new CommandParameter ("@1", " "));
+          new CommandParameter("@1", " "));
     }
 
     [Test]
     public void AttributeBasedTransformer_OnProperty ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks select c.WeightInLbs,
           "SELECT ([t0].[Weight] * @1) AS [value] FROM [CookTable] AS [t0]",
-          new CommandParameter ("@1", 2.20462262));
+          new CommandParameter("@1", 2.20462262));
     }
 
     [Test]
     public void AttributeBasedTransformer_WithSubQuery ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks select c.GetAssistantCount(),
           "SELECT (SELECT COUNT(*) AS [value] FROM [CookTable] AS [t1] WHERE ([t0].[ID] = [t1].[AssistedID])) AS [value] FROM [CookTable] AS [t0]");
     }
@@ -54,7 +54,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Meth
     [Test]
     public void AttributeBasedTransformer_WithSubQuery_OnIndexedProperty ()
     {
-      CheckQuery (
+      CheckQuery(
           from c in Cooks select c[3].ID,
           "SELECT [q3].[value] AS [value] FROM [CookTable] AS [t1] "
           + "CROSS APPLY (SELECT TOP (1) [q0].[ID] AS [value] "
@@ -66,12 +66,12 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration.IntegrationTests.Meth
     [Test]
     public void AttributeBasedTransformer_OverridesName ()
     {
-      CheckQuery (
-          from c in Cooks where c.Equals (c.Substitution) select c.ID,
+      CheckQuery(
+          from c in Cooks where c.Equals(c.Substitution) select c.ID,
           "SELECT [t0].[ID] AS [value] FROM [CookTable] AS [t0] LEFT OUTER JOIN [CookTable] AS [t1] ON ([t0].[ID] = [t1].[SubstitutedID]) "
           + "WHERE ((([t0].[FirstName] + @1) + [t0].[Name]) = (([t1].[FirstName] + @2) + [t1].[Name]))",
-          new CommandParameter ("@1", " "),
-          new CommandParameter ("@2", " "));
+          new CommandParameter("@1", " "),
+          new CommandParameter("@2", " "));
     }
   }
 }

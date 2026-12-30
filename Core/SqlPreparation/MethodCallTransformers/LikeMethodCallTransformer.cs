@@ -31,18 +31,18 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.MethodCallTransformers
   {
     public static readonly MethodInfo[] SupportedMethods = new[]
                                                            {
-                                                               MethodCallTransformerUtility.GetStaticMethod (
-                                                                   typeof (StringExtensions), "SqlLike", typeof (string), typeof (string))
+                                                               MethodCallTransformerUtility.GetStaticMethod(
+                                                                   typeof(StringExtensions), "SqlLike", typeof(string), typeof(string))
                                                            };
 
     public Expression Transform (MethodCallExpression methodCallExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(methodCallExpression), methodCallExpression);
+      ArgumentUtility.CheckNotNull(nameof(methodCallExpression), methodCallExpression);
 
-      MethodCallTransformerUtility.CheckArgumentCount (methodCallExpression, 2);
-      MethodCallTransformerUtility.CheckStaticMethod (methodCallExpression);
+      MethodCallTransformerUtility.CheckArgumentCount(methodCallExpression, 2);
+      MethodCallTransformerUtility.CheckStaticMethod(methodCallExpression);
 
-      return new SqlLikeExpression (methodCallExpression.Arguments[0], methodCallExpression.Arguments[1], new SqlLiteralExpression (@"\"));
+      return new SqlLikeExpression(methodCallExpression.Arguments[0], methodCallExpression.Arguments[1], new SqlLiteralExpression(@"\"));
     }
   }
 }

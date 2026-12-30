@@ -31,7 +31,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlGeneration
 
     public override void Generate (ISqlCommandBuilder commandBuilder, ExpressionVisitor textGeneratingExpressionVisitor, ISqlGenerationStage stage)
     {
-      commandBuilder.Append ("TestableSqlCustomTextGeneratorExpression");
+      commandBuilder.Append("TestableSqlCustomTextGeneratorExpression");
     }
 
 

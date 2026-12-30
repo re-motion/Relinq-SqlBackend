@@ -51,7 +51,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where o.Employee.ReportsToEmployee != null
             select o.Customer).Distinct();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -62,24 +62,24 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where o.Employee.ReportsToEmployee != null
             select o.OrderDate).Distinct();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void Query_WithEntitySetContains ()
     {
-      var orderDetail = DB.Orders.Single (x => x.OrderID == 10248);
+      var orderDetail = DB.Orders.Single(x => x.OrderID == 10248);
 
       var query =
           from o in DB.Customers
-          where o.Orders.Contains (orderDetail)
+          where o.Orders.Contains(orderDetail)
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-99: Support .Count on Collections")]
+    [Ignore("RMLNQSQL-99: Support .Count on Collections")]
     public void Query_WithEntitySetCount ()
     {
       var query =
@@ -87,7 +87,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where o.OrderDetails.Count == 2
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -98,7 +98,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where c.ContactID == 1
             select c).Cast<FullContact>();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -112,7 +112,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where c.City == "Berlin"
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -123,7 +123,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             orderby o.OrderID
             select o).First();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -132,9 +132,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       var query =
           (from c in DB.Contacts
             orderby c.ContactID
-            select (IContact) c).First();
+            select (IContact)c).First();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -142,7 +142,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       MethodBase currentMethod = MethodBase.GetCurrentMethod();
 
-      Assert.That (
+      Assert.That(
           () =>
           {
             var query =
@@ -151,9 +151,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
                   select o
                     ).First();
 
-            TestExecutor.Execute (query, currentMethod);
+            TestExecutor.Execute(query, currentMethod);
           },
-          Throws.TypeOf<InvalidOperationException>().With.Message.Contains ("Sequence contains no elements"));
+          Throws.TypeOf<InvalidOperationException>().With.Message.Contains("Sequence contains no elements"));
     }
 
     [Test]
@@ -164,7 +164,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             orderby o.OrderID
             select o).FirstOrDefault();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -175,7 +175,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where false
             select o).FirstOrDefault();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -186,7 +186,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where o.OrderID == 10248
             select o).Single();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -194,7 +194,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       MethodBase currentMethod = MethodBase.GetCurrentMethod();
 
-      Assert.That (
+      Assert.That(
           () =>
           {
             var query =
@@ -202,10 +202,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
                   select o
                     ).Single();
 
-            TestExecutor.Execute (query, currentMethod);
+            TestExecutor.Execute(query, currentMethod);
           },
           Throws.TypeOf<InvalidOperationException>()
-              .With.Message.Contains ("Sequence contains more than one element"));
+              .With.Message.Contains("Sequence contains more than one element"));
     }
 
     [Test]
@@ -216,7 +216,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where o.OrderID == 10248
             select o).SingleOrDefault();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -227,7 +227,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where o.OrderID == 999999
             select o).SingleOrDefault();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -235,17 +235,17 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       MethodBase currentMethod = MethodBase.GetCurrentMethod();
 
-      Assert.That (
+      Assert.That(
           () =>
           {
             var query =
                 (from o in DB.Orders
                   select o).SingleOrDefault();
 
-            TestExecutor.Execute (query, currentMethod);
+            TestExecutor.Execute(query, currentMethod);
           },
           Throws.TypeOf<InvalidOperationException>()
-              .With.Message.Contains ("Sequence contains more than one element"));
+              .With.Message.Contains("Sequence contains more than one element"));
     }
 
     [Test]
@@ -255,7 +255,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           (from o in DB.Orders
             select o).Count();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -266,7 +266,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where (from od in DB.OrderDetails where od.Order == o select od).Count() == 2
             select o);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -278,7 +278,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where od.OrderID == 10248
             select o).Distinct();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -286,10 +286,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from o in DB.OrderDetails
-          where Convert.ToString (o.OrderID).Contains ("4")
+          where Convert.ToString(o.OrderID).Contains("4")
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -300,7 +300,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where (od.Quantity + od.Quantity) == 30
           select od;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -308,10 +308,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from c in DB.Customers
-          where c.ContactName.Substring (1, 3).Contains ("Ana")
+          where c.ContactName.Substring(1, 3).Contains("Ana")
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -320,9 +320,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       var query =
           (from o in DB.Orders
             orderby o.OrderID
-            select o).Take (3);
+            select o).Take(3);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -330,11 +330,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from o in DB.Orders
-          from od in o.OrderDetails.Take (o.OrderDetails.Where(od => od.Quantity < 25).Count())
+          from od in o.OrderDetails.Take(o.OrderDetails.Where(od => od.Quantity < 25).Count())
           where o.OrderID == 10248
           select od;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -344,10 +344,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
 
       var orders =
           from o in DB.Orders
-          where possibleItems.Contains (o.OrderID)
+          where possibleItems.Contains(o.OrderID)
           select o;
 
-      TestExecutor.Execute (orders, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(orders, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -357,10 +357,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
 
       var orders =
           from o in DB.Orders
-          where possibleItems.Contains (o)
+          where possibleItems.Contains(o)
           select o;
 
-      TestExecutor.Execute (orders, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(orders, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -370,10 +370,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
 
       var orders =
           from o in DB.Orders
-          where possibleItems.Contains (o.OrderID)
+          where possibleItems.Contains(o.OrderID)
           select o;
 
-      TestExecutor.Execute (orders, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(orders, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -385,7 +385,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where od.Order == o
             select o).Distinct();
 
-      TestExecutor.Execute (orders, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(orders, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -393,7 +393,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query = DB.Contacts.OfType<EmployeeContact>().OfType<FullContact>();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -401,7 +401,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query = DB.Customers.OfType<Customer>();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -413,12 +413,12 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
 
       if (IsLinqToSqlActive)
       {
-        TestExecutor.Execute (query, currentMethod);
+        TestExecutor.Execute(query, currentMethod);
       }
       else if (IsRelinqSqlBackendActive)
       {
-        Assert.That (
-            () => { TestExecutor.Execute (query, currentMethod); },
+        Assert.That(
+            () => { TestExecutor.Execute(query, currentMethod); },
             Throws.TypeOf<InvalidOperationException>());
       }
     }
@@ -428,15 +428,15 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query = DB.Orders.Any();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void QueryWithAny_WithPredicate ()
     {
-      var query = DB.Contacts.Any (c => c.ContactID == 1);
+      var query = DB.Contacts.Any(c => c.ContactID == 1);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -447,55 +447,55 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where !o.OrderDetails.Any()
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void QueryWithAll ()
     {
-      var query = DB.Customers.All (c => c.City == "Berlin");
+      var query = DB.Customers.All(c => c.City == "Berlin");
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void Query_WithAll_WithConditionStringNotEmpty ()
     {
-      var query = DB.Customers.All ((c => c.Fax != string.Empty && c.Fax != null));
+      var query = DB.Customers.All((c => c.Fax != string.Empty && c.Fax != null));
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void QueryWithAll_AfterIncompatibleResultOperator ()
     {
-      var query = DB.Customers.Take (10).Take (20).All (c => c.City == "Berlin");
+      var query = DB.Customers.Take(10).Take(20).All(c => c.City == "Berlin");
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void QueryWithOrderBy_BeforeDistinct ()
     {
-      var query = DB.Customers.OrderBy (c => c.City).Distinct().Count();
+      var query = DB.Customers.OrderBy(c => c.City).Distinct().Count();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void QueryWithOrderBy_BeforeCount ()
     {
-      var query = DB.Customers.OrderBy (c => c.City).Count();
+      var query = DB.Customers.OrderBy(c => c.City).Count();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void QueryWithOrderBy_BeforeCount_DueToIncompatibleResultOperators ()
     {
-      var query = DB.Customers.OrderBy (c => c.City).Take (10).Count();
+      var query = DB.Customers.OrderBy(c => c.City).Take(10).Count();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -503,10 +503,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from o in DB.Orders
-          where o.OrderDetails.All (od => od.ProductID == 11)
+          where o.OrderDetails.All(od => od.ProductID == 11)
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -515,11 +515,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       //ReSharper disable UseMethodAny.0
       var query =
           from c in DB.Customers
-          where c.Orders.All (o => o.OrderDetails.Count() > 0)
+          where c.Orders.All(o => o.OrderDetails.Count() > 0)
           select c;
       //ReSharper restore UseMethodAny.0
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -530,11 +530,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where o.OrderID == 10248
             select o).DefaultIfEmpty();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-101: DefaultIfEmpty on empty resultset returns Entity with all Fields null instead of just null")]
+    [Ignore("RMLNQSQL-101: DefaultIfEmpty on empty resultset returns Entity with all Fields null instead of just null")]
     public void DefaultIsEmpty_WithoutJoin_EmptyResult ()
     {
       var query =
@@ -542,7 +542,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where o.OrderID == -1
             select o).DefaultIfEmpty();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -555,7 +555,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where o.OrderID == 10248
             select oc);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -565,7 +565,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           (from o in DB.Orders
             select o.OrderID).Max();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -576,31 +576,31 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where (from s2 in DB.Orders select s2.OrderID).Max() == o.OrderID
             select o);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void Max_WithStrings ()
     {
-      var query = DB.Customers.Max (c => c.ContactName);
+      var query = DB.Customers.Max(c => c.ContactName);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void Max_WithDateTimes ()
     {
-      var query = DB.Orders.Max (o => o.OrderDate);
+      var query = DB.Orders.Max(o => o.OrderDate);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void Max_WithNullableInt ()
     {
-      var query = DB.Employees.Max (o => (int?) o.ReportsTo);
+      var query = DB.Employees.Max(o => (int?)o.ReportsTo);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -610,7 +610,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           (from o in DB.Orders
             select o.OrderID).Min();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -621,39 +621,39 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where (from s2 in DB.Orders select s2.OrderID).Min() == o.OrderID
             select o);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-102: .Average DataType conversion")]
+    [Ignore("RMLNQSQL-102: .Average DataType conversion")]
     public void Average_OnTopLevel_WithIntProperty ()
     {
       double average =
           (from o in DB.Orders
             where o.OrderID <= 10255
-            select o).Average (o => o.OrderID);
+            select o).Average(o => o.OrderID);
 
       if (IsLinqToSqlActive)
       {
         //Linq to SQL rounds to an int
-        Assert.That (average, Is.EqualTo (10251));
+        Assert.That(average, Is.EqualTo(10251));
       }
       else if (IsRelinqSqlBackendActive)
       {
-        Assert.That (average, Is.EqualTo (10251.5));
+        Assert.That(average, Is.EqualTo(10251.5));
       }
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-102: .Average DataType conversion")]
+    [Ignore("RMLNQSQL-102: .Average DataType conversion")]
     public void Average_OnTopLevel_WithIntProperty_CastToFloat ()
     {
       var query =
           (from o in DB.Orders
             where o.OrderID <= 10255
-            select o).Average (o => (float) o.OrderID);
+            select o).Average(o => (float)o.OrderID);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -661,10 +661,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from c in DB.Customers
-          where c.Orders.Average (o => o.OrderID) == 1.5
+          where c.Orders.Average(o => o.OrderID) == 1.5
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -672,40 +672,40 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           (from o in DB.Orders
-            select o).Sum (o => o.OrderID);
+            select o).Sum(o => o.OrderID);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
-    [Ignore ("RMLNQSQL-100: Sum with empty Result Set and aggregated value is not nullable property should throw not supported exception")]
+    [Ignore("RMLNQSQL-100: Sum with empty Result Set and aggregated value is not nullable property should throw not supported exception")]
     public void Sum_WithEmptyResultSet_AndAggregatedValueIsNotNullableProperty_ThrowsNotSupportedException ()
     {
       if (IsLinqToSqlActive)
       {
-        Assert.That (
+        Assert.That(
             () =>
             {
               var query =
                   (from o in DB.Orders
                     where o.OrderID == -1
-                    select o).Sum (o => o.OrderID);
+                    select o).Sum(o => o.OrderID);
             },
             Throws.Exception.TypeOf<InvalidOperationException>()
-                .With.Message.EqualTo ("The null value cannot be assigned to a member with type System.Int32 which is a non-nullable value type."));
+                .With.Message.EqualTo("The null value cannot be assigned to a member with type System.Int32 which is a non-nullable value type."));
       }
       else if (IsRelinqSqlBackendActive)
       {
-        Assert.That (
+        Assert.That(
             () =>
             {
               var query =
                   (from o in DB.Orders
                     where o.OrderID == -1
-                    select o).Sum (o => o.OrderID);
+                    select o).Sum(o => o.OrderID);
             },
             Throws.Exception.TypeOf<NotSupportedException>()
-                .With.Message.EqualTo ("Null cannot be converted to type 'System.Int32'."));
+                .With.Message.EqualTo("Null cannot be converted to type 'System.Int32'."));
       }
     }
 
@@ -715,9 +715,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       var query =
           (from o in DB.Orders
             where o.OrderID == -1
-            select o).Sum (o => (int?) o.OrderID);
+            select o).Sum(o => (int?)o.OrderID);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -728,7 +728,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
             where (from s2 in DB.Orders select s2.OrderID).Sum() == 20497
             select o);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -737,9 +737,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       var query =
           (from o in DB.Orders
             orderby o.OrderID
-            select o).Skip (6);
+            select o).Skip(6);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -747,9 +747,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           (from o in DB.Orders
-            select o).Skip (6).Count();
+            select o).Skip(6).Count();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -758,9 +758,9 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       var query =
           (from o in DB.Orders
             orderby o.OrderID
-            select o).Skip (3).Take (2);
+            select o).Skip(3).Take(2);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -770,7 +770,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           (from c in DB.Contacts
             select c).Cast<IContact>();
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

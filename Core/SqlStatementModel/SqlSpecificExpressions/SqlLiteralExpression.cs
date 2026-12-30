@@ -31,22 +31,22 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
     private readonly object _value;
 
     public SqlLiteralExpression (int value, bool nullable = false)
-        : this (value, nullable ? typeof (int?) : typeof (int))
+        : this(value, nullable ? typeof(int?) : typeof(int))
     {
     }
 
     public SqlLiteralExpression (long value, bool nullable = false)
-      : this (value, nullable ? typeof (long?) : typeof (long))
+      : this(value, nullable ? typeof(long?) : typeof(long))
     {
     }
 
     public SqlLiteralExpression ([NotNull]string value)
-      : this (ArgumentUtility.CheckNotNull (nameof(value), value), typeof (string))
+      : this(ArgumentUtility.CheckNotNull(nameof(value), value), typeof(string))
     {
     }
 
     public SqlLiteralExpression (double value, bool nullable = false)
-      : this (value, nullable ? typeof (double?) : typeof (double))
+      : this(value, nullable ? typeof(double?) : typeof(double))
     {
     }
 
@@ -79,13 +79,13 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     protected override Expression Accept (ExpressionVisitor visitor)
     {
-      ArgumentUtility.CheckNotNull (nameof(visitor), visitor);
+      ArgumentUtility.CheckNotNull(nameof(visitor), visitor);
 
       var specificVisitor = visitor as ISqlSpecificExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlLiteral (this);
+        return specificVisitor.VisitSqlLiteral(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()

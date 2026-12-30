@@ -33,9 +33,9 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     public SqlFunctionExpression (Type type, string sqlFunctioName, params Expression[] args)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(sqlFunctioName), sqlFunctioName);
-      ArgumentUtility.CheckNotNull (nameof(args), args);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(sqlFunctioName), sqlFunctioName);
+      ArgumentUtility.CheckNotNull(nameof(args), args);
 
       _type = type;
       _args = Array.AsReadOnly(args);
@@ -64,10 +64,10 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      var newArgs = visitor.VisitAndConvert (_args, "SqlFunctionExpression.VisitChildren");
+      var newArgs = visitor.VisitAndConvert(_args, "SqlFunctionExpression.VisitChildren");
 
       if (_args != newArgs)
-        return new SqlFunctionExpression (Type, _sqlFunctioName, newArgs.ToArray());
+        return new SqlFunctionExpression(Type, _sqlFunctioName, newArgs.ToArray());
       else
         return this;
     }
@@ -76,14 +76,14 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
     {
       var specificVisitor = visitor as ISqlSpecificExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlFunction (this);
+        return specificVisitor.VisitSqlFunction(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
     {
-      return string.Format ("{0}({1})", _sqlFunctioName, string.Join (",", _args.Select (arg => arg.ToString()).ToArray()));
+      return string.Format("{0}({1})", _sqlFunctioName, string.Join(",", _args.Select(arg => arg.ToString()).ToArray()));
     }
   }
 }

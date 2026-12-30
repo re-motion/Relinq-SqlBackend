@@ -50,7 +50,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where c.City.Length == "London".Length
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -70,11 +70,11 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       {
         query =
             from c in DB.Customers
-            where !string.IsNullOrEmpty (c.Region)
+            where !string.IsNullOrEmpty(c.Region)
             select c;
       }
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -85,7 +85,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where c.City == "Berlin" || c.City == "London"
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -96,7 +96,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where c.Region != null
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -104,10 +104,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from c in DB.Customers
-          where c.PostalCode.StartsWith ("H1J")
+          where c.PostalCode.StartsWith("H1J")
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -115,10 +115,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from c in DB.Customers
-          where c.PostalCode.StartsWith (DB.Customers.Select (x => x.Fax.Substring (0, 3)).First())
+          where c.PostalCode.StartsWith(DB.Customers.Select(x => x.Fax.Substring(0, 3)).First())
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -126,10 +126,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from c in DB.Customers
-          where c.PostalCode.EndsWith ("876")
+          where c.PostalCode.EndsWith("876")
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -137,10 +137,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from c in DB.Customers
-          where c.City.EndsWith (DB.Customers.Select (x => x.City.Substring (x.PostalCode.Length - 2)).First())
+          where c.City.EndsWith(DB.Customers.Select(x => x.City.Substring(x.PostalCode.Length - 2)).First())
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -148,10 +148,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from c in DB.Customers
-          where c.CompanyName.Contains ("restauration")
+          where c.CompanyName.Contains("restauration")
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -159,10 +159,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
     {
       var query =
           from c in DB.Customers
-          where c.City.Contains (DB.Customers.OrderBy (x => x.City).Select (y => y.City.Substring (1, 2)).First())
+          where c.City.Contains(DB.Customers.OrderBy(x => x.City).Select(y => y.City.Substring(1, 2)).First())
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -171,10 +171,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       var cities = new[] { "Berlin", "München", "Graz" };
       var query =
           from c in DB.Customers
-          where cities.Contains (c.City)
+          where cities.Contains(c.City)
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -183,10 +183,10 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
       var cities = from customer in DB.Customers where customer.Country == "Germany" select customer.City;
       var query =
           from c in DB.Customers
-          where cities.Contains (c.City)
+          where cities.Contains(c.City)
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -199,7 +199,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where c == customer
           select c;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -210,7 +210,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where p.Discontinued
           select p;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -223,7 +223,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           // ReSharper restore RedundantBoolCompare
           select p;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -234,7 +234,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where !p.Discontinued
           select p;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -247,7 +247,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where p.ProductID == discontinuedProductID && p.Discontinued
           select p;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -260,7 +260,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where p.ProductID == notDiscontinuedProductID && !p.Discontinued
           select p;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -275,7 +275,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           // ReSharper restore RedundantBoolCompare
           select p;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -288,7 +288,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where p.ProductID == notDiscontinuedProductID && p.Discontinued == false
           select p;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -299,7 +299,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where e.ReportsToEmployee == null
           select e;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -310,7 +310,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where e.ReportsToEmployee != null
           select e;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -323,7 +323,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where od.Product == product
           select od;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -336,7 +336,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where od.Product != product
           select od;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -349,20 +349,20 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where od.ProductID == product.ProductID
           select od;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void QueryWithWhereOnForeignKey_RealSide ()
     {
-      int orderID = DB.Orders.Select (x => x.OrderID).First();
+      int orderID = DB.Orders.Select(x => x.OrderID).First();
 
       var query =
           from od in DB.OrderDetails
           where od.Order.OrderID == orderID
           select od;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -377,7 +377,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
 #pragma warning restore CS0162 // Unreachable code detected
           select o;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -390,7 +390,7 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
 #pragma warning restore CS0162 // Unreachable code detected
           select o1;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
@@ -401,15 +401,15 @@ namespace Remotion.Linq.IntegrationTests.CSharp.SystemTests
           where o2.OrderID == (o2.OrderID == 1 ? 2 : 3)
           select o2;
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
 
     [Test]
     public void Query_Is ()
     {
-      var query = DB.Contacts.Where (c => c is CustomerContact);
+      var query = DB.Contacts.Where(c => c is CustomerContact);
 
-      TestExecutor.Execute (query, MethodBase.GetCurrentMethod());
+      TestExecutor.Execute(query, MethodBase.GetCurrentMethod());
     }
   }
 }

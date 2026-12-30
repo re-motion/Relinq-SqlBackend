@@ -26,13 +26,13 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
   public class TestChoiceResultOperator : ChoiceResultOperatorBase
   {
     public TestChoiceResultOperator (bool returnDefaultWhenEmpty)
-        : base (returnDefaultWhenEmpty)
+        : base(returnDefaultWhenEmpty)
     {
     }
 
     public override StreamedValue ExecuteInMemory<T> (StreamedSequence sequence)
     {
-      return new StreamedValue (sequence.GetTypedSequence<T> ().First (), (StreamedValueInfo) GetOutputDataInfo (sequence.DataInfo));
+      return new StreamedValue(sequence.GetTypedSequence<T>().First(), (StreamedValueInfo)GetOutputDataInfo(sequence.DataInfo));
     }
 
     public override ResultOperatorBase Clone (CloneContext cloneContext)
@@ -42,7 +42,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
 
     public override void TransformExpressions (Func<System.Linq.Expressions.Expression, System.Linq.Expressions.Expression> transformation)
     {
-      throw new NotImplementedException ();
+      throw new NotImplementedException();
     }
   }
 }

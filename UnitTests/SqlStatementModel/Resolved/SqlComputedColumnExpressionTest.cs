@@ -31,9 +31,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [SetUp]
     public void SetUp ()
     {
-      _columnExpression = SqlComputedColumnExpression.CreateConstant (
+      _columnExpression = SqlComputedColumnExpression.CreateConstant(
           "constant",
-          typeof (int),
+          typeof(int),
           "t",
           "name",
           false);
@@ -42,45 +42,45 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     [Test]
     public void Accept_VisitorSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlComputedColumnExpression, ISqlColumnExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlComputedColumnExpression, ISqlColumnExpressionVisitor>(
           _columnExpression,
-          mock => mock.VisitSqlComputedColumn (_columnExpression));
+          mock => mock.VisitSqlComputedColumn(_columnExpression));
     }
 
     [Test]
     public void Accept_VisitorSupportingExpressionType_BaseAccept ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlColumnExpression, IResolvedSqlExpressionVisitor> (
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorSupportingType<SqlColumnExpression, IResolvedSqlExpressionVisitor>(
           _columnExpression,
-          mock => mock.VisitSqlColumn (_columnExpression));
+          mock => mock.VisitSqlColumn(_columnExpression));
     }
 
     [Test]
     public void Accept_VisitorNotSupportingExpressionType ()
     {
-      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType (_columnExpression);
+      ExtensionExpressionTestHelper.CheckAcceptForVisitorNotSupportingType(_columnExpression);
     }
 
     [Test]
     public void Update ()
     {
-      var columnExpression = SqlComputedColumnExpression.CreateConstant (
+      var columnExpression = SqlComputedColumnExpression.CreateConstant(
           "constant",
-          typeof (string),
+          typeof(string),
           "c",
           "columnName",
           false);
 
-      var result = columnExpression.Update (typeof (char), "f", "test", true);
+      var result = columnExpression.Update(typeof(char), "f", "test", true);
 
-      var expectedResult = SqlComputedColumnExpression.CreateConstant (
+      var expectedResult = SqlComputedColumnExpression.CreateConstant(
           "constant",
-          typeof (char),
+          typeof(char),
           "f",
           "test",
           true);
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees (result, expectedResult);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(result, expectedResult);
     }
 
     [Test]
@@ -88,27 +88,27 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Resolved
     {
       var result = _columnExpression.ToString();
 
-      Assert.That (result, Is.EqualTo ("\"constant\" AS [name]"));
+      Assert.That(result, Is.EqualTo("\"constant\" AS [name]"));
     }
 
     [Test]
     public void CreateConstant ()
     {
-      var column = SqlComputedColumnExpression.CreateConstant (
+      var column = SqlComputedColumnExpression.CreateConstant(
           "constant",
-          typeof (string),
+          typeof(string),
           "f",
           "test",
           false);
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees (
+      SqlExpressionTreeComparer.CheckAreEqualTrees(
           column.Value,
-          Expression.Constant ("constant"));
-      Assert.That (column.Type, Is.EqualTo (typeof (string)));
-      Assert.That (column.OwningTableAlias, Is.EqualTo ("f"));
-      Assert.That (column.ColumnName, Is.EqualTo ("test"));
-      Assert.That (column.IsPrimaryKey, Is.False);
-      Assert.That (column.ToString(), Is.EqualTo ("\"constant\" AS [test]"));
+          Expression.Constant("constant"));
+      Assert.That(column.Type, Is.EqualTo(typeof(string)));
+      Assert.That(column.OwningTableAlias, Is.EqualTo("f"));
+      Assert.That(column.ColumnName, Is.EqualTo("test"));
+      Assert.That(column.IsPrimaryKey, Is.False);
+      Assert.That(column.ToString(), Is.EqualTo("\"constant\" AS [test]"));
     }
   }
 }

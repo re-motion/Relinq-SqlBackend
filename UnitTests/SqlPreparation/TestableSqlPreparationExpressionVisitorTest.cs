@@ -23,7 +23,7 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
   public class TestableSqlPreparationExpressionVisitorTest : SqlPreparationExpressionVisitor
   {
     public TestableSqlPreparationExpressionVisitorTest (ISqlPreparationContext context, ISqlPreparationStage stage, IMethodCallTransformerProvider provider)
-        : base (context, stage, provider)
+        : base(context, stage, provider)
     {
     }
   }

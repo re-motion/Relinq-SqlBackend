@@ -33,62 +33,62 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.MethodCallTransforme
     [Test]
     public void SupportedMethods ()
     {
-      Assert.That (ContainsFulltextMethodCallTransformer.SupportedMethods.Contains (
-          typeof (StringExtensions).GetMethod("SqlContainsFulltext", new[] { typeof (string), typeof (string)})), Is.True);
-      Assert.That (ContainsFulltextMethodCallTransformer.SupportedMethods.Contains (
-          typeof (StringExtensions).GetMethod("SqlContainsFulltext", new[] { typeof (string), typeof (string), typeof (string)})), Is.True);
+      Assert.That(ContainsFulltextMethodCallTransformer.SupportedMethods.Contains(
+          typeof(StringExtensions).GetMethod("SqlContainsFulltext", new[] { typeof(string), typeof(string)})), Is.True);
+      Assert.That(ContainsFulltextMethodCallTransformer.SupportedMethods.Contains(
+          typeof(StringExtensions).GetMethod("SqlContainsFulltext", new[] { typeof(string), typeof(string), typeof(string)})), Is.True);
     }
 
     [Test]
     public void Transform_OneArgument ()
     {
-      var method = typeof (StringExtensions).GetMethod (
+      var method = typeof(StringExtensions).GetMethod(
           "SqlContainsFulltext",
           BindingFlags.Public | BindingFlags.Static,
           null,
           CallingConventions.Any,
-          new[] { typeof (string), typeof (string) },
+          new[] { typeof(string), typeof(string) },
           null);
-      var objectExpression = Expression.Constant ("Test");
-      var argument1 = Expression.Constant ("es");
-      var expression = Expression.Call (method, objectExpression, argument1);
+      var objectExpression = Expression.Constant("Test");
+      var argument1 = Expression.Constant("es");
+      var expression = Expression.Call(method, objectExpression, argument1);
       var transformer = new ContainsFulltextMethodCallTransformer();
 
-      var result = transformer.Transform (expression);
+      var result = transformer.Transform(expression);
 
-      var rightExpression = Expression.Constant (string.Format ("{0}", argument1.Value));
-      var expectedResult = new SqlFunctionExpression (typeof (bool), "CONTAINS", objectExpression, rightExpression);
+      var rightExpression = Expression.Constant(string.Format("{0}", argument1.Value));
+      var expectedResult = new SqlFunctionExpression(typeof(bool), "CONTAINS", objectExpression, rightExpression);
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
 
     [Test]
     public void Transform_TwoArguments ()
     {
-      var method = typeof (StringExtensions).GetMethod (
+      var method = typeof(StringExtensions).GetMethod(
           "SqlContainsFulltext",
           BindingFlags.Public | BindingFlags.Static,
           null,
           CallingConventions.Any,
-          new[] { typeof (string), typeof (string), typeof (string) },
+          new[] { typeof(string), typeof(string), typeof(string) },
           null);
-      var objectExpression = Expression.Constant ("Test");
-      var argument1 = Expression.Constant ("es");
-      var language = Expression.Constant ("language");
-      var expression = Expression.Call (method, objectExpression, argument1, language);
+      var objectExpression = Expression.Constant("Test");
+      var argument1 = Expression.Constant("es");
+      var language = Expression.Constant("language");
+      var expression = Expression.Call(method, objectExpression, argument1, language);
       var transformer = new ContainsFulltextMethodCallTransformer();
 
-      var result = transformer.Transform (expression);
+      var result = transformer.Transform(expression);
 
-      var argumentExpression = Expression.Constant (string.Format ("{0}", argument1.Value));
+      var argumentExpression = Expression.Constant(string.Format("{0}", argument1.Value));
 
-      var compositeExpression = new SqlCompositeCustomTextGeneratorExpression (
-          typeof (string), new SqlCustomTextExpression ("LANGUAGE ", typeof (string)), language);
+      var compositeExpression = new SqlCompositeCustomTextGeneratorExpression(
+          typeof(string), new SqlCustomTextExpression("LANGUAGE ", typeof(string)), language);
 
       var expectedResult =
-          new SqlFunctionExpression (typeof (bool), "CONTAINS", objectExpression, argumentExpression, compositeExpression);
+          new SqlFunctionExpression(typeof(bool), "CONTAINS", objectExpression, argumentExpression, compositeExpression);
 
-      SqlExpressionTreeComparer.CheckAreEqualTrees (expectedResult, result);
+      SqlExpressionTreeComparer.CheckAreEqualTrees(expectedResult, result);
     }
   }
 }

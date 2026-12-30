@@ -49,8 +49,8 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public GroupAggregateSimplifier (IMappingResolutionStage stage, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
       _stage = stage;
       _context = context;
@@ -58,14 +58,14 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public bool IsSimplifiableGroupAggregate (SqlStatement resolvedSqlStatement)
     {
-      ArgumentUtility.CheckNotNull (nameof(resolvedSqlStatement), resolvedSqlStatement);
+      ArgumentUtility.CheckNotNull(nameof(resolvedSqlStatement), resolvedSqlStatement);
 
-      return FindAggregationExpression (resolvedSqlStatement.SelectProjection) != null
+      return FindAggregationExpression(resolvedSqlStatement.SelectProjection) != null
              && resolvedSqlStatement.WhereCondition == null
              && resolvedSqlStatement.Orderings.Count == 0
              && resolvedSqlStatement.GroupByExpression == null
              && resolvedSqlStatement.SqlTables.Count == 1
-             && resolvedSqlStatement.SqlTables[0].GetResolvedTableInfo() is ResolvedJoinedGroupingTableInfo 
+             && resolvedSqlStatement.SqlTables[0].GetResolvedTableInfo() is ResolvedJoinedGroupingTableInfo
              && resolvedSqlStatement.TopExpression == null
              && !resolvedSqlStatement.IsDistinctQuery;
     }
@@ -73,7 +73,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
     private static AggregationExpression FindAggregationExpression (Expression expression)
     {
       while (expression is NamedExpression)
-        expression = ((NamedExpression) expression).Expression;
+        expression = ((NamedExpression)expression).Expression;
       return expression as AggregationExpression;
     }
 
@@ -81,34 +81,34 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         SqlSubStatementExpression subStatementExpression,
         Expression unresolvedSelectProjection)
     {
-      ArgumentUtility.CheckNotNull (nameof(subStatementExpression), subStatementExpression);
-      ArgumentUtility.CheckNotNull (nameof(unresolvedSelectProjection), unresolvedSelectProjection);
+      ArgumentUtility.CheckNotNull(nameof(subStatementExpression), subStatementExpression);
+      ArgumentUtility.CheckNotNull(nameof(unresolvedSelectProjection), unresolvedSelectProjection);
 
       var resolvedSqlStatement = subStatementExpression.SqlStatement;
-      if (IsSimplifiableGroupAggregate (resolvedSqlStatement))
+      if (IsSimplifiableGroupAggregate(resolvedSqlStatement))
       {
-        var joinedGroupingTableInfo = (ResolvedJoinedGroupingTableInfo) resolvedSqlStatement.SqlTables[0].GetResolvedTableInfo ();
+        var joinedGroupingTableInfo = (ResolvedJoinedGroupingTableInfo)resolvedSqlStatement.SqlTables[0].GetResolvedTableInfo();
 
         // Strip surrounding names so that there won't be a named expression inside the new aggregation
-        var elementExpression = _context.RemoveNamesAndUpdateMapping (joinedGroupingTableInfo.AssociatedGroupingSelectExpression.ElementExpression);
-        var visitor = new SimplifyingVisitor (resolvedSqlStatement.SqlTables[0], elementExpression);
+        var elementExpression = _context.RemoveNamesAndUpdateMapping(joinedGroupingTableInfo.AssociatedGroupingSelectExpression.ElementExpression);
+        var visitor = new SimplifyingVisitor(resolvedSqlStatement.SqlTables[0], elementExpression);
 
-        var aggregationExpression = FindAggregationExpression (unresolvedSelectProjection);
+        var aggregationExpression = FindAggregationExpression(unresolvedSelectProjection);
         if (aggregationExpression == null)
         {
-          throw new ArgumentException (
+          throw new ArgumentException(
               "The unresolved projection doesn't match the resolved statement: it has no aggregation.",
               nameof(unresolvedSelectProjection));
         }
-        var newAggregation = visitor.Visit (aggregationExpression);
+        var newAggregation = visitor.Visit(aggregationExpression);
 
         if (visitor.CanBeTransferredToGroupingSource)
         {
-          var resolvedNewAggregation = _stage.ResolveAggregationExpression (newAggregation, _context);
+          var resolvedNewAggregation = _stage.ResolveAggregationExpression(newAggregation, _context);
 
-          var aggregationName = joinedGroupingTableInfo.AssociatedGroupingSelectExpression.AddAggregationExpressionWithName (resolvedNewAggregation);
+          var aggregationName = joinedGroupingTableInfo.AssociatedGroupingSelectExpression.AddAggregationExpressionWithName(resolvedNewAggregation);
 
-          return new SqlColumnDefinitionExpression (
+          return new SqlColumnDefinitionExpression(
               resolvedSqlStatement.SelectProjection.Type,
               joinedGroupingTableInfo.GroupSourceTableAlias,
               aggregationName,
@@ -126,8 +126,8 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
       public SimplifyingVisitor (SqlTableBase oldElementSource, Expression newElementExpression)
       {
-        ArgumentUtility.CheckNotNull (nameof(oldElementSource), oldElementSource);
-        ArgumentUtility.CheckNotNull (nameof(newElementExpression), newElementExpression);
+        ArgumentUtility.CheckNotNull(nameof(oldElementSource), oldElementSource);
+        ArgumentUtility.CheckNotNull(nameof(newElementExpression), newElementExpression);
 
         _oldElementSource = oldElementSource;
         _newElementExpression = newElementExpression;
@@ -152,7 +152,7 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
       Expression ISqlEntityRefMemberExpressionVisitor.VisitSqlEntityRefMember (SqlEntityRefMemberExpression expression)
       {
-        return VisitExtension (expression);
+        return VisitExtension(expression);
       }
     }
   }

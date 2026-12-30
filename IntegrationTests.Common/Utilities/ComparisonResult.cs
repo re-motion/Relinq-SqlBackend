@@ -33,26 +33,26 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
 
     private static string[] SplitString (string stringToSplit)
     {
-      return stringToSplit.Split (new[] { Environment.NewLine }, StringSplitOptions.None);
+      return stringToSplit.Split(new[] { Environment.NewLine }, StringSplitOptions.None);
     }
 
     private static void AppendRow (StringBuilder output, int lineNumber, string leftColumn, string rightColumn)
     {
-      string lineNumberString = lineNumber.ToString (NumberFormatString);
-      output.AppendLine ("(" + lineNumberString + ") " + PadAndCutColumn (leftColumn) + "|" + PadAndCutColumn (rightColumn));
+      string lineNumberString = lineNumber.ToString(NumberFormatString);
+      output.AppendLine("(" + lineNumberString + ") " + PadAndCutColumn(leftColumn) + "|" + PadAndCutColumn(rightColumn));
     }
 
     private static string PadAndCutColumn (string stringToPad)
     {
-      string paddedString = stringToPad.PadRight (ColumnLength);
-      return paddedString.Substring (0, ColumnLength);
+      string paddedString = stringToPad.PadRight(ColumnLength);
+      return paddedString.Substring(0, ColumnLength);
     }
 
     private static string GetTableHead ()
     {
       string tableHead = "(lines)";
-      tableHead += PadAndCutColumn (" expected")  + "|";
-      tableHead += PadAndCutColumn (" actual");
+      tableHead += PadAndCutColumn(" expected")  + "|";
+      tableHead += PadAndCutColumn(" actual");
       return tableHead;
     }
 
@@ -81,10 +81,10 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
     public string GetDiffSet ()
     {
       var output = new StringBuilder();
-      output.AppendLine (GetTableHead());
+      output.AppendLine(GetTableHead());
 
-      string[] expectedLines = SplitString (_expected);
-      string[] actualLines = SplitString (_actual);
+      string[] expectedLines = SplitString(_expected);
+      string[] actualLines = SplitString(_actual);
 
       bool expectedIsShorter = (expectedLines.Length < actualLines.Length);
       int minLength = expectedIsShorter ? expectedLines.Length : actualLines.Length;
@@ -92,16 +92,16 @@ namespace Remotion.Linq.IntegrationTests.Common.Utilities
 
       for (int i = 0; i < minLength; i++)
       {
-        if (!expectedLines[i].Equals (actualLines[i]))
-          AppendRow (output, i + 1, expectedLines[i], actualLines[i]);
+        if (!expectedLines[i].Equals(actualLines[i]))
+          AppendRow(output, i + 1, expectedLines[i], actualLines[i]);
       }
 
       for (int i = minLength; i < maxLength; i++)
       {
         if (expectedIsShorter)
-          AppendRow (output, i + 1, string.Empty, actualLines[i]);
+          AppendRow(output, i + 1, string.Empty, actualLines[i]);
         else
-          AppendRow (output, i + 1, expectedLines[i], string.Empty);
+          AppendRow(output, i + 1, expectedLines[i], string.Empty);
       }
 
       return output.ToString();

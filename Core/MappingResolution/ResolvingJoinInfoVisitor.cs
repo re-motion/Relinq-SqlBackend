@@ -40,23 +40,23 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
         IMappingResolutionStage stage,
         IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinInfo), joinInfo);
-      ArgumentUtility.CheckNotNull (nameof(resolver), resolver);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(joinInfo), joinInfo);
+      ArgumentUtility.CheckNotNull(nameof(resolver), resolver);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
-      var visitor = new ResolvingJoinInfoVisitor (resolver, generator, stage, context);
-      return (ResolvedJoinInfo) joinInfo.Accept (visitor);
+      var visitor = new ResolvingJoinInfoVisitor(resolver, generator, stage, context);
+      return (ResolvedJoinInfo)joinInfo.Accept(visitor);
     }
 
     protected ResolvingJoinInfoVisitor (
         IMappingResolver resolver, UniqueIdentifierGenerator generator, IMappingResolutionStage stage, IMappingResolutionContext context)
     {
-      ArgumentUtility.CheckNotNull (nameof(resolver), resolver);
-      ArgumentUtility.CheckNotNull (nameof(generator), generator);
-      ArgumentUtility.CheckNotNull (nameof(stage), stage);
-      ArgumentUtility.CheckNotNull (nameof(context), context);
+      ArgumentUtility.CheckNotNull(nameof(resolver), resolver);
+      ArgumentUtility.CheckNotNull(nameof(generator), generator);
+      ArgumentUtility.CheckNotNull(nameof(stage), stage);
+      ArgumentUtility.CheckNotNull(nameof(context), context);
 
       _resolver = resolver;
       _generator = generator;
@@ -66,41 +66,41 @@ namespace Remotion.Linq.SqlBackend.MappingResolution
 
     public IJoinInfo VisitUnresolvedJoinInfo (UnresolvedJoinInfo joinInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinInfo), joinInfo);
-      var result = _resolver.ResolveJoinInfo (joinInfo, _generator);
-      return result.Accept (this);
+      ArgumentUtility.CheckNotNull(nameof(joinInfo), joinInfo);
+      var result = _resolver.ResolveJoinInfo(joinInfo, _generator);
+      return result.Accept(this);
     }
 
     public IJoinInfo VisitUnresolvedCollectionJoinInfo (UnresolvedCollectionJoinInfo joinInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinInfo), joinInfo);
+      ArgumentUtility.CheckNotNull(nameof(joinInfo), joinInfo);
 
-      var resolvedExpression = _stage.ResolveCollectionSourceExpression (joinInfo.SourceExpression, _context);
+      var resolvedExpression = _stage.ResolveCollectionSourceExpression(joinInfo.SourceExpression, _context);
       while (resolvedExpression is UnaryExpression)
-        resolvedExpression = _stage.ResolveCollectionSourceExpression (((UnaryExpression)resolvedExpression).Operand, _context);
+        resolvedExpression = _stage.ResolveCollectionSourceExpression(((UnaryExpression)resolvedExpression).Operand, _context);
 
       var resolvedExpressionAsEntity = resolvedExpression as SqlEntityExpression;
 
       if (resolvedExpressionAsEntity != null)
       {
-        var unresolvedJoinInfo = new UnresolvedJoinInfo (resolvedExpressionAsEntity, joinInfo.MemberInfo, JoinCardinality.Many);
-        return unresolvedJoinInfo.Accept (this);
+        var unresolvedJoinInfo = new UnresolvedJoinInfo(resolvedExpressionAsEntity, joinInfo.MemberInfo, JoinCardinality.Many);
+        return unresolvedJoinInfo.Accept(this);
       }
 
-      var message = string.Format (
+      var message = string.Format(
           "Only entities can be used as the collection source in from expressions, '{0}' cannot. Member: '{1}'",
           resolvedExpression,
           joinInfo.MemberInfo);
-      throw new NotSupportedException (message);
+      throw new NotSupportedException(message);
     }
 
     public IJoinInfo VisitResolvedJoinInfo (ResolvedJoinInfo joinInfo)
     {
-      ArgumentUtility.CheckNotNull (nameof(joinInfo), joinInfo);
-      var newForeignTableInfo = _stage.ResolveTableInfo (joinInfo.ForeignTableInfo, _context);
-      var newCondition = _stage.ResolveJoinCondition (joinInfo.JoinCondition, _context);
+      ArgumentUtility.CheckNotNull(nameof(joinInfo), joinInfo);
+      var newForeignTableInfo = _stage.ResolveTableInfo(joinInfo.ForeignTableInfo, _context);
+      var newCondition = _stage.ResolveJoinCondition(joinInfo.JoinCondition, _context);
       if (newForeignTableInfo != joinInfo.ForeignTableInfo || newCondition != joinInfo.JoinCondition)
-        return new ResolvedJoinInfo (newForeignTableInfo, newCondition );
+        return new ResolvedJoinInfo(newForeignTableInfo, newCondition );
       return joinInfo;
     }
   }

@@ -38,18 +38,18 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     public void Initialization_WithExistingSqlStatement ()
     {
       var isDistinctQuery = BooleanObjectMother.GetRandomBoolean();
-      var selectProjection = Expression.Constant ("select");
-      var whereCondition = Expression.Constant (true);
-      var topExpression = Expression.Constant ("top");
-      var sqlTable = new SqlTable (new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
-      var ordering = new Ordering (Expression.Constant ("order"), OrderingDirection.Desc);
+      var selectProjection = Expression.Constant("select");
+      var whereCondition = Expression.Constant(true);
+      var topExpression = Expression.Constant("top");
+      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner);
+      var ordering = new Ordering(Expression.Constant("order"), OrderingDirection.Desc);
       var rowNumberSelector = Expression.Constant("selector");
       var currentRowNumberOffset = Expression.Constant(1);
-      var groupExpression = Expression.Constant ("group");
+      var groupExpression = Expression.Constant("group");
       var setOperationCombinedStatement = SqlStatementModelObjectMother.CreateSetOperationCombinedStatement();
 
-      var sqlStatement = new SqlStatement (
-          new TestStreamedValueInfo (typeof (int)),
+      var sqlStatement = new SqlStatement(
+          new TestStreamedValueInfo(typeof(int)),
           selectProjection,
           new[] { sqlTable },
           whereCondition,
@@ -61,19 +61,19 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
           currentRowNumberOffset,
           new[] { setOperationCombinedStatement });
 
-      var testedBuilder = new SqlStatementBuilder (sqlStatement);
+      var testedBuilder = new SqlStatementBuilder(sqlStatement);
 
-      Assert.That (testedBuilder.SelectProjection, Is.SameAs (selectProjection));
-      Assert.That (testedBuilder.TopExpression, Is.SameAs (topExpression));
-      Assert.That (testedBuilder.SqlTables, Is.EqualTo (new[] { sqlTable }));
-      Assert.That (testedBuilder.Orderings, Is.EqualTo (new[] { ordering }));
-      Assert.That (testedBuilder.WhereCondition, Is.EqualTo (whereCondition));
-      Assert.That (testedBuilder.IsDistinctQuery, Is.EqualTo (isDistinctQuery));
-      Assert.That (testedBuilder.DataInfo, Is.SameAs (sqlStatement.DataInfo));
-      Assert.That (testedBuilder.RowNumberSelector, Is.SameAs (sqlStatement.RowNumberSelector));
-      Assert.That (testedBuilder.CurrentRowNumberOffset, Is.SameAs (currentRowNumberOffset));
-      Assert.That (testedBuilder.GroupByExpression, Is.SameAs (groupExpression));
-      Assert.That (testedBuilder.SetOperationCombinedStatements, Is.EqualTo (new[] { setOperationCombinedStatement }));
+      Assert.That(testedBuilder.SelectProjection, Is.SameAs(selectProjection));
+      Assert.That(testedBuilder.TopExpression, Is.SameAs(topExpression));
+      Assert.That(testedBuilder.SqlTables, Is.EqualTo(new[] { sqlTable }));
+      Assert.That(testedBuilder.Orderings, Is.EqualTo(new[] { ordering }));
+      Assert.That(testedBuilder.WhereCondition, Is.EqualTo(whereCondition));
+      Assert.That(testedBuilder.IsDistinctQuery, Is.EqualTo(isDistinctQuery));
+      Assert.That(testedBuilder.DataInfo, Is.SameAs(sqlStatement.DataInfo));
+      Assert.That(testedBuilder.RowNumberSelector, Is.SameAs(sqlStatement.RowNumberSelector));
+      Assert.That(testedBuilder.CurrentRowNumberOffset, Is.SameAs(currentRowNumberOffset));
+      Assert.That(testedBuilder.GroupByExpression, Is.SameAs(groupExpression));
+      Assert.That(testedBuilder.SetOperationCombinedStatements, Is.EqualTo(new[] { setOperationCombinedStatement }));
     }
 
     [Test]
@@ -81,35 +81,35 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     {
       var statementBuilder = new SqlStatementBuilder();
 
-      Assert.That (statementBuilder.DataInfo, Is.Null);
-      Assert.That (statementBuilder.TopExpression, Is.Null);
-      Assert.That (statementBuilder.IsDistinctQuery, Is.False);
-      Assert.That (statementBuilder.SelectProjection, Is.Null);
-      Assert.That (statementBuilder.SqlTables, Is.Empty);
-      Assert.That (statementBuilder.Orderings, Is.Empty);
-      Assert.That (statementBuilder.WhereCondition, Is.Null);
-      Assert.That (statementBuilder.RowNumberSelector, Is.Null);
-      Assert.That (statementBuilder.CurrentRowNumberOffset, Is.Null);
-      Assert.That (statementBuilder.GroupByExpression, Is.Null);
-      Assert.That (statementBuilder.SetOperationCombinedStatements, Is.Empty);
+      Assert.That(statementBuilder.DataInfo, Is.Null);
+      Assert.That(statementBuilder.TopExpression, Is.Null);
+      Assert.That(statementBuilder.IsDistinctQuery, Is.False);
+      Assert.That(statementBuilder.SelectProjection, Is.Null);
+      Assert.That(statementBuilder.SqlTables, Is.Empty);
+      Assert.That(statementBuilder.Orderings, Is.Empty);
+      Assert.That(statementBuilder.WhereCondition, Is.Null);
+      Assert.That(statementBuilder.RowNumberSelector, Is.Null);
+      Assert.That(statementBuilder.CurrentRowNumberOffset, Is.Null);
+      Assert.That(statementBuilder.GroupByExpression, Is.Null);
+      Assert.That(statementBuilder.SetOperationCombinedStatements, Is.Empty);
     }
 
     [Test]
     public void GetSqlStatement ()
     {
-      var statementBuilder = new SqlStatementBuilder ();
-      statementBuilder.DataInfo = new TestStreamedValueInfo (typeof (int));
+      var statementBuilder = new SqlStatementBuilder();
+      statementBuilder.DataInfo = new TestStreamedValueInfo(typeof(int));
 
-      var constantExpression = Expression.Constant ("test");
+      var constantExpression = Expression.Constant("test");
       statementBuilder.SelectProjection = constantExpression;
       var sqlTable = SqlStatementModelObjectMother.CreateSqlTable();
-      statementBuilder.SqlTables.Add (sqlTable);
+      statementBuilder.SqlTables.Add(sqlTable);
 
       var result = statementBuilder.GetSqlStatement();
 
-      Assert.That (result.SelectProjection, Is.SameAs (constantExpression));
-      Assert.That (result.SqlTables.Count, Is.EqualTo (1));
-      Assert.That (result.SqlTables[0], Is.SameAs (sqlTable));
+      Assert.That(result.SelectProjection, Is.SameAs(constantExpression));
+      Assert.That(result.SqlTables.Count, Is.EqualTo(1));
+      Assert.That(result.SqlTables[0], Is.SameAs(sqlTable));
     }
 
     [Test]
@@ -118,37 +118,37 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
       var statementBuilder = new SqlStatementBuilder();
       statementBuilder.DataInfo = null;
       statementBuilder.SelectProjection = ExpressionHelper.CreateExpression();
-      Assert.That (
+      Assert.That(
           () => statementBuilder.GetSqlStatement(),
-          Throws.InvalidOperationException.With.Message.EqualTo ("A DataInfo must be set before the SqlStatement can be retrieved."));
+          Throws.InvalidOperationException.With.Message.EqualTo("A DataInfo must be set before the SqlStatement can be retrieved."));
     }
 
     [Test]
     public void GetSqlStatement_NoSelectProjection ()
     {
       var statementBuilder = new SqlStatementBuilder();
-      statementBuilder.DataInfo = new TestStreamedValueInfo (typeof (int));
+      statementBuilder.DataInfo = new TestStreamedValueInfo(typeof(int));
       statementBuilder.SelectProjection = null;
-      Assert.That (
+      Assert.That(
           () => statementBuilder.GetSqlStatement(),
-          Throws.InvalidOperationException.With.Message.EqualTo ("A SelectProjection must be set before the SqlStatement can be retrieved."));
+          Throws.InvalidOperationException.With.Message.EqualTo("A SelectProjection must be set before the SqlStatement can be retrieved."));
     }
 
     [Test]
     public void GetSqlStatement_CheckProperties ()
     {
-      var dataInfo = new TestStreamedValueInfo (typeof (Cook));
+      var dataInfo = new TestStreamedValueInfo(typeof(Cook));
       var topExpression = ExpressionHelper.CreateExpression();
       var isDistinctQuery = BooleanObjectMother.GetRandomBoolean();
-      var selectProjection = new AggregationExpression (typeof (int), Expression.Constant (1), AggregationModifier.Min);
-      var whereCondition = Expression.Constant (true);
-      var sqlTable = new SqlTable (new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
-      var ordering = new Ordering (Expression.Constant ("order"), OrderingDirection.Desc);
-      var rowNumberSelector = Expression.Constant ("selector");
-      var currentRowNumberOffset = Expression.Constant (1);
-      var groupExpression = Expression.Constant ("group");
+      var selectProjection = new AggregationExpression(typeof(int), Expression.Constant(1), AggregationModifier.Min);
+      var whereCondition = Expression.Constant(true);
+      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner);
+      var ordering = new Ordering(Expression.Constant("order"), OrderingDirection.Desc);
+      var rowNumberSelector = Expression.Constant("selector");
+      var currentRowNumberOffset = Expression.Constant(1);
+      var groupExpression = Expression.Constant("group");
       var setOperationCombinedStatement = SqlStatementModelObjectMother.CreateSetOperationCombinedStatement();
-      
+
       var statementBuilder = new SqlStatementBuilder
                              {
                                  DataInfo = dataInfo,
@@ -166,17 +166,17 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
 
       var sqlStatement = statementBuilder.GetSqlStatement();
 
-      Assert.That (sqlStatement.DataInfo, Is.SameAs (dataInfo));
-      Assert.That (sqlStatement.TopExpression, Is.SameAs (topExpression));
-      Assert.That (sqlStatement.IsDistinctQuery, Is.EqualTo (isDistinctQuery));
-      Assert.That (sqlStatement.SelectProjection, Is.SameAs (selectProjection));
-      Assert.That (sqlStatement.SqlTables, Is.EqualTo (new[] { sqlTable }));
-      Assert.That (sqlStatement.Orderings, Is.EqualTo (new[] { ordering }));
-      Assert.That (sqlStatement.WhereCondition, Is.SameAs (whereCondition));
-      Assert.That (sqlStatement.RowNumberSelector, Is.SameAs (rowNumberSelector));
-      Assert.That (sqlStatement.CurrentRowNumberOffset, Is.SameAs (currentRowNumberOffset));
-      Assert.That (sqlStatement.GroupByExpression, Is.SameAs (groupExpression));
-      Assert.That (sqlStatement.SetOperationCombinedStatements, Is.EqualTo (new[] { setOperationCombinedStatement }));
+      Assert.That(sqlStatement.DataInfo, Is.SameAs(dataInfo));
+      Assert.That(sqlStatement.TopExpression, Is.SameAs(topExpression));
+      Assert.That(sqlStatement.IsDistinctQuery, Is.EqualTo(isDistinctQuery));
+      Assert.That(sqlStatement.SelectProjection, Is.SameAs(selectProjection));
+      Assert.That(sqlStatement.SqlTables, Is.EqualTo(new[] { sqlTable }));
+      Assert.That(sqlStatement.Orderings, Is.EqualTo(new[] { ordering }));
+      Assert.That(sqlStatement.WhereCondition, Is.SameAs(whereCondition));
+      Assert.That(sqlStatement.RowNumberSelector, Is.SameAs(rowNumberSelector));
+      Assert.That(sqlStatement.CurrentRowNumberOffset, Is.SameAs(currentRowNumberOffset));
+      Assert.That(sqlStatement.GroupByExpression, Is.SameAs(groupExpression));
+      Assert.That(sqlStatement.SetOperationCombinedStatements, Is.EqualTo(new[] { setOperationCombinedStatement }));
     }
 
     [Test]
@@ -184,150 +184,150 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     {
       var statementBuilder = new SqlStatementBuilder
                              {
-                                 DataInfo = new TestStreamedValueInfo (typeof (Cook)),
+                                 DataInfo = new TestStreamedValueInfo(typeof(Cook)),
                                  TopExpression =  ExpressionHelper.CreateExpression(),
                                  IsDistinctQuery = true,
-                                 SelectProjection = new AggregationExpression(typeof(int), Expression.Constant (1),AggregationModifier.Min),
-                                 SqlTables = { new SqlTable (new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c"), JoinSemantics.Inner) },
-                                 WhereCondition = Expression.Constant (true),
-                                 RowNumberSelector = Expression.Constant ("selector"),
-                                 CurrentRowNumberOffset = Expression.Constant (1),
-                                 GroupByExpression = Expression.Constant ("group"),
-                                 Orderings = { new Ordering (Expression.Constant ("order"), OrderingDirection.Desc) },
+                                 SelectProjection = new AggregationExpression(typeof(int), Expression.Constant(1),AggregationModifier.Min),
+                                 SqlTables = { new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner) },
+                                 WhereCondition = Expression.Constant(true),
+                                 RowNumberSelector = Expression.Constant("selector"),
+                                 CurrentRowNumberOffset = Expression.Constant(1),
+                                 GroupByExpression = Expression.Constant("group"),
+                                 Orderings = { new Ordering(Expression.Constant("order"), OrderingDirection.Desc) },
                                  SetOperationCombinedStatements = { SqlStatementModelObjectMother.CreateSetOperationCombinedStatement() }
                              };
       var sqlStatement = statementBuilder.GetSqlStatement();
 
       var result = statementBuilder.GetStatementAndResetBuilder();
 
-      Assert.That (result, Is.Not.SameAs (sqlStatement));
-      Assert.That (result, Is.EqualTo (sqlStatement));
+      Assert.That(result, Is.Not.SameAs(sqlStatement));
+      Assert.That(result, Is.EqualTo(sqlStatement));
 
-      Assert.That (statementBuilder.DataInfo, Is.Null);
-      Assert.That (statementBuilder.TopExpression, Is.Null);
-      Assert.That (statementBuilder.IsDistinctQuery, Is.False);
-      Assert.That (statementBuilder.SelectProjection, Is.Null);
-      Assert.That (statementBuilder.SqlTables, Is.Empty);
-      Assert.That (statementBuilder.Orderings, Is.Empty);
-      Assert.That (statementBuilder.WhereCondition, Is.Null);
-      Assert.That (statementBuilder.RowNumberSelector, Is.Null);
-      Assert.That (statementBuilder.CurrentRowNumberOffset, Is.Null);
-      Assert.That (statementBuilder.GroupByExpression, Is.Null);
-      Assert.That (statementBuilder.SetOperationCombinedStatements, Is.Empty);
+      Assert.That(statementBuilder.DataInfo, Is.Null);
+      Assert.That(statementBuilder.TopExpression, Is.Null);
+      Assert.That(statementBuilder.IsDistinctQuery, Is.False);
+      Assert.That(statementBuilder.SelectProjection, Is.Null);
+      Assert.That(statementBuilder.SqlTables, Is.Empty);
+      Assert.That(statementBuilder.Orderings, Is.Empty);
+      Assert.That(statementBuilder.WhereCondition, Is.Null);
+      Assert.That(statementBuilder.RowNumberSelector, Is.Null);
+      Assert.That(statementBuilder.CurrentRowNumberOffset, Is.Null);
+      Assert.That(statementBuilder.GroupByExpression, Is.Null);
+      Assert.That(statementBuilder.SetOperationCombinedStatements, Is.Empty);
     }
 
     [Test]
     public void AddWhereCondition_SingleWhereCondition ()
     {
-      var statementBuilder = new SqlStatementBuilder ();
+      var statementBuilder = new SqlStatementBuilder();
 
-      var expression = Expression.Constant ("whereTest");
-      statementBuilder.AddWhereCondition (expression);
+      var expression = Expression.Constant("whereTest");
+      statementBuilder.AddWhereCondition(expression);
 
-      Assert.That (statementBuilder.WhereCondition, Is.EqualTo (expression));
+      Assert.That(statementBuilder.WhereCondition, Is.EqualTo(expression));
     }
 
     [Test]
     public void AddWhereCondition_MultipleWhereCondition ()
     {
-      var statementBuilder = new SqlStatementBuilder ();
+      var statementBuilder = new SqlStatementBuilder();
 
-      var expression1 = Expression.Constant (true);
-      statementBuilder.AddWhereCondition (expression1);
-      var expression2 = Expression.Constant (false);
-      statementBuilder.AddWhereCondition (expression2);
+      var expression1 = Expression.Constant(true);
+      statementBuilder.AddWhereCondition(expression1);
+      var expression2 = Expression.Constant(false);
+      statementBuilder.AddWhereCondition(expression2);
 
-      Assert.That (((BinaryExpression) statementBuilder.WhereCondition).Left, Is.EqualTo (expression1));
-      Assert.That (((BinaryExpression) statementBuilder.WhereCondition).Right, Is.EqualTo (expression2));
-      Assert.That (statementBuilder.WhereCondition.NodeType, Is.EqualTo (ExpressionType.AndAlso));
+      Assert.That(((BinaryExpression)statementBuilder.WhereCondition).Left, Is.EqualTo(expression1));
+      Assert.That(((BinaryExpression)statementBuilder.WhereCondition).Right, Is.EqualTo(expression2));
+      Assert.That(statementBuilder.WhereCondition.NodeType, Is.EqualTo(ExpressionType.AndAlso));
     }
 
     [Test]
     public void RecalculateDataInfo_StreamedSequenceInfo ()
     {
-      var statementBuilder = new SqlStatementBuilder ();
+      var statementBuilder = new SqlStatementBuilder();
 
-      var previousSelectProjection = Expression.Constant (typeof (Restaurant));
-      statementBuilder.DataInfo = new StreamedSequenceInfo (typeof (IQueryable<>).MakeGenericType (typeof (Restaurant)), Expression.Constant (new Restaurant()));
-      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression (typeof (string), "c", "Name", false);
+      var previousSelectProjection = Expression.Constant(typeof(Restaurant));
+      statementBuilder.DataInfo = new StreamedSequenceInfo(typeof(IQueryable<>).MakeGenericType(typeof(Restaurant)), Expression.Constant(new Restaurant()));
+      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression(typeof(string), "c", "Name", false);
 
       statementBuilder.RecalculateDataInfo(previousSelectProjection);
 
-      Assert.That (statementBuilder.DataInfo, Is.TypeOf (typeof (StreamedSequenceInfo)));
-      Assert.That (((StreamedSequenceInfo) statementBuilder.DataInfo).DataType, Is.EqualTo(typeof (IQueryable<>).MakeGenericType(typeof(string))));
+      Assert.That(statementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSequenceInfo)));
+      Assert.That(((StreamedSequenceInfo)statementBuilder.DataInfo).DataType, Is.EqualTo(typeof(IQueryable<>).MakeGenericType(typeof(string))));
     }
 
     [Test]
     public void RecalculateDataInfo_StreamedSingleValueInfo ()
     {
-      var statementBuilder = new SqlStatementBuilder ();
+      var statementBuilder = new SqlStatementBuilder();
 
-      var previousSelectProjection = Expression.Constant ("test");
-      statementBuilder.DataInfo = new StreamedSingleValueInfo (typeof(string), false);
-      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression (typeof (int), "c", "Length", false);
+      var previousSelectProjection = Expression.Constant("test");
+      statementBuilder.DataInfo = new StreamedSingleValueInfo(typeof(string), false);
+      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression(typeof(int), "c", "Length", false);
 
-      statementBuilder.RecalculateDataInfo (previousSelectProjection);
+      statementBuilder.RecalculateDataInfo(previousSelectProjection);
 
-      Assert.That (statementBuilder.DataInfo, Is.TypeOf (typeof (StreamedSingleValueInfo)));
-      Assert.That (((StreamedSingleValueInfo) statementBuilder.DataInfo).DataType, Is.EqualTo (typeof (int)));
+      Assert.That(statementBuilder.DataInfo, Is.TypeOf(typeof(StreamedSingleValueInfo)));
+      Assert.That(((StreamedSingleValueInfo)statementBuilder.DataInfo).DataType, Is.EqualTo(typeof(int)));
     }
 
     [Test]
     public void RecalculateDataInfo_StreamedScalarValueInfo_ReturnsSameDataInfo ()
     {
-      var statementBuilder = new SqlStatementBuilder ();
+      var statementBuilder = new SqlStatementBuilder();
 
-      var previousSelectProjection = Expression.Constant ("test");
+      var previousSelectProjection = Expression.Constant("test");
       statementBuilder.DataInfo = new StreamedScalarValueInfo(typeof(string));
-      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression (typeof (int), "c", "Length", false);
+      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression(typeof(int), "c", "Length", false);
 
-      statementBuilder.RecalculateDataInfo (previousSelectProjection);
+      statementBuilder.RecalculateDataInfo(previousSelectProjection);
 
-      Assert.That (statementBuilder.DataInfo, Is.TypeOf (typeof (StreamedScalarValueInfo)));
-      Assert.That (((StreamedScalarValueInfo) statementBuilder.DataInfo).DataType, Is.EqualTo (typeof (string)));
+      Assert.That(statementBuilder.DataInfo, Is.TypeOf(typeof(StreamedScalarValueInfo)));
+      Assert.That(((StreamedScalarValueInfo)statementBuilder.DataInfo).DataType, Is.EqualTo(typeof(string)));
     }
 
     [Test]
     public void RecalculateDataInfo_WithOtherDataInfo_ReturnsSameDataInfo ()
     {
-      var statementBuilder = new SqlStatementBuilder ();
+      var statementBuilder = new SqlStatementBuilder();
 
-      var previousSelectProjection = Expression.Constant ("test");
+      var previousSelectProjection = Expression.Constant("test");
       var originalDataInfo = new TestStreamedValueInfo(typeof(string));
       statementBuilder.DataInfo = originalDataInfo;
-      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression (typeof (int), "c", "Length", false);
+      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression(typeof(int), "c", "Length", false);
 
-      statementBuilder.RecalculateDataInfo (previousSelectProjection);
+      statementBuilder.RecalculateDataInfo(previousSelectProjection);
 
-      Assert.That (statementBuilder.DataInfo, Is.SameAs (originalDataInfo));
+      Assert.That(statementBuilder.DataInfo, Is.SameAs(originalDataInfo));
     }
 
     [Test]
     public void RecalculateDataInfo_UnchangedProjectionType_SameDataInfo ()
     {
-      var statementBuilder = new SqlStatementBuilder ();
+      var statementBuilder = new SqlStatementBuilder();
 
-      var previousSelectProjection = Expression.Constant ("test");
-      var originalDataInfo = new StreamedSingleValueInfo (typeof(string), false);
+      var previousSelectProjection = Expression.Constant("test");
+      var originalDataInfo = new StreamedSingleValueInfo(typeof(string), false);
       statementBuilder.DataInfo = originalDataInfo;
-      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression (typeof (string), "c", "Length", false);
+      statementBuilder.SelectProjection = new SqlColumnDefinitionExpression(typeof(string), "c", "Length", false);
 
-      statementBuilder.RecalculateDataInfo (previousSelectProjection);
+      statementBuilder.RecalculateDataInfo(previousSelectProjection);
 
-      Assert.That (statementBuilder.DataInfo, Is.SameAs (originalDataInfo));
+      Assert.That(statementBuilder.DataInfo, Is.SameAs(originalDataInfo));
     }
 
     [Test]
     public void ToString_AllProperties ()
     {
-      var dataInfo = new TestStreamedValueInfo (typeof (int));
-      var selectProjection = Expression.Constant (1);
-      var sqlTable1 = new SqlTable (new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
-      var sqlTable2 = new SqlTable (new ResolvedSimpleTableInfo (typeof (Kitchen), "KitchenTable", "k"), JoinSemantics.Left);
-      var ordering = new Ordering (Expression.Constant ("ordering"), OrderingDirection.Asc);
-      var whereCondition = Expression.Constant (true);
-      var topExpression = Expression.Constant (10);
-      var groupExpression = Expression.Constant ("group");
+      var dataInfo = new TestStreamedValueInfo(typeof(int));
+      var selectProjection = Expression.Constant(1);
+      var sqlTable1 = new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner);
+      var sqlTable2 = new SqlTable(new ResolvedSimpleTableInfo(typeof(Kitchen), "KitchenTable", "k"), JoinSemantics.Left);
+      var ordering = new Ordering(Expression.Constant("ordering"), OrderingDirection.Asc);
+      var whereCondition = Expression.Constant(true);
+      var topExpression = Expression.Constant(10);
+      var groupExpression = Expression.Constant("group");
       var setOperationCombinedStatement = SqlStatementModelObjectMother.CreateSetOperationCombinedStatement();
 
       var builder = new SqlStatementBuilder
@@ -345,9 +345,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
 
       var result = builder.ToString();
 
-      Assert.That (
+      Assert.That(
           result,
-          Is.EqualTo (
+          Is.EqualTo(
               "SELECT DISTINCT TOP (10) 1 FROM [CookTable] [c], [KitchenTable] [k] WHERE True GROUP BY \"group\" ORDER BY \"ordering\" ASC "
               + "UNION (" + setOperationCombinedStatement.SqlStatement + ")"));
     }
@@ -355,9 +355,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     [Test]
     public void ToString_SingleTable ()
     {
-      var dataInfo = new TestStreamedValueInfo (typeof (int));
-      var selectProjection = Expression.Constant (1);
-      var sqlTable = new SqlTable (new ResolvedSimpleTableInfo (typeof (Cook), "CookTable", "c"), JoinSemantics.Inner);
+      var dataInfo = new TestStreamedValueInfo(typeof(int));
+      var selectProjection = Expression.Constant(1);
+      var sqlTable = new SqlTable(new ResolvedSimpleTableInfo(typeof(Cook), "CookTable", "c"), JoinSemantics.Inner);
 
       var builder = new SqlStatementBuilder
       {
@@ -366,9 +366,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
         SqlTables = { sqlTable },
       };
 
-      var result = builder.ToString ();
+      var result = builder.ToString();
 
-      Assert.That (result, Is.EqualTo ("SELECT 1 FROM [CookTable] [c]"));
+      Assert.That(result, Is.EqualTo("SELECT 1 FROM [CookTable] [c]"));
     }
 
     [Test]
@@ -376,10 +376,10 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel
     {
       var builder = new SqlStatementBuilder();
 
-      var result = builder.ToString ();
+      var result = builder.ToString();
 
-      Assert.That (result, Is.EqualTo ("SELECT "));
+      Assert.That(result, Is.EqualTo("SELECT "));
     }
-   
+
   }
 }

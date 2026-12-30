@@ -37,41 +37,41 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     public void SetUp ()
     {
       _methodName = "Concat";
-      _methodInfo = typeof (string).GetMethod ("Concat", new[] { typeof (string), typeof (string) });
-      _methodCallTransformerRegistry = new NameBasedMethodCallTransformerRegistry ();
+      _methodInfo = typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string) });
+      _methodCallTransformerRegistry = new NameBasedMethodCallTransformerRegistry();
       _transformerStub = new Mock<IMethodCallTransformer>();
     }
 
     [Test]
     public void CreateDefault ()
     {
-      NameBasedMethodCallTransformerRegistry registry = NameBasedMethodCallTransformerRegistry.CreateDefault ();
-      registry.Register ("Test", new TestNameBasedMethodCallTransformer());
+      NameBasedMethodCallTransformerRegistry registry = NameBasedMethodCallTransformerRegistry.CreateDefault();
+      registry.Register("Test", new TestNameBasedMethodCallTransformer());
 
-      AssertAllMethodsRegistered (registry, typeof (TestNameBasedMethodCallTransformer));
+      AssertAllMethodsRegistered(registry, typeof(TestNameBasedMethodCallTransformer));
     }
 
     [Test]
     public void Register_NewMethod ()
     {
-      _methodCallTransformerRegistry.Register (_methodName, _transformerStub.Object);
+      _methodCallTransformerRegistry.Register(_methodName, _transformerStub.Object);
 
-      var expectedTransformer = _methodCallTransformerRegistry.GetItem (_methodName);
-      Assert.That (_transformerStub.Object, Is.SameAs (expectedTransformer));
+      var expectedTransformer = _methodCallTransformerRegistry.GetItem(_methodName);
+      Assert.That(_transformerStub.Object, Is.SameAs(expectedTransformer));
     }
 
     [Test]
     public void Register_MethodTwice ()
     {
-      _methodCallTransformerRegistry.Register (_methodName, _transformerStub.Object);
+      _methodCallTransformerRegistry.Register(_methodName, _transformerStub.Object);
 
       var transformerStub = new Mock<IMethodCallTransformer>();
-      _methodCallTransformerRegistry.Register (_methodName, transformerStub.Object);
+      _methodCallTransformerRegistry.Register(_methodName, transformerStub.Object);
 
-      var actualTransformer = _methodCallTransformerRegistry.GetItem (_methodName);
-      
-      Assert.That (actualTransformer, Is.Not.SameAs (_transformerStub.Object));
-      Assert.That (actualTransformer, Is.SameAs (transformerStub.Object));
+      var actualTransformer = _methodCallTransformerRegistry.GetItem(_methodName);
+
+      Assert.That(actualTransformer, Is.Not.SameAs(_transformerStub.Object));
+      Assert.That(actualTransformer, Is.SameAs(transformerStub.Object));
     }
 
     [Test]
@@ -79,51 +79,51 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation
     {
       var methodName = "EndsWith";
       var methodInfos = new List<string> { _methodName, methodName };
-      _methodCallTransformerRegistry.Register (methodInfos, _transformerStub.Object);
+      _methodCallTransformerRegistry.Register(methodInfos, _transformerStub.Object);
 
-      var expectedGenerator = _methodCallTransformerRegistry.GetItem (_methodName);
-      Assert.That (_transformerStub.Object, Is.SameAs (expectedGenerator));
+      var expectedGenerator = _methodCallTransformerRegistry.GetItem(_methodName);
+      Assert.That(_transformerStub.Object, Is.SameAs(expectedGenerator));
 
-      var expectedGenerator2 = _methodCallTransformerRegistry.GetItem (methodName);
-      Assert.That (_transformerStub.Object, Is.SameAs (expectedGenerator2));
+      var expectedGenerator2 = _methodCallTransformerRegistry.GetItem(methodName);
+      Assert.That(_transformerStub.Object, Is.SameAs(expectedGenerator2));
     }
 
     [Test]
     public void GetItem_MethodNameNotRegistered_ReturnsNull ()
     {
-      var result = _methodCallTransformerRegistry.GetItem (_methodName);
+      var result = _methodCallTransformerRegistry.GetItem(_methodName);
 
-      Assert.That (result, Is.Null);
+      Assert.That(result, Is.Null);
     }
 
     [Test]
     public void GetItem ()
     {
-      _methodCallTransformerRegistry.Register (_methodName, _transformerStub.Object);
+      _methodCallTransformerRegistry.Register(_methodName, _transformerStub.Object);
 
-      var result = _methodCallTransformerRegistry.GetItem (_methodName);
+      var result = _methodCallTransformerRegistry.GetItem(_methodName);
 
-      Assert.That (result, Is.SameAs (_transformerStub.Object));
+      Assert.That(result, Is.SameAs(_transformerStub.Object));
     }
 
     [Test]
     public void GetTransformer ()
     {
-      _methodCallTransformerRegistry.Register (_methodName, _transformerStub.Object);
-      var methodCallExpression = Expression.Call (_methodInfo, Expression.Constant ("a"), Expression.Constant ("b"));
+      _methodCallTransformerRegistry.Register(_methodName, _transformerStub.Object);
+      var methodCallExpression = Expression.Call(_methodInfo, Expression.Constant("a"), Expression.Constant("b"));
 
-      var result = _methodCallTransformerRegistry.GetTransformer (methodCallExpression);
+      var result = _methodCallTransformerRegistry.GetTransformer(methodCallExpression);
 
-      Assert.That (result, Is.SameAs (_transformerStub.Object));
+      Assert.That(result, Is.SameAs(_transformerStub.Object));
     }
 
     private void AssertAllMethodsRegistered (NameBasedMethodCallTransformerRegistry registry, Type type)
     {
-      var methodNames = (string[]) type.GetField ("SupportedMethodNames").GetValue (null);
-      Assert.That (methodNames.Length, Is.GreaterThan (0));
+      var methodNames = (string[])type.GetField("SupportedMethodNames").GetValue(null);
+      Assert.That(methodNames.Length, Is.GreaterThan(0));
 
       foreach (var methodName in methodNames)
-         Assert.That (registry.GetItem(methodName), Is.TypeOf (type));
+         Assert.That(registry.GetItem(methodName), Is.TypeOf(type));
     }
   }
 

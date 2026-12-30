@@ -39,63 +39,63 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlPreparation.ResultOperatorHandle
     [SetUp]
     public void SetUp ()
     {
-      _generator = new UniqueIdentifierGenerator ();
-      _stage = new DefaultSqlPreparationStage (
+      _generator = new UniqueIdentifierGenerator();
+      _stage = new DefaultSqlPreparationStage(
           CompoundMethodCallTransformerProvider.CreateDefault(), ResultOperatorHandlerRegistry.CreateDefault(), _generator);
-      _handler = new AverageResultOperatorHandler ();
-      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext ();
+      _handler = new AverageResultOperatorHandler();
+      _context = SqlStatementModelObjectMother.CreateSqlPreparationContext();
     }
 
     [Test]
     public void HandleResultOperator_WithMatchingTypes ()
     {
-      var sqlStatementBuilder = CreateSqlStatementBuilder (typeof (decimal));
+      var sqlStatementBuilder = CreateSqlStatementBuilder(typeof(decimal));
 
-      var averageResultOperator = new AverageResultOperator ();
-      Assert.That (averageResultOperator.GetOutputDataInfo (sqlStatementBuilder.DataInfo).DataType, Is.SameAs (typeof (decimal)));
+      var averageResultOperator = new AverageResultOperator();
+      Assert.That(averageResultOperator.GetOutputDataInfo(sqlStatementBuilder.DataInfo).DataType, Is.SameAs(typeof(decimal)));
 
       var previousSelectExpression = sqlStatementBuilder.SelectProjection;
 
-      _handler.HandleResultOperator (averageResultOperator, sqlStatementBuilder, _generator, _stage, _context);
+      _handler.HandleResultOperator(averageResultOperator, sqlStatementBuilder, _generator, _stage, _context);
 
-      Assert.That (sqlStatementBuilder.SelectProjection, Is.TypeOf<AggregationExpression> ());
-      Assert.That (((AggregationExpression) sqlStatementBuilder.SelectProjection).AggregationModifier, Is.EqualTo (AggregationModifier.Average));
-      Assert.That (((AggregationExpression) sqlStatementBuilder.SelectProjection).Expression, Is.SameAs (previousSelectExpression));
+      Assert.That(sqlStatementBuilder.SelectProjection, Is.TypeOf<AggregationExpression>());
+      Assert.That(((AggregationExpression)sqlStatementBuilder.SelectProjection).AggregationModifier, Is.EqualTo(AggregationModifier.Average));
+      Assert.That(((AggregationExpression)sqlStatementBuilder.SelectProjection).Expression, Is.SameAs(previousSelectExpression));
 
-      Assert.That (sqlStatementBuilder.DataInfo, Is.TypeOf (typeof (StreamedScalarValueInfo)));
-      Assert.That (((StreamedScalarValueInfo) sqlStatementBuilder.DataInfo).DataType, Is.EqualTo (typeof (decimal)));
+      Assert.That(sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedScalarValueInfo)));
+      Assert.That(((StreamedScalarValueInfo)sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(decimal)));
     }
 
     [Test]
     public void HandleResultOperator_WithNonMatchingTypes ()
     {
-      var sqlStatementBuilder = CreateSqlStatementBuilder (typeof (int));
+      var sqlStatementBuilder = CreateSqlStatementBuilder(typeof(int));
 
-      var averageResultOperator = new AverageResultOperator ();
-      Assert.That (averageResultOperator.GetOutputDataInfo (sqlStatementBuilder.DataInfo).DataType, Is.SameAs (typeof (double)));
+      var averageResultOperator = new AverageResultOperator();
+      Assert.That(averageResultOperator.GetOutputDataInfo(sqlStatementBuilder.DataInfo).DataType, Is.SameAs(typeof(double)));
 
       var previousSelectExpression = sqlStatementBuilder.SelectProjection;
 
-      _handler.HandleResultOperator (averageResultOperator, sqlStatementBuilder, _generator, _stage, _context);
+      _handler.HandleResultOperator(averageResultOperator, sqlStatementBuilder, _generator, _stage, _context);
 
-      Assert.That (sqlStatementBuilder.SelectProjection, Is.TypeOf<AggregationExpression> ());
-      Assert.That (((AggregationExpression) sqlStatementBuilder.SelectProjection).AggregationModifier, Is.EqualTo (AggregationModifier.Average));
-      Assert.That (((AggregationExpression) sqlStatementBuilder.SelectProjection).Expression, Is.TypeOf<SqlConvertExpression> ());
+      Assert.That(sqlStatementBuilder.SelectProjection, Is.TypeOf<AggregationExpression>());
+      Assert.That(((AggregationExpression)sqlStatementBuilder.SelectProjection).AggregationModifier, Is.EqualTo(AggregationModifier.Average));
+      Assert.That(((AggregationExpression)sqlStatementBuilder.SelectProjection).Expression, Is.TypeOf<SqlConvertExpression>());
 
-      var sqlConvertExpression = (SqlConvertExpression) ((AggregationExpression) sqlStatementBuilder.SelectProjection).Expression;
-      Assert.That (sqlConvertExpression.Type, Is.SameAs (typeof (double)));
-      Assert.That (sqlConvertExpression.Source, Is.SameAs (previousSelectExpression));
+      var sqlConvertExpression = (SqlConvertExpression)((AggregationExpression)sqlStatementBuilder.SelectProjection).Expression;
+      Assert.That(sqlConvertExpression.Type, Is.SameAs(typeof(double)));
+      Assert.That(sqlConvertExpression.Source, Is.SameAs(previousSelectExpression));
 
-      Assert.That (sqlStatementBuilder.DataInfo, Is.TypeOf (typeof (StreamedScalarValueInfo)));
-      Assert.That (((StreamedScalarValueInfo) sqlStatementBuilder.DataInfo).DataType, Is.EqualTo (typeof (double)));
+      Assert.That(sqlStatementBuilder.DataInfo, Is.TypeOf(typeof(StreamedScalarValueInfo)));
+      Assert.That(((StreamedScalarValueInfo)sqlStatementBuilder.DataInfo).DataType, Is.EqualTo(typeof(double)));
     }
 
     private SqlStatementBuilder CreateSqlStatementBuilder (Type sequenceItemType)
     {
-      var selectProjection = ExpressionHelper.CreateExpression (sequenceItemType);
-      return new SqlStatementBuilder (SqlStatementModelObjectMother.CreateSqlStatement ())
+      var selectProjection = ExpressionHelper.CreateExpression(sequenceItemType);
+      return new SqlStatementBuilder(SqlStatementModelObjectMother.CreateSqlStatement())
       {
-        DataInfo = new StreamedSequenceInfo (sequenceItemType.MakeArrayType (), selectProjection),
+        DataInfo = new StreamedSequenceInfo(sequenceItemType.MakeArrayType(), selectProjection),
         SelectProjection = selectProjection
       };
     }

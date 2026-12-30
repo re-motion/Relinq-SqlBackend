@@ -32,10 +32,10 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
 
     protected SqlColumnExpression (Type type, string owningTableAlias, string columnName, bool isPrimaryKey)
     {
-      ArgumentUtility.CheckNotNull (nameof(type), type);
-      ArgumentUtility.CheckNotNull (nameof(owningTableAlias), owningTableAlias);
-      ArgumentUtility.CheckNotNullOrEmpty (nameof(columnName), columnName);
-      ArgumentUtility.CheckNotNull (nameof(isPrimaryKey), isPrimaryKey);
+      ArgumentUtility.CheckNotNull(nameof(type), type);
+      ArgumentUtility.CheckNotNull(nameof(owningTableAlias), owningTableAlias);
+      ArgumentUtility.CheckNotNullOrEmpty(nameof(columnName), columnName);
+      ArgumentUtility.CheckNotNull(nameof(isPrimaryKey), isPrimaryKey);
 
       _type = type;
       _owningTableAlias = owningTableAlias;
@@ -79,9 +79,9 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.Resolved
     {
       var specificVisitor = visitor as IResolvedSqlExpressionVisitor;
       if(specificVisitor!=null)
-        return specificVisitor.VisitSqlColumn (this);
+        return specificVisitor.VisitSqlColumn(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
   }
 }

@@ -34,16 +34,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [SetUp]
     public void SetUp ()
     {
-      _entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Cook));
+      _entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Cook));
     }
 
     [Test]
     public void Initialization_CardinalityMany_NonEnumerable_Throws ()
     {
-      Assert.That (
-          () => new UnresolvedJoinInfo (_entityExpression, typeof (Cook).GetProperty ("Substitution"), JoinCardinality.Many),
+      Assert.That(
+          () => new UnresolvedJoinInfo(_entityExpression, typeof(Cook).GetProperty("Substitution"), JoinCardinality.Many),
           Throws.ArgumentException
-              .With.ArgumentExceptionMessageEqualTo (
+              .With.ArgumentExceptionMessageEqualTo(
                   "Expected a closed generic type implementing IEnumerable<T>, but found 'Remotion.Linq.SqlBackend.UnitTests.TestDomain.Cook'.",
                   "memberInfo"));
     }
@@ -51,16 +51,16 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     [Test]
     public void ItemType_CardinalityOne ()
     {
-      var joinInfo = new UnresolvedJoinInfo (_entityExpression, typeof (Cook).GetProperty ("Substitution"), JoinCardinality.One);
-      Assert.That (joinInfo.ItemType, Is.SameAs (typeof (Cook)));
+      var joinInfo = new UnresolvedJoinInfo(_entityExpression, typeof(Cook).GetProperty("Substitution"), JoinCardinality.One);
+      Assert.That(joinInfo.ItemType, Is.SameAs(typeof(Cook)));
     }
 
     [Test]
     public void ItemType_CardinalityMany ()
     {
-      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression (typeof (Restaurant));
-      var joinInfo = new UnresolvedJoinInfo (entityExpression, typeof (Restaurant).GetProperty ("Cooks"), JoinCardinality.Many);
-      Assert.That (joinInfo.ItemType, Is.SameAs (typeof (Cook)));
+      var entityExpression = SqlStatementModelObjectMother.CreateSqlEntityDefinitionExpression(typeof(Restaurant));
+      var joinInfo = new UnresolvedJoinInfo(entityExpression, typeof(Restaurant).GetProperty("Cooks"), JoinCardinality.Many);
+      Assert.That(joinInfo.ItemType, Is.SameAs(typeof(Cook)));
     }
 
     [Test]
@@ -69,9 +69,9 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
       var joinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook();
 
       var joinInfoVisitorMock = new Mock<IJoinInfoVisitor>();
-      joinInfoVisitorMock.Setup (mock => mock.VisitUnresolvedJoinInfo (joinInfo)).Verifiable();
+      joinInfoVisitorMock.Setup(mock => mock.VisitUnresolvedJoinInfo(joinInfo)).Verifiable();
 
-      joinInfo.Accept (joinInfoVisitorMock.Object);
+      joinInfo.Accept(joinInfoVisitorMock.Object);
       joinInfoVisitorMock.Verify();
     }
 
@@ -80,20 +80,20 @@ namespace Remotion.Linq.SqlBackend.UnitTests.SqlStatementModel.Unresolved
     {
       var joinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook();
 
-      Assert.That (
+      Assert.That(
           () => joinInfo.GetResolvedJoinInfo(),
           Throws.InvalidOperationException
-              .With.Message.EqualTo (
+              .With.Message.EqualTo(
                   "This join has not yet been resolved; call the resolution step first."));
     }
 
     [Test]
     public new void ToString ()
     {
-      var joinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook ();
-      var result = joinInfo.ToString ();
+      var joinInfo = SqlStatementModelObjectMother.CreateUnresolvedJoinInfo_KitchenCook();
+      var result = joinInfo.ToString();
 
-      Assert.That (result, Is.EqualTo ("Kitchen.Cook"));
+      Assert.That(result, Is.EqualTo("Kitchen.Cook"));
     }
   }
 }

@@ -28,7 +28,7 @@ namespace Remotion.Linq.SqlBackend.SqlPreparation.ResultOperatorHandlers
   public class UnionResultOperatorHandler : SetOperationResultOperatorHandlerBase<UnionResultOperator>
   {
     public UnionResultOperatorHandler ()
-        : base (SetOperation.Union, "Union")
+        : base(SetOperation.Union, "Union")
     {
     }
 

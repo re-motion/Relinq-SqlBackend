@@ -33,47 +33,47 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     public static Expression Create (Expression searchedText, Expression unescapedSearchText, string likePrefix, string likePostfix)
     {
-      var rightExpression = BuildRightExpression (unescapedSearchText, likePrefix, likePostfix);
+      var rightExpression = BuildRightExpression(unescapedSearchText, likePrefix, likePostfix);
       if (rightExpression == null)
-        return Expression.Constant (false);
+        return Expression.Constant(false);
 
-      return new SqlLikeExpression (searchedText, rightExpression, new SqlLiteralExpression (@"\"));
+      return new SqlLikeExpression(searchedText, rightExpression, new SqlLiteralExpression(@"\"));
     }
 
     public static string Escape (string text, string escapeSequence)
     {
-      ArgumentUtility.CheckNotNull (nameof(text), text);
-      ArgumentUtility.CheckNotNull (nameof(escapeSequence), escapeSequence);
+      ArgumentUtility.CheckNotNull(nameof(text), text);
+      ArgumentUtility.CheckNotNull(nameof(escapeSequence), escapeSequence);
 
-      var escapedString = new StringBuilder (text);
-      escapedString.Replace (escapeSequence, escapeSequence + escapeSequence);
-      escapedString.Replace ("%", string.Format (@"{0}%", escapeSequence));
-      escapedString.Replace ("_", string.Format (@"{0}_", escapeSequence));
-      escapedString.Replace ("[", string.Format (@"{0}[", escapeSequence));
-      return escapedString.ToString ();
+      var escapedString = new StringBuilder(text);
+      escapedString.Replace(escapeSequence, escapeSequence + escapeSequence);
+      escapedString.Replace("%", string.Format(@"{0}%", escapeSequence));
+      escapedString.Replace("_", string.Format(@"{0}_", escapeSequence));
+      escapedString.Replace("[", string.Format(@"{0}[", escapeSequence));
+      return escapedString.ToString();
     }
 
     public static Expression Escape (Expression expression, string escapeSequence)
     {
-      ArgumentUtility.CheckNotNull (nameof(expression), expression);
-      ArgumentUtility.CheckNotNull (nameof(escapeSequence), escapeSequence);
+      ArgumentUtility.CheckNotNull(nameof(expression), expression);
+      ArgumentUtility.CheckNotNull(nameof(escapeSequence), escapeSequence);
 
-      SqlFunctionExpression result = Escape (expression, escapeSequence, escapeSequence);
-      result = Escape (result, "%", escapeSequence);
-      result = Escape (result, "_", escapeSequence);
-      result = Escape (result, "[", escapeSequence);
+      SqlFunctionExpression result = Escape(expression, escapeSequence, escapeSequence);
+      result = Escape(result, "%", escapeSequence);
+      result = Escape(result, "_", escapeSequence);
+      result = Escape(result, "[", escapeSequence);
 
       return result;
     }
 
     private static SqlFunctionExpression Escape (Expression expression, string replacedSequence, string escapeSequence)
     {
-      return new SqlFunctionExpression (
-          typeof (string),
+      return new SqlFunctionExpression(
+          typeof(string),
           "REPLACE",
           expression,
-          new SqlLiteralExpression (replacedSequence),
-          new SqlLiteralExpression (escapeSequence + replacedSequence));
+          new SqlLiteralExpression(replacedSequence),
+          new SqlLiteralExpression(escapeSequence + replacedSequence));
     }
 
     private static Expression BuildRightExpression (Expression unescapedSearchText, string likePrefix, string likePostfix)
@@ -86,21 +86,21 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
           rightExpression = null;
         else
         {
-          var escapedSearchText = SqlLikeExpression.Escape ((string) argumentAsConstantExpression.Value, @"\");
-          rightExpression = Expression.Constant (string.Format ("{0}{1}{2}", likePrefix, escapedSearchText, likePostfix));
+          var escapedSearchText = SqlLikeExpression.Escape((string)argumentAsConstantExpression.Value, @"\");
+          rightExpression = Expression.Constant(string.Format("{0}{1}{2}", likePrefix, escapedSearchText, likePostfix));
         }
       }
       else
       {
-        var escapedSearchExpression = SqlLikeExpression.Escape (unescapedSearchText, @"\");
-        var concatMethod = typeof (string).GetMethod ("Concat", new[] { typeof (string), typeof (string) });
+        var escapedSearchExpression = SqlLikeExpression.Escape(unescapedSearchText, @"\");
+        var concatMethod = typeof(string).GetMethod("Concat", new[] { typeof(string), typeof(string) });
         var patternWithPrefix =
-            !string.IsNullOrEmpty (likePrefix)
-                ? Expression.Add (new SqlLiteralExpression (likePrefix), escapedSearchExpression, concatMethod)
+            !string.IsNullOrEmpty(likePrefix)
+                ? Expression.Add(new SqlLiteralExpression(likePrefix), escapedSearchExpression, concatMethod)
                 : escapedSearchExpression;
         var patternWithPrefixAndPostfix =
-            !string.IsNullOrEmpty (likePostfix)
-                ? Expression.Add (patternWithPrefix, new SqlLiteralExpression (likePostfix), concatMethod)
+            !string.IsNullOrEmpty(likePostfix)
+                ? Expression.Add(patternWithPrefix, new SqlLiteralExpression(likePostfix), concatMethod)
                 : patternWithPrefix;
         rightExpression = patternWithPrefixAndPostfix;
       }
@@ -109,9 +109,9 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     public SqlLikeExpression (Expression left, Expression right, Expression escapeExpression)
     {
-      ArgumentUtility.CheckNotNull (nameof(left), left);
-      ArgumentUtility.CheckNotNull (nameof(right), right);
-      ArgumentUtility.CheckNotNull (nameof(escapeExpression), escapeExpression);
+      ArgumentUtility.CheckNotNull(nameof(left), left);
+      ArgumentUtility.CheckNotNull(nameof(right), right);
+      ArgumentUtility.CheckNotNull(nameof(escapeExpression), escapeExpression);
 
       _left = left;
       _right = right;
@@ -145,12 +145,12 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
 
     protected override Expression VisitChildren (ExpressionVisitor visitor)
     {
-      var newLeftExpression = visitor.Visit (_left);
-      var newRightExpression = visitor.Visit (_right);
-      var newEscapeExpression = visitor.Visit (_escapeExpression);
+      var newLeftExpression = visitor.Visit(_left);
+      var newRightExpression = visitor.Visit(_right);
+      var newEscapeExpression = visitor.Visit(_escapeExpression);
 
       if (newLeftExpression != _left || newRightExpression != _right || newEscapeExpression != _escapeExpression)
-        return new SqlLikeExpression (newLeftExpression, newRightExpression, newEscapeExpression);
+        return new SqlLikeExpression(newLeftExpression, newRightExpression, newEscapeExpression);
       return this;
     }
 
@@ -158,14 +158,14 @@ namespace Remotion.Linq.SqlBackend.SqlStatementModel.SqlSpecificExpressions
     {
       var specificVisitor = visitor as ISqlSpecificExpressionVisitor;
       if (specificVisitor != null)
-        return specificVisitor.VisitSqlLike (this);
+        return specificVisitor.VisitSqlLike(this);
       else
-        return base.Accept (visitor);
+        return base.Accept(visitor);
     }
 
     public override string ToString ()
     {
-      return string.Format ("{0} LIKE {1} ESCAPE {2}", _left, _right, _escapeExpression);
+      return string.Format("{0} LIKE {1} ESCAPE {2}", _left, _right, _escapeExpression);
     }
   }
 }
